@@ -1,0 +1,286 @@
+//! Taskbar thumbnail buttons and the identity Windows shows next to the media controls.
+use std::cell::RefCell;
+use std::sync::mpsc::Sender;
+
+use souvlaki::MediaControlEvent;
+use velosonic_core::l10n::t;
+use windows::Media::SystemMediaTransportControls;
+use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, PROPERTYKEY, WPARAM};
+use windows::Win32::System::Com::StructuredStorage::PROPVARIANT;
+use windows::Win32::System::Com::{CLSCTX_INPROC_SERVER, CoCreateInstance, IPersistFile};
+use windows::Win32::System::Registry::{HKEY_CURRENT_USER, REG_SZ, RegSetKeyValueW};
+use windows::Win32::System::WinRT::ISystemMediaTransportControlsInterop;
+use windows::Win32::UI::Shell::PropertiesSystem::IPropertyStore;
+use windows::Win32::UI::Shell::{
+    DefSubclassProc, IShellLinkW, ITaskbarList3, SetCurrentProcessExplicitAppUserModelID,
+    SetWindowSubclass, ShellLink, THB_FLAGS, THB_ICON, THB_TOOLTIP, THBF_DISABLED, THBF_ENABLED,
+    THBF_HIDDEN, THBN_CLICKED, THUMBBUTTON, TaskbarList,
+};
+use windows::Win32::UI::WindowsAndMessaging::{
+    CreateIcon, HICON, RegisterWindowMessageW, WM_COMMAND,
+};
+use windows::core::{GUID, HSTRING, Interface, PCWSTR, w};
+
+use crate::state::External;
+
+const APP_ID: &str = "VeloSonic.Rust";
+const PREVIOUS: u32 = 1;
+const PLAY_PAUSE: u32 = 2;
+const NEXT: u32 = 3;
+
+/// Without this Windows calls the media controls' source "unknown app". Call before the
+/// window exists.
+pub fn register_app() {
+    unsafe {
+        let _ = SetCurrentProcessExplicitAppUserModelID(&HSTRING::from(APP_ID));
+        let key = HSTRING::from(format!("Software\\Classes\\AppUserModelId\\{APP_ID}"));
+        let name: Vec<u16> = "VeloSonic".encode_utf16().chain([0]).collect();
+        let _ = RegSetKeyValueW(
+            HKEY_CURRENT_USER,
+            &key,
+            w!("DisplayName"),
+            REG_SZ.0,
+            Some(name.as_ptr().cast()),
+            (name.len() * 2) as u32,
+        );
+    }
+}
+
+/// The media flyout takes the name from a Start menu entry carrying the same identity.
+/// Needs COM, so call it on the UI thread.
+pub fn create_start_menu_entry() {
+    let Some(roaming) = std::env::var_os("APPDATA") else {
+        return;
+    };
+    let link = std::path::PathBuf::from(roaming)
+        .join("Microsoft\\Windows\\Start Menu\\Programs\\VeloSonic.lnk");
+    let Ok(exe) = std::env::current_exe() else {
+        return;
+    };
+    // Development builds with their own data directory leave the Start menu alone.
+    if std::env::var_os("VELOSONIC_DATA_DIR").is_some() && link.exists() {
+        return;
+    }
+    let wide = |text: &str| -> Vec<u8> { text.encode_utf16().flat_map(u16::to_le_bytes).collect() };
+    if let Ok(existing) = std::fs::read(&link) {
+        let holds = |needle: Vec<u8>| existing.windows(needle.len()).any(|w| w == needle);
+        // Someone else's shortcut stays as it is; ours only changes when the program moved.
+        if !holds(wide(APP_ID)) || holds(wide(&exe.to_string_lossy())) {
+            return;
+        }
+    }
+    let write = || -> windows::core::Result<()> {
+        unsafe {
+            let shortcut: IShellLinkW = CoCreateInstance(&ShellLink, None, CLSCTX_INPROC_SERVER)?;
+            shortcut.SetPath(&HSTRING::from(exe.as_os_str()))?;
+            let store: IPropertyStore = shortcut.cast()?;
+            // PKEY_AppUserModel_ID
+            let id = PROPERTYKEY {
+                fmtid: GUID::from_u128(0x9f4c2855_9f79_4b39_a8d0_e1d42de1d5f3),
+                pid: 5,
+            };
+            store.SetValue(&id, &PROPVARIANT::from(APP_ID))?;
+            store.Commit()?;
+            let file: IPersistFile = shortcut.cast()?;
+            file.Save(&HSTRING::from(link.as_os_str()), true)
+        }
+    };
+    let _ = write();
+}
+
+/// White 32×32 transport symbols, drawn here so no icon files are needed.
+fn icon(inside: impl Fn(f32, f32) -> bool) -> HICON {
+    const SIZE: usize = 32;
+    let mut pixels = vec![0u8; SIZE * SIZE * 4];
+    for y in 0..SIZE {
+        for x in 0..SIZE {
+            // 4×4 samples per pixel smooth the edges.
+            let covered = (0..16)
+                .filter(|s| {
+                    inside(
+                        x as f32 + (s % 4) as f32 / 4.0 + 0.125,
+                        y as f32 + (s / 4) as f32 / 4.0 + 0.125,
+                    )
+                })
+                .count();
+            let alpha = (covered * 255 / 16) as u8;
+            pixels[(y * SIZE + x) * 4..][..4].copy_from_slice(&[255, 255, 255, alpha]);
+        }
+    }
+    let mask = [0u8; SIZE * SIZE / 8];
+    unsafe {
+        CreateIcon(
+            None,
+            SIZE as i32,
+            SIZE as i32,
+            1,
+            32,
+            mask.as_ptr(),
+            pixels.as_ptr(),
+        )
+        .unwrap_or_default()
+    }
+}
+
+/// A triangle from the edge `left` to the tip `tip`, centered vertically.
+fn triangle(x: f32, y: f32, left: f32, tip: f32) -> bool {
+    let along = (x - left) / (tip - left);
+    (0.0..=1.0).contains(&along) && (y - 16.0).abs() <= 10.0 * (1.0 - along)
+}
+
+fn bar(x: f32, y: f32, left: f32, width: f32) -> bool {
+    x >= left && x < left + width && (6.0..26.0).contains(&y)
+}
+
+struct Buttons {
+    taskbar: ITaskbarList3,
+    window: HWND,
+    events: Sender<External>,
+    /// Sent when the taskbar button appears, also after Explorer restarted.
+    created: u32,
+    previous: HICON,
+    play: HICON,
+    pause: HICON,
+    next: HICON,
+    playing: bool,
+    enabled: bool,
+    /// A live stream has nothing to skip to.
+    radio: bool,
+}
+
+thread_local! {
+    static BUTTONS: RefCell<Option<Buttons>> = const { RefCell::new(None) };
+}
+
+impl Buttons {
+    fn describe(&self) -> [THUMBBUTTON; 3] {
+        let button = |id: u32, icon: HICON, tip: &str| {
+            let mut name = [0u16; 260];
+            for (slot, unit) in name.iter_mut().take(259).zip(tip.encode_utf16()) {
+                *slot = unit;
+            }
+            THUMBBUTTON {
+                dwMask: THB_ICON | THB_TOOLTIP | THB_FLAGS,
+                iId: id,
+                iBitmap: 0,
+                hIcon: icon,
+                szTip: name,
+                dwFlags: if self.radio && id != PLAY_PAUSE {
+                    THBF_HIDDEN
+                } else if self.enabled {
+                    THBF_ENABLED
+                } else {
+                    THBF_DISABLED
+                },
+            }
+        };
+        [
+            button(PREVIOUS, self.previous, t("windows.previous")),
+            button(
+                PLAY_PAUSE,
+                if self.playing { self.pause } else { self.play },
+                t("windows.play_pause"),
+            ),
+            button(NEXT, self.next, t("windows.next")),
+        ]
+    }
+}
+
+unsafe extern "system" fn procedure(
+    window: HWND,
+    message: u32,
+    wparam: WPARAM,
+    lparam: LPARAM,
+    _: usize,
+    _: usize,
+) -> LRESULT {
+    // Only data is taken out while borrowed: taskbar calls may re-enter this procedure.
+    let state = BUTTONS.with(|b| {
+        b.try_borrow().ok().and_then(|b| {
+            b.as_ref()
+                .map(|b| (b.created, b.events.clone(), b.taskbar.clone(), b.describe()))
+        })
+    });
+    if let Some((created, events, taskbar, buttons)) = state {
+        if message == created {
+            let _ = unsafe { taskbar.ThumbBarAddButtons(window, &buttons) };
+        } else if message == WM_COMMAND && ((wparam.0 >> 16) as u32 & 0xFFFF) == THBN_CLICKED {
+            let event = match wparam.0 as u32 & 0xFFFF {
+                PREVIOUS => Some(MediaControlEvent::Previous),
+                PLAY_PAUSE => Some(MediaControlEvent::Toggle),
+                NEXT => Some(MediaControlEvent::Next),
+                _ => None,
+            };
+            if let Some(event) = event {
+                let _ = events.send(External::Media(event));
+                return LRESULT(0);
+            }
+        }
+    }
+    unsafe { DefSubclassProc(window, message, wparam, lparam) }
+}
+
+/// Adds Previous, Play/Pause and Next below the taskbar preview. UI thread only.
+pub fn attach(hwnd: usize, events: Sender<External>) {
+    let window = HWND(hwnd as *mut std::ffi::c_void);
+    let Ok(taskbar) =
+        (unsafe { CoCreateInstance::<_, ITaskbarList3>(&TaskbarList, None, CLSCTX_INPROC_SERVER) })
+    else {
+        return;
+    };
+    if unsafe { taskbar.HrInit() }.is_err() {
+        return;
+    }
+    let buttons = Buttons {
+        taskbar: taskbar.clone(),
+        window,
+        events,
+        created: unsafe { RegisterWindowMessageW(PCWSTR(w!("TaskbarButtonCreated").0)) },
+        previous: icon(|x, y| bar(x, y, 7.0, 3.0) || triangle(x, y, 25.0, 11.0)),
+        play: icon(|x, y| triangle(x, y, 9.0, 26.0)),
+        pause: icon(|x, y| bar(x, y, 9.0, 5.0) || bar(x, y, 18.0, 5.0)),
+        next: icon(|x, y| triangle(x, y, 7.0, 21.0) || bar(x, y, 22.0, 3.0)),
+        playing: false,
+        enabled: false,
+        radio: false,
+    };
+    let first = buttons.describe();
+    BUTTONS.with(|b| *b.borrow_mut() = Some(buttons));
+    unsafe {
+        let _ = SetWindowSubclass(window, Some(procedure), 1, 0);
+        let _ = taskbar.ThumbBarAddButtons(window, &first);
+    }
+}
+
+/// Keeps the buttons in step with the player.
+pub fn update(playing: bool, enabled: bool, radio: bool) {
+    let change = BUTTONS.with(|b| {
+        let mut b = b.try_borrow_mut().ok()?;
+        let b = b.as_mut()?;
+        if b.playing == playing && b.enabled == enabled && b.radio == radio {
+            return None;
+        }
+        let skipping = (b.radio != radio).then_some(!radio);
+        b.playing = playing;
+        b.enabled = enabled;
+        b.radio = radio;
+        Some((b.taskbar.clone(), b.window, b.describe(), skipping))
+    });
+    if let Some((taskbar, window, buttons, skipping)) = change {
+        let _ = unsafe { taskbar.ThumbBarUpdateButtons(window, &buttons) };
+        if let Some(skipping) = skipping {
+            let _ = allow_skipping(window, skipping);
+        }
+    }
+}
+
+/// Shows or hides Previous and Next in the Windows media controls.
+fn allow_skipping(window: HWND, on: bool) -> windows::core::Result<()> {
+    let interop = windows::core::factory::<
+        SystemMediaTransportControls,
+        ISystemMediaTransportControlsInterop,
+    >()?;
+    let controls: SystemMediaTransportControls = unsafe { interop.GetForWindow(window)? };
+    controls.SetIsNextEnabled(on)?;
+    controls.SetIsPreviousEnabled(on)
+}

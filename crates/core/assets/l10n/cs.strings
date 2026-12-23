@@ -1,0 +1,843 @@
+/* Tabs */
+"tab.home" = "Domů";
+"tab.library" = "Knihovna";
+"tab.playlists" = "Playlisty";
+"tab.settings" = "Nastavení";
+"tab.search" = "Hledat";
+
+/* Library sections */
+"library.artists" = "Interpreti";
+"library.albums" = "Alba";
+"library.songs" = "Skladby";
+"library.genres" = "Žánry";
+"library.downloads" = "Stažené";
+"library.favorites" = "Oblíbené";
+"library.radio" = "Rádio";
+"library.artists.empty_title" = "Zatím žádní interpreti";
+"library.artists.empty_description" = "Vaši interpreti se zde zobrazí po synchronizaci.";
+"library.albums.empty_title" = "Zatím žádná alba";
+"library.albums.empty_description" = "Vaše alba se zde zobrazí po synchronizaci.";
+"library.radio.empty" = "Žádné rozhlasové stanice. Přidejte stanice v Navidrome.";
+"library.radio.live_stream" = "Živé vysílání";
+"common.label.unknown" = "Neznámé";
+"status.offline_mode" = "Režim offline";
+"status.no_network" = "Žádné připojení k síti";
+
+/* Common actions */
+"common.action.play" = "Přehrát";
+"common.action.done" = "Hotovo";
+"common.action.cancel" = "Zrušit";
+"common.action.delete" = "Smazat";
+"common.action.clear" = "Vymazat";
+"common.action.remove" = "Odebrat";
+"common.action.share" = "Sdílet";
+"common.action.download" = "Stáhnout";
+"common.action.remove_download" = "Odebrat stažení";
+"common.action.create" = "Vytvořit";
+"common.action.ok" = "OK";
+"common.action.resync" = "Synchronizovat znovu";
+"common.action.full_resync" = "Úplná resynchronizace";
+"sync.partial.checking" = "Kontrola knihovny...";
+"sync.partial.removing_deleted" = "Odstraňování smazaných položek...";
+"sync.partial.scanning" = "Prohledávání interpretů...";
+"common.action.reset" = "Obnovit výchozí";
+"common.action.edit" = "Upravit";
+"common.action.save" = "Uložit";
+"common.action.retry" = "Zkusit znovu";
+"artwork.load_failed" = "Není k dispozici";
+"common.label.name" = "Název";
+
+/* Common status */
+"common.status.loading" = "Načítání...";
+"common.status.paused" = "Pozastaveno";
+"common.status.lossless" = "Bezeztrátové";
+"common.status.streaming" = "Streamování";
+"common.status.cached" = "V mezipaměti";
+"common.status.original" = "Původní";
+"common.status.synchronized" = "Synchronizováno";
+"common.status.local" = "Místní";
+"common.status.unlimited" = "Neomezeno";
+"common.status.public" = "Veřejné";
+"common.status.never" = "Nikdy";
+"common.status.error" = "Chyba";
+"common.status.not_found" = "Nenalezeno";
+"common.label.system" = "Systém";
+"common.label.status" = "Stav";
+"common.label.mode" = "Režim";
+"common.label.quality" = "Kvalita";
+"common.label.server" = "Server";
+"common.label.user" = "Uživatel";
+"common.label.artist" = "Interpret";
+"common.label.song" = "Skladba";
+"common.label.album" = "Album";
+"common.label.playlist" = "Playlist";
+"common.status.off" = "Vypnuto";
+"common.label.bitrate" = "Datový tok";
+"common.label.custom" = "Vlastní";
+
+/* Player */
+"player.unknown_artist" = "Neznámý interpret";
+
+/* Home */
+"home.recent_playlists" = "Nedávné playlisty";
+"home.recently_played" = "Nedávno přehrané";
+"home.recently_added" = "Nedávno přidané";
+"home.frequently_played" = "Často přehrávané";
+"home.surprise_me" = "Překvap mě";
+"home.up_next" = "Další";
+"home.queue_loaded" = "Fronta načtena";
+"home.downloading" = "Stahování";
+"home.server_filter.combined" = "Všechny servery";
+"home.server_filter.count %lld" = "Serverů: %lld";
+
+/* Not found alert */
+"common.alert.item_not_found" = "Tato položka nebyla na vašem serveru nalezena. Může patřit k jinému serveru nebo byla odstraněna.";
+
+/* AlbumDetail */
+"album_detail.track_count" = "%d skladeb";
+"album.more_from %@" = "Další od %@";
+"album.you_may_also_like" = "Mohlo by se vám líbit";
+"album.download" = "Stáhnout album";
+"album.share" = "Sdílet album";
+"album.show_info" = "Zobrazit informace";
+
+/* ArtistDetail */
+"artist.download" = "Stáhnout interpreta";
+"artist.remove_downloads" = "Odebrat stažené soubory";
+"artist.share" = "Sdílet interpreta";
+"artist.view_on_lastfm" = "Zobrazit na Last.fm";
+"artist.view_on_spotify" = "Zobrazit na Spotify";
+"artist.about %@" = "O interpretovi %@";
+"artist.top_tracks" = "Nejoblíbenější skladby";
+"artist.similar" = "Podobní interpreti";
+"artist.appears_also_in" = "Objevuje se také v";
+"artist.albums_filter.all" = "Vše";
+"artist.albums_filter.albums" = "Alba";
+"artist.albums_filter.singles" = "Singly";
+
+/* DownloadQueue */
+"downloads.empty_title" = "Žádná stažení";
+"downloads.empty_description" = "Stáhněte si playlisty, alba nebo skladby, abyste je zde viděli.";
+"downloads.in_progress" = "Probíhá";
+"downloads.failed" = "Selhalo";
+"downloads.completed" = "Dokončeno";
+"downloads.queue_title" = "Fronta stahování";
+"downloads.cancel_queue" = "Zrušit frontu";
+"downloads.cancel_queue_confirm" = "Zrušit všechna čekající a aktivní stahování?";
+"downloads.retry" = "Zkusit znovu";
+"downloads.retry_all" = "Zkusit znovu vše";
+
+/* Playlists */
+"playlists.syncing" = "Synchronizace playlistů...";
+"playlists.empty_title" = "Žádné playlisty";
+"playlists.empty_description" = "Zatím nemáte žádné playlisty. Synchronizujte potažením dolů.";
+"playlists.my_playlists" = "Moje playlisty";
+"playlists.shared_playlists" = "Sdílené playlisty";
+"playlists.new_playlist" = "Nový playlist";
+"playlists.create_failed" = "Playlist se nepodařilo vytvořit.";
+"playlists.search_prompt" = "Hledat v playlistech";
+"playlists.delete" = "Smazat playlist";
+"playlists.share" = "Sdílet playlist";
+"playlists.delete_confirm %@" = "Opravdu chcete smazat „%@“? Tuto akci nelze vrátit zpět.";
+"playlists.not_found" = "Tento playlist nebyl na vašem serveru nalezen. Může patřit k jinému serveru nebo byl odstraněn.";
+"playlists.server_picker" = "Server";
+"playlists.pin" = "Připnout";
+"playlists.unpin" = "Odepnout";
+"playlists.edit_playlist" = "Upravit playlist";
+"playlists.edit_failed" = "Playlist se nepodařilo aktualizovat.";
+"playlists.artwork" = "Obal alba";
+"share.offline_public_link_unavailable" = "Veřejné odkazy vyžadují připojení k serveru. Pro sdílení offline přepněte na odkaz aplikace.";
+"share.offline_private_playlist_unavailable" = "Soukromé playlisty nelze offline sdílet přes odkaz aplikace. Nejprve nastavte playlist jako veřejný nebo se připojte k serveru.";
+
+/* Playlists sort / view / filter */
+"playlists.sort.name" = "Podle názvu";
+"playlists.sort.date_created" = "Podle data vytvoření";
+"playlists.sort.last_modified" = "Podle poslední úpravy";
+"playlists.sort.duration" = "Podle délky";
+"playlists.sort.song_count" = "Podle počtu skladeb";
+"playlists.view.list" = "Seznam";
+"playlists.view.grid" = "Mřížka";
+"playlists.filter.all" = "Všechny playlisty";
+"playlists.filter.downloaded" = "Stažené";
+"playlists.filter.owner" = "Filtrovat podle vlastníka";
+"playlists.filter.all_owners" = "Všichni vlastníci";
+
+/* Liked Songs pseudo-playlist */
+"playlists.liked_songs" = "Oblíbené skladby";
+"playlists.liked_songs.empty_title" = "Žádné oblíbené skladby";
+"playlists.liked_songs.empty_description" = "Označte skladby jako oblíbené, abyste je viděli zde.";
+"playlists.liked_songs.copy_link" = "Kopírovat odkaz aplikace";
+"liked_songs.sort.date_added" = "Podle data přidání";
+"liked_songs.sort.artist" = "Interpret";
+
+/* PlaylistDetail */
+"playlist_detail.no_tracks" = "Žádné skladby";
+"playlist_detail.empty_description" = "Tento playlist je prázdný nebo ještě nebyl synchronizován.";
+"playlist_detail.search_in %@" = "Hledat v „%@“";
+"playlist_detail.sort" = "Seřadit";
+"playlist_detail.sort.custom" = "Výchozí";
+"playlist_detail.sort.title" = "Název";
+"playlist_detail.sort.duration" = "Délka";
+"playlist_detail.sort.reversed" = "Obrácené pořadí";
+"playlist_detail.remove_downloads" = "Odebrat stažené soubory";
+"playlist_detail.remove_downloads_confirm %@" = "Odebrat všechny stažené skladby a obaly alb pro „%@“? Skladby sdílené s jinými staženými playlisty zůstanou zachovány.";
+
+/* Duration formats */
+"common.duration.hours_minutes" = "%d h %d min";
+"common.duration.minutes" = "%d min";
+
+/* LibraryDownloads */
+"library.downloads.no_playlists" = "Žádné stažené playlisty";
+"library.downloads.no_playlists_desc" = "Stáhněte si playlist, abyste k němu měli přístup offline.";
+"library.downloads.no_albums" = "Žádná stažená alba";
+"library.downloads.no_albums_desc" = "Stáhněte si album, abyste k němu měli přístup offline.";
+"library.downloads.no_songs" = "Žádné stažené skladby";
+"library.downloads.no_songs_desc" = "Trvale stažené skladby se zobrazí zde.";
+"library.downloads.no_artists" = "Žádní stažení interpreti";
+"library.downloads.no_artists_desc" = "Interpreti, jejichž skladby stahujete, se zobrazí zde.";
+"library.downloads.no_singles" = "Žádné stažené singly";
+"library.downloads.no_singles_desc" = "Stažené singly a EP se zobrazí zde.";
+"library.downloads.filter.albums" = "Alba";
+"library.downloads.filter.singles" = "Singly";
+
+/* LibraryFavorites */
+"library.favorites.empty_title" = "Žádné oblíbené položky";
+"library.favorites.empty_description" = "Označte skladby, alba a interprety hvězdičkou v Navidrome, abyste je viděli zde.";
+"library.favorites.artists" = "Oblíbení interpreti";
+"library.favorites.albums" = "Oblíbená alba";
+"library.favorites.songs" = "Oblíbené skladby";
+
+/* Search */
+"search.top_hits" = "Nejlepší výsledky";
+"search.prompt" = "Interpreti, alba, skladby";
+"search.find_prompt" = "Najít interprety, alba a skladby";
+"search.recent_searches" = "Nedávná hledání";
+
+/* Settings */
+"settings.offline_mode" = "Režim offline";
+"settings.offline_mode_footer" = "Když je povoleno, aplikace nekomunikuje se serverem a používá pouze místní data. Scrobble jsou uloženy a automaticky odeslány po vypnutí režimu offline.";
+"settings.manage_servers" = "Spravovat servery";
+"settings.playback" = "Přehrávání";
+"settings.storage" = "Úložiště";
+"settings.appearance" = "Vzhled";
+"settings.lyrics" = "Texty písní";
+"settings.lyrics.radiant_lyrics" = "Radiant Lyrics";
+"settings.lyrics.radiant_lyrics_footer" = "Radiant Lyrics funguje nejlépe, když jsou vaše skladby označeny kódem ISRC.";
+"settings.lyrics.radiant_lyrics_enabled" = "Povolit Radiant Lyrics";
+"settings.lyrics.radiant_lyrics_romanization" = "Přepis do latinky";
+"settings.lyrics.radiant_lyrics_sparkles" = "Efekt jiskřiček";
+"settings.lyrics.ai_synthesize" = "Syntéza AI";
+"settings.lyrics.ai_synthesize_footer" = "Po zapnutí Radiant Lyrics použije AI model na straně serveru k vygenerování synchronizace slovo po slově u skladeb, které mají jen text po řádcích. Ve výchozím nastavení vypnuto — zapnutím se váš požadavek odešle tomuto AI modelu.";
+"settings.lyrics.radiant_lyrics_credit" = "Díky meowarex za podporu VeloSonic";
+"settings.lyrics.radiant_lyrics_clear_cache" = "Vymazat uložené texty písní";
+"settings.lyrics.radiant_lyrics_clear_cache_confirm" = "Tímto se odstraní všechny uložené texty Radiant Lyrics. Při dalším přehrání každé skladby budou znovu staženy.";
+"settings.lyrics.cache_list.title" = "Uložené texty";
+"settings.lyrics.cache_list.count %lld" = "%lld uloženo";
+"settings.lyrics.cache_list.empty" = "Zatím žádné uložené texty";
+"settings.lyrics.cache_detail.lines" = "Řádky";
+"settings.lyrics.cache_detail.cached_at" = "Uloženo";
+"settings.lyrics.cache_detail.content" = "Text písně";
+"settings.lyrics.cache_detail.raw_content" = "Nezpracovaný obsah";
+"settings.lyrics.cache_detail.delete_confirm_title" = "Odstranit uložený text?";
+"settings.lyrics.cache_detail.delete_confirm_message" = "Tímto se odstraní uložený text pro tuto skladbu. Při dalším přehrání bude znovu stažen.";
+"settings.lyrics_sync" = "Synchronizace textů písní";
+"settings.sharing" = "Sdílení";
+"settings.language" = "Jazyk";
+"settings.language.change" = "Změnit jazyk aplikace";
+"settings.support" = "Podpora";
+"settings.support.github" = "GitHub";
+"settings.support.discord" = "Discord";
+"settings.account" = "Účet";
+"settings.logout" = "Odhlásit se";
+"settings.log_out" = "Odhlásit se";
+"settings.logout_confirm" = "Opravdu se chcete odhlásit? Všechna místní data, včetně databází, mezipaměti a trvale stažených souborů, budou trvale odstraněna.";
+
+/* ManageServers */
+"settings.servers.offline_mode_active" = "Režim offline aktivní – synchronizace je vypnuta";
+"settings.servers.manage_addresses" = "Spravovat adresy";
+"settings.servers.manage_shares" = "Spravovat sdílené odkazy";
+"settings.servers.sync_status" = "Stav synchronizace";
+"settings.servers.sync_footer" = "Pokud si všimnete nesrovnalostí dat se serverem, zkuste resynchronizaci pro obnovení místní databáze aplikace.";
+"settings.servers.last_sync" = "Poslední synchronizace";
+"settings.servers.ago" = "před";
+"settings.servers.album_artists" = "Interpreti alb";
+"settings.servers.all_artists" = "Všichni interpreti";
+"settings.servers.local_database" = "Místní databáze";
+"settings.servers.downloaded_songs" = "Stažené skladby";
+"settings.servers.eta" = "Odhadovaný čas";
+"server_detail.section.info" = "Informace";
+"server_detail.domain" = "Doména";
+"server_detail.server_type" = "Typ serveru";
+"server_detail.server_version" = "Verze serveru";
+"server_detail.connection" = "Připojení";
+"server_detail.online" = "Online";
+"server_detail.offline" = "Offline";
+"server_detail.section.actions" = "Skenování knihovny serveru";
+"server_detail.section.actions_footer" = "Požádá server o opětovné prohledání hudebních souborů na disku a vyhledání nových, změněných nebo odstraněných skladeb. Je to nezávislé na vlastní synchronizaci aplikace, která aktualizuje jen to, co má VeloSonic uloženo lokálně — dostupné pouze pro účty s právy správce na tomto serveru.";
+"server_detail.action.quick_scan" = "Rychlé skenování";
+"server_detail.action.full_scan" = "Úplné skenování";
+"server_detail.scan.remote_folders" = "Složky na serveru";
+"server_detail.scan.remote_songs" = "Skladby na serveru";
+"server_detail.scan.last_scan" = "Poslední skenování";
+"server_detail.scan.scanning" = "Skenování knihovny serveru…";
+"server_detail.scan.scanning_count %lld" = "Skenování knihovny serveru… nalezeno skladeb: %lld";
+"server_detail.section.now_playing" = "Právě se přehrává";
+"server_detail.section.now_playing_footer" = "Sledujte v reálném čase, co právě poslouchají všichni uživatelé na tomto serveru — dostupné pouze pro účty s oprávněním správce na tomto serveru.";
+"server_detail.now_playing.empty" = "Momentálně nikdo neposlouchá.";
+"server_detail.now_playing.offline" = "Režim offline aktivní – momentálně nedostupné";
+"server_detail.delete_connection" = "Odstranit připojení";
+
+/* ManageShares */
+"settings.shares.empty_title" = "Žádné sdílené odkazy";
+"settings.shares.empty_description" = "Vámi vytvořené sdílené odkazy se zobrazí zde.";
+"settings.shares.my_shares" = "Moje sdílené odkazy";
+"settings.shares.delete" = "Smazat sdílený odkaz";
+"settings.shares.delete_confirm" = "Opravdu chcete smazat tento sdílený odkaz? Odkaz přestane fungovat.";
+"settings.shares.copy_link" = "Kopírovat odkaz";
+"settings.shares.no_expiry" = "Bez vypršení platnosti";
+"settings.shares.expires %@" = "Platnost vyprší %@";
+
+/* PlaybackSettings */
+"settings.playback.scrobble" = "Scrobblování";
+"settings.playback.scrobble_after" = "Scrobblovat po";
+"settings.playback.percent_10" = "10 % přehráno";
+"settings.playback.percent_20" = "20 % přehráno";
+"settings.playback.percent_25" = "25 % přehráno";
+"settings.playback.percent_50" = "50 % přehráno";
+"settings.playback.percent_75" = "75 % přehráno";
+"settings.playback.percent_90" = "90 % přehráno";
+"settings.playback.queued_offline" = "Přidáno do fronty offline";
+"settings.playback.replaygain_footer" = "Normalizace hlasitosti na základě metadat";
+"settings.playback.replaygain" = "ReplayGain";
+"settings.playback.gapless_footer" = "Odstraní pauzu mezi po sobě jdoucími skladbami, pokud jsou obě již stažené nebo uložené v mezipaměti. Nemá žádný vliv na skladby, které je nutné streamovat ze serveru.";
+"settings.playback.gapless" = "Přehrávání bez mezer";
+"settings.playback.crossfade_footer" = "Překryje konec jedné skladby se začátkem další po dobu nastavenou níže. Platí pouze pokud jsou obě skladby již stažené nebo uložené v mezipaměti, a má přednost před Přehráváním bez mezer, pokud jsou zapnuté obě možnosti.";
+"settings.playback.crossfade" = "Prolínání";
+"settings.playback.crossfade_duration" = "Doba prolínání";
+"settings.playback.continuous_playback" = "Nepřetržité přehrávání";
+"settings.playback.sync_queue_footer" = "Experimentální funkce! Když je povoleno, aplikace bude synchronizovat frontu přehrávání a pozici na všech zařízeních podporujících tuto funkci. Chcete-li obnovit frontu přehrávání, klepněte na tlačítko vedle nadpisu „Další“ na domovské obrazovce.";
+"settings.playback.sync_queue" = "Synchronizovat frontu přehrávání mezi zařízeními";
+"settings.playback.transcoding" = "Překódování";
+"settings.playback.transcoding_footer" = "Aplikace ve výchozím nastavení streamuje původní formát souboru ze serveru.";
+"settings.playback.cellular" = "Mobilní data";
+"settings.playback.wifi" = "Wi-Fi";
+"settings.playback.cellular_settings" = "Nastavení mobilních dat";
+"settings.playback.wifi_settings" = "Nastavení Wi-Fi";
+"settings.playback.streaming_mode" = "Režim streamování";
+"settings.playback.streaming_mode_footer" = "Přehrává skladby, které ještě nejsou v mezipaměti nebo stažené, přímo ze serveru, aniž by se ukládaly do místní mezipaměti. Skladby, které jsou již v mezipaměti nebo stažené, se stále přehrávají z disku jako obvykle.";
+"settings.playback.prefer_lossless" = "Preferovat bezeztrátový formát na Wi-Fi";
+"settings.playback.prefer_lossless_footer" = "Tato možnost se pokusí použít původní bezeztrátový formát souboru na Wi-Fi připojení, pokud byl soubor v mezipaměti nebo stažený soubor překódován do ztrátového formátu.";
+"settings.playback.lyrics_source_footer" = "„Automaticky“ – nejprve hledá na vašem serveru, poté v Lrclib, pokud nenajde\n„Server“ – pouze z vašeho serveru\n„Lrclib“ – pouze z Lrclib";
+"settings.playback.lyrics_source" = "Zdroj textů písní";
+"settings.playback.lyrics_source_auto" = "Automaticky";
+"settings.playback.lyrics_source_server" = "Server";
+"settings.appearance.player" = "Přehrávač";
+"settings.appearance.show_player_rating" = "Zobrazit hodnocení hvězdičkami v přehrávači";
+"settings.appearance.romaji" = "Romadži";
+"settings.appearance.romaji_footer" = "Zobrazí japonské názvy skladeb, alb a interpretů v romadži, pokud je server poskytuje. Zapnutí vyžaduje synchronizaci pro stažení dat.";
+"settings.appearance.show_romaji_titles" = "Zobrazit názvy v romadži";
+"settings.appearance.romaji_learn_more" = "Zjistit více";
+"settings.playback.screen_awake_footer" = "Zabraňuje uzamčení obrazovky během přehrávání.";
+"settings.playback.keep_screen_awake" = "Udržovat obrazovku aktivní";
+"settings.playback.mix_limit" = "Skladeb na dávku";
+"settings.playback.mode_similar_mix" = "Podobný mix";
+"settings.playback.mode_artist_mix" = "Mix interpreta";
+"settings.playback.mode_genre_mix" = "Mix žánru";
+"settings.playback.mode_global_mix" = "Celkový mix";
+"settings.playback.sonic_similar_songs" = "Zvukově podobné skladby";
+"settings.playback.sonic_similar_songs_footer" = "Načte skladby zvukově podobné aktuální skladbě pomocí analýzy zvuku na straně serveru (např. AudioMuse-AI). Vyžaduje Navidrome 0.62 nebo novější s nainstalovaným kompatibilním analytickým pluginem.";
+"settings.playback.sfw_mode" = "Režim vhodného obsahu";
+"settings.playback.sfw_mode_footer" = "Skladby s explicitním obsahem jsou zašedlé a nelze je přehrát ani přidat do fronty — týká se to i alb, playlistů, mixů interpretů a nepřetržitého přehrávání.";
+
+/* EQ Settings */
+"settings.eq" = "Ekvalizér";
+"settings.eq.enabled" = "Ekvalizér";
+"settings.eq.footer" = "Ekvalizér není kvůli systémovému omezení dostupný pro rozhlasové streamy.";
+"settings.eq.presets" = "Předvolby";
+"settings.eq.bands" = "Pásma";
+"settings.eq.reset" = "Obnovit rovný průběh";
+"settings.eq.preset" = "Předvolba";
+"settings.eq.preset_none" = "Vlastní";
+"settings.eq.save_as_preset" = "Uložit jako předvolbu";
+"settings.eq.save_preset_title" = "Uložit jako předvolbu";
+"settings.eq.preset_name_placeholder" = "Název";
+"settings.eq.manage_presets" = "Spravovat předvolby";
+"settings.eq.edit_preset" = "Upravit předvolbu";
+"settings.eq.reset_to_default" = "Obnovit výchozí nastavení";
+
+/* StorageSettings */
+"settings.storage.information" = "Informace o úložišti";
+"settings.storage.temp_cache" = "Dočasná mezipaměť";
+"settings.storage.permanent_downloads" = "Trvalá stažení";
+"settings.storage.artwork_cache" = "Mezipaměť obalů alb";
+"settings.storage.confirm_clear_cache" = "Opravdu chcete smazat dočasnou mezipaměť?";
+"settings.storage.clear_temp_cache" = "Vymazat dočasnou mezipaměť";
+"settings.storage.confirm_clear_downloads" = "Opravdu chcete odstranit všechna trvalá stažení?";
+"settings.storage.clear_downloads" = "Odstranit trvalá stažení";
+"settings.storage.confirm_clear_artworks" = "Opravdu chcete smazat mezipaměť obalů alb?";
+"settings.storage.clear_artworks" = "Vymazat mezipaměť obalů alb";
+"settings.storage.confirm_clear_all" = "Opravdu chcete smazat celou mezipaměť aplikace?";
+"settings.storage.clear_all" = "Vymazat celou mezipaměť aplikace";
+"settings.storage.pre_caching" = "Předběžné ukládání do mezipaměti";
+"settings.storage.pre_caching_footer" = "Aktuální skladba se vždy uloží do mezipaměti před přehráním. Zapněte předběžné ukládání, aby se stahovaly i nadcházející skladby ve frontě.";
+"settings.storage.cache_limit" = "Limit mezipaměti";
+"settings.storage.cache_limit_label" = "Limit dočasné mezipaměti";
+"settings.storage.cache_limit_footer" = "Dočasná mezipaměť se po překročení tohoto limitu automaticky vymaže a zachová se pouze aktuální a nadcházející, již uložené skladby.";
+"settings.storage.pre_cache_next" = "Předběžně ukládat další skladby do mezipaměti";
+"settings.storage.download_quality" = "Kvalita stahování";
+"settings.storage.download_quality_footer" = "Nastavte formát a datový tok pro trvalá offline stažení.";
+"settings.storage.download_via" = "Stahovat přes";
+"settings.storage.network_wifi_only" = "Pouze Wi-Fi";
+"settings.storage.network_wifi_cellular" = "Wi-Fi + mobilní data";
+"settings.storage.clear_cache" = "Vymazat mezipaměť";
+"settings.storage.maintenance" = "Údržba";
+"settings.storage.maintenance_footer" = "Úklid odstraní zastaralé duplicity vzniklé po změně nastavení kvality a soubory, které již nejsou spojeny s žádným playlistem, albem ani staženou skladbou. Vaše stažená hudba se nikdy neodstraní.";
+"settings.storage.cleanup_orphans" = "Vyčistit nepoužívané soubory";
+"settings.storage.cleanup_orphans_none" = "Nebyly nalezeny žádné nepoužívané soubory.";
+"settings.storage.cleanup_orphans_result" = "Odstraněno nepoužívaných souborů: %d.";
+"settings.storage.verify_playlists" = "Ověřit stažené playlisty";
+"settings.storage.verify_playlists_offline" = "Žádné připojení k internetu — zkuste to znovu, jakmile budete online.";
+"settings.storage.verify_playlists_ok" = "Všechny skladby z plně stažených playlistů jsou dostupné lokálně.";
+"settings.storage.verify_playlists_result" = "Do fronty stahování přidáno chybějících skladeb: %d (v playlistech: %d).";
+
+/* AppearanceSettings */
+"settings.appearance.animated_artwork" = "Animované obaly alb";
+"settings.appearance.animated_artwork_footer" = "Animované obaly alb používají formát WebP a jsou méně náročné na zdroje než video soubory. I přesto mohou zvýšit spotřebu baterie. Vypněte je pro snížení spotřeby baterie nebo řešení problémů s výkonem.";
+"settings.appearance.animated_artworks" = "Animované obaly alb";
+"settings.appearance.animated_album_grid" = "Animovat mřížku alb";
+"settings.appearance.disable_animated_lockscreen" = "Vypnout animovaný obal alba na uzamčené obrazovce";
+"settings.appearance.apply_missing_artworks" = "Získat chybějící animované obaly alb";
+"settings.appearance.api_enabled" = "Povolit API";
+"settings.appearance.artwork_source" = "Zdroj animovaných obalů alb";
+"settings.appearance.artwork_api" = "API obalů alb";
+"settings.appearance.api_url" = "URL API";
+"settings.appearance.api_url_footer" = "API poskytuje video soubory a může zvýšit spotřebu baterie. Šablona URL: použijte {artistName}, {albumName}, {songName} a {isrc} jako zástupné symboly. API musí vrátit objekt JSON s poli url (1:1) a url_tall (3:4).";
+"settings.appearance.reset_to_default" = "Obnovit výchozí nastavení";
+"settings.appearance.reset_confirm" = "Obnovit výchozí URL API?";
+
+/* TranscodingDetail */
+"settings.transcoding.format" = "Formát překódování";
+"settings.transcoding.unlimited" = "Neomezeno";
+"settings.transcoding.maximum" = "Maximální";
+"settings.transcoding.only_lossless" = "Překódovat pouze bezeztrátové soubory";
+"settings.transcoding.custom" = "Vlastní";
+"settings.transcoding.custom_placeholder" = "Formát (např. ogg)";
+"settings.transcoding.custom_bitrate_placeholder" = "Datový tok v kb/s (např. 480)";
+
+/* DebugSettings */
+"settings.debug" = "Ladění";
+"settings.debug.enable_logs" = "Povolit protokolování";
+"settings.debug.enable_logs_footer" = "Když je povoleno, veškerý výstup aplikace se zapisuje do souboru protokolu ve složce Documents/logs. Protokoly jsou uspořádány podle relací a lze je sdílet pro vzdálené ladění.";
+"settings.debug.privacy" = "Soukromí protokolů";
+"settings.debug.privacy_footer" = "Citlivé hodnoty jsou ve všech souborech protokolu nahrazeny [REDACTED] nebo [REDACTED_HOST]. Vypněte pouze v případě potřeby ladění, protože protokoly pak mohou obsahovat přihlašovací údaje.";
+"settings.debug.redact_host" = "Skrýt adresu serveru";
+"settings.debug.redact_user_details" = "Skrýt přihlašovací údaje uživatele";
+"settings.debug.memory_diagnostics" = "Diagnostika paměti";
+"settings.debug.memory_diagnostics_footer" = "Každých 5 sekund zaznamenává využití paměti aplikací, aby pomohla diagnostikovat nadměrné využití RAM. Ve výchozím nastavení vypnuto, protože to přidává mnoho záznamů do protokolu.";
+"settings.debug.radiant_lyrics_logging" = "Protokolování Radiant Lyrics";
+"settings.debug.radiant_lyrics_logging_footer" = "Zaznamenává požadavky na Radiant Lyrics API — adresu URL požadavku, dobu odezvy a výsledek zpracování — jeden řádek na dotaz. Ve výchozím nastavení vypnuto.";
+"settings.debug.radiant_lyrics_timing_logging" = "Protokolování časování Radiant Lyrics";
+"settings.debug.radiant_lyrics_timing_logging_footer" = "Zaznamenává, které slovo se zobrazuje s postupem přehrávání, až přibližně 10krát za sekundu, když je zobrazen řádek synchronizovaný podle slov. Odděleno od protokolování požadavků výše, protože je mnohem podrobnější — ve výchozím nastavení vypnuto.";
+"settings.debug.current_session" = "Aktuální relace";
+"settings.debug.no_entries" = "Zatím žádné položky.";
+"settings.debug.filter_placeholder" = "Filtrovat podle klíčového slova…";
+"settings.debug.refresh" = "Obnovit";
+"settings.debug.copy_log" = "Kopírovat do schránky";
+"settings.debug.view_full_log" = "Zobrazit celý protokol";
+"settings.debug.copied" = "Zkopírováno!";
+"settings.debug.share" = "Sdílet a spravovat";
+"settings.debug.share_log" = "Sdílet aktuální protokol";
+"settings.debug.share_all_logs" = "Sdílet všechny protokoly";
+"settings.debug.log_file" = "Soubor protokolu";
+"settings.debug.all_logs" = "Všechny soubory protokolu";
+"settings.debug.clear_logs" = "Odstranit všechny protokoly";
+"settings.debug.clear_logs_confirm" = "Odstranit všechny soubory protokolu? Tuto akci nelze vrátit zpět.";
+
+/* Backup & Restore */
+"settings.backup" = "Záloha a obnovení";
+"settings.backup.db_size" = "Velikost databáze";
+"settings.backup.export" = "Exportovat databázi";
+"settings.backup.export_footer" = "Vytvoří zálohu vaší místní knihovny, kterou můžete uložit do Souborů nebo sdílet.";
+"settings.backup.export_success" = "Záloha vytvořena";
+"settings.backup.export_done_title" = "Export dokončen";
+"settings.backup.share" = "Sdílet zálohu";
+"settings.backup.import" = "Importovat databázi";
+"settings.backup.import_footer" = "Nahradí vaši místní knihovnu vybranou zálohou. Všechna aktuální místní data budou odstraněna. Přihlašovací údaje serveru nejsou dotčeny.";
+"settings.backup.import_confirm_title" = "Nahradit databázi?";
+"settings.backup.import_confirm_message" = "Tímto odstraníte svou aktuální místní knihovnu a nahradíte ji vybranou zálohou. Přihlašovací údaje serveru zůstanou beze změny.";
+"settings.backup.import_confirm_action" = "Importovat a nahradit";
+"settings.backup.error.store_missing" = "Nebyla nalezena žádná místní databáze k exportu.";
+"settings.backup.error.invalid_file" = "Vybraný soubor není platnou zálohou VeloSonic.";
+"settings.database" = "Databáze";
+"settings.backup.cleanup_history" = "Vymazat historii změn";
+"settings.backup.icloud_sync" = "Synchronizovat s iCloud";
+"settings.backup.icloud_import" = "Importovat z iCloud";
+"settings.backup.error.icloud_unavailable" = "iCloud není k dispozici. Přihlaste se prosím do iCloud v Nastavení.";
+"settings.backup.error.icloud_no_backup" = "V iCloud nebyla nalezena žádná záloha. Nejprve synchronizujte databázi s iCloud.";
+
+/* SharingSettings */
+"settings.sharing.default_link_type" = "Výchozí typ odkazu";
+"settings.sharing.link_type" = "Typ odkazu";
+"settings.sharing.public_link_footer" = "Sdílí webovou adresu URL serveru Navidrome. Kdokoli s odkazem může streamovat hudbu bez aplikace.";
+"settings.sharing.app_link_footer" = "Sdílí odkaz velosonic:// vedoucí přímo do aplikace. Příjemce musí mít nainstalovaný VeloSonic, aby jej mohl otevřít.";
+"settings.sharing.type_public_link" = "Veřejný odkaz";
+"settings.sharing.type_app_link" = "Odkaz aplikace";
+
+/* ShareSheet */
+"share.seven_days" = "7 dní";
+"share.thirty_days" = "30 dní";
+"share.options" = "Možnosti sdílení";
+"share.description_optional" = "Popis (volitelné)";
+"share.expires" = "Platnost vyprší";
+"share.allow_downloads" = "Povolit stahování";
+"share.share_type %@" = "Sdílet %@";
+"share.create_failed" = "Sdílený odkaz se nepodařilo vytvořit na serveru. Zkontrolujte připojení.";
+"share.invalid_url" = "Server vrátil neplatnou adresu URL.";
+
+/* SyncView */
+"sync.title" = "Synchronizace knihovny";
+"sync.resync.deleting" = "Odstraňování místních dat...";
+"sync.resync.artists" = "Načítání interpretů...";
+"sync.resync.albums_progress" = "Načítání alb %d / %d";
+"sync.resync.tracks_progress" = "Načítání skladeb %d / %d";
+"sync.resync.playlists" = "Synchronizace playlistů...";
+"sync.resync.playlists_progress" = "Playlist %d / %d";
+"sync.resync.starred" = "Synchronizace oblíbených...";
+"sync.resync.radio" = "Synchronizace rozhlasových stanic...";
+"sync.resync.finalizing" = "Dokončování...";
+"sync.resync.done" = "Knihovna je aktuální";
+"sync.server_progress" = "Server %d z %d: %@";
+"sync.description" = "Poprvé to může chvíli trvat. Tento krok zajišťuje funkčnost v režimu offline.";
+"sync.preparing" = "Příprava...";
+"sync.live_activity.title" = "Synchronizace knihovny";
+
+/* TrackRow */
+"track.unlike" = "Zrušit oblíbenost";
+"track.like" = "Oblíbit";
+"track.play_next" = "Přehrát jako další";
+"track.instant_mix" = "Okamžitý mix";
+"track.add_to_playlist" = "Přidat do playlistu";
+"track.share_song" = "Sdílet skladbu";
+"track.show_info" = "Zobrazit informace";
+"track.create_playlist_first" = "Nejprve vytvořte playlist na Navidrome.";
+
+/* UpNext */
+"up_next.empty" = "Fronta je prázdná";
+"up_next.delete_queue" = "Smazat frontu";
+"up_next.delete_confirm" = "Všechny skladby budou odebrány z fronty a přehrávač bude resetován.";
+"up_next.refetch" = "Znovu načíst synchronizovanou frontu";
+"up_next.fetch_failed" = "Frontu se nepodařilo načíst ze serveru";
+
+/* Queue History */
+"queue_history.title" = "Historie fronty";
+"queue_history.empty" = "Zatím žádné předchozí fronty";
+"queue_history.untitled" = "Skladby";
+"queue_history.songs_count %lld" = "%lld skladeb";
+
+/* Lyrics */
+"lyrics.loading" = "Načítání textu písně…";
+"lyrics.not_available" = "Text písně není k dispozici";
+
+/* Login */
+"login.server_connection" = "Připojení k serveru";
+"login.server_url" = "URL serveru";
+"login.username" = "Uživatelské jméno";
+"login.password" = "Heslo";
+"login.connect" = "Připojit";
+"login.failed" = "Připojení se nezdařilo. Zkontrolujte přihlašovací údaje nebo adresu serveru.";
+
+/* Servers */
+"login.show_logs" = "Zobrazit ladicí protokoly";
+"login.hide_logs" = "Skrýt ladicí protokoly";
+"login.or" = "nebo";
+"login.restore_from_backup" = "Obnovit ze zálohy";
+"login.restore_from_icloud" = "Obnovit z iCloud";
+"login.restore_from_backup_footer" = "Naimportujte zálohu VeloSonic a obnovte knihovnu bez nutnosti se nejprve přihlásit.";
+
+"servers.add_server" = "Přidat server";
+"servers.edit_server" = "Upravit server";
+"servers.name_optional" = "Název (volitelné)";
+"servers.delete_title" = "Odebrat server";
+"servers.delete_confirm %@" = "Odebrat „%@“ a všechna jeho místní data knihovny?";
+"servers.migrate_title" = "Adresa serveru se změnila";
+"servers.migrate_message" = "Soubory v mezipaměti a záznamy databáze stále odkazují na starou adresu. Migrovat je nyní na novou adresu?";
+"servers.migrate_confirm" = "Migrovat";
+"servers.migrating" = "Migrace dat…";
+"player.menu.add_to_playlist" = "Přidat do playlistu";
+"player.menu.show_info" = "Zobrazit informace";
+"player.menu.go_to_artist" = "Přejít na interpreta";
+"player.about.similar_songs" = "Podobné skladby";
+"player.about.no_similar_songs" = "Nebyly nalezeny žádné podobné skladby";
+"player.about.similar_artists" = "Podobní interpreti";
+"player.about.no_similar_artists" = "Nebyli nalezeni žádní podobní interpreti";
+"player.about.song_info" = "Informace o skladbě";
+"player.about.album" = "Album";
+"player.about.album_artist" = "Interpret alba";
+"player.about.artist" = "Interpret";
+"player.about.year" = "Rok";
+"player.about.genre" = "Žánr";
+"player.about.format" = "Formát";
+"player.about.play_count" = "Počet přehrání";
+"player.about.comment" = "Poznámka";
+"player.about.about_artist" = "O interpretovi";
+"player.about.unknown_artist" = "Neznámý interpret";
+"player.about.no_biography" = "Životopis není k dispozici.";
+"player.about.nothing_playing" = "Nic se nepřehrává";
+"player.about.bio_show_more" = "Zobrazit více";
+"player.about.bio_show_less" = "Zobrazit méně";
+"player.about.file_details" = "Podrobnosti o souboru";
+"player.menu.go_to_album" = "Přejít na album";
+"player.lyrics.badge.radiant" = "Radiant Lyrics";
+"player.lyrics.badge.word_by_word" = "Slovo za slovem";
+"player.lyrics.badge.line_by_line" = "Řádek po řádku";
+"player.lyrics.badge.plain" = "Prostý text";
+"player.lyrics.badge.source_server" = "Server";
+"player.lyrics.badge.source_lrclib" = "LRCLIB";
+"player.lyrics.badge.source_local" = "Místní";
+"player.lyrics.badge.source_embedded" = "Vložené";
+"player.lyrics.badge.source_caption" = "Zdroj";
+"player.lyrics.badge.mode_caption" = "Režim";
+
+"song_info.title" = "Informace o skladbě";
+"song_info.section.basic" = "Základní";
+"song_info.section.audio" = "Zvuk";
+"song_info.section.extended" = "Rozšířené";
+"song_info.field.id" = "ID";
+"song_info.field.title" = "Název";
+"song_info.field.parent" = "Nadřazená složka";
+"song_info.field.album" = "Album";
+"song_info.field.artist" = "Interpret";
+"song_info.field.album_id" = "ID alba";
+"song_info.field.artist_id" = "ID interpreta";
+"song_info.field.genre" = "Žánr";
+"song_info.field.genres" = "Žánry";
+"song_info.field.track" = "Stopa";
+"song_info.field.year" = "Rok";
+"song_info.field.content_type" = "Typ obsahu";
+"song_info.field.suffix" = "Přípona";
+"song_info.field.bitrate" = "Datový tok";
+"song_info.field.bit_depth" = "Bitová hloubka";
+"song_info.field.size" = "Velikost";
+"song_info.field.duration" = "Délka";
+"song_info.field.path" = "Cesta";
+"song_info.field.created" = "Vytvořeno";
+"song_info.field.played" = "Přehráno";
+"song_info.field.starred" = "S hvězdičkou";
+"song_info.field.play_count" = "Počet přehrání";
+"song_info.field.user_rating" = "Hodnocení uživatele";
+"song_info.field.sampling_rate" = "Vzorkovací frekvence";
+"song_info.field.channel_count" = "Počet kanálů";
+"song_info.field.comment" = "Poznámka";
+"song_info.field.sort_name" = "Název pro řazení";
+"song_info.field.musicbrainz_id" = "ID MusicBrainz";
+"song_info.field.bpm" = "BPM";
+"song_info.field.display_artist" = "Zobrazený interpret";
+"song_info.field.display_album_artist" = "Zobrazený interpret alba";
+"song_info.field.display_composer" = "Zobrazený skladatel";
+"song_info.field.explicit_status" = "Stav explicitního obsahu";
+"song_info.field.isrc" = "ISRC";
+"song_info.section.local_file" = "Místní soubor";
+"song_info.field.local_storage" = "Úložiště";
+"song_info.field.local_format" = "Formát";
+"song_info.field.local_bitrate" = "Datový tok";
+"song_info.field.local_size" = "Velikost souboru";
+"song_info.value.downloaded" = "Staženo";
+"song_info.value.cached" = "Dočasná mezipaměť";
+
+/* AlbumInfoSheet */
+"album_info.title" = "Informace o albu";
+"album_info.section.basic" = "Základní";
+"album_info.section.playback" = "Přehrávání";
+"album_info.section.extended" = "Rozšířené";
+"album_info.field.id" = "ID";
+"album_info.field.name" = "Název";
+"album_info.field.artist" = "Interpret";
+"album_info.field.year" = "Rok";
+"album_info.field.genre" = "Žánr";
+"album_info.field.display_artist" = "Zobrazený interpret";
+"album_info.field.sort_name" = "Název pro řazení";
+"album_info.field.musicbrainz_id" = "ID MusicBrainz";
+"album_info.field.artist_id" = "ID interpreta";
+"album_info.field.played" = "Přehráno";
+"album_info.field.play_count" = "Počet přehrání";
+"album_info.field.created" = "Vytvořeno";
+"album_info.field.user_rating" = "Hodnocení uživatele";
+"album_info.field.starred" = "S hvězdičkou";
+"album_info.field.song_count" = "Počet skladeb";
+"album_info.field.duration" = "Délka";
+"album_info.field.compilation" = "Kompilace";
+"album_info.field.artists" = "Interpreti";
+"album_info.field.genres" = "Žánry";
+"album_info.field.moods" = "Nálady";
+"album_info.field.release_types" = "Typy vydání";
+"album_info.field.explicit_status" = "Stav explicitního obsahu";
+
+"album.like" = "Oblíbit";
+"album.unlike" = "Zrušit oblíbenost";
+"album.play_next" = "Přehrát jako další";
+"album.add_to_playlist" = "Přidat do playlistu";
+
+/* Audio Analysis */
+"settings.audio_analysis" = "Analýza zvuku";
+"analysis.section.status" = "Stav analýzy";
+"analysis.section.options" = "Možnosti";
+"analysis.section.features" = "Analyzované vlastnosti";
+"analysis.section.features_footer" = "Všechny vlastnosti se počítají na zařízení. U nestažených skladeb je vyžadováno připojení k serveru.";
+"analysis.label.analyzed" = "Analyzované skladby";
+"analysis.action.analyze" = "Analyzovat knihovnu";
+"analysis.action.reanalyze" = "Znovu analyzovat knihovnu";
+"analysis.action.stop" = "Zastavit analýzu";
+"analysis.action.delete_data" = "Odstranit data analýzy";
+"analysis.delete_confirm_message" = "Všechna místně uložená data analýzy budou odstraněna. Analýzu můžete kdykoli znovu spustit.";
+"analysis.status.preparing" = "Příprava…";
+"analysis.status.analyzing" = "Analyzování…";
+"analysis.status.up_to_date" = "Všechny skladby analyzovány";
+"analysis.option.non_downloaded" = "Analyzovat i nestažené skladby";
+"analysis.option.non_downloaded_desc" = "Streamuje krátký úsek z vašeho serveru. Vyžaduje připojení k serveru.";
+"analysis.option.concurrent_songs %lld" = "Skladby souběžně: %lld";
+"analysis.option.concurrent_songs_desc" = "Počet skladeb analyzovaných současně. Vyšší hodnoty jsou rychlejší, ale využívají více procesoru.";
+"analysis.feature.energy" = "Energie";
+"analysis.feature.loudness" = "Hlasitost";
+"analysis.feature.danceability" = "Taneční vhodnost";
+"analysis.feature.acousticness" = "Akustický charakter";
+"analysis.feature.key_mode" = "Tónina a modus";
+"analysis.feature.genre_style" = "Žánr a styl";
+"analysis.feature.instruments" = "Nástroje";
+"analysis.feature.vocal" = "Vokál / instrumentál";
+"analysis.feature.language" = "Jazyk";
+"analysis.feature.server_note" = "Streamování za účelem analýzy nestažených skladeb vyžaduje připojení k serveru (nejen k internetu).";
+"analysis.live_activity.title" = "Analýza zvuku";
+"analysis.live_activity.count" = "%d / %d skladeb";
+"analysis.label.skipped %lld %lld" = "Přeskočeno: %lld (selhání %lld×)";
+"analysis.action.scan_skipped %lld" = "Zkusit znovu přeskočené (%lld)";
+"analysis.action.clear_skipped" = "Vymazat frontu přeskočených";
+"analysis.action.clear_skipped %lld" = "Vymazat frontu přeskočených (%lld)";
+"analysis.clear_skipped_confirm_message %lld" = "Uložených chyb (%lld) bude odstraněno. Tyto skladby budou znovu zkontrolovány při příštím skenování.";
+
+// MARK: - Lyrics Sync
+
+"lyrics_sync.section.status_footer" = "Stahuje texty písní z vašeho serveru, jednu skladbu po druhé, tiše na pozadí — u velkých knihoven to může chvíli trvat. Již zkontrolované skladby se při dalších synchronizacích přeskakují, takže proces vždy pokračuje tam, kde skončil, i po restartu aplikace. Když je automatická synchronizace vypnutá, můžete stále synchronizovat ručně pomocí tlačítek níže.";
+"settings.lyrics_sync.auto_enabled" = "Automaticky synchronizovat texty písní";
+"lyrics_sync.status.preparing" = "Příprava…";
+"lyrics_sync.status.syncing" = "Synchronizace…";
+"lyrics_sync.action.stop" = "Zastavit synchronizaci";
+"lyrics_sync.label.checked" = "Zkontrolované skladby";
+"lyrics_sync.action.sync" = "Synchronizovat texty písní";
+"lyrics_sync.action.resync" = "Resynchronizovat texty písní";
+"lyrics_sync.action.full_resync" = "Úplná resynchronizace";
+"lyrics_sync.full_resync_confirm_message" = "Všechny skladby budou znovu od začátku zkontrolovány na texty písní, včetně již zkontrolovaných. Použijte tuto možnost, pokud byly na server přidány nové texty od poslední synchronizace.";
+
+// MARK: - Database Viewer
+"settings.db_viewer" = "Prohlížeč databáze";
+"settings.db_viewer.tables" = "Tabulky";
+"settings.db_viewer.search_tables" = "Hledat tabulky…";
+"settings.db_viewer.danger_zone" = "Nebezpečná zóna";
+"settings.db_viewer.danger_warning" = "Přímé úpravy obcházejí logiku aplikace a mohou poškodit data nebo způsobit neočekávané chování.";
+"settings.db_viewer.load_more" = "Načíst více";
+"settings.db_viewer.enable_editing" = "Povolit úpravy";
+"settings.db_viewer.enable_editing_title" = "Povolit přímé úpravy?";
+"settings.db_viewer.enable_editing_message" = "Přímá úprava hodnot SQLite obchází veškerou logiku aplikace a může poškodit data nebo způsobit neočekávané chování. Pokračujte pouze v případě, že víte, co děláte.";
+"settings.db_viewer.enable_editing_confirm" = "Povolit úpravy";
+"settings.db_viewer.disable_editing" = "Zakázat úpravy";
+"settings.db_viewer.save_changes" = "Uložit změny";
+"settings.db_viewer.save_confirm_title" = "Uložit do databáze?";
+"settings.db_viewer.save_confirm_message" = "Změny budou zapsány přímo do souboru SQLite. Poté se datová vrstva aplikace znovu inicializuje.";
+"settings.db_viewer.save_confirm_action" = "Uložit";
+"settings.db_viewer.null_value" = "NULL";
+
+// MARK: - Smart Playlists
+"playlists.smart.type_toggle" = "Chytrý playlist";
+"playlists.smart.match_prefix" = "Odpovídá";
+"playlists.smart.match_all" = "všem";
+"playlists.smart.match_any" = "libovolnému";
+"playlists.smart.match_suffix" = "z následujících pravidel";
+"playlists.smart.rules" = "Pravidla";
+"playlists.smart.add_rule" = "Přidat pravidlo";
+"playlists.smart.sort" = "Seřazení";
+"playlists.smart.sort_by" = "Seřadit podle";
+"playlists.smart.sort_random" = "Náhodně";
+"playlists.smart.sort_order" = "Pořadí";
+"playlists.smart.ascending" = "Vzestupně";
+"playlists.smart.descending" = "Sestupně";
+"playlists.smart.limit_results" = "Omezit výsledky";
+"playlists.smart.limit_count" = "Skladeb: %lld";
+"playlists.smart.loading_rules" = "Načítání pravidel…";
+"playlists.smart.value_true" = "Pravda";
+"playlists.smart.value_false" = "Nepravda";
+"playlists.smart.value_placeholder" = "Hodnota";
+"playlists.smart.value_number" = "Číslo";
+"playlists.smart.range_min" = "Min";
+"playlists.smart.range_max" = "Max";
+"playlists.smart.days" = "dní";
+"playlists.smart.rules_load_failed" = "Pravidla se nepodařilo načíst. Zkontrolujte připojení.";
+
+/* Workout Settings */
+"settings.watch" = "Watch";
+"settings.workout.zone_crossfade" = "Prolínání podle tepové zóny";
+"settings.workout.crossfade_footer" = "Když je povoleno, dojde uprostřed skladby k plynulému přechodu na skladbu s odpovídajícím tempem (BPM), pokud se změní vaše tepová zóna. Ve výchozím nastavení vypnuto.";
+
+/* API Settings */
+"settings.api" = "API";
+"api.spotify" = "Spotify";
+"api.spotify.footer" = "Zadejte přihlašovací údaje vývojáře Spotify, abyste povolili import playlistů. Vytvořte aplikaci na developer.spotify.com a použijte Client ID a Client Secret.";
+"api.spotify.client_id" = "Client ID";
+"api.spotify.client_secret" = "Client Secret";
+"common.status.saved" = "Uloženo";
+
+/* Playlist Import */
+"playlists.import_playlist" = "Import playlistu";
+"import.title" = "Import playlistu";
+"import.url_section" = "URL playlistu";
+"import.url_placeholder" = "URL Spotify nebo jiné";
+"import.load_button" = "Načíst playlist";
+"import.loading" = "Načítání…";
+"import.matching" = "Párování skladeb…";
+"import.source_section" = "Zdrojový playlist";
+"import.existing_section" = "Existující playlist na serveru";
+"import.existing_will_update" = "Bude aktualizován (ID zachováno)";
+"import.existing_empty" = "Zatím žádné skladby";
+"import.target_server" = "Cílový server";
+"import.import_section" = "Import";
+"import.start_button" = "Zahájit import";
+"import.importing" = "Import probíhá…";
+"import.done" = "Import dokončen";
+"import.tracks" = "Skladby";
+"import.not_found" = "nenalezeno";
+"import.matched" = "spárováno";
+"import.skipped" = "přeskočeno (nenalezeno)";
+
+/* Import Errors */
+"import.error.missing_credentials" = "Nejsou nastaveny přihlašovací údaje Spotify. Přejděte do Nastavení → API a přidejte je.";
+"import.error.invalid_url" = "Z této adresy URL se nepodařilo přečíst ID playlistu.";
+"import.error.auth_failed" = "Ověření Spotify se nezdařilo. Zkontrolujte Client ID a Secret.";
+"import.error.fetch_failed %@" = "Playlist se nepodařilo načíst: %@";
+"import.error.import_failed" = "Import se nezdařil. Zkuste to prosím znovu.";
+"import.error.playlist_not_accessible" = "Tento playlist nelze importovat. Playlisty generované Spotify (Daily Mixes, Discover Weekly, redakční playlisty atd.) nejsou přístupné bez přihlášení uživatele.";
+"import.close" = "Zavřít";
+"import.paste" = "Vložit";
+"import.clear_field" = "Vymazat";
+"import.csv_source" = "CSV z Exportify";
+"import.csv_import" = "Importovat soubor CSV (Exportify)";
+"import.csv_pick_other" = "Jiný soubor CSV…";
+"romaji_info.title" = "O názvech v romadži";
+"romaji_info.navidrome_only_title" = "Pouze Navidrome";
+"romaji_info.navidrome_only_body" = "Tato funkce funguje pouze se servery Navidrome. Standardní servery Subsonic a OpenSubsonic tyto štítky vůbec neposkytují, takže se tam názvy v romadži nikdy nezobrazí, i kdyby byly samotné soubory otagované.";
+"romaji_info.setup_title" = "Vyžaduje se konfigurace serveru";
+"romaji_info.setup_body" = "Navidrome musí mít nakonfigurované vlastní štítky ROMAJI_TITLE, ROMAJI_ARTIST a ROMAJI_ALBUM (přes nastavení Tags v navidrome.toml), než je bude moci číst a poskytovat.";
+"romaji_info.tagging_title" = "Vyžaduje se otagování souborů";
+"romaji_info.tagging_body" = "Vaše hudební soubory musí skutečně obsahovat štítky ROMAJI_TITLE, ROMAJI_ARTIST a ROMAJI_ALBUM. Nastavení vlastních štítků pouze na serveru nestačí — každá skladba, u které se má zobrazit název, interpret nebo album v romadži, potřebuje odpovídající štítek zapsaný přímo v souboru.";
+"romaji_info.fallback_note" = "Pokud chybí konfigurace serveru nebo štítky souboru, zobrazí se místo toho původní název — nic se nerozbije, ale u dané skladby se název v romadži neobjeví.";
+
+/* Windows only */
+"windows.add_to_queue" = "Přidat do fronty";
+"windows.shuffle" = "Náhodné pořadí";
+"windows.repeat" = "Opakovat";
+"windows.back" = "Zpět";
+"windows.previous" = "Předchozí";
+"windows.next" = "Další";
+"windows.play_pause" = "Přehrát/pozastavit";
+"windows.volume" = "Hlasitost";
+"windows.play_all" = "Přehrát vše";
+"windows.more" = "Více";
+"windows.now_playing" = "Právě hraje";
+"windows.cached" = "V mezipaměti";

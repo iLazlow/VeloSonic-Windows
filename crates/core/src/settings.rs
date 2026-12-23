@@ -1,0 +1,106 @@
+use serde::{Deserialize, Serialize};
+
+pub const EQ_FREQUENCIES: [f32; 10] = [
+    32.0, 64.0, 125.0, 250.0, 500.0, 1000.0, 2000.0, 4000.0, 8000.0, 16000.0,
+];
+
+/// Built-in presets, same values as the iOS app.
+pub const EQ_PRESETS: [(&str, [f32; 10]); 9] = [
+    ("Flat", [0.0; 10]),
+    (
+        "Bass Boost",
+        [6.0, 5.0, 4.0, 2.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+    ),
+    (
+        "Treble Boost",
+        [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 3.0, 5.0, 6.0],
+    ),
+    ("Rock", [4.0, 3.0, 2.0, 0.0, -1.0, 0.0, 2.0, 3.0, 3.0, 3.0]),
+    (
+        "Pop",
+        [-1.0, 0.0, 2.0, 3.0, 3.0, 2.0, 0.0, -1.0, -1.0, -1.0],
+    ),
+    ("Jazz", [3.0, 2.0, 1.0, 2.0, -1.0, -1.0, 0.0, 1.0, 2.0, 3.0]),
+    (
+        "Classical",
+        [3.0, 2.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.0, 3.0],
+    ),
+    (
+        "Electronic",
+        [4.0, 3.0, 1.0, 0.0, -1.0, -1.0, 0.0, 2.0, 3.0, 4.0],
+    ),
+    (
+        "Vocal Boost",
+        [-1.0, -1.0, 0.0, 2.0, 4.0, 4.0, 3.0, 1.0, 0.0, -1.0],
+    ),
+];
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub enum ReplayGainMode {
+    #[default]
+    Off,
+    Track,
+    Album,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Settings {
+    pub volume: f32,
+    pub eq_enabled: bool,
+    pub eq_gains: [f32; 10],
+    pub replay_gain: ReplayGainMode,
+    /// `None` streams the original file.
+    pub stream_format: Option<String>,
+    pub stream_kbps: Option<u32>,
+    pub scrobble: bool,
+    pub offline: bool,
+    pub show_lyrics: bool,
+    /// Save the queue on the server, so another device can resume it.
+    pub sync_queue: bool,
+    pub cache_limit_mb: u32,
+    pub precache: bool,
+    pub precache_count: u32,
+}
+
+impl Default for Settings {
+    fn default() -> Self {
+        Self {
+            volume: 0.8,
+            eq_enabled: false,
+            eq_gains: [0.0; 10],
+            replay_gain: ReplayGainMode::Off,
+            stream_format: None,
+            stream_kbps: None,
+            scrobble: true,
+            offline: false,
+            show_lyrics: false,
+            sync_queue: false,
+            cache_limit_mb: 500,
+            precache: false,
+            precache_count: 3,
+        }
+    }
+}
+
+impl Settings {
+    fn path() -> std::path::PathBuf {
+        crate::paths::data_dir().join("settings.json")
+    }
+
+    pub fn load() -> Self {
+        std::fs::read(Self::path())
+            .ok()
+            .and_then(|bytes| serde_json::from_slice(&bytes).ok())
+            .unwrap_or_default()
+    }
+
+    pub fn save(&self) {
+        if let Ok(json) = serde_json::to_vec_pretty(self) {
+            let temp = Self::path().with_extension("tmp");
+            if std::fs::write(&temp, json).is_ok() {
+                let _ = std::fs::rename(temp, Self::path());
+            }
+        }
+    }
+}

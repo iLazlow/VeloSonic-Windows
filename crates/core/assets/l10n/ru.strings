@@ -1,0 +1,843 @@
+/* Tabs */
+"tab.home" = "Главная";
+"tab.library" = "Библиотека";
+"tab.playlists" = "Плейлисты";
+"tab.settings" = "Настройки";
+"tab.search" = "Поиск";
+
+/* Library sections */
+"library.artists" = "Исполнители";
+"library.albums" = "Альбомы";
+"library.songs" = "Песни";
+"library.genres" = "Жанры";
+"library.downloads" = "Загрузки";
+"library.favorites" = "Избранное";
+"library.radio" = "Радио";
+"library.artists.empty_title" = "Пока нет исполнителей";
+"library.artists.empty_description" = "Ваши исполнители появятся здесь после синхронизации.";
+"library.albums.empty_title" = "Пока нет альбомов";
+"library.albums.empty_description" = "Ваши альбомы появятся здесь после синхронизации.";
+"library.radio.empty" = "Радиостанций нет. Добавьте станции в Navidrome.";
+"library.radio.live_stream" = "Прямой эфир";
+"common.label.unknown" = "Неизвестно";
+"status.offline_mode" = "Офлайн-режим";
+"status.no_network" = "Нет сети";
+
+/* Common actions */
+"common.action.play" = "Воспроизвести";
+"common.action.done" = "Готово";
+"common.action.cancel" = "Отмена";
+"common.action.delete" = "Удалить";
+"common.action.clear" = "Очистить";
+"common.action.remove" = "Убрать";
+"common.action.share" = "Поделиться";
+"common.action.download" = "Скачать";
+"common.action.remove_download" = "Удалить загрузку";
+"common.action.create" = "Создать";
+"common.action.ok" = "ОК";
+"common.action.resync" = "Синхронизировать";
+"common.action.full_resync" = "Полная синхронизация";
+"sync.partial.checking" = "Проверка библиотеки...";
+"sync.partial.removing_deleted" = "Удаление недостающих элементов...";
+"sync.partial.scanning" = "Сканирование исполнителей...";
+"common.action.reset" = "Сбросить";
+"common.action.edit" = "Изменить";
+"common.action.save" = "Сохранить";
+"common.action.retry" = "Повторить";
+"artwork.load_failed" = "Недоступно";
+"common.label.name" = "Название";
+
+/* Common status */
+"common.status.loading" = "Загрузка...";
+"common.status.paused" = "На паузе";
+"common.status.lossless" = "Без потерь";
+"common.status.streaming" = "Потоковое воспроизведение";
+"common.status.cached" = "В кэше";
+"common.status.original" = "Оригинал";
+"common.status.synchronized" = "Синхронизировано";
+"common.status.local" = "Локально";
+"common.status.unlimited" = "Без ограничений";
+"common.status.public" = "Публичный";
+"common.status.never" = "Никогда";
+"common.status.error" = "Ошибка";
+"common.status.not_found" = "Не найдено";
+"common.label.system" = "Системный";
+"common.label.status" = "Статус";
+"common.label.mode" = "Режим";
+"common.label.quality" = "Качество";
+"common.label.server" = "Сервер";
+"common.label.user" = "Пользователь";
+"common.label.artist" = "Исполнитель";
+"common.label.song" = "Песня";
+"common.label.album" = "Альбом";
+"common.label.playlist" = "Плейлист";
+"common.status.off" = "Выкл.";
+"common.label.bitrate" = "Битрейт";
+"common.label.custom" = "Другое";
+
+/* Player */
+"player.unknown_artist" = "Неизвестный исполнитель";
+
+/* Home */
+"home.recent_playlists" = "Недавние плейлисты";
+"home.recently_played" = "Недавно прослушанное";
+"home.recently_added" = "Недавно добавленное";
+"home.frequently_played" = "Часто прослушиваемое";
+"home.surprise_me" = "Удиви меня";
+"home.up_next" = "Далее";
+"home.queue_loaded" = "Очередь загружена";
+"home.downloading" = "Загрузка";
+"home.server_filter.combined" = "Все серверы";
+"home.server_filter.count %lld" = "Серверов: %lld";
+
+/* Not found alert */
+"common.alert.item_not_found" = "Этот элемент не найден на вашем сервере. Возможно, он принадлежит другому серверу или был удалён.";
+
+/* AlbumDetail */
+"album_detail.track_count" = "Треков: %d";
+"album.more_from %@" = "Ещё от %@";
+"album.you_may_also_like" = "Вам может понравиться";
+"album.download" = "Скачать альбом";
+"album.share" = "Поделиться альбомом";
+"album.show_info" = "Показать информацию";
+
+/* ArtistDetail */
+"artist.download" = "Скачать исполнителя";
+"artist.remove_downloads" = "Удалить загрузки";
+"artist.share" = "Поделиться исполнителем";
+"artist.view_on_lastfm" = "Открыть в Last.fm";
+"artist.view_on_spotify" = "Открыть в Spotify";
+"artist.about %@" = "Об исполнителе %@";
+"artist.top_tracks" = "Популярные треки";
+"artist.similar" = "Похожие исполнители";
+"artist.appears_also_in" = "Также участвует в";
+"artist.albums_filter.all" = "Все";
+"artist.albums_filter.albums" = "Альбомы";
+"artist.albums_filter.singles" = "Синглы";
+
+/* DownloadQueue */
+"downloads.empty_title" = "Нет загрузок";
+"downloads.empty_description" = "Скачайте плейлисты, альбомы или песни, чтобы увидеть их здесь.";
+"downloads.in_progress" = "В процессе";
+"downloads.failed" = "Не удалось";
+"downloads.completed" = "Завершено";
+"downloads.queue_title" = "Очередь загрузок";
+"downloads.cancel_queue" = "Отменить очередь";
+"downloads.cancel_queue_confirm" = "Отменить все ожидающие и активные загрузки?";
+"downloads.retry" = "Повторить";
+"downloads.retry_all" = "Повторить все";
+
+/* Playlists */
+"playlists.syncing" = "Синхронизация плейлистов...";
+"playlists.empty_title" = "Нет плейлистов";
+"playlists.empty_description" = "У вас пока нет плейлистов. Потяните вниз для синхронизации.";
+"playlists.my_playlists" = "Мои плейлисты";
+"playlists.shared_playlists" = "Общие плейлисты";
+"playlists.new_playlist" = "Новый плейлист";
+"playlists.create_failed" = "Не удалось создать плейлист.";
+"playlists.search_prompt" = "Поиск по плейлистам";
+"playlists.delete" = "Удалить плейлист";
+"playlists.share" = "Поделиться плейлистом";
+"playlists.delete_confirm %@" = "Удалить плейлист «%@»? Это действие нельзя отменить.";
+"playlists.not_found" = "Этот плейлист не найден на вашем сервере. Возможно, он принадлежит другому серверу или был удалён.";
+"playlists.server_picker" = "Сервер";
+"playlists.pin" = "Закрепить";
+"playlists.unpin" = "Открепить";
+"playlists.edit_playlist" = "Изменить плейлист";
+"playlists.edit_failed" = "Не удалось обновить плейлист.";
+"playlists.artwork" = "Обложка";
+"share.offline_public_link_unavailable" = "Для публичных ссылок нужно подключение к серверу. Чтобы делиться офлайн, используйте ссылку приложения.";
+"share.offline_private_playlist_unavailable" = "Приватными плейлистами нельзя поделиться через ссылку приложения офлайн. Сначала сделайте плейлист публичным или подключитесь к серверу.";
+
+/* Playlists sort / view / filter */
+"playlists.sort.name" = "По названию";
+"playlists.sort.date_created" = "По дате создания";
+"playlists.sort.last_modified" = "По дате изменения";
+"playlists.sort.duration" = "По длительности";
+"playlists.sort.song_count" = "По числу песен";
+"playlists.view.list" = "Список";
+"playlists.view.grid" = "Сетка";
+"playlists.filter.all" = "Все плейлисты";
+"playlists.filter.downloaded" = "Загруженные";
+"playlists.filter.owner" = "Фильтр по владельцу";
+"playlists.filter.all_owners" = "Все владельцы";
+
+/* Liked Songs pseudo-playlist */
+"playlists.liked_songs" = "Любимые песни";
+"playlists.liked_songs.empty_title" = "Нет любимых песен";
+"playlists.liked_songs.empty_description" = "Отмечайте песни как любимые, чтобы увидеть их здесь.";
+"playlists.liked_songs.copy_link" = "Скопировать ссылку приложения";
+"liked_songs.sort.date_added" = "По дате добавления";
+"liked_songs.sort.artist" = "Исполнитель";
+
+/* PlaylistDetail */
+"playlist_detail.no_tracks" = "Нет треков";
+"playlist_detail.empty_description" = "Этот плейлист пуст или ещё не синхронизирован.";
+"playlist_detail.search_in %@" = "Поиск в «%@»";
+"playlist_detail.sort" = "Сортировка";
+"playlist_detail.sort.custom" = "По умолчанию";
+"playlist_detail.sort.title" = "По названию";
+"playlist_detail.sort.duration" = "По длительности";
+"playlist_detail.sort.reversed" = "В обратном порядке";
+"playlist_detail.remove_downloads" = "Удалить загрузки";
+"playlist_detail.remove_downloads_confirm %@" = "Удалить все загруженные треки и обложки для «%@»? Треки, используемые в других загруженных плейлистах, будут сохранены.";
+
+/* Duration formats */
+"common.duration.hours_minutes" = "%d ч %d мин";
+"common.duration.minutes" = "%d мин";
+
+/* LibraryDownloads */
+"library.downloads.no_playlists" = "Нет загруженных плейлистов";
+"library.downloads.no_playlists_desc" = "Скачайте плейлист, чтобы открыть его офлайн.";
+"library.downloads.no_albums" = "Нет загруженных альбомов";
+"library.downloads.no_albums_desc" = "Скачайте альбом, чтобы открыть его офлайн.";
+"library.downloads.no_songs" = "Нет загруженных песен";
+"library.downloads.no_songs_desc" = "Песни, скачанные навсегда, появятся здесь.";
+"library.downloads.no_artists" = "Нет загруженных исполнителей";
+"library.downloads.no_artists_desc" = "Исполнители, чьи песни вы скачали, появятся здесь.";
+"library.downloads.no_singles" = "Нет загруженных синглов";
+"library.downloads.no_singles_desc" = "Скачанные синглы и мини-альбомы появятся здесь.";
+"library.downloads.filter.albums" = "Альбомы";
+"library.downloads.filter.singles" = "Синглы";
+
+/* LibraryFavorites */
+"library.favorites.empty_title" = "Нет избранного";
+"library.favorites.empty_description" = "Отмечайте песни, альбомы и исполнителей звёздочкой в Navidrome, чтобы увидеть их здесь.";
+"library.favorites.artists" = "Любимые исполнители";
+"library.favorites.albums" = "Любимые альбомы";
+"library.favorites.songs" = "Любимые песни";
+
+/* Search */
+"search.top_hits" = "Лучшие совпадения";
+"search.prompt" = "Исполнители, альбомы, песни";
+"search.find_prompt" = "Найти исполнителей, альбомы и песни";
+"search.recent_searches" = "Недавние запросы";
+
+/* Settings */
+"settings.offline_mode" = "Офлайн-режим";
+"settings.offline_mode_footer" = "Когда включено, приложение не связывается с сервером и использует только локальные данные. Скробблы сохраняются и отправляются автоматически после отключения офлайн-режима.";
+"settings.manage_servers" = "Управление серверами";
+"settings.playback" = "Воспроизведение";
+"settings.storage" = "Хранилище";
+"settings.appearance" = "Внешний вид";
+"settings.lyrics" = "Тексты песен";
+"settings.lyrics.radiant_lyrics" = "Radiant Lyrics";
+"settings.lyrics.radiant_lyrics_footer" = "Radiant Lyrics работает лучше всего, если ваши треки помечены ISRC.";
+"settings.lyrics.radiant_lyrics_enabled" = "Включить Radiant Lyrics";
+"settings.lyrics.radiant_lyrics_romanization" = "Романизация";
+"settings.lyrics.radiant_lyrics_sparkles" = "Эффект блёсток";
+"settings.lyrics.ai_synthesize" = "ИИ-синтез";
+"settings.lyrics.ai_synthesize_footer" = "Если включено, Radiant Lyrics использует серверную модель ИИ для создания тайминга слово за словом для песен, у которых есть только построчные тексты. По умолчанию отключено — включение этой функции отправляет ваш запрос этой модели ИИ.";
+"settings.lyrics.radiant_lyrics_credit" = "Спасибо meowarex за поддержку VeloSonic";
+"settings.lyrics.radiant_lyrics_clear_cache" = "Очистить кэш текстов песен";
+"settings.lyrics.radiant_lyrics_clear_cache_confirm" = "Это удалит все кэшированные тексты Radiant Lyrics. Они будут снова загружены при следующем воспроизведении каждой песни.";
+"settings.lyrics.cache_list.title" = "Кэшированные тексты";
+"settings.lyrics.cache_list.count %lld" = "%lld в кэше";
+"settings.lyrics.cache_list.empty" = "Пока нет кэшированных текстов";
+"settings.lyrics.cache_detail.lines" = "Строки";
+"settings.lyrics.cache_detail.cached_at" = "Кэшировано";
+"settings.lyrics.cache_detail.content" = "Текст песни";
+"settings.lyrics.cache_detail.raw_content" = "Необработанные данные";
+"settings.lyrics.cache_detail.delete_confirm_title" = "Удалить кэшированный текст?";
+"settings.lyrics.cache_detail.delete_confirm_message" = "Это удалит кэшированный текст для этого трека. Он будет снова загружен при следующем воспроизведении.";
+"settings.lyrics_sync" = "Синхронизация текстов песен";
+"settings.sharing" = "Общий доступ";
+"settings.language" = "Язык";
+"settings.language.change" = "Изменить язык приложения";
+"settings.support" = "Поддержка";
+"settings.support.github" = "GitHub";
+"settings.support.discord" = "Discord";
+"settings.account" = "Аккаунт";
+"settings.logout" = "Выйти";
+"settings.log_out" = "Выйти";
+"settings.logout_confirm" = "Вы уверены, что хотите выйти? Все локальные данные, включая базы данных, кэш и постоянные загрузки, будут безвозвратно удалены.";
+
+/* ManageServers */
+"settings.servers.offline_mode_active" = "Активен офлайн-режим — синхронизация отключена";
+"settings.servers.manage_addresses" = "Управление адресами";
+"settings.servers.manage_shares" = "Управление ссылками";
+"settings.servers.sync_status" = "Статус синхронизации";
+"settings.servers.sync_footer" = "Если данные не совпадают с сервером, попробуйте выполнить синхронизацию, чтобы обновить локальную базу данных приложения.";
+"settings.servers.last_sync" = "Последняя синхронизация";
+"settings.servers.ago" = "назад";
+"settings.servers.album_artists" = "Исполнители альбомов";
+"settings.servers.all_artists" = "Все исполнители";
+"settings.servers.local_database" = "Локальная база данных";
+"settings.servers.downloaded_songs" = "Скачанные песни";
+"settings.servers.eta" = "Осталось примерно";
+"server_detail.section.info" = "Информация";
+"server_detail.domain" = "Домен";
+"server_detail.server_type" = "Тип сервера";
+"server_detail.server_version" = "Версия сервера";
+"server_detail.connection" = "Соединение";
+"server_detail.online" = "В сети";
+"server_detail.offline" = "Не в сети";
+"server_detail.section.actions" = "Сканирование библиотеки сервера";
+"server_detail.section.actions_footer" = "Просит сервер пересканировать музыкальные файлы на диске на предмет новых, изменённых или удалённых песен. Это отдельная функция от синхронизации приложения, которая обновляет только то, что VeloSonic уже сохранил локально — доступно только учётным записям с правами администратора на этом сервере.";
+"server_detail.action.quick_scan" = "Быстрое сканирование";
+"server_detail.action.full_scan" = "Полное сканирование";
+"server_detail.scan.remote_folders" = "Папок на сервере";
+"server_detail.scan.remote_songs" = "Песен на сервере";
+"server_detail.scan.last_scan" = "Последнее сканирование";
+"server_detail.scan.scanning" = "Сканирование библиотеки сервера…";
+"server_detail.scan.scanning_count %lld" = "Сканирование библиотеки сервера… найдено песен: %lld";
+"server_detail.section.now_playing" = "Сейчас играет";
+"server_detail.section.now_playing_footer" = "Показывает в реальном времени, что сейчас слушают все пользователи на этом сервере — доступно только учётным записям с правами администратора на этом сервере.";
+"server_detail.now_playing.empty" = "Сейчас никто ничего не слушает.";
+"server_detail.now_playing.offline" = "Активен офлайн-режим — сейчас недоступно";
+"server_detail.delete_connection" = "Удалить соединение";
+
+/* ManageShares */
+"settings.shares.empty_title" = "Нет ссылок";
+"settings.shares.empty_description" = "Созданные вами ссылки появятся здесь.";
+"settings.shares.my_shares" = "Мои ссылки";
+"settings.shares.delete" = "Удалить ссылку";
+"settings.shares.delete_confirm" = "Удалить эту ссылку? Она перестанет работать.";
+"settings.shares.copy_link" = "Скопировать ссылку";
+"settings.shares.no_expiry" = "Бессрочно";
+"settings.shares.expires %@" = "Истекает %@";
+
+/* PlaybackSettings */
+"settings.playback.scrobble" = "Скробблинг";
+"settings.playback.scrobble_after" = "Скробблить после";
+"settings.playback.percent_10" = "10% прослушано";
+"settings.playback.percent_20" = "20% прослушано";
+"settings.playback.percent_25" = "25% прослушано";
+"settings.playback.percent_50" = "50% прослушано";
+"settings.playback.percent_75" = "75% прослушано";
+"settings.playback.percent_90" = "90% прослушано";
+"settings.playback.queued_offline" = "Добавлено в очередь офлайн";
+"settings.playback.replaygain_footer" = "Нормализация громкости на основе метаданных";
+"settings.playback.replaygain" = "ReplayGain";
+"settings.playback.gapless_footer" = "Убирает паузу между последовательными песнями, если обе уже загружены или сохранены в кэше. Не влияет на песни, которые нужно транслировать с сервера.";
+"settings.playback.gapless" = "Бесшовное воспроизведение";
+"settings.playback.crossfade_footer" = "Накладывает конец одной песни на начало следующей на указанную ниже длительность. Работает только если обе песни уже загружены или сохранены в кэше, и имеет приоритет над Бесшовным воспроизведением, если включены обе функции.";
+"settings.playback.crossfade" = "Плавный переход";
+"settings.playback.crossfade_duration" = "Длительность перехода";
+"settings.playback.continuous_playback" = "Непрерывное воспроизведение";
+"settings.playback.sync_queue_footer" = "Экспериментально! Если включено, приложение будет синхронизировать очередь воспроизведения и позицию между всеми устройствами, поддерживающими эту функцию. Чтобы продолжить воспроизведение, нажмите кнопку рядом с заголовком «Далее» на главном экране.";
+"settings.playback.sync_queue" = "Синхронизировать очередь между устройствами";
+"settings.playback.transcoding" = "Транскодирование";
+"settings.playback.transcoding_footer" = "По умолчанию приложение воспроизводит исходный формат файла с сервера.";
+"settings.playback.cellular" = "Мобильная сеть";
+"settings.playback.wifi" = "Wi-Fi";
+"settings.playback.cellular_settings" = "Настройки мобильной сети";
+"settings.playback.wifi_settings" = "Настройки Wi-Fi";
+"settings.playback.streaming_mode" = "Режим потокового воспроизведения";
+"settings.playback.streaming_mode_footer" = "Воспроизводит ещё не сохранённые в кэше или загруженные песни напрямую с сервера, не сохраняя их в локальный кэш. Уже загруженные и кэшированные песни по-прежнему воспроизводятся с диска, как обычно.";
+"settings.playback.prefer_lossless" = "Предпочитать Lossless по Wi-Fi";
+"settings.playback.prefer_lossless_footer" = "При включении этой функции по Wi-Fi будет использоваться оригинальный формат без потерь, если кэшированный или загруженный файл был перекодирован в формат с потерями.";
+"settings.playback.lyrics_source_footer" = "«Авто» — сначала ищет на вашем сервере, затем в Lrclib, если не найдено\n«Сервер» — только с вашего сервера\n«Lrclib» — только из Lrclib";
+"settings.playback.lyrics_source" = "Источник текстов песен";
+"settings.playback.lyrics_source_auto" = "Автоматически";
+"settings.playback.lyrics_source_server" = "Сервер";
+"settings.appearance.player" = "Плеер";
+"settings.appearance.show_player_rating" = "Показывать рейтинг в плеере";
+"settings.appearance.romaji" = "Ромадзи";
+"settings.appearance.romaji_footer" = "Показывать названия треков, альбомов и исполнителей на японском в романизации (ромадзи), если сервер их предоставляет. Для получения данных потребуется синхронизация.";
+"settings.appearance.show_romaji_titles" = "Показывать названия в ромадзи";
+"settings.appearance.romaji_learn_more" = "Подробнее";
+"settings.playback.screen_awake_footer" = "Не даёт экрану погаснуть во время воспроизведения.";
+"settings.playback.keep_screen_awake" = "Не выключать экран";
+"settings.playback.mix_limit" = "Песен за раз";
+"settings.playback.mode_similar_mix" = "Похожая музыка";
+"settings.playback.mode_artist_mix" = "Микс исполнителя";
+"settings.playback.mode_genre_mix" = "Микс жанра";
+"settings.playback.mode_global_mix" = "Общий микс";
+"settings.playback.sonic_similar_songs" = "Похожие по звучанию песни";
+"settings.playback.sonic_similar_songs_footer" = "Загружает песни, похожие по звучанию на текущий трек, используя анализ аудио на сервере (например, AudioMuse-AI). Требуется Navidrome версии 0.62 или новее с установленным совместимым плагином анализа.";
+"settings.playback.sfw_mode" = "Режим без взрослого контента";
+"settings.playback.sfw_mode_footer" = "Треки с пометкой «explicit» становятся неактивными — их нельзя воспроизвести или добавить в очередь, включая альбомы, плейлисты, миксы исполнителей и непрерывное воспроизведение.";
+
+/* EQ Settings */
+"settings.eq" = "Эквалайзер";
+"settings.eq.enabled" = "Эквалайзер";
+"settings.eq.footer" = "Эквалайзер недоступен для радиопотоков из-за ограничения системы.";
+"settings.eq.presets" = "Пресеты";
+"settings.eq.bands" = "Полосы";
+"settings.eq.reset" = "Сбросить в ноль";
+"settings.eq.preset" = "Пресет";
+"settings.eq.preset_none" = "Свой";
+"settings.eq.save_as_preset" = "Сохранить как пресет";
+"settings.eq.save_preset_title" = "Сохранить как пресет";
+"settings.eq.preset_name_placeholder" = "Название";
+"settings.eq.manage_presets" = "Управление пресетами";
+"settings.eq.edit_preset" = "Изменить пресет";
+"settings.eq.reset_to_default" = "Сбросить по умолчанию";
+
+/* StorageSettings */
+"settings.storage.information" = "Сведения о хранилище";
+"settings.storage.temp_cache" = "Временный кэш";
+"settings.storage.permanent_downloads" = "Постоянные загрузки";
+"settings.storage.artwork_cache" = "Кэш обложек";
+"settings.storage.confirm_clear_cache" = "Удалить временный кэш?";
+"settings.storage.clear_temp_cache" = "Очистить временный кэш";
+"settings.storage.confirm_clear_downloads" = "Удалить все постоянные загрузки?";
+"settings.storage.clear_downloads" = "Удалить постоянные загрузки";
+"settings.storage.confirm_clear_artworks" = "Удалить кэш обложек?";
+"settings.storage.clear_artworks" = "Очистить кэш обложек";
+"settings.storage.confirm_clear_all" = "Удалить весь кэш приложения?";
+"settings.storage.clear_all" = "Очистить весь кэш приложения";
+"settings.storage.pre_caching" = "Предварительное кэширование";
+"settings.storage.pre_caching_footer" = "Текущая песня всегда кэшируется перед воспроизведением. Включите предварительное кэширование, чтобы также загружать следующие песни в очереди.";
+"settings.storage.cache_limit" = "Лимит кэша";
+"settings.storage.cache_limit_label" = "Лимит временного кэша";
+"settings.storage.cache_limit_footer" = "Временный кэш автоматически очищается при превышении этого лимита — остаются только текущая и предзагруженные следующие песни.";
+"settings.storage.pre_cache_next" = "Предзагружать следующие песни";
+"settings.storage.download_quality" = "Качество загрузки";
+"settings.storage.download_quality_footer" = "Задайте формат и битрейт для постоянных офлайн-загрузок.";
+"settings.storage.download_via" = "Загружать через";
+"settings.storage.network_wifi_only" = "Только Wi-Fi";
+"settings.storage.network_wifi_cellular" = "Wi-Fi и мобильная сеть";
+"settings.storage.clear_cache" = "Очистить кэш";
+"settings.storage.maintenance" = "Обслуживание";
+"settings.storage.maintenance_footer" = "Очистка удаляет устаревшие дубликаты, оставшиеся после смены настроек качества, а также файлы, больше не привязанные ни к одному плейлисту, альбому или загруженной песне. Загруженная музыка при этом никогда не удаляется.";
+"settings.storage.cleanup_orphans" = "Очистить неиспользуемые файлы";
+"settings.storage.cleanup_orphans_none" = "Неиспользуемых файлов не найдено.";
+"settings.storage.cleanup_orphans_result" = "Удалено неиспользуемых файлов: %d.";
+"settings.storage.verify_playlists" = "Проверить загруженные плейлисты";
+"settings.storage.verify_playlists_offline" = "Нет подключения к интернету — попробуйте снова, когда будете онлайн.";
+"settings.storage.verify_playlists_ok" = "Все песни из полностью загруженных плейлистов доступны локально.";
+"settings.storage.verify_playlists_result" = "В очередь на загрузку добавлено недостающих песен: %d (в %d плейлистах).";
+
+/* AppearanceSettings */
+"settings.appearance.animated_artwork" = "Анимированные обложки";
+"settings.appearance.animated_artwork_footer" = "Анимированные обложки используют формат WebP и расходуют меньше ресурсов, чем видеофайлы. Однако они всё же могут увеличивать расход заряда батареи. Отключите их, чтобы снизить энергопотребление или устранить проблемы с производительностью.";
+"settings.appearance.animated_artworks" = "Анимированные обложки";
+"settings.appearance.animated_album_grid" = "Анимировать сетку альбомов";
+"settings.appearance.disable_animated_lockscreen" = "Отключить анимированную обложку на экране блокировки";
+"settings.appearance.apply_missing_artworks" = "Загружать недостающие анимированные обложки";
+"settings.appearance.api_enabled" = "Включить API";
+"settings.appearance.artwork_source" = "Источник анимированных обложек";
+"settings.appearance.artwork_api" = "API обложек";
+"settings.appearance.api_url" = "URL API";
+"settings.appearance.api_url_footer" = "API предоставляет видеофайлы и может увеличивать расход батареи. Шаблон URL: используйте {artistName}, {albumName}, {songName} и {isrc} как подстановочные значения. API должен возвращать JSON-объект с полями url (1:1) и url_tall (3:4).";
+"settings.appearance.reset_to_default" = "Сбросить по умолчанию";
+"settings.appearance.reset_confirm" = "Сбросить URL API на значение по умолчанию?";
+
+/* TranscodingDetail */
+"settings.transcoding.format" = "Формат транскодирования";
+"settings.transcoding.unlimited" = "Без ограничений";
+"settings.transcoding.maximum" = "Максимум";
+"settings.transcoding.only_lossless" = "Транскодировать только файлы без потерь";
+"settings.transcoding.custom" = "Свой";
+"settings.transcoding.custom_placeholder" = "Формат (например, ogg)";
+"settings.transcoding.custom_bitrate_placeholder" = "Битрейт в кбит/с (например, 480)";
+
+/* DebugSettings */
+"settings.debug" = "Отладка";
+"settings.debug.enable_logs" = "Включить журналирование";
+"settings.debug.enable_logs_footer" = "Если включено, все действия приложения записываются в файл журнала в папке Documents/logs. Журналы ведутся по сессиям и могут быть отправлены для удалённой диагностики.";
+"settings.debug.privacy" = "Конфиденциальность журнала";
+"settings.debug.privacy_footer" = "Конфиденциальные значения заменяются на [REDACTED] или [REDACTED_HOST] во всех файлах журнала. Отключайте только при необходимости отладки, так как журналы могут содержать учётные данные.";
+"settings.debug.redact_host" = "Скрывать адрес сервера";
+"settings.debug.redact_user_details" = "Скрывать учётные данные пользователя";
+"settings.debug.memory_diagnostics" = "Диагностика памяти";
+"settings.debug.memory_diagnostics_footer" = "Записывает потребление памяти приложением каждые 5 секунд, чтобы помочь диагностировать чрезмерное использование ОЗУ. По умолчанию отключено, так как добавляет много записей в журнал.";
+"settings.debug.radiant_lyrics_logging" = "Логирование Radiant Lyrics";
+"settings.debug.radiant_lyrics_logging_footer" = "Записывает запросы к API Radiant Lyrics — URL запроса, время ответа и результат разбора — одна строка на запрос. Отключено по умолчанию.";
+"settings.debug.radiant_lyrics_timing_logging" = "Журналирование тайминга Radiant Lyrics";
+"settings.debug.radiant_lyrics_timing_logging_footer" = "Записывает, какое слово отображается по мере воспроизведения — до 10 раз в секунду, пока на экране показана строка с пословной синхронизацией. Отдельно от журналирования запросов выше, так как это гораздо более многословно — отключено по умолчанию.";
+"settings.debug.current_session" = "Текущая сессия";
+"settings.debug.no_entries" = "Записей пока нет.";
+"settings.debug.filter_placeholder" = "Фильтр по ключевому слову…";
+"settings.debug.refresh" = "Обновить";
+"settings.debug.copy_log" = "Скопировать в буфер обмена";
+"settings.debug.view_full_log" = "Показать журнал полностью";
+"settings.debug.copied" = "Скопировано!";
+"settings.debug.share" = "Поделиться и управлять";
+"settings.debug.share_log" = "Поделиться текущим журналом";
+"settings.debug.share_all_logs" = "Поделиться всеми журналами";
+"settings.debug.log_file" = "Файл журнала";
+"settings.debug.all_logs" = "Все файлы журнала";
+"settings.debug.clear_logs" = "Удалить все журналы";
+"settings.debug.clear_logs_confirm" = "Удалить все файлы журнала? Это действие нельзя отменить.";
+
+/* Backup & Restore */
+"settings.backup" = "Резервное копирование";
+"settings.backup.db_size" = "Размер базы данных";
+"settings.backup.export" = "Экспортировать базу данных";
+"settings.backup.export_footer" = "Создаёт резервную копию вашей локальной библиотеки, которую можно сохранить в Файлы или отправить.";
+"settings.backup.export_success" = "Резервная копия создана";
+"settings.backup.export_done_title" = "Экспорт завершён";
+"settings.backup.share" = "Поделиться резервной копией";
+"settings.backup.import" = "Импортировать базу данных";
+"settings.backup.import_footer" = "Заменяет вашу локальную библиотеку выбранной резервной копией. Все текущие локальные данные будут удалены. Учётные данные серверов не затрагиваются.";
+"settings.backup.import_confirm_title" = "Заменить базу данных?";
+"settings.backup.import_confirm_message" = "Это удалит вашу текущую локальную библиотеку и заменит её выбранной резервной копией. Учётные данные серверов останутся без изменений.";
+"settings.backup.import_confirm_action" = "Импортировать и заменить";
+"settings.backup.error.store_missing" = "Локальная база данных для экспорта не найдена.";
+"settings.backup.error.invalid_file" = "Выбранный файл не является корректной резервной копией VeloSonic.";
+"settings.database" = "База данных";
+"settings.backup.cleanup_history" = "Очистить историю изменений";
+"settings.backup.icloud_sync" = "Синхронизировать с iCloud";
+"settings.backup.icloud_import" = "Импортировать из iCloud";
+"settings.backup.error.icloud_unavailable" = "iCloud недоступен. Пожалуйста, войдите в iCloud в настройках устройства.";
+"settings.backup.error.icloud_no_backup" = "Резервная копия в iCloud не найдена. Сначала синхронизируйте базу данных с iCloud.";
+
+/* SharingSettings */
+"settings.sharing.default_link_type" = "Тип ссылки по умолчанию";
+"settings.sharing.link_type" = "Тип ссылки";
+"settings.sharing.public_link_footer" = "Отправляет веб-ссылку сервера Navidrome. Любой человек с этой ссылкой сможет слушать музыку без приложения.";
+"settings.sharing.app_link_footer" = "Отправляет диплинк velosonic://. Получателю потребуется установленный VeloSonic, чтобы открыть ссылку.";
+"settings.sharing.type_public_link" = "Публичная ссылка";
+"settings.sharing.type_app_link" = "Ссылка приложения";
+
+/* ShareSheet */
+"share.seven_days" = "7 дней";
+"share.thirty_days" = "30 дней";
+"share.options" = "Настройки публикации";
+"share.description_optional" = "Описание (необязательно)";
+"share.expires" = "Истекает";
+"share.allow_downloads" = "Разрешить загрузку";
+"share.share_type %@" = "Поделиться: %@";
+"share.create_failed" = "Не удалось создать ссылку на сервере. Проверьте подключение.";
+"share.invalid_url" = "Сервер вернул недействительный URL.";
+
+/* SyncView */
+"sync.title" = "Синхронизация библиотеки";
+"sync.resync.deleting" = "Удаление локальных данных...";
+"sync.resync.artists" = "Загрузка исполнителей...";
+"sync.resync.albums_progress" = "Загрузка альбомов %d / %d";
+"sync.resync.tracks_progress" = "Загрузка треков %d / %d";
+"sync.resync.playlists" = "Синхронизация плейлистов...";
+"sync.resync.playlists_progress" = "Плейлист %d / %d";
+"sync.resync.starred" = "Синхронизация избранного...";
+"sync.resync.radio" = "Синхронизация радиостанций...";
+"sync.resync.finalizing" = "Завершение...";
+"sync.resync.done" = "Библиотека обновлена";
+"sync.server_progress" = "Сервер %d из %d: %@";
+"sync.description" = "Первый раз это может занять некоторое время. Этот шаг обеспечивает работу офлайн.";
+"sync.preparing" = "Подготовка...";
+"sync.live_activity.title" = "Синхронизация библиотеки";
+
+/* TrackRow */
+"track.unlike" = "Убрать из любимых";
+"track.like" = "В любимые";
+"track.play_next" = "Воспроизвести следующим";
+"track.instant_mix" = "Мгновенный микс";
+"track.add_to_playlist" = "Добавить в плейлист";
+"track.share_song" = "Поделиться песней";
+"track.show_info" = "Показать информацию";
+"track.create_playlist_first" = "Сначала создайте плейлист в Navidrome.";
+
+/* UpNext */
+"up_next.empty" = "Очередь пуста";
+"up_next.delete_queue" = "Удалить очередь";
+"up_next.delete_confirm" = "Все треки будут удалены из очереди, и плеер сбросится.";
+"up_next.refetch" = "Заново загрузить синхронизированную очередь";
+"up_next.fetch_failed" = "Не удалось загрузить очередь с сервера";
+
+/* Queue History */
+"queue_history.title" = "История очередей";
+"queue_history.empty" = "Пока нет предыдущих очередей";
+"queue_history.untitled" = "Песни";
+"queue_history.songs_count %lld" = "%lld песен";
+
+/* Lyrics */
+"lyrics.loading" = "Загрузка текста песни…";
+"lyrics.not_available" = "Текст песни недоступен";
+
+/* Login */
+"login.server_connection" = "Подключение к серверу";
+"login.server_url" = "Адрес сервера";
+"login.username" = "Имя пользователя";
+"login.password" = "Пароль";
+"login.connect" = "Подключиться";
+"login.failed" = "Не удалось подключиться. Проверьте учётные данные или адрес сервера.";
+
+/* Servers */
+"login.show_logs" = "Показать отладочные журналы";
+"login.hide_logs" = "Скрыть отладочные журналы";
+"login.or" = "или";
+"login.restore_from_backup" = "Восстановить из резервной копии";
+"login.restore_from_icloud" = "Восстановить из iCloud";
+"login.restore_from_backup_footer" = "Импортируйте резервную копию VeloSonic, чтобы восстановить библиотеку без входа в систему.";
+
+"servers.add_server" = "Добавить сервер";
+"servers.edit_server" = "Изменить сервер";
+"servers.name_optional" = "Название (необязательно)";
+"servers.delete_title" = "Удалить сервер";
+"servers.delete_confirm %@" = "Удалить «%@» и все его локальные данные библиотеки?";
+"servers.migrate_title" = "Адрес сервера изменён";
+"servers.migrate_message" = "Кэшированные файлы и записи базы данных всё ещё ссылаются на старый адрес. Перенести их на новый адрес сейчас?";
+"servers.migrate_confirm" = "Перенести";
+"servers.migrating" = "Перенос данных…";
+"player.menu.add_to_playlist" = "Добавить в плейлист";
+"player.menu.show_info" = "Показать информацию";
+"player.menu.go_to_artist" = "К исполнителю";
+"player.about.similar_songs" = "Похожие песни";
+"player.about.no_similar_songs" = "Похожие песни не найдены";
+"player.about.similar_artists" = "Похожие исполнители";
+"player.about.no_similar_artists" = "Похожие исполнители не найдены";
+"player.about.song_info" = "Информация о песне";
+"player.about.album" = "Альбом";
+"player.about.album_artist" = "Исполнитель альбома";
+"player.about.artist" = "Исполнитель";
+"player.about.year" = "Год";
+"player.about.genre" = "Жанр";
+"player.about.format" = "Формат";
+"player.about.play_count" = "Количество прослушиваний";
+"player.about.comment" = "Комментарий";
+"player.about.about_artist" = "Об исполнителе";
+"player.about.unknown_artist" = "Неизвестный исполнитель";
+"player.about.no_biography" = "Биография недоступна.";
+"player.about.nothing_playing" = "Ничего не воспроизводится";
+"player.about.bio_show_more" = "Показать больше";
+"player.about.bio_show_less" = "Показать меньше";
+"player.about.file_details" = "Сведения о файле";
+"player.menu.go_to_album" = "К альбому";
+"player.lyrics.badge.radiant" = "Radiant Lyrics";
+"player.lyrics.badge.word_by_word" = "Слово за словом";
+"player.lyrics.badge.line_by_line" = "Строка за строкой";
+"player.lyrics.badge.plain" = "Обычный текст";
+"player.lyrics.badge.source_server" = "Сервер";
+"player.lyrics.badge.source_lrclib" = "LRCLIB";
+"player.lyrics.badge.source_local" = "Локально";
+"player.lyrics.badge.source_embedded" = "Встроенные";
+"player.lyrics.badge.source_caption" = "Источник";
+"player.lyrics.badge.mode_caption" = "Режим";
+
+"song_info.title" = "Информация о песне";
+"song_info.section.basic" = "Основное";
+"song_info.section.audio" = "Аудио";
+"song_info.section.extended" = "Дополнительно";
+"song_info.field.id" = "ID";
+"song_info.field.title" = "Название";
+"song_info.field.parent" = "Родитель";
+"song_info.field.album" = "Альбом";
+"song_info.field.artist" = "Исполнитель";
+"song_info.field.album_id" = "ID альбома";
+"song_info.field.artist_id" = "ID исполнителя";
+"song_info.field.genre" = "Жанр";
+"song_info.field.genres" = "Жанры";
+"song_info.field.track" = "Трек";
+"song_info.field.year" = "Год";
+"song_info.field.content_type" = "Тип содержимого";
+"song_info.field.suffix" = "Расширение";
+"song_info.field.bitrate" = "Битрейт";
+"song_info.field.bit_depth" = "Глубина звука";
+"song_info.field.size" = "Размер";
+"song_info.field.duration" = "Длительность";
+"song_info.field.path" = "Путь";
+"song_info.field.created" = "Создано";
+"song_info.field.played" = "Воспроизведено";
+"song_info.field.starred" = "В избранном";
+"song_info.field.play_count" = "Количество прослушиваний";
+"song_info.field.user_rating" = "Оценка пользователя";
+"song_info.field.sampling_rate" = "Частота дискретизации";
+"song_info.field.channel_count" = "Количество каналов";
+"song_info.field.comment" = "Комментарий";
+"song_info.field.sort_name" = "Имя для сортировки";
+"song_info.field.musicbrainz_id" = "MusicBrainz ID";
+"song_info.field.bpm" = "BPM";
+"song_info.field.display_artist" = "Отображаемый исполнитель";
+"song_info.field.display_album_artist" = "Отображаемый исполнитель альбома";
+"song_info.field.display_composer" = "Отображаемый композитор";
+"song_info.field.explicit_status" = "Статус «explicit»";
+"song_info.field.isrc" = "ISRC";
+"song_info.section.local_file" = "Локальный файл";
+"song_info.field.local_storage" = "Хранилище";
+"song_info.field.local_format" = "Формат";
+"song_info.field.local_bitrate" = "Битрейт";
+"song_info.field.local_size" = "Размер файла";
+"song_info.value.downloaded" = "Загружено";
+"song_info.value.cached" = "Временный кэш";
+
+/* AlbumInfoSheet */
+"album_info.title" = "Информация об альбоме";
+"album_info.section.basic" = "Основное";
+"album_info.section.playback" = "Воспроизведение";
+"album_info.section.extended" = "Дополнительно";
+"album_info.field.id" = "ID";
+"album_info.field.name" = "Название";
+"album_info.field.artist" = "Исполнитель";
+"album_info.field.year" = "Год";
+"album_info.field.genre" = "Жанр";
+"album_info.field.display_artist" = "Отображаемый исполнитель";
+"album_info.field.sort_name" = "Имя для сортировки";
+"album_info.field.musicbrainz_id" = "MusicBrainz ID";
+"album_info.field.artist_id" = "ID исполнителя";
+"album_info.field.played" = "Воспроизведено";
+"album_info.field.play_count" = "Количество прослушиваний";
+"album_info.field.created" = "Создано";
+"album_info.field.user_rating" = "Оценка пользователя";
+"album_info.field.starred" = "В избранном";
+"album_info.field.song_count" = "Количество песен";
+"album_info.field.duration" = "Длительность";
+"album_info.field.compilation" = "Сборник";
+"album_info.field.artists" = "Исполнители";
+"album_info.field.genres" = "Жанры";
+"album_info.field.moods" = "Настроения";
+"album_info.field.release_types" = "Тип релиза";
+"album_info.field.explicit_status" = "Статус «explicit»";
+
+"album.like" = "В любимые";
+"album.unlike" = "Убрать из любимых";
+"album.play_next" = "Воспроизвести следующим";
+"album.add_to_playlist" = "Добавить в плейлист";
+
+/* Audio Analysis */
+"settings.audio_analysis" = "Анализ аудио";
+"analysis.section.status" = "Статус анализа";
+"analysis.section.options" = "Параметры";
+"analysis.section.features" = "Анализируемые характеристики";
+"analysis.section.features_footer" = "Все характеристики вычисляются на устройстве. Для незагруженных треков требуется подключение к серверу.";
+"analysis.label.analyzed" = "Проанализировано песен";
+"analysis.action.analyze" = "Анализировать библиотеку";
+"analysis.action.reanalyze" = "Повторно анализировать библиотеку";
+"analysis.action.stop" = "Остановить анализ";
+"analysis.action.delete_data" = "Удалить данные анализа";
+"analysis.delete_confirm_message" = "Все локально сохранённые данные анализа будут удалены. Вы можете запустить анализ повторно в любое время.";
+"analysis.status.preparing" = "Подготовка…";
+"analysis.status.analyzing" = "Анализ…";
+"analysis.status.up_to_date" = "Все песни проанализированы";
+"analysis.option.non_downloaded" = "Анализировать незагруженные песни";
+"analysis.option.non_downloaded_desc" = "Транслирует короткий фрагмент с сервера. Требуется подключение к серверу.";
+"analysis.option.concurrent_songs %lld" = "Одновременно песен: %lld";
+"analysis.option.concurrent_songs_desc" = "Количество песен, анализируемых одновременно. Большие значения быстрее, но требуют больше ресурсов процессора.";
+"analysis.feature.energy" = "Энергичность";
+"analysis.feature.loudness" = "Громкость";
+"analysis.feature.danceability" = "Танцевальность";
+"analysis.feature.acousticness" = "Акустичность";
+"analysis.feature.key_mode" = "Тональность и лад";
+"analysis.feature.genre_style" = "Жанр и стиль";
+"analysis.feature.instruments" = "Инструменты";
+"analysis.feature.vocal" = "Вокал / инструментал";
+"analysis.feature.language" = "Язык";
+"analysis.feature.server_note" = "Для аудиопотока незагруженных песен требуется подключение к серверу (не к интернету).";
+"analysis.live_activity.title" = "Анализ аудио";
+"analysis.live_activity.count" = "%d / %d песен";
+"analysis.label.skipped %lld %lld" = "Пропущено: %lld (ошибок: %lld)";
+"analysis.action.scan_skipped %lld" = "Повторить пропущенные (%lld)";
+"analysis.action.clear_skipped" = "Очистить очередь пропущенных";
+"analysis.action.clear_skipped %lld" = "Очистить очередь пропущенных (%lld)";
+"analysis.clear_skipped_confirm_message %lld" = "Сохранённые ошибки (%lld) будут удалены. Эти песни будут повторно проверены при следующем сканировании.";
+
+// MARK: - Lyrics Sync
+
+"lyrics_sync.section.status_footer" = "Загружает тексты песен с вашего сервера по одной песне за раз в фоновом режиме — на больших библиотеках это может занять время. Уже проверенные песни пропускаются при следующих синхронизациях, поэтому процесс всегда продолжается с того места, где остановился, даже после перезапуска приложения. Если автоматическая синхронизация отключена, вы всё равно можете синхронизировать вручную с помощью кнопок ниже.";
+"settings.lyrics_sync.auto_enabled" = "Автоматически синхронизировать тексты песен";
+"lyrics_sync.status.preparing" = "Подготовка…";
+"lyrics_sync.status.syncing" = "Синхронизация…";
+"lyrics_sync.action.stop" = "Остановить синхронизацию";
+"lyrics_sync.label.checked" = "Проверено песен";
+"lyrics_sync.action.sync" = "Синхронизировать тексты";
+"lyrics_sync.action.resync" = "Синхронизировать заново";
+"lyrics_sync.action.full_resync" = "Полная повторная синхронизация";
+"lyrics_sync.full_resync_confirm_message" = "Все песни будут заново проверены на наличие текста, включая уже проверенные. Используйте это, если тексты были добавлены на сервер после последней синхронизации.";
+
+// MARK: - Database Viewer
+"settings.db_viewer" = "Просмотр базы данных";
+"settings.db_viewer.tables" = "Таблицы";
+"settings.db_viewer.search_tables" = "Поиск по таблицам…";
+"settings.db_viewer.danger_zone" = "Опасная зона";
+"settings.db_viewer.danger_warning" = "Прямое редактирование обходит логику приложения и может повредить данные или вызвать непредвиденное поведение.";
+"settings.db_viewer.load_more" = "Загрузить ещё";
+"settings.db_viewer.enable_editing" = "Включить редактирование";
+"settings.db_viewer.enable_editing_title" = "Включить прямое редактирование?";
+"settings.db_viewer.enable_editing_message" = "Редактирование значений SQLite напрямую обходит всю логику приложения и может повредить данные или вызвать непредвиденное поведение. Продолжайте, только если понимаете, что делаете.";
+"settings.db_viewer.enable_editing_confirm" = "Включить редактирование";
+"settings.db_viewer.disable_editing" = "Отключить редактирование";
+"settings.db_viewer.save_changes" = "Сохранить изменения";
+"settings.db_viewer.save_confirm_title" = "Сохранить в базу данных?";
+"settings.db_viewer.save_confirm_message" = "Изменения будут записаны напрямую в файл SQLite. После этого слой данных приложения перезапустится.";
+"settings.db_viewer.save_confirm_action" = "Сохранить";
+"settings.db_viewer.null_value" = "NULL";
+
+// MARK: - Smart Playlists
+"playlists.smart.type_toggle" = "Умный плейлист";
+"playlists.smart.match_prefix" = "Соответствие";
+"playlists.smart.match_all" = "всем";
+"playlists.smart.match_any" = "любому";
+"playlists.smart.match_suffix" = "из следующих правил";
+"playlists.smart.rules" = "Правила";
+"playlists.smart.add_rule" = "Добавить правило";
+"playlists.smart.sort" = "Сортировка";
+"playlists.smart.sort_by" = "Сортировать по";
+"playlists.smart.sort_random" = "Случайно";
+"playlists.smart.sort_order" = "Порядок";
+"playlists.smart.ascending" = "По возрастанию";
+"playlists.smart.descending" = "По убыванию";
+"playlists.smart.limit_results" = "Ограничить результаты";
+"playlists.smart.limit_count" = "Песен: %lld";
+"playlists.smart.loading_rules" = "Загрузка правил…";
+"playlists.smart.value_true" = "Истина";
+"playlists.smart.value_false" = "Ложь";
+"playlists.smart.value_placeholder" = "Значение";
+"playlists.smart.value_number" = "Число";
+"playlists.smart.range_min" = "Мин.";
+"playlists.smart.range_max" = "Макс.";
+"playlists.smart.days" = "дней";
+"playlists.smart.rules_load_failed" = "Не удалось загрузить правила. Проверьте подключение.";
+
+/* Workout Settings */
+"settings.watch" = "Apple Watch";
+"settings.workout.zone_crossfade" = "Плавный переход по пульсовым зонам";
+"settings.workout.crossfade_footer" = "Если включено, при смене пульсовой зоны плавно переключается на трек с подходящим темпом (BPM) прямо посреди песни. По умолчанию отключено.";
+
+/* API Settings */
+"settings.api" = "API";
+"api.spotify" = "Spotify";
+"api.spotify.footer" = "Введите данные разработчика Spotify, чтобы включить импорт плейлистов. Создайте приложение на developer.spotify.com и используйте Client ID и Client Secret.";
+"api.spotify.client_id" = "Client ID";
+"api.spotify.client_secret" = "Client Secret";
+"common.status.saved" = "Сохранено";
+
+/* Playlist Import */
+"playlists.import_playlist" = "Импорт плейлиста";
+"import.title" = "Импорт плейлиста";
+"import.url_section" = "Ссылка на плейлист";
+"import.url_placeholder" = "Ссылка Spotify или другая";
+"import.load_button" = "Загрузить плейлист";
+"import.loading" = "Загрузка…";
+"import.matching" = "Сопоставление треков…";
+"import.source_section" = "Исходный плейлист";
+"import.existing_section" = "Существующий плейлист на сервере";
+"import.existing_will_update" = "Будет обновлён (ID сохранится)";
+"import.existing_empty" = "Пока нет треков";
+"import.target_server" = "Целевой сервер";
+"import.import_section" = "Импорт";
+"import.start_button" = "Начать импорт";
+"import.importing" = "Импорт…";
+"import.done" = "Импорт завершён";
+"import.tracks" = "Треки";
+"import.not_found" = "не найдено";
+"import.matched" = "сопоставлено";
+"import.skipped" = "пропущено (не найдено)";
+
+/* Import Errors */
+"import.error.missing_credentials" = "Учётные данные Spotify не заданы. Перейдите в Настройки → API, чтобы добавить их.";
+"import.error.invalid_url" = "Не удалось получить ID плейлиста из этой ссылки.";
+"import.error.auth_failed" = "Не удалось авторизоваться в Spotify. Проверьте Client ID и Client Secret.";
+"import.error.fetch_failed %@" = "Не удалось загрузить плейлист: %@";
+"import.error.import_failed" = "Импорт не удался. Попробуйте ещё раз.";
+"import.error.playlist_not_accessible" = "Этот плейлист нельзя импортировать. Плейлисты, созданные самим Spotify (Daily Mix, Discover Weekly, редакционные подборки и т.д.), недоступны без входа в аккаунт пользователя.";
+"import.close" = "Закрыть";
+"import.paste" = "Вставить";
+"import.clear_field" = "Очистить";
+"import.csv_source" = "CSV из Exportify";
+"import.csv_import" = "Импортировать CSV-файл (Exportify)";
+"import.csv_pick_other" = "Другой CSV-файл…";
+"romaji_info.title" = "О названиях в ромадзи";
+"romaji_info.navidrome_only_title" = "только Navidrome";
+"romaji_info.navidrome_only_body" = "Функция работает только с серверами Navidrome. Стандартные серверы Subsonic и OpenSubsonic вообще не передают эти теги, поэтому названия в ромадзи там никогда не появятся, даже если сами файлы помечены тегами.";
+"romaji_info.setup_title" = "требуется настройка сервера";
+"romaji_info.setup_body" = "В Navidrome должны быть настроены пользовательские теги ROMAJI_TITLE, ROMAJI_ARTIST и ROMAJI_ALBUM (в разделе Tags в navidrome.toml) — иначе он не сможет их считать и передать.";
+"romaji_info.tagging_title" = "требуются теги в файлах";
+"romaji_info.tagging_body" = "Ваши аудиофайлы также должны действительно содержать теги ROMAJI_TITLE, ROMAJI_ARTIST и ROMAJI_ALBUM. Настроить теги только на сервере недостаточно — каждый трек, для которого должно показываться название в ромадзи, должен иметь соответствующий тег непосредственно в файле.";
+"romaji_info.fallback_note" = "Если не выполнено ни условие настройки сервера, ни условие с тегами в файлах, вместо них показывается оригинальное название — ничего не ломается, но название в ромадзи для этого трека не появится.";
+
+/* Windows only */
+"windows.add_to_queue" = "Добавить в очередь";
+"windows.shuffle" = "Перемешать";
+"windows.repeat" = "Повтор";
+"windows.back" = "Назад";
+"windows.previous" = "Предыдущий";
+"windows.next" = "Следующий";
+"windows.play_pause" = "Воспроизведение/пауза";
+"windows.volume" = "Громкость";
+"windows.play_all" = "Воспроизвести всё";
+"windows.more" = "Ещё";
+"windows.now_playing" = "Сейчас играет";
+"windows.cached" = "В кэше";

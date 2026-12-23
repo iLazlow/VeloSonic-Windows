@@ -1,0 +1,843 @@
+/* Tabs */
+"tab.home" = "ホーム";
+"tab.library" = "ライブラリ";
+"tab.playlists" = "プレイリスト";
+"tab.settings" = "設定";
+"tab.search" = "検索";
+
+/* Library sections */
+"library.artists" = "アーティスト";
+"library.albums" = "アルバム";
+"library.songs" = "曲";
+"library.genres" = "ジャンル";
+"library.downloads" = "ダウンロード";
+"library.favorites" = "お気に入り";
+"library.radio" = "ラジオ";
+"library.artists.empty_title" = "アーティストはまだありません";
+"library.artists.empty_description" = "同期が完了すると、アーティストがここに表示されます。";
+"library.albums.empty_title" = "アルバムはまだありません";
+"library.albums.empty_description" = "同期が完了すると、アルバムがここに表示されます。";
+"library.radio.empty" = "ラジオ局がありません。Navidromeで局を追加してください。";
+"library.radio.live_stream" = "ライブ配信";
+"common.label.unknown" = "不明";
+"status.offline_mode" = "オフラインモード";
+"status.no_network" = "ネットワーク接続なし";
+
+/* Common actions */
+"common.action.play" = "再生";
+"common.action.done" = "完了";
+"common.action.cancel" = "キャンセル";
+"common.action.delete" = "削除";
+"common.action.clear" = "消去";
+"common.action.remove" = "削除";
+"common.action.share" = "共有";
+"common.action.download" = "ダウンロード";
+"common.action.remove_download" = "ダウンロードを削除";
+"common.action.create" = "作成";
+"common.action.ok" = "OK";
+"common.action.resync" = "再同期";
+"common.action.full_resync" = "完全再同期";
+"sync.partial.checking" = "ライブラリを確認中...";
+"sync.partial.removing_deleted" = "削除された項目を除去中...";
+"sync.partial.scanning" = "アーティストをスキャン中...";
+"common.action.reset" = "リセット";
+"common.action.edit" = "編集";
+"common.action.save" = "保存";
+"common.action.retry" = "再試行";
+"artwork.load_failed" = "利用できません";
+"common.label.name" = "名前";
+
+/* Common status */
+"common.status.loading" = "読み込み中...";
+"common.status.paused" = "一時停止中";
+"common.status.lossless" = "ロスレス";
+"common.status.streaming" = "ストリーミング再生";
+"common.status.cached" = "キャッシュ済み";
+"common.status.original" = "オリジナル";
+"common.status.synchronized" = "同期済み";
+"common.status.local" = "ローカル";
+"common.status.unlimited" = "無制限";
+"common.status.public" = "公開";
+"common.status.never" = "なし";
+"common.status.error" = "エラー";
+"common.status.not_found" = "見つかりません";
+"common.label.system" = "システム";
+"common.label.status" = "状態";
+"common.label.mode" = "モード";
+"common.label.quality" = "音質";
+"common.label.server" = "サーバー";
+"common.label.user" = "ユーザー";
+"common.label.artist" = "アーティスト";
+"common.label.song" = "曲";
+"common.label.album" = "アルバム";
+"common.label.playlist" = "プレイリスト";
+"common.status.off" = "オフ";
+"common.label.bitrate" = "ビットレート";
+"common.label.custom" = "カスタム";
+
+/* Player */
+"player.unknown_artist" = "不明なアーティスト";
+
+/* Home */
+"home.recent_playlists" = "最近再生したプレイリスト";
+"home.recently_played" = "最近再生した項目";
+"home.recently_added" = "最近追加した項目";
+"home.frequently_played" = "よく再生する項目";
+"home.surprise_me" = "おまかせ再生";
+"home.up_next" = "次に再生";
+"home.queue_loaded" = "再生キューを読み込みました";
+"home.downloading" = "ダウンロード中";
+"home.server_filter.combined" = "すべてのサーバー";
+"home.server_filter.count %lld" = "%lld台のサーバー";
+
+/* Not found alert */
+"common.alert.item_not_found" = "この項目はサーバー上に見つかりませんでした。別のサーバーに属しているか、削除された可能性があります。";
+
+/* AlbumDetail */
+"album_detail.track_count" = "%d曲";
+"album.more_from %@" = "%@のその他の作品";
+"album.you_may_also_like" = "こちらもおすすめ";
+"album.download" = "アルバムをダウンロード";
+"album.share" = "アルバムを共有";
+"album.show_info" = "情報を表示";
+
+/* ArtistDetail */
+"artist.download" = "アーティストの曲をダウンロード";
+"artist.remove_downloads" = "ダウンロードを削除";
+"artist.share" = "アーティストを共有";
+"artist.view_on_lastfm" = "Last.fmで見る";
+"artist.view_on_spotify" = "Spotifyで見る";
+"artist.about %@" = "%@について";
+"artist.top_tracks" = "人気の曲";
+"artist.similar" = "似ているアーティスト";
+"artist.appears_also_in" = "参加している他の作品";
+"artist.albums_filter.all" = "すべて";
+"artist.albums_filter.albums" = "アルバム";
+"artist.albums_filter.singles" = "シングル";
+
+/* DownloadQueue */
+"downloads.empty_title" = "ダウンロードはありません";
+"downloads.empty_description" = "プレイリスト、アルバム、曲をダウンロードするとここに表示されます。";
+"downloads.in_progress" = "進行中";
+"downloads.failed" = "失敗";
+"downloads.completed" = "完了";
+"downloads.queue_title" = "ダウンロードキュー";
+"downloads.cancel_queue" = "キューをキャンセル";
+"downloads.cancel_queue_confirm" = "保留中および実行中のダウンロードをすべてキャンセルしますか？";
+"downloads.retry" = "再試行";
+"downloads.retry_all" = "すべて再試行";
+
+/* Playlists */
+"playlists.syncing" = "プレイリストを同期中...";
+"playlists.empty_title" = "プレイリストがありません";
+"playlists.empty_description" = "プレイリストがまだありません。下に引っ張って同期してください。";
+"playlists.my_playlists" = "マイプレイリスト";
+"playlists.shared_playlists" = "共有プレイリスト";
+"playlists.new_playlist" = "新規プレイリスト";
+"playlists.create_failed" = "プレイリストを作成できませんでした。";
+"playlists.search_prompt" = "プレイリストを検索";
+"playlists.delete" = "プレイリストを削除";
+"playlists.share" = "プレイリストを共有";
+"playlists.delete_confirm %@" = "「%@」を削除してもよろしいですか？この操作は取り消せません。";
+"playlists.not_found" = "このプレイリストはサーバー上に見つかりませんでした。別のサーバーに属しているか、削除された可能性があります。";
+"playlists.server_picker" = "サーバー";
+"playlists.pin" = "ピン留め";
+"playlists.unpin" = "ピン留めを解除";
+"playlists.edit_playlist" = "プレイリストを編集";
+"playlists.edit_failed" = "プレイリストを更新できませんでした。";
+"playlists.artwork" = "カバー画像";
+"share.offline_public_link_unavailable" = "公開リンクの作成にはサーバー接続が必要です。オフラインで共有するにはアプリリンクをご利用ください。";
+"share.offline_private_playlist_unavailable" = "非公開のプレイリストはオフラインではアプリリンクで共有できません。先にプレイリストを公開に設定するか、サーバーに接続してください。";
+
+/* Playlists sort / view / filter */
+"playlists.sort.name" = "名前順";
+"playlists.sort.date_created" = "作成日順";
+"playlists.sort.last_modified" = "更新日順";
+"playlists.sort.duration" = "再生時間順";
+"playlists.sort.song_count" = "曲数順";
+"playlists.view.list" = "リスト";
+"playlists.view.grid" = "グリッド";
+"playlists.filter.all" = "すべてのプレイリスト";
+"playlists.filter.downloaded" = "ダウンロード済み";
+"playlists.filter.owner" = "作成者で絞り込み";
+"playlists.filter.all_owners" = "すべての作成者";
+
+/* Liked Songs pseudo-playlist */
+"playlists.liked_songs" = "お気に入りの曲";
+"playlists.liked_songs.empty_title" = "お気に入りの曲はありません";
+"playlists.liked_songs.empty_description" = "曲をお気に入りに登録するとここに表示されます。";
+"playlists.liked_songs.copy_link" = "アプリリンクをコピー";
+"liked_songs.sort.date_added" = "追加日順";
+"liked_songs.sort.artist" = "アーティスト";
+
+/* PlaylistDetail */
+"playlist_detail.no_tracks" = "曲がありません";
+"playlist_detail.empty_description" = "このプレイリストは空か、まだ同期されていません。";
+"playlist_detail.search_in %@" = "「%@」内を検索";
+"playlist_detail.sort" = "並び替え";
+"playlist_detail.sort.custom" = "デフォルト";
+"playlist_detail.sort.title" = "タイトル順";
+"playlist_detail.sort.duration" = "再生時間順";
+"playlist_detail.sort.reversed" = "逆順";
+"playlist_detail.remove_downloads" = "ダウンロードを削除";
+"playlist_detail.remove_downloads_confirm %@" = "「%@」のダウンロード済みの曲とカバー画像をすべて削除しますか？他のダウンロード済みプレイリストと共有されている曲は保持されます。";
+
+/* Duration formats */
+"common.duration.hours_minutes" = "%d時間%d分";
+"common.duration.minutes" = "%d分";
+
+/* LibraryDownloads */
+"library.downloads.no_playlists" = "ダウンロード済みのプレイリストはありません";
+"library.downloads.no_playlists_desc" = "プレイリストをダウンロードするとオフラインで利用できます。";
+"library.downloads.no_albums" = "ダウンロード済みのアルバムはありません";
+"library.downloads.no_albums_desc" = "アルバムをダウンロードするとオフラインで利用できます。";
+"library.downloads.no_songs" = "ダウンロード済みの曲はありません";
+"library.downloads.no_songs_desc" = "永久保存でダウンロードした曲がここに表示されます。";
+"library.downloads.no_artists" = "ダウンロード済みのアーティストはありません";
+"library.downloads.no_artists_desc" = "曲をダウンロードしたアーティストがここに表示されます。";
+"library.downloads.no_singles" = "ダウンロード済みのシングルはありません";
+"library.downloads.no_singles_desc" = "ダウンロードしたシングルやEPがここに表示されます。";
+"library.downloads.filter.albums" = "アルバム";
+"library.downloads.filter.singles" = "シングル";
+
+/* LibraryFavorites */
+"library.favorites.empty_title" = "お気に入りはありません";
+"library.favorites.empty_description" = "Navidromeで曲・アルバム・アーティストにスターを付けるとここに表示されます。";
+"library.favorites.artists" = "お気に入りのアーティスト";
+"library.favorites.albums" = "お気に入りのアルバム";
+"library.favorites.songs" = "お気に入りの曲";
+
+/* Search */
+"search.top_hits" = "上位の検索結果";
+"search.prompt" = "アーティスト、アルバム、曲";
+"search.find_prompt" = "アーティスト、アルバム、曲を検索";
+"search.recent_searches" = "最近の検索";
+
+/* Settings */
+"settings.offline_mode" = "オフラインモード";
+"settings.offline_mode_footer" = "有効にすると、アプリはサーバーと通信せずローカルデータのみを使用します。再生記録は保存され、オフラインモードを解除すると自動的に送信されます。";
+"settings.manage_servers" = "サーバー管理";
+"settings.playback" = "再生";
+"settings.storage" = "ストレージ";
+"settings.appearance" = "外観";
+"settings.lyrics" = "歌詞";
+"settings.lyrics.radiant_lyrics" = "Radiant Lyrics";
+"settings.lyrics.radiant_lyrics_footer" = "Radiant Lyrics は、曲に ISRC が付与されている場合に最も効果的に機能します。";
+"settings.lyrics.radiant_lyrics_enabled" = "Radiant Lyrics を有効にする";
+"settings.lyrics.radiant_lyrics_romanization" = "ローマ字表記";
+"settings.lyrics.radiant_lyrics_sparkles" = "きらめきエフェクト";
+"settings.lyrics.ai_synthesize" = "AI 合成";
+"settings.lyrics.ai_synthesize_footer" = "有効にすると、Radiant Lyrics はサーバー側の AI モデルを使用して、行単位の歌詞しかない曲の単語ごとのタイミングを生成します。デフォルトではオフです。オンにすると、リクエストがその AI モデルに送信されます。";
+"settings.lyrics.radiant_lyrics_credit" = "VeloSonic をサポートしてくれた meowarex に感謝します";
+"settings.lyrics.radiant_lyrics_clear_cache" = "キャッシュされた歌詞を削除";
+"settings.lyrics.radiant_lyrics_clear_cache_confirm" = "キャッシュされた Radiant Lyrics をすべて削除します。次回各曲を再生する際に再度ダウンロードされます。";
+"settings.lyrics.cache_list.title" = "キャッシュされた歌詞";
+"settings.lyrics.cache_list.count %lld" = "%lld 件をキャッシュ済み";
+"settings.lyrics.cache_list.empty" = "キャッシュされた歌詞はまだありません";
+"settings.lyrics.cache_detail.lines" = "行数";
+"settings.lyrics.cache_detail.cached_at" = "キャッシュ日時";
+"settings.lyrics.cache_detail.content" = "歌詞";
+"settings.lyrics.cache_detail.raw_content" = "生データ";
+"settings.lyrics.cache_detail.delete_confirm_title" = "キャッシュされた歌詞を削除しますか？";
+"settings.lyrics.cache_detail.delete_confirm_message" = "この曲のキャッシュされた歌詞を削除します。次回再生時に再度ダウンロードされます。";
+"settings.lyrics_sync" = "歌詞の同期";
+"settings.sharing" = "共有";
+"settings.language" = "言語";
+"settings.language.change" = "アプリの言語を変更";
+"settings.support" = "サポート";
+"settings.support.github" = "GitHub";
+"settings.support.discord" = "Discord";
+"settings.account" = "アカウント";
+"settings.logout" = "ログアウト";
+"settings.log_out" = "ログアウト";
+"settings.logout_confirm" = "ログアウトしてもよろしいですか？データベース、キャッシュ、永久保存のダウンロードを含むすべてのローカルデータが完全に削除されます。";
+
+/* ManageServers */
+"settings.servers.offline_mode_active" = "オフラインモードが有効です — 同期は無効になっています";
+"settings.servers.manage_addresses" = "アドレスの管理";
+"settings.servers.manage_shares" = "共有リンクの管理";
+"settings.servers.sync_status" = "同期状況";
+"settings.servers.sync_footer" = "サーバーとデータの不整合がある場合は、再同期を試してアプリのローカルデータベースを更新してください。";
+"settings.servers.last_sync" = "最終同期";
+"settings.servers.ago" = "前";
+"settings.servers.album_artists" = "アルバムアーティスト";
+"settings.servers.all_artists" = "すべてのアーティスト";
+"settings.servers.local_database" = "ローカルデータベース";
+"settings.servers.downloaded_songs" = "ダウンロード済みの曲";
+"settings.servers.eta" = "残り時間の目安";
+"server_detail.section.info" = "情報";
+"server_detail.domain" = "ドメイン";
+"server_detail.server_type" = "サーバーの種類";
+"server_detail.server_version" = "サーバーのバージョン";
+"server_detail.connection" = "接続状況";
+"server_detail.online" = "オンライン";
+"server_detail.offline" = "オフライン";
+"server_detail.section.actions" = "サーバーライブラリのスキャン";
+"server_detail.section.actions_footer" = "サーバーにディスク上の音楽ファイルを再スキャンさせ、新規・変更・削除された曲を検出します。これはアプリ自体の同期（VeloSonicがローカルに保存している内容のみ更新）とは別の機能で、このサーバーの管理者権限を持つアカウントのみ利用できます。";
+"server_detail.action.quick_scan" = "クイックスキャン";
+"server_detail.action.full_scan" = "フルスキャン";
+"server_detail.scan.remote_folders" = "サーバー上のフォルダ数";
+"server_detail.scan.remote_songs" = "サーバー上の曲数";
+"server_detail.scan.last_scan" = "前回のスキャン";
+"server_detail.scan.scanning" = "サーバーのライブラリをスキャン中…";
+"server_detail.scan.scanning_count %lld" = "サーバーのライブラリをスキャン中…%lld曲を検出";
+"server_detail.section.now_playing" = "再生中";
+"server_detail.section.now_playing_footer" = "このサーバー上の全ユーザーが今何を聴いているかをリアルタイムで確認できます。このサーバーで管理者権限を持つアカウントのみ利用できます。";
+"server_detail.now_playing.empty" = "現在、誰も聴いていません。";
+"server_detail.now_playing.offline" = "オフラインモードが有効です — 現在利用できません";
+"server_detail.delete_connection" = "接続を削除";
+
+/* ManageShares */
+"settings.shares.empty_title" = "共有はありません";
+"settings.shares.empty_description" = "作成した共有リンクがここに表示されます。";
+"settings.shares.my_shares" = "自分の共有";
+"settings.shares.delete" = "共有を削除";
+"settings.shares.delete_confirm" = "この共有を削除してもよろしいですか？リンクは無効になります。";
+"settings.shares.copy_link" = "リンクをコピー";
+"settings.shares.no_expiry" = "期限なし";
+"settings.shares.expires %@" = "%@に期限切れ";
+
+/* PlaybackSettings */
+"settings.playback.scrobble" = "スクロブリング";
+"settings.playback.scrobble_after" = "記録するタイミング";
+"settings.playback.percent_10" = "再生10%完了時";
+"settings.playback.percent_20" = "再生20%完了時";
+"settings.playback.percent_25" = "再生25%完了時";
+"settings.playback.percent_50" = "再生50%完了時";
+"settings.playback.percent_75" = "再生75%完了時";
+"settings.playback.percent_90" = "再生90%完了時";
+"settings.playback.queued_offline" = "オフラインキューに追加済み";
+"settings.playback.replaygain_footer" = "メタデータに基づく音量の自動調整";
+"settings.playback.replaygain" = "ReplayGain";
+"settings.playback.gapless_footer" = "両方の曲がすでにダウンロードまたはキャッシュされている場合、連続する曲の間の切れ目をなくします。サーバーからストリーミングする必要がある曲には影響しません。";
+"settings.playback.gapless" = "ギャップレス再生";
+"settings.playback.crossfade_footer" = "以下で設定した時間だけ、曲の終わりと次の曲の始まりを重ねて再生します。両方の曲がすでにダウンロードまたはキャッシュされている場合のみ有効で、ギャップレス再生も同時にオンの場合はこちらが優先されます。";
+"settings.playback.crossfade" = "クロスフェード";
+"settings.playback.crossfade_duration" = "クロスフェードの時間";
+"settings.playback.continuous_playback" = "自動連続再生";
+"settings.playback.sync_queue_footer" = "実験的機能です。有効にすると、この機能に対応したすべての端末間で再生キューと再生位置が同期されます。再生キューを再開するには、ホーム画面の「次に再生」の横にあるボタンをタップしてください。";
+"settings.playback.sync_queue" = "端末間で再生キューを同期";
+"settings.playback.transcoding" = "トランスコード";
+"settings.playback.transcoding_footer" = "デフォルトでは、サーバー上の元のファイル形式でストリーミングされます。";
+"settings.playback.cellular" = "モバイル通信";
+"settings.playback.wifi" = "Wi-Fi";
+"settings.playback.cellular_settings" = "モバイル通信の設定";
+"settings.playback.wifi_settings" = "Wi-Fiの設定";
+"settings.playback.streaming_mode" = "ストリーミングモード";
+"settings.playback.streaming_mode_footer" = "キャッシュ済みまたはダウンロード済みでない曲は、ローカルキャッシュに保存せずサーバーから直接ストリーミング再生します。キャッシュ済み・ダウンロード済みの曲は引き続きディスクから再生されます。";
+"settings.playback.prefer_lossless" = "Wi-Fi接続時はロスレスを優先";
+"settings.playback.prefer_lossless_footer" = "有効にすると、キャッシュ済みまたはダウンロード済みのファイルが非可逆圧縮に変換されている場合でも、Wi-Fi接続時は元のロスレス形式を優先して使用しようとします。";
+"settings.playback.lyrics_source_footer" = "「自動」— まずサーバーから取得し、見つからない場合はLrclibを試します\n「サーバー」— サーバーからのみ取得\n「Lrclib」— Lrclibからのみ取得";
+"settings.playback.lyrics_source" = "歌詞の取得元";
+"settings.playback.lyrics_source_auto" = "自動";
+"settings.playback.lyrics_source_server" = "サーバー";
+"settings.appearance.player" = "プレイヤー";
+"settings.appearance.show_player_rating" = "プレイヤーに星評価を表示";
+"settings.appearance.romaji" = "ローマ字";
+"settings.appearance.romaji_footer" = "サーバーが提供している場合、曲名・アルバム名・アーティスト名をローマ字で表示します。有効にするとデータ取得のために同期が必要です。";
+"settings.appearance.show_romaji_titles" = "ローマ字タイトルを表示";
+"settings.appearance.romaji_learn_more" = "詳しく";
+"settings.playback.screen_awake_footer" = "再生中に画面がスリープするのを防ぎます。";
+"settings.playback.keep_screen_awake" = "画面をスリープさせない";
+"settings.playback.mix_limit" = "1回あたりの曲数";
+"settings.playback.mode_similar_mix" = "似ている曲ミックス";
+"settings.playback.mode_artist_mix" = "アーティストミックス";
+"settings.playback.mode_genre_mix" = "ジャンルミックス";
+"settings.playback.mode_global_mix" = "ライブラリ全体ミックス";
+"settings.playback.sonic_similar_songs" = "音の似ている曲";
+"settings.playback.sonic_similar_songs_footer" = "サーバー側の音声解析（AudioMuse-AIなど）を利用して、再生中の曲と音が似ている曲を読み込みます。Navidrome 0.62以降で対応する解析プラグインが必要です。";
+"settings.playback.sfw_mode" = "セーフモード";
+"settings.playback.sfw_mode_footer" = "「explicit」表示のある曲はグレーアウトされ、アルバム・プレイリスト・アーティストミックス・自動連続再生を含め、再生やキューへの追加ができなくなります。";
+
+/* EQ Settings */
+"settings.eq" = "イコライザー";
+"settings.eq.enabled" = "イコライザー";
+"settings.eq.footer" = "システムの制約により、ラジオのストリーミングにはイコライザーを使用できません。";
+"settings.eq.presets" = "プリセット";
+"settings.eq.bands" = "バンド";
+"settings.eq.reset" = "フラットにリセット";
+"settings.eq.preset" = "プリセット";
+"settings.eq.preset_none" = "カスタム";
+"settings.eq.save_as_preset" = "プリセットとして保存";
+"settings.eq.save_preset_title" = "プリセットとして保存";
+"settings.eq.preset_name_placeholder" = "名前";
+"settings.eq.manage_presets" = "プリセットの管理";
+"settings.eq.edit_preset" = "プリセットを編集";
+"settings.eq.reset_to_default" = "デフォルトに戻す";
+
+/* StorageSettings */
+"settings.storage.information" = "ストレージ情報";
+"settings.storage.temp_cache" = "一時キャッシュ";
+"settings.storage.permanent_downloads" = "永久保存のダウンロード";
+"settings.storage.artwork_cache" = "アートワークのキャッシュ";
+"settings.storage.confirm_clear_cache" = "一時キャッシュを削除してもよろしいですか？";
+"settings.storage.clear_temp_cache" = "一時キャッシュを削除";
+"settings.storage.confirm_clear_downloads" = "永久保存のダウンロードをすべて削除してもよろしいですか？";
+"settings.storage.clear_downloads" = "永久保存のダウンロードを削除";
+"settings.storage.confirm_clear_artworks" = "アートワークのキャッシュを削除してもよろしいですか？";
+"settings.storage.clear_artworks" = "アートワークのキャッシュを削除";
+"settings.storage.confirm_clear_all" = "アプリのキャッシュをすべて削除してもよろしいですか？";
+"settings.storage.clear_all" = "アプリのキャッシュをすべて削除";
+"settings.storage.pre_caching" = "先読みキャッシュ";
+"settings.storage.pre_caching_footer" = "再生中の曲は常に再生前にキャッシュされます。先読みキャッシュを有効にすると、キュー内の次の曲もあらかじめダウンロードされます。";
+"settings.storage.cache_limit" = "キャッシュの上限";
+"settings.storage.cache_limit_label" = "一時キャッシュの上限";
+"settings.storage.cache_limit_footer" = "一時キャッシュはこの上限を超えると自動的に削除され、現在の曲と先読みキャッシュ済みの曲のみが保持されます。";
+"settings.storage.pre_cache_next" = "次の曲を先読みキャッシュ";
+"settings.storage.download_quality" = "ダウンロード音質";
+"settings.storage.download_quality_footer" = "永久保存のオフラインダウンロードに使用する形式とビットレートを設定します。";
+"settings.storage.download_via" = "ダウンロードに使う回線";
+"settings.storage.network_wifi_only" = "Wi-Fiのみ";
+"settings.storage.network_wifi_cellular" = "Wi-Fi + モバイル通信";
+"settings.storage.clear_cache" = "キャッシュを削除";
+"settings.storage.maintenance" = "メンテナンス";
+"settings.storage.maintenance_footer" = "音質設定の変更後に残った古い重複ファイルと、プレイリスト・アルバム・曲のダウンロードのいずれにも紐づかなくなったファイルを削除します。ダウンロード済みの楽曲が削除されることはありません。";
+"settings.storage.cleanup_orphans" = "不要なファイルを整理";
+"settings.storage.cleanup_orphans_none" = "不要なファイルは見つかりませんでした。";
+"settings.storage.cleanup_orphans_result" = "%d個の不要なファイルを削除しました。";
+"settings.storage.verify_playlists" = "ダウンロード済みプレイリストを確認";
+"settings.storage.verify_playlists_offline" = "インターネットに接続されていません。オンラインになってから再度お試しください。";
+"settings.storage.verify_playlists_ok" = "完全にダウンロード済みのプレイリストの曲はすべてローカルで利用できます。";
+"settings.storage.verify_playlists_result" = "%d件の不足している曲を%d件のプレイリストからダウンロードキューに追加しました。";
+
+/* AppearanceSettings */
+"settings.appearance.animated_artwork" = "アニメーションアートワーク";
+"settings.appearance.animated_artwork_footer" = "アニメーションアートワークはWebP形式を使用しており、動画ファイルよりリソース効率に優れていますが、バッテリー消費が増える場合があります。バッテリー消費を抑えたい場合やパフォーマンスの問題がある場合は無効にしてください。";
+"settings.appearance.animated_artworks" = "アニメーションアートワーク";
+"settings.appearance.animated_album_grid" = "アルバムグリッドをアニメーション表示";
+"settings.appearance.disable_animated_lockscreen" = "ロック画面のアニメーションアートワークを無効化";
+"settings.appearance.apply_missing_artworks" = "不足しているアニメーションアートワークを取得";
+"settings.appearance.api_enabled" = "APIを有効化";
+"settings.appearance.artwork_source" = "アニメーションアートワークの取得元";
+"settings.appearance.artwork_api" = "アートワークAPI";
+"settings.appearance.api_url" = "API URL";
+"settings.appearance.api_url_footer" = "このAPIは動画ファイルを返すため、バッテリー消費が増える場合があります。URLテンプレートには {artistName}、{albumName}、{songName}、{isrc} をプレースホルダーとして使用してください。APIはurl（1:1）とurl_tall（3:4）フィールドを含むJSONオブジェクトを返す必要があります。";
+"settings.appearance.reset_to_default" = "デフォルトに戻す";
+"settings.appearance.reset_confirm" = "API URLをデフォルトにリセットしますか？";
+
+/* TranscodingDetail */
+"settings.transcoding.format" = "トランスコード形式";
+"settings.transcoding.unlimited" = "無制限";
+"settings.transcoding.maximum" = "最大";
+"settings.transcoding.only_lossless" = "ロスレスファイルのみトランスコード";
+"settings.transcoding.custom" = "カスタム";
+"settings.transcoding.custom_placeholder" = "形式（例：ogg）";
+"settings.transcoding.custom_bitrate_placeholder" = "ビットレート kbps（例：480）";
+
+/* DebugSettings */
+"settings.debug" = "デバッグ";
+"settings.debug.enable_logs" = "ログ記録を有効化";
+"settings.debug.enable_logs_footer" = "有効にすると、アプリのすべての出力がDocuments/logsフォルダ内のログファイルに書き込まれます。ログはセッションごとに分かれており、リモートでのデバッグのために共有できます。";
+"settings.debug.privacy" = "ログのプライバシー";
+"settings.debug.privacy_footer" = "機密情報はすべてのログファイル内で[REDACTED]または[REDACTED_HOST]に置き換えられます。ログに認証情報が含まれる可能性があるため、デバッグに必要な場合のみ無効にしてください。";
+"settings.debug.redact_host" = "サーバーアドレスを隠す";
+"settings.debug.redact_user_details" = "ユーザー認証情報を隠す";
+"settings.debug.memory_diagnostics" = "メモリ診断";
+"settings.debug.memory_diagnostics_footer" = "過剰なRAM使用量を診断するため、5秒ごとにアプリのメモリ使用量を記録します。ログの件数が増えるため、デフォルトではオフになっています。";
+"settings.debug.radiant_lyrics_logging" = "Radiant Lyrics ロギング";
+"settings.debug.radiant_lyrics_logging_footer" = "Radiant Lyrics API リクエストを記録します — リクエストURL、応答時間、解析結果を1回のリクエストにつき1行記録します。デフォルトではオフです。";
+"settings.debug.radiant_lyrics_timing_logging" = "Radiant Lyrics タイミングログ";
+"settings.debug.radiant_lyrics_timing_logging_footer" = "単語同期された行が表示されている間、再生が進むごとにどの単語が表示されているかを最大で1秒に約10回記録します。上記のリクエストログとは別で、こちらの方がはるかに頻繁なため、デフォルトではオフです。";
+"settings.debug.current_session" = "現在のセッション";
+"settings.debug.no_entries" = "まだログはありません。";
+"settings.debug.filter_placeholder" = "キーワードで絞り込み…";
+"settings.debug.refresh" = "更新";
+"settings.debug.copy_log" = "クリップボードにコピー";
+"settings.debug.view_full_log" = "ログ全体を表示";
+"settings.debug.copied" = "コピーしました！";
+"settings.debug.share" = "共有と管理";
+"settings.debug.share_log" = "現在のログを共有";
+"settings.debug.share_all_logs" = "すべてのログを共有";
+"settings.debug.log_file" = "ログファイル";
+"settings.debug.all_logs" = "すべてのログファイル";
+"settings.debug.clear_logs" = "すべてのログを削除";
+"settings.debug.clear_logs_confirm" = "すべてのログファイルを削除しますか？この操作は取り消せません。";
+
+/* Backup & Restore */
+"settings.backup" = "バックアップと復元";
+"settings.backup.db_size" = "データベースサイズ";
+"settings.backup.export" = "データベースを書き出す";
+"settings.backup.export_footer" = "ローカルライブラリのデータベースのバックアップを作成し、「ファイル」アプリに保存したり共有したりできます。";
+"settings.backup.export_success" = "バックアップを作成しました";
+"settings.backup.export_done_title" = "書き出しが完了しました";
+"settings.backup.share" = "バックアップを共有";
+"settings.backup.import" = "データベースを読み込む";
+"settings.backup.import_footer" = "選択したバックアップでローカルライブラリを置き換えます。現在のローカルデータはすべて削除されます。サーバーのログイン情報には影響しません。";
+"settings.backup.import_confirm_title" = "データベースを置き換えますか？";
+"settings.backup.import_confirm_message" = "現在のローカルライブラリを削除し、選択したバックアップに置き換えます。サーバーのログイン情報はそのまま保持されます。";
+"settings.backup.import_confirm_action" = "読み込んで置き換える";
+"settings.backup.error.store_missing" = "書き出し可能なローカルデータベースが見つかりません。";
+"settings.backup.error.invalid_file" = "選択されたファイルは有効なVeloSonicのバックアップではありません。";
+"settings.database" = "データベース";
+"settings.backup.cleanup_history" = "変更履歴を消去";
+"settings.backup.icloud_sync" = "iCloudに同期";
+"settings.backup.icloud_import" = "iCloudから読み込む";
+"settings.backup.error.icloud_unavailable" = "iCloudが利用できません。設定アプリでiCloudにサインインしてください。";
+"settings.backup.error.icloud_no_backup" = "iCloud上にバックアップが見つかりません。先にデータベースをiCloudに同期してください。";
+
+/* SharingSettings */
+"settings.sharing.default_link_type" = "デフォルトのリンク種別";
+"settings.sharing.link_type" = "リンクの種類";
+"settings.sharing.public_link_footer" = "Navidromeサーバーのウェブリンクを共有します。このリンクがあれば誰でもアプリなしで音楽をストリーミング再生できます。";
+"settings.sharing.app_link_footer" = "velosonic://形式のアプリリンクを共有します。開くには相手もVeloSonicをインストールしている必要があります。";
+"settings.sharing.type_public_link" = "公開リンク";
+"settings.sharing.type_app_link" = "アプリリンク";
+
+/* ShareSheet */
+"share.seven_days" = "7日間";
+"share.thirty_days" = "30日間";
+"share.options" = "共有オプション";
+"share.description_optional" = "説明（任意）";
+"share.expires" = "有効期限";
+"share.allow_downloads" = "ダウンロードを許可";
+"share.share_type %@" = "%@を共有";
+"share.create_failed" = "サーバー上に共有を作成できませんでした。接続を確認してください。";
+"share.invalid_url" = "サーバーから無効なURLが返されました。";
+
+/* SyncView */
+"sync.title" = "ライブラリを同期";
+"sync.resync.deleting" = "ローカルデータを削除中...";
+"sync.resync.artists" = "アーティストを読み込み中...";
+"sync.resync.albums_progress" = "アルバムを読み込み中 %d / %d";
+"sync.resync.tracks_progress" = "曲を読み込み中 %d / %d";
+"sync.resync.playlists" = "プレイリストを同期中...";
+"sync.resync.playlists_progress" = "プレイリスト %d / %d";
+"sync.resync.starred" = "お気に入りを同期中...";
+"sync.resync.radio" = "ラジオ局を同期中...";
+"sync.resync.finalizing" = "仕上げ処理中...";
+"sync.resync.done" = "ライブラリは最新です";
+"sync.server_progress" = "サーバー %d / %d：%@";
+"sync.description" = "初回は少し時間がかかる場合があります。この処理によりオフラインでの利用が可能になります。";
+"sync.preparing" = "準備中...";
+"sync.live_activity.title" = "ライブラリを同期中";
+
+/* TrackRow */
+"track.unlike" = "お気に入り解除";
+"track.like" = "お気に入り";
+"track.play_next" = "次に再生";
+"track.instant_mix" = "インスタントミックス";
+"track.add_to_playlist" = "プレイリストに追加";
+"track.share_song" = "曲を共有";
+"track.show_info" = "情報を表示";
+"track.create_playlist_first" = "先にNavidrome側でプレイリストを作成してください。";
+
+/* UpNext */
+"up_next.empty" = "キューは空です";
+"up_next.delete_queue" = "キューを削除";
+"up_next.delete_confirm" = "キュー内のすべての曲が削除され、プレイヤーがリセットされます。";
+"up_next.refetch" = "同期済みキューを再取得";
+"up_next.fetch_failed" = "サーバーからキューを読み込めませんでした";
+
+/* Queue History */
+"queue_history.title" = "キュー履歴";
+"queue_history.empty" = "以前のキューはまだありません";
+"queue_history.untitled" = "曲";
+"queue_history.songs_count %lld" = "%lld 曲";
+
+/* Lyrics */
+"lyrics.loading" = "歌詞を読み込み中…";
+"lyrics.not_available" = "歌詞は利用できません";
+
+/* Login */
+"login.server_connection" = "サーバー接続";
+"login.server_url" = "サーバーURL";
+"login.username" = "ユーザー名";
+"login.password" = "パスワード";
+"login.connect" = "接続";
+"login.failed" = "接続に失敗しました。認証情報またはサーバーアドレスを確認してください。";
+
+/* Servers */
+"login.show_logs" = "デバッグログを表示";
+"login.hide_logs" = "デバッグログを隠す";
+"login.or" = "または";
+"login.restore_from_backup" = "バックアップから復元";
+"login.restore_from_icloud" = "iCloudから復元";
+"login.restore_from_backup_footer" = "VeloSonicのバックアップを読み込むと、ログインせずにライブラリを復元できます。";
+
+"servers.add_server" = "サーバーを追加";
+"servers.edit_server" = "サーバーを編集";
+"servers.name_optional" = "名前（任意）";
+"servers.delete_title" = "サーバーを削除";
+"servers.delete_confirm %@" = "「%@」とそのローカルライブラリデータをすべて削除しますか？";
+"servers.migrate_title" = "サーバーアドレスが変更されました";
+"servers.migrate_message" = "キャッシュファイルとデータベースの項目が古いアドレスを参照したままです。今すぐ新しいアドレスに移行しますか？";
+"servers.migrate_confirm" = "移行する";
+"servers.migrating" = "データを移行中…";
+"player.menu.add_to_playlist" = "プレイリストに追加";
+"player.menu.show_info" = "情報を表示";
+"player.menu.go_to_artist" = "アーティストページへ";
+"player.about.similar_songs" = "似ている曲";
+"player.about.no_similar_songs" = "似ている曲は見つかりませんでした";
+"player.about.similar_artists" = "似ているアーティスト";
+"player.about.no_similar_artists" = "似ているアーティストは見つかりませんでした";
+"player.about.song_info" = "曲の情報";
+"player.about.album" = "アルバム";
+"player.about.album_artist" = "アルバムアーティスト";
+"player.about.artist" = "アーティスト";
+"player.about.year" = "年";
+"player.about.genre" = "ジャンル";
+"player.about.format" = "形式";
+"player.about.play_count" = "再生回数";
+"player.about.comment" = "コメント";
+"player.about.about_artist" = "アーティストについて";
+"player.about.unknown_artist" = "不明なアーティスト";
+"player.about.no_biography" = "プロフィールはありません。";
+"player.about.nothing_playing" = "再生中の項目はありません";
+"player.about.bio_show_more" = "もっと見る";
+"player.about.bio_show_less" = "閉じる";
+"player.about.file_details" = "ファイルの詳細";
+"player.menu.go_to_album" = "アルバムページへ";
+"player.lyrics.badge.radiant" = "Radiant Lyrics";
+"player.lyrics.badge.word_by_word" = "単語ごと";
+"player.lyrics.badge.line_by_line" = "行ごと";
+"player.lyrics.badge.plain" = "プレーン";
+"player.lyrics.badge.source_server" = "サーバー";
+"player.lyrics.badge.source_lrclib" = "LRCLIB";
+"player.lyrics.badge.source_local" = "ローカル";
+"player.lyrics.badge.source_embedded" = "埋め込み";
+"player.lyrics.badge.source_caption" = "ソース";
+"player.lyrics.badge.mode_caption" = "モード";
+
+"song_info.title" = "曲の情報";
+"song_info.section.basic" = "基本情報";
+"song_info.section.audio" = "オーディオ情報";
+"song_info.section.extended" = "詳細情報";
+"song_info.field.id" = "ID";
+"song_info.field.title" = "タイトル";
+"song_info.field.parent" = "親フォルダ";
+"song_info.field.album" = "アルバム";
+"song_info.field.artist" = "アーティスト";
+"song_info.field.album_id" = "アルバムID";
+"song_info.field.artist_id" = "アーティストID";
+"song_info.field.genre" = "ジャンル";
+"song_info.field.genres" = "ジャンル";
+"song_info.field.track" = "トラック番号";
+"song_info.field.year" = "年";
+"song_info.field.content_type" = "コンテンツタイプ";
+"song_info.field.suffix" = "拡張子";
+"song_info.field.bitrate" = "ビットレート";
+"song_info.field.bit_depth" = "ビット深度";
+"song_info.field.size" = "サイズ";
+"song_info.field.duration" = "再生時間";
+"song_info.field.path" = "パス";
+"song_info.field.created" = "作成日時";
+"song_info.field.played" = "再生日時";
+"song_info.field.starred" = "スター付き";
+"song_info.field.play_count" = "再生回数";
+"song_info.field.user_rating" = "ユーザー評価";
+"song_info.field.sampling_rate" = "サンプリングレート";
+"song_info.field.channel_count" = "チャンネル数";
+"song_info.field.comment" = "コメント";
+"song_info.field.sort_name" = "並び替え用の名前";
+"song_info.field.musicbrainz_id" = "MusicBrainz ID";
+"song_info.field.bpm" = "BPM";
+"song_info.field.display_artist" = "表示用アーティスト";
+"song_info.field.display_album_artist" = "表示用アルバムアーティスト";
+"song_info.field.display_composer" = "表示用作曲者";
+"song_info.field.explicit_status" = "explicit表示";
+"song_info.field.isrc" = "ISRC";
+"song_info.section.local_file" = "ローカルファイル";
+"song_info.field.local_storage" = "保存場所";
+"song_info.field.local_format" = "形式";
+"song_info.field.local_bitrate" = "ビットレート";
+"song_info.field.local_size" = "ファイルサイズ";
+"song_info.value.downloaded" = "ダウンロード済み";
+"song_info.value.cached" = "一時キャッシュ";
+
+/* AlbumInfoSheet */
+"album_info.title" = "アルバムの情報";
+"album_info.section.basic" = "基本情報";
+"album_info.section.playback" = "再生情報";
+"album_info.section.extended" = "詳細情報";
+"album_info.field.id" = "ID";
+"album_info.field.name" = "名前";
+"album_info.field.artist" = "アーティスト";
+"album_info.field.year" = "年";
+"album_info.field.genre" = "ジャンル";
+"album_info.field.display_artist" = "表示用アーティスト";
+"album_info.field.sort_name" = "並び替え用の名前";
+"album_info.field.musicbrainz_id" = "MusicBrainz ID";
+"album_info.field.artist_id" = "アーティストID";
+"album_info.field.played" = "再生日時";
+"album_info.field.play_count" = "再生回数";
+"album_info.field.created" = "作成日時";
+"album_info.field.user_rating" = "ユーザー評価";
+"album_info.field.starred" = "スター付き";
+"album_info.field.song_count" = "曲数";
+"album_info.field.duration" = "再生時間";
+"album_info.field.compilation" = "コンピレーション";
+"album_info.field.artists" = "アーティスト";
+"album_info.field.genres" = "ジャンル";
+"album_info.field.moods" = "ムード";
+"album_info.field.release_types" = "リリース種別";
+"album_info.field.explicit_status" = "explicit表示";
+
+"album.like" = "お気に入り";
+"album.unlike" = "お気に入り解除";
+"album.play_next" = "次に再生";
+"album.add_to_playlist" = "プレイリストに追加";
+
+/* Audio Analysis */
+"settings.audio_analysis" = "音声解析";
+"analysis.section.status" = "解析状況";
+"analysis.section.options" = "オプション";
+"analysis.section.features" = "解析する項目";
+"analysis.section.features_footer" = "すべての解析は端末上で行われます。ダウンロードされていない曲についてはサーバー接続が必要です。";
+"analysis.label.analyzed" = "解析済みの曲数";
+"analysis.action.analyze" = "ライブラリを解析";
+"analysis.action.reanalyze" = "ライブラリを再解析";
+"analysis.action.stop" = "解析を停止";
+"analysis.action.delete_data" = "解析データを削除";
+"analysis.delete_confirm_message" = "ローカルに保存された解析データがすべて削除されます。解析はいつでも再実行できます。";
+"analysis.status.preparing" = "準備中…";
+"analysis.status.analyzing" = "解析中…";
+"analysis.status.up_to_date" = "すべての曲を解析済みです";
+"analysis.option.non_downloaded" = "未ダウンロードの曲も解析する";
+"analysis.option.non_downloaded_desc" = "サーバーから短い区間をストリーミングします。サーバー接続が必要です。";
+"analysis.option.concurrent_songs %lld" = "同時解析数：%lld";
+"analysis.option.concurrent_songs_desc" = "同時に解析する曲の数です。数値を大きくすると速くなりますが、CPU負荷が高くなります。";
+"analysis.feature.energy" = "エネルギー感";
+"analysis.feature.loudness" = "音圧";
+"analysis.feature.danceability" = "ダンス適性";
+"analysis.feature.acousticness" = "アコースティック度";
+"analysis.feature.key_mode" = "キーとモード";
+"analysis.feature.genre_style" = "ジャンルとスタイル";
+"analysis.feature.instruments" = "使用楽器";
+"analysis.feature.vocal" = "ボーカル / インストゥルメンタル";
+"analysis.feature.language" = "言語";
+"analysis.feature.server_note" = "未ダウンロードの曲をストリーミング解析するにはサーバー接続（インターネット接続のみでは不可）が必要です。";
+"analysis.live_activity.title" = "音声解析";
+"analysis.live_activity.count" = "%d / %d 曲";
+"analysis.label.skipped %lld %lld" = "%lld曲をスキップ（%lld回失敗）";
+"analysis.action.scan_skipped %lld" = "スキップした曲を再試行（%lld）";
+"analysis.action.clear_skipped" = "スキップキューを消去";
+"analysis.action.clear_skipped %lld" = "スキップキューを消去（%lld）";
+"analysis.clear_skipped_confirm_message %lld" = "保存されている%lld件のエラー記録が削除されます。これらの曲は次回のスキャンで再試行されます。";
+
+// MARK: - Lyrics Sync
+
+"lyrics_sync.section.status_footer" = "サーバーから1曲ずつバックグラウンドで歌詞を取得するため、ライブラリが大きい場合は時間がかかることがあります。確認済みの曲は次回以降の同期でスキップされるため、アプリを再起動しても続きから再開されます。 自動同期がオフの場合でも、下のボタンから手動で同期できます。";
+"settings.lyrics_sync.auto_enabled" = "歌詞を自動的に同期";
+"lyrics_sync.status.preparing" = "準備中…";
+"lyrics_sync.status.syncing" = "同期中…";
+"lyrics_sync.action.stop" = "同期を停止";
+"lyrics_sync.label.checked" = "確認済みの曲数";
+"lyrics_sync.action.sync" = "歌詞を同期";
+"lyrics_sync.action.resync" = "歌詞を再同期";
+"lyrics_sync.action.full_resync" = "完全に再同期";
+"lyrics_sync.full_resync_confirm_message" = "確認済みの曲も含め、すべての曲について歌詞を最初から確認し直します。前回の同期後にサーバーへ歌詞が追加された場合にご利用ください。";
+
+// MARK: - Database Viewer
+"settings.db_viewer" = "データベースビューア";
+"settings.db_viewer.tables" = "テーブル";
+"settings.db_viewer.search_tables" = "テーブルを検索…";
+"settings.db_viewer.danger_zone" = "危険な操作";
+"settings.db_viewer.danger_warning" = "直接編集するとアプリのロジックを回避するため、データが破損したり予期しない動作を引き起こす可能性があります。";
+"settings.db_viewer.load_more" = "さらに読み込む";
+"settings.db_viewer.enable_editing" = "編集を有効化";
+"settings.db_viewer.enable_editing_title" = "直接編集を有効にしますか？";
+"settings.db_viewer.enable_editing_message" = "SQLiteの値を直接編集するとアプリのロジックがすべて回避され、データが破損したり予期しない動作を引き起こす可能性があります。内容を十分理解した上でのみ続行してください。";
+"settings.db_viewer.enable_editing_confirm" = "編集を有効化";
+"settings.db_viewer.disable_editing" = "編集を無効化";
+"settings.db_viewer.save_changes" = "変更を保存";
+"settings.db_viewer.save_confirm_title" = "データベースに保存しますか？";
+"settings.db_viewer.save_confirm_message" = "変更内容はSQLiteファイルに直接書き込まれます。その後、アプリのデータ層が再初期化されます。";
+"settings.db_viewer.save_confirm_action" = "保存";
+"settings.db_viewer.null_value" = "NULL";
+
+// MARK: - Smart Playlists
+"playlists.smart.type_toggle" = "スマートプレイリスト";
+"playlists.smart.match_prefix" = "条件に一致：";
+"playlists.smart.match_all" = "すべて";
+"playlists.smart.match_any" = "いずれか";
+"playlists.smart.match_suffix" = "の以下のルール";
+"playlists.smart.rules" = "ルール";
+"playlists.smart.add_rule" = "ルールを追加";
+"playlists.smart.sort" = "並び替え";
+"playlists.smart.sort_by" = "並び替え基準";
+"playlists.smart.sort_random" = "ランダム";
+"playlists.smart.sort_order" = "並び順";
+"playlists.smart.ascending" = "昇順";
+"playlists.smart.descending" = "降順";
+"playlists.smart.limit_results" = "結果数を制限";
+"playlists.smart.limit_count" = "%lld曲";
+"playlists.smart.loading_rules" = "ルールを読み込み中…";
+"playlists.smart.value_true" = "真";
+"playlists.smart.value_false" = "偽";
+"playlists.smart.value_placeholder" = "値";
+"playlists.smart.value_number" = "数値";
+"playlists.smart.range_min" = "最小";
+"playlists.smart.range_max" = "最大";
+"playlists.smart.days" = "日";
+"playlists.smart.rules_load_failed" = "ルールを読み込めませんでした。接続を確認してください。";
+
+/* Workout Settings */
+"settings.watch" = "Apple Watch";
+"settings.workout.zone_crossfade" = "心拍ゾーンに応じたクロスフェード";
+"settings.workout.crossfade_footer" = "有効にすると、心拍ゾーンが変化した際に曲の途中でBPMが近い曲へクロスフェードします。デフォルトではオフです。";
+
+/* API Settings */
+"settings.api" = "API";
+"api.spotify" = "Spotify";
+"api.spotify.footer" = "プレイリストのインポートを有効にするには、Spotifyデベロッパーの認証情報を入力してください。developer.spotify.comでアプリを作成し、Client IDとClient Secretを使用します。";
+"api.spotify.client_id" = "Client ID";
+"api.spotify.client_secret" = "Client Secret";
+"common.status.saved" = "保存しました";
+
+/* Playlist Import */
+"playlists.import_playlist" = "プレイリストのインポート";
+"import.title" = "プレイリストのインポート";
+"import.url_section" = "プレイリストのURL";
+"import.url_placeholder" = "Spotifyまたはその他のURL";
+"import.load_button" = "プレイリストを読み込む";
+"import.loading" = "読み込み中…";
+"import.matching" = "曲を照合中…";
+"import.source_section" = "インポート元のプレイリスト";
+"import.existing_section" = "サーバー上の既存プレイリスト";
+"import.existing_will_update" = "更新されます（IDは維持されます）";
+"import.existing_empty" = "まだ曲がありません";
+"import.target_server" = "インポート先のサーバー";
+"import.import_section" = "インポート";
+"import.start_button" = "インポートを開始";
+"import.importing" = "インポート中…";
+"import.done" = "インポート完了";
+"import.tracks" = "曲";
+"import.not_found" = "見つかりません";
+"import.matched" = "一致しました";
+"import.skipped" = "スキップ（見つかりません）";
+
+/* Import Errors */
+"import.error.missing_credentials" = "Spotifyの認証情報が設定されていません。設定 → APIから追加してください。";
+"import.error.invalid_url" = "このURLからプレイリストIDを読み取れませんでした。";
+"import.error.auth_failed" = "Spotifyの認証に失敗しました。Client IDとClient Secretを確認してください。";
+"import.error.fetch_failed %@" = "プレイリストの取得に失敗しました：%@";
+"import.error.import_failed" = "インポートに失敗しました。もう一度お試しください。";
+"import.error.playlist_not_accessible" = "このプレイリストはインポートできません。Spotifyが自動生成するプレイリスト（Daily Mix、Discover Weekly、公式編集プレイリストなど）は、ユーザーログインなしではアクセスできません。";
+"import.close" = "閉じる";
+"import.paste" = "貼り付け";
+"import.clear_field" = "消去";
+"import.csv_source" = "Exportify CSV";
+"import.csv_import" = "CSVファイルをインポート（Exportify）";
+"import.csv_pick_other" = "他のCSVファイル…";
+"romaji_info.title" = "ローマ字タイトルについて";
+"romaji_info.navidrome_only_title" = "Navidrome 専用";
+"romaji_info.navidrome_only_body" = "この機能は Navidrome サーバーでのみ動作します。標準の Subsonic や OpenSubsonic サーバーはこれらのタグを一切提供しないため、ファイル自体にタグがあってもローマ字タイトルは表示されません。";
+"romaji_info.setup_title" = "サーバー設定が必要";
+"romaji_info.setup_body" = "Navidrome で ROMAJI_TITLE、ROMAJI_ARTIST、ROMAJI_ALBUM のカスタムタグを（navidrome.toml の Tags 設定で）事前に設定しておかないと、サーバーがそれらを読み取って提供することはありません。";
+"romaji_info.tagging_title" = "ファイルへのタグ付けが必要";
+"romaji_info.tagging_body" = "楽曲ファイル自体にも ROMAJI_TITLE、ROMAJI_ARTIST、ROMAJI_ALBUM のタグが必要です。サーバー側でカスタムタグを設定するだけでは不十分で、ローマ字タイトルやアーティスト名、アルバム名を表示したい各トレックに対して、ファイル内に対応するタグを直接書き込んでおく必要があります。";
+"romaji_info.fallback_note" = "サーバー設定とファイルタグのどちらか一方が欠けている場合、代わりに元の名前が表示されます。エラーにはなりませんが、そのトレックではローマ字タイトルは表示されません。";
+
+/* Windows only */
+"windows.add_to_queue" = "キューに追加";
+"windows.shuffle" = "シャッフル";
+"windows.repeat" = "リピート";
+"windows.back" = "戻る";
+"windows.previous" = "前へ";
+"windows.next" = "次へ";
+"windows.play_pause" = "再生/一時停止";
+"windows.volume" = "音量";
+"windows.play_all" = "すべて再生";
+"windows.more" = "その他";
+"windows.now_playing" = "再生中";
+"windows.cached" = "キャッシュ済み";

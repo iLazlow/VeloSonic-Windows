@@ -1,0 +1,843 @@
+/* Tabs */
+"tab.home" = "Ana Sayfa";
+"tab.library" = "Kitaplık";
+"tab.playlists" = "Çalma Listeleri";
+"tab.settings" = "Ayarlar";
+"tab.search" = "Ara";
+
+/* Library sections */
+"library.artists" = "Sanatçılar";
+"library.albums" = "Albümler";
+"library.songs" = "Şarkılar";
+"library.genres" = "Türler";
+"library.downloads" = "İndirilenler";
+"library.favorites" = "Favoriler";
+"library.radio" = "Radyo";
+"library.artists.empty_title" = "Henüz Sanatçı Yok";
+"library.artists.empty_description" = "Sanatçılarınız senkronize edildikten sonra burada görünecek.";
+"library.albums.empty_title" = "Henüz Albüm Yok";
+"library.albums.empty_description" = "Albümleriniz senkronize edildikten sonra burada görünecek.";
+"library.radio.empty" = "Radyo istasyonu yok. Navidrome'a istasyon ekleyin.";
+"library.radio.live_stream" = "Canlı Yayın";
+"common.label.unknown" = "Bilinmiyor";
+"status.offline_mode" = "Çevrimdışı Mod";
+"status.no_network" = "Ağ Yok";
+
+/* Common actions */
+"common.action.play" = "Oynat";
+"common.action.done" = "Tamam";
+"common.action.cancel" = "İptal";
+"common.action.delete" = "Sil";
+"common.action.clear" = "Temizle";
+"common.action.remove" = "Kaldır";
+"common.action.share" = "Paylaş";
+"common.action.download" = "İndir";
+"common.action.remove_download" = "İndirmeyi Kaldır";
+"common.action.create" = "Oluştur";
+"common.action.ok" = "Tamam";
+"common.action.resync" = "Yeniden Senkronize Et";
+"common.action.full_resync" = "Tam Yeniden Senkronizasyon";
+"sync.partial.checking" = "Kitaplık kontrol ediliyor...";
+"sync.partial.removing_deleted" = "Silinen öğeler kaldırılıyor...";
+"sync.partial.scanning" = "Sanatçılar taranıyor...";
+"common.action.reset" = "Sıfırla";
+"common.action.edit" = "Düzenle";
+"common.action.save" = "Kaydet";
+"common.action.retry" = "Yeniden Dene";
+"artwork.load_failed" = "Kullanılamıyor";
+"common.label.name" = "Ad";
+
+/* Common status */
+"common.status.loading" = "Yükleniyor...";
+"common.status.paused" = "Duraklatıldı";
+"common.status.lossless" = "Kayıpsız";
+"common.status.streaming" = "Akış";
+"common.status.cached" = "Önbellekte";
+"common.status.original" = "Orijinal";
+"common.status.synchronized" = "Senkronize Edildi";
+"common.status.local" = "Yerel";
+"common.status.unlimited" = "Sınırsız";
+"common.status.public" = "Herkese Açık";
+"common.status.never" = "Hiçbir Zaman";
+"common.status.error" = "Hata";
+"common.status.not_found" = "Bulunamadı";
+"common.label.system" = "Sistem";
+"common.label.status" = "Durum";
+"common.label.mode" = "Mod";
+"common.label.quality" = "Kalite";
+"common.label.server" = "Sunucu";
+"common.label.user" = "Kullanıcı";
+"common.label.artist" = "Sanatçı";
+"common.label.song" = "Şarkı";
+"common.label.album" = "Albüm";
+"common.label.playlist" = "Çalma Listesi";
+"common.status.off" = "Kapalı";
+"common.label.bitrate" = "Bit Hızı";
+"common.label.custom" = "Özel";
+
+/* Player */
+"player.unknown_artist" = "Bilinmeyen sanatçı";
+
+/* Home */
+"home.recent_playlists" = "Son Çalma Listeleri";
+"home.recently_played" = "Son Çalınanlar";
+"home.recently_added" = "Son Eklenenler";
+"home.frequently_played" = "Sık Çalınanlar";
+"home.surprise_me" = "Beni Şaşırt";
+"home.up_next" = "Sırada";
+"home.queue_loaded" = "Sıra yüklendi";
+"home.downloading" = "İndiriliyor";
+"home.server_filter.combined" = "Tüm Sunucular";
+"home.server_filter.count %lld" = "%lld Sunucu";
+
+/* Not found alert */
+"common.alert.item_not_found" = "Bu öğe sunucunuzda bulunamadı. Başka bir sunucuya ait olabilir veya kaldırılmış olabilir.";
+
+/* AlbumDetail */
+"album_detail.track_count" = "%d Parça";
+"album.more_from %@" = "%@ Sanatçısından Diğerleri";
+"album.you_may_also_like" = "Şunlar da Hoşunuza Gidebilir";
+"album.download" = "Albümü İndir";
+"album.share" = "Albümü Paylaş";
+"album.show_info" = "Bilgileri Göster";
+
+/* ArtistDetail */
+"artist.download" = "Sanatçıyı İndir";
+"artist.remove_downloads" = "İndirilenleri Kaldır";
+"artist.share" = "Sanatçıyı Paylaş";
+"artist.view_on_lastfm" = "Last.fm'de Görüntüle";
+"artist.view_on_spotify" = "Spotify'da Görüntüle";
+"artist.about %@" = "%@ Hakkında";
+"artist.top_tracks" = "En Popüler Şarkılar";
+"artist.similar" = "Benzer Sanatçılar";
+"artist.appears_also_in" = "Ayrıca Şurada da Var";
+"artist.albums_filter.all" = "Tümü";
+"artist.albums_filter.albums" = "Albümler";
+"artist.albums_filter.singles" = "Singlelar";
+
+/* DownloadQueue */
+"downloads.empty_title" = "İndirme Yok";
+"downloads.empty_description" = "Burada görmek için çalma listeleri, albümler veya şarkılar indirin.";
+"downloads.in_progress" = "Devam Ediyor";
+"downloads.failed" = "Başarısız";
+"downloads.completed" = "Tamamlandı";
+"downloads.queue_title" = "İndirme Sırası";
+"downloads.cancel_queue" = "Sırayı İptal Et";
+"downloads.cancel_queue_confirm" = "Bekleyen ve devam eden tüm indirmeler iptal edilsin mi?";
+"downloads.retry" = "Yeniden Dene";
+"downloads.retry_all" = "Tümünü Yeniden Dene";
+
+/* Playlists */
+"playlists.syncing" = "Çalma listeleri senkronize ediliyor...";
+"playlists.empty_title" = "Çalma Listesi Yok";
+"playlists.empty_description" = "Henüz çalma listeniz yok. Senkronize etmek için aşağı çekin.";
+"playlists.my_playlists" = "Çalma Listelerim";
+"playlists.shared_playlists" = "Paylaşılan Çalma Listeleri";
+"playlists.new_playlist" = "Yeni Çalma Listesi";
+"playlists.create_failed" = "Çalma listesi oluşturulamadı.";
+"playlists.search_prompt" = "Çalma Listelerinde Ara";
+"playlists.delete" = "Çalma Listesini Sil";
+"playlists.share" = "Çalma Listesini Paylaş";
+"playlists.delete_confirm %@" = "\"%@\" öğesini silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.";
+"playlists.not_found" = "Bu çalma listesi sunucunuzda bulunamadı. Başka bir sunucuya ait olabilir veya kaldırılmış olabilir.";
+"playlists.server_picker" = "Sunucu";
+"playlists.pin" = "Sabitle";
+"playlists.unpin" = "Sabitlemeyi Kaldır";
+"playlists.edit_playlist" = "Çalma Listesini Düzenle";
+"playlists.edit_failed" = "Çalma listesi güncellenemedi.";
+"playlists.artwork" = "Kapak Resmi";
+"share.offline_public_link_unavailable" = "Herkese açık bağlantılar sunucu bağlantısı gerektirir. Çevrimdışı paylaşmak için Uygulama Bağlantısı'na geçin.";
+"share.offline_private_playlist_unavailable" = "Özel çalma listeleri çevrimdışıyken Uygulama Bağlantısı ile paylaşılamaz. Önce çalma listesini herkese açık yapın veya sunucunuza bağlanın.";
+
+/* Playlists sort / view / filter */
+"playlists.sort.name" = "Ad";
+"playlists.sort.date_created" = "Oluşturulma Tarihi";
+"playlists.sort.last_modified" = "Son Değiştirme";
+"playlists.sort.duration" = "Süre";
+"playlists.sort.song_count" = "Şarkı Sayısı";
+"playlists.view.list" = "Liste";
+"playlists.view.grid" = "Izgara";
+"playlists.filter.all" = "Tüm Çalma Listeleri";
+"playlists.filter.downloaded" = "İndirilenler";
+"playlists.filter.owner" = "Sahibe Göre Filtrele";
+"playlists.filter.all_owners" = "Tüm Sahipler";
+
+/* Liked Songs pseudo-playlist */
+"playlists.liked_songs" = "Beğenilen Şarkılar";
+"playlists.liked_songs.empty_title" = "Beğenilen Şarkı Yok";
+"playlists.liked_songs.empty_description" = "Burada görmek için şarkıları beğenin.";
+"playlists.liked_songs.copy_link" = "Uygulama Bağlantısını Kopyala";
+"liked_songs.sort.date_added" = "Eklenme Tarihi";
+"liked_songs.sort.artist" = "Sanatçı";
+
+/* PlaylistDetail */
+"playlist_detail.no_tracks" = "Şarkı yok";
+"playlist_detail.empty_description" = "Bu çalma listesi boş veya henüz senkronize edilmemiş.";
+"playlist_detail.search_in %@" = "%@ içinde ara";
+"playlist_detail.sort" = "Sırala";
+"playlist_detail.sort.custom" = "Varsayılan";
+"playlist_detail.sort.title" = "Başlık";
+"playlist_detail.sort.duration" = "Süre";
+"playlist_detail.sort.reversed" = "Ters Sıralı";
+"playlist_detail.remove_downloads" = "İndirilenleri Kaldır";
+"playlist_detail.remove_downloads_confirm %@" = "\"%@\" için indirilen tüm şarkılar ve kapak resimleri kaldırılsın mı? Diğer indirilmiş çalma listeleriyle ortak olan şarkılar korunur.";
+
+/* Duration formats */
+"common.duration.hours_minutes" = "%d sa %d dk";
+"common.duration.minutes" = "%d dk";
+
+/* LibraryDownloads */
+"library.downloads.no_playlists" = "İndirilen Çalma Listesi Yok";
+"library.downloads.no_playlists_desc" = "Çevrimdışı erişmek için bir çalma listesi indirin.";
+"library.downloads.no_albums" = "İndirilen Albüm Yok";
+"library.downloads.no_albums_desc" = "Çevrimdışı erişmek için bir albüm indirin.";
+"library.downloads.no_songs" = "İndirilen Şarkı Yok";
+"library.downloads.no_songs_desc" = "Kalıcı olarak indirdiğiniz şarkılar burada görünür.";
+"library.downloads.no_artists" = "İndirilen Sanatçı Yok";
+"library.downloads.no_artists_desc" = "Şarkılarını indirdiğiniz sanatçılar burada görünür.";
+"library.downloads.no_singles" = "İndirilen Tekli Yok";
+"library.downloads.no_singles_desc" = "İndirdiğiniz tekliler ve EP'ler burada görünür.";
+"library.downloads.filter.albums" = "Albümler";
+"library.downloads.filter.singles" = "Tekliler";
+
+/* LibraryFavorites */
+"library.favorites.empty_title" = "Favori Yok";
+"library.favorites.empty_description" = "Burada görmek için Navidrome'da şarkılara, albümlere ve sanatçılara yıldız verin.";
+"library.favorites.artists" = "Favori Sanatçılar";
+"library.favorites.albums" = "Favori Albümler";
+"library.favorites.songs" = "Favori Şarkılar";
+
+/* Search */
+"search.top_hits" = "En İyi Sonuçlar";
+"search.prompt" = "Sanatçılar, albümler, şarkılar";
+"search.find_prompt" = "Sanatçı, albüm ve şarkı bulun";
+"search.recent_searches" = "Son Aramalar";
+
+/* Settings */
+"settings.offline_mode" = "Çevrimdışı Mod";
+"settings.offline_mode_footer" = "Etkinleştirildiğinde uygulama sunucuyla iletişim kurmaz ve yalnızca yerel verileri kullanır. Scrobble'lar kaydedilir ve çevrimdışı mod kapatıldığında otomatik olarak gönderilir.";
+"settings.manage_servers" = "Sunucuları Yönet";
+"settings.playback" = "Oynatma";
+"settings.storage" = "Depolama";
+"settings.appearance" = "Görünüm";
+"settings.lyrics" = "Şarkı Sözleri";
+"settings.lyrics.radiant_lyrics" = "Radiant Lyrics";
+"settings.lyrics.radiant_lyrics_footer" = "Radiant Lyrics, şarkılarınız ISRC ile etiketlendiğinde en iyi şekilde çalışır.";
+"settings.lyrics.radiant_lyrics_enabled" = "Radiant Lyrics'i Etkinleştir";
+"settings.lyrics.radiant_lyrics_romanization" = "Latin Harflerine Çevirme";
+"settings.lyrics.radiant_lyrics_sparkles" = "Parıltı Efekti";
+"settings.lyrics.ai_synthesize" = "Yapay Zeka Sentezi";
+"settings.lyrics.ai_synthesize_footer" = "Etkinleştirildiğinde, Radiant Lyrics yalnızca satır satır sözleri olan şarkılar için kelime kelime zamanlama oluşturmak üzere sunucu tarafında bir yapay zeka modeli kullanır. Varsayılan olarak kapalıdır — bunu açmak isteğinizi bu yapay zeka modeline gönderir.";
+"settings.lyrics.radiant_lyrics_credit" = "VeloSonic'i desteklediği için meowarex'e teşekkürler";
+"settings.lyrics.radiant_lyrics_clear_cache" = "Önbelleğe Alınmış Şarkı Sözlerini Temizle";
+"settings.lyrics.radiant_lyrics_clear_cache_confirm" = "Bu işlem önbelleğe alınmış tüm Radiant Lyrics şarkı sözlerini kaldırır. Her şarkı bir sonraki çalışında yeniden indirilecektir.";
+"settings.lyrics.cache_list.title" = "Önbelleğe Alınmış Şarkı Sözleri";
+"settings.lyrics.cache_list.count %lld" = "%lld önbellekte";
+"settings.lyrics.cache_list.empty" = "Henüz önbelleğe alınmış şarkı sözü yok";
+"settings.lyrics.cache_detail.lines" = "Satırlar";
+"settings.lyrics.cache_detail.cached_at" = "Önbelleğe alınma";
+"settings.lyrics.cache_detail.content" = "Şarkı Sözü";
+"settings.lyrics.cache_detail.raw_content" = "Ham İçerik";
+"settings.lyrics.cache_detail.delete_confirm_title" = "Önbelleğe alınmış şarkı sözü silinsin mi?";
+"settings.lyrics.cache_detail.delete_confirm_message" = "Bu, bu şarkı için önbelleğe alınmış sözleri kaldırır. Bir sonraki çalışta yeniden indirilecektir.";
+"settings.lyrics_sync" = "Şarkı Sözü Senkronizasyonu";
+"settings.sharing" = "Paylaşım";
+"settings.language" = "Dil";
+"settings.language.change" = "Uygulama Dilini Değiştir";
+"settings.support" = "Destek";
+"settings.support.github" = "GitHub";
+"settings.support.discord" = "Discord";
+"settings.account" = "Hesap";
+"settings.logout" = "Çıkış Yap";
+"settings.log_out" = "Çıkış Yap";
+"settings.logout_confirm" = "Çıkış yapmak istediğinizden emin misiniz? Veritabanları, önbellek ve kalıcı indirmeler dahil tüm yerel veriler kalıcı olarak silinecek.";
+
+/* ManageServers */
+"settings.servers.offline_mode_active" = "Çevrimdışı mod etkin — senkronizasyon devre dışı";
+"settings.servers.manage_addresses" = "Adresleri Yönet";
+"settings.servers.manage_shares" = "Paylaşımları Yönet";
+"settings.servers.sync_status" = "Senkronizasyon Durumu";
+"settings.servers.sync_footer" = "Sunucunuzla veri tutarsızlıkları fark ederseniz, uygulamanın yerel veritabanını yenilemek için Yeniden Senkronize Et'i deneyin.";
+"settings.servers.last_sync" = "Son Senkronizasyon";
+"settings.servers.ago" = "önce";
+"settings.servers.album_artists" = "Albüm Sanatçıları";
+"settings.servers.all_artists" = "Tüm Sanatçılar";
+"settings.servers.local_database" = "Yerel Veritabanı";
+"settings.servers.downloaded_songs" = "İndirilen Şarkılar";
+"settings.servers.eta" = "Tahmini Süre";
+"server_detail.section.info" = "Bilgi";
+"server_detail.domain" = "Alan Adı";
+"server_detail.server_type" = "Sunucu Türü";
+"server_detail.server_version" = "Sunucu Sürümü";
+"server_detail.connection" = "Bağlantı";
+"server_detail.online" = "Çevrimiçi";
+"server_detail.offline" = "Çevrimdışı";
+"server_detail.section.actions" = "Sunucu Kitaplığı Taraması";
+"server_detail.section.actions_footer" = "Sunucudan, diskteki müzik dosyalarını yeni, değiştirilmiş veya silinmiş şarkılar için yeniden taramasını ister. Bu, yalnızca VeloSonic'in yerel olarak önbelleğe aldığı verileri güncelleyen uygulamanın kendi senkronizasyonundan bağımsızdır — yalnızca bu sunucuda yönetici haklarına sahip hesaplar için kullanılabilir.";
+"server_detail.action.quick_scan" = "Hızlı Tarama";
+"server_detail.action.full_scan" = "Tam Tarama";
+"server_detail.scan.remote_folders" = "Sunucudaki Klasörler";
+"server_detail.scan.remote_songs" = "Sunucudaki Şarkılar";
+"server_detail.scan.last_scan" = "Son Tarama";
+"server_detail.scan.scanning" = "Sunucu kitaplığı taranıyor…";
+"server_detail.scan.scanning_count %lld" = "Sunucu kitaplığı taranıyor… %lld şarkı bulundu";
+"server_detail.section.now_playing" = "Şu An Çalıyor";
+"server_detail.section.now_playing_footer" = "Bu sunucudaki tüm kullanıcıların şu anda ne dinlediğini canlı olarak görün — yalnızca bu sunucuda yönetici yetkisine sahip hesaplar için kullanılabilir.";
+"server_detail.now_playing.empty" = "Şu anda kimse bir şey dinlemiyor.";
+"server_detail.now_playing.offline" = "Çevrimdışı mod etkin — şu anda kullanılamıyor";
+"server_detail.delete_connection" = "Bağlantıyı Sil";
+
+/* ManageShares */
+"settings.shares.empty_title" = "Paylaşım Yok";
+"settings.shares.empty_description" = "Oluşturduğunuz paylaşımlar burada görünür.";
+"settings.shares.my_shares" = "Paylaşımlarım";
+"settings.shares.delete" = "Paylaşımı Sil";
+"settings.shares.delete_confirm" = "Bu paylaşımı silmek istediğinizden emin misiniz? Bağlantı artık çalışmayacak.";
+"settings.shares.copy_link" = "Bağlantıyı Kopyala";
+"settings.shares.no_expiry" = "Süresiz";
+"settings.shares.expires %@" = "Son kullanma: %@";
+
+/* PlaybackSettings */
+"settings.playback.scrobble" = "Scrobble";
+"settings.playback.scrobble_after" = "Scrobble Zamanı";
+"settings.playback.percent_10" = "%10 Tamamlandığında";
+"settings.playback.percent_20" = "%20 Tamamlandığında";
+"settings.playback.percent_25" = "%25 Tamamlandığında";
+"settings.playback.percent_50" = "%50 Tamamlandığında";
+"settings.playback.percent_75" = "%75 Tamamlandığında";
+"settings.playback.percent_90" = "%90 Tamamlandığında";
+"settings.playback.queued_offline" = "Çevrimdışı sıraya alındı";
+"settings.playback.replaygain_footer" = "Meta verilere dayalı ses düzeyi normalizasyonu";
+"settings.playback.replaygain" = "ReplayGain";
+"settings.playback.gapless_footer" = "Her iki şarkı da zaten indirilmiş veya önbelleğe alınmışsa, ardışık şarkılar arasındaki boşluğu ortadan kaldırır. Sunucudan akış yapılması gereken şarkıları etkilemez.";
+"settings.playback.gapless" = "Boşluksuz Çalma";
+"settings.playback.crossfade_footer" = "Bir şarkının sonunu, aşağıda belirlenen süre boyunca bir sonraki şarkının başlangıcıyla üst üste bindirir. Yalnızca her iki şarkı da zaten indirilmiş veya önbelleğe alınmışsa çalışır ve her ikisi de açıkken Boşluksuz Çalma'ya göre önceliklidir.";
+"settings.playback.crossfade" = "Geçiş Efekti";
+"settings.playback.crossfade_duration" = "Geçiş Süresi";
+"settings.playback.continuous_playback" = "Sürekli Oynatma";
+"settings.playback.sync_queue_footer" = "Deneysel! Etkinleştirilirse, uygulama bu özelliği destekleyen tüm cihazlar arasında çalma sırasını ve konumu senkronize eder. Bir çalma sırasını devam ettirmek için ana ekrandaki \"Sırada\" başlığının yanındaki düğmeye dokunun.";
+"settings.playback.sync_queue" = "Çalma Sırasını Cihazlar Arasında Senkronize Et";
+"settings.playback.transcoding" = "Dönüştürme";
+"settings.playback.transcoding_footer" = "Varsayılan olarak uygulama, sunucudaki orijinal dosya formatını akışa alır.";
+"settings.playback.cellular" = "Hücresel Veri";
+"settings.playback.wifi" = "Wi-Fi";
+"settings.playback.cellular_settings" = "Hücresel Veri Ayarları";
+"settings.playback.wifi_settings" = "Wi-Fi Ayarları";
+"settings.playback.streaming_mode" = "Akış Modu";
+"settings.playback.streaming_mode_footer" = "Henüz önbelleğe alınmamış veya indirilmemiş şarkıları, yerel önbelleğe kaydetmeden doğrudan sunucudan akışa alarak çalar. Zaten önbellekte olan veya indirilen şarkılar her zamanki gibi diskten çalınmaya devam eder.";
+"settings.playback.prefer_lossless" = "Wi-Fi'de Kayıpsızı Tercih Et";
+"settings.playback.prefer_lossless_footer" = "Bu seçenek, önbellekteki veya indirilen dosya kayıplı bir formata dönüştürülmüşse, Wi-Fi bağlantılarında orijinal kayıpsız dosya formatını kullanmayı dener.";
+"settings.playback.lyrics_source_footer" = "\"Otomatik\" – önce sunucundan, bulunamazsa Lrclib'den alır\n\"Sunucu\" – yalnızca sunucundan alır\n\"Lrclib\" – yalnızca Lrclib'den alır";
+"settings.playback.lyrics_source" = "Şarkı Sözü Kaynağı";
+"settings.playback.lyrics_source_auto" = "Otomatik";
+"settings.playback.lyrics_source_server" = "Sunucu";
+"settings.appearance.player" = "Oynatıcı";
+"settings.appearance.show_player_rating" = "Oynatıcıda Yıldız Derecelendirmesini Göster";
+"settings.appearance.romaji" = "Romaji";
+"settings.appearance.romaji_footer" = "Sunucu sağladığında Japonca şarkı, albüm ve sanatçı adlarını Romaji olarak gösterir. Etkinleştirmek, verileri almak için senkronizasyon gerektirir.";
+"settings.appearance.show_romaji_titles" = "Romaji Başlıkları Göster";
+"settings.appearance.romaji_learn_more" = "Daha Fazla Bilgi";
+"settings.playback.screen_awake_footer" = "Oynatma sırasında ekranın kilitlenmesini önler.";
+"settings.playback.keep_screen_awake" = "Ekranı Açık Tut";
+"settings.playback.mix_limit" = "Grup Başına Şarkı";
+"settings.playback.mode_similar_mix" = "Benzer Karışım";
+"settings.playback.mode_artist_mix" = "Sanatçı Karışımı";
+"settings.playback.mode_genre_mix" = "Tür Karışımı";
+"settings.playback.mode_global_mix" = "Genel Karışım";
+"settings.playback.sonic_similar_songs" = "Ses Olarak Benzer Şarkılar";
+"settings.playback.sonic_similar_songs_footer" = "Sunucu tarafı ses analizi (ör. AudioMuse-AI) kullanarak mevcut parçaya ses olarak benzer şarkıları yükler. Uyumlu bir analiz eklentisi kurulu Navidrome 0.62 veya üzeri gerektirir.";
+"settings.playback.sfw_mode" = "Uygun İçerik Modu";
+"settings.playback.sfw_mode_footer" = "Müstehcen içerikli parçalar grileştirilir ve albümler, çalma listeleri, sanatçı karışımları ve sürekli oynatma dahil çalınamaz veya sıraya eklenemez.";
+
+/* EQ Settings */
+"settings.eq" = "Ekolayzır";
+"settings.eq.enabled" = "Ekolayzır";
+"settings.eq.footer" = "Ekolayzır, sistem kısıtlaması nedeniyle radyo yayınları için kullanılamaz.";
+"settings.eq.presets" = "Ön Ayarlar";
+"settings.eq.bands" = "Bantlar";
+"settings.eq.reset" = "Düz Olarak Sıfırla";
+"settings.eq.preset" = "Ön Ayar";
+"settings.eq.preset_none" = "Özel";
+"settings.eq.save_as_preset" = "Ön Ayar Olarak Kaydet";
+"settings.eq.save_preset_title" = "Ön Ayar Olarak Kaydet";
+"settings.eq.preset_name_placeholder" = "Ad";
+"settings.eq.manage_presets" = "Ön Ayarları Yönet";
+"settings.eq.edit_preset" = "Ön Ayarı Düzenle";
+"settings.eq.reset_to_default" = "Varsayılana Sıfırla";
+
+/* StorageSettings */
+"settings.storage.information" = "Depolama Bilgisi";
+"settings.storage.temp_cache" = "Geçici Önbellek";
+"settings.storage.permanent_downloads" = "Kalıcı İndirmeler";
+"settings.storage.artwork_cache" = "Kapak Resmi Önbelleği";
+"settings.storage.confirm_clear_cache" = "Geçici önbelleği silmek istediğinizden emin misiniz?";
+"settings.storage.clear_temp_cache" = "Geçici Önbelleği Temizle";
+"settings.storage.confirm_clear_downloads" = "Tüm kalıcı indirmeleri silmek istediğinizden emin misiniz?";
+"settings.storage.clear_downloads" = "Kalıcı İndirmeleri Sil";
+"settings.storage.confirm_clear_artworks" = "Kapak resmi önbelleğini silmek istediğinizden emin misiniz?";
+"settings.storage.clear_artworks" = "Kapak Resmi Önbelleğini Temizle";
+"settings.storage.confirm_clear_all" = "Tüm uygulama önbelleğini silmek istediğinizden emin misiniz?";
+"settings.storage.clear_all" = "Tüm Uygulama Önbelleğini Temizle";
+"settings.storage.pre_caching" = "Ön Önbellekleme";
+"settings.storage.pre_caching_footer" = "Mevcut şarkı, çalınmadan önce her zaman önbelleğe alınır. Sıradaki gelecek şarkıları da indirmek için ön önbelleklemeyi etkinleştirin.";
+"settings.storage.cache_limit" = "Önbellek Sınırı";
+"settings.storage.cache_limit_label" = "Geçici Önbellek Sınırı";
+"settings.storage.cache_limit_footer" = "Geçici önbellek bu sınırı aştığında otomatik olarak temizlenir; yalnızca mevcut ve önceden önbelleğe alınmış sıradaki şarkılar korunur.";
+"settings.storage.pre_cache_next" = "Sıradaki Şarkıları Önceden Önbelleğe Al";
+"settings.storage.download_quality" = "İndirme Kalitesi";
+"settings.storage.download_quality_footer" = "Kalıcı çevrimdışı indirmeler için format ve bit hızını ayarlayın.";
+"settings.storage.download_via" = "Şununla İndir";
+"settings.storage.network_wifi_only" = "Yalnızca Wi-Fi";
+"settings.storage.network_wifi_cellular" = "Wi-Fi + Hücresel";
+"settings.storage.clear_cache" = "Önbelleği Temizle";
+"settings.storage.maintenance" = "Bakım";
+"settings.storage.maintenance_footer" = "Temizlik, kalite ayarı değişikliklerinden kalan eski kopyaları ve artık hiçbir çalma listesi, albüm veya şarkı indirmesine bağlı olmayan dosyaları kaldırır. İndirdiğiniz müzik asla silinmez.";
+"settings.storage.cleanup_orphans" = "Kullanılmayan Dosyaları Temizle";
+"settings.storage.cleanup_orphans_none" = "Kullanılmayan dosya bulunamadı.";
+"settings.storage.cleanup_orphans_result" = "%d kullanılmayan dosya kaldırıldı.";
+"settings.storage.verify_playlists" = "İndirilen Çalma Listelerini Doğrula";
+"settings.storage.verify_playlists_offline" = "İnternet bağlantısı yok — çevrimiçi olduğunuzda tekrar deneyin.";
+"settings.storage.verify_playlists_ok" = "Tam olarak indirilmiş çalma listelerindeki tüm şarkılar yerel olarak kullanılabilir.";
+"settings.storage.verify_playlists_result" = "%d eksik şarkı, %d çalma listesinde indirme sırasına eklendi.";
+
+/* AppearanceSettings */
+"settings.appearance.animated_artwork" = "Hareketli Kapak Resimleri";
+"settings.appearance.animated_artwork_footer" = "Hareketli kapak resimleri WebP formatını kullanır ve video dosyalarından daha az kaynak tüketir. Yine de pil kullanımını artırabilirler. Pil tüketimini azaltmak veya performans sorunlarını çözmek için devre dışı bırakın.";
+"settings.appearance.animated_artworks" = "Hareketli Kapak Resimleri";
+"settings.appearance.animated_album_grid" = "Albüm Izgarasını Canlandır";
+"settings.appearance.disable_animated_lockscreen" = "Kilit Ekranında Hareketli Kapak Resmini Devre Dışı Bırak";
+"settings.appearance.apply_missing_artworks" = "Eksik Hareketli Kapak Resimlerini Getir";
+"settings.appearance.api_enabled" = "API'yi Etkinleştir";
+"settings.appearance.artwork_source" = "Hareketli Kapak Resmi Kaynağı";
+"settings.appearance.artwork_api" = "Kapak Resmi API'si";
+"settings.appearance.api_url" = "API URL'si";
+"settings.appearance.api_url_footer" = "API video dosyaları sağlar ve pil kullanımını artırabilir. URL şablonu: yer tutucu olarak {artistName}, {albumName}, {songName} ve {isrc} kullanın. API, url (1:1) ve url_tall (3:4) alanlarına sahip bir JSON nesnesi döndürmelidir.";
+"settings.appearance.reset_to_default" = "Varsayılana Sıfırla";
+"settings.appearance.reset_confirm" = "API URL'si varsayılana sıfırlansın mı?";
+
+/* TranscodingDetail */
+"settings.transcoding.format" = "Dönüştürme Formatı";
+"settings.transcoding.unlimited" = "Sınırsız";
+"settings.transcoding.maximum" = "Maksimum";
+"settings.transcoding.only_lossless" = "Yalnızca Kayıpsız Dosyaları Dönüştür";
+"settings.transcoding.custom" = "Özel";
+"settings.transcoding.custom_placeholder" = "Format (örn. ogg)";
+"settings.transcoding.custom_bitrate_placeholder" = "kbps cinsinden bit hızı (örn. 480)";
+
+/* DebugSettings */
+"settings.debug" = "Hata Ayıklama";
+"settings.debug.enable_logs" = "Günlük Kaydını Etkinleştir";
+"settings.debug.enable_logs_footer" = "Etkinleştirildiğinde, uygulamanın tüm çıktısı Documents/logs klasöründeki bir günlük dosyasına yazılır. Günlükler oturum bazlıdır ve uzaktan hata ayıklama için paylaşılabilir.";
+"settings.debug.privacy" = "Günlük Gizliliği";
+"settings.debug.privacy_footer" = "Hassas değerler tüm günlük dosyalarında [REDACTED] veya [REDACTED_HOST] ile değiştirilir. Yalnızca hata ayıklama için gerekliyse devre dışı bırakın, çünkü günlükler o zaman kimlik bilgileri içerebilir.";
+"settings.debug.redact_host" = "Sunucu Adresini Gizle";
+"settings.debug.redact_user_details" = "Kullanıcı Kimlik Bilgilerini Gizle";
+"settings.debug.memory_diagnostics" = "Bellek Tanılaması";
+"settings.debug.memory_diagnostics_footer" = "Aşırı RAM kullanımını teşhis etmeye yardımcı olmak için uygulamanın bellek kullanımını her 5 saniyede bir günlüğe kaydeder. Çok sayıda günlük kaydı eklediği için varsayılan olarak kapalıdır.";
+"settings.debug.radiant_lyrics_logging" = "Radiant Lyrics Günlüğü";
+"settings.debug.radiant_lyrics_logging_footer" = "Radiant Lyrics API isteklerini kaydeder — istek URL'si, yanıt süresi ve ayrıştırma sonucu — istek başına bir satır. Varsayılan olarak kapalıdır.";
+"settings.debug.radiant_lyrics_timing_logging" = "Radiant Lyrics Zamanlama Günlüğü";
+"settings.debug.radiant_lyrics_timing_logging_footer" = "Kelime senkronize bir satır ekranda görünürken, oynatma ilerledikçe hangi kelimenin işlendiğini saniyede yaklaşık 10 kez kaydeder. Yukarıdaki istek günlüğünden ayrıdır çünkü bu çok daha ayrıntılıdır — varsayılan olarak kapalıdır.";
+"settings.debug.current_session" = "Mevcut Oturum";
+"settings.debug.no_entries" = "Henüz kayıt yok.";
+"settings.debug.filter_placeholder" = "Anahtar kelimeye göre filtrele…";
+"settings.debug.refresh" = "Yenile";
+"settings.debug.copy_log" = "Panoya Kopyala";
+"settings.debug.view_full_log" = "Tüm Günlüğü Görüntüle";
+"settings.debug.copied" = "Kopyalandı!";
+"settings.debug.share" = "Paylaş ve Yönet";
+"settings.debug.share_log" = "Mevcut Günlüğü Paylaş";
+"settings.debug.share_all_logs" = "Tüm Günlükleri Paylaş";
+"settings.debug.log_file" = "Günlük Dosyası";
+"settings.debug.all_logs" = "Tüm Günlük Dosyaları";
+"settings.debug.clear_logs" = "Tüm Günlükleri Sil";
+"settings.debug.clear_logs_confirm" = "Tüm günlük dosyaları silinsin mi? Bu işlem geri alınamaz.";
+
+/* Backup & Restore */
+"settings.backup" = "Yedekleme ve Geri Yükleme";
+"settings.backup.db_size" = "Veritabanı Boyutu";
+"settings.backup.export" = "Veritabanını Dışa Aktar";
+"settings.backup.export_footer" = "Dosyalar'a kaydedebileceğiniz veya paylaşabileceğiniz yerel kitaplık veritabanınızın bir yedeğini oluşturur.";
+"settings.backup.export_success" = "Yedek Oluşturuldu";
+"settings.backup.export_done_title" = "Dışa Aktarma Tamamlandı";
+"settings.backup.share" = "Yedeği Paylaş";
+"settings.backup.import" = "Veritabanını İçe Aktar";
+"settings.backup.import_footer" = "Yerel kitaplığınızı seçilen yedekle değiştirir. Mevcut tüm yerel veriler silinecek. Sunucu kimlik bilgileri etkilenmez.";
+"settings.backup.import_confirm_title" = "Veritabanı Değiştirilsin mi?";
+"settings.backup.import_confirm_message" = "Bu işlem mevcut yerel kitaplığınızı silip seçilen yedekle değiştirecek. Sunucu kimlik bilgileri değişmeden kalır.";
+"settings.backup.import_confirm_action" = "İçe Aktar ve Değiştir";
+"settings.backup.error.store_missing" = "Dışa aktarılacak yerel veritabanı bulunamadı.";
+"settings.backup.error.invalid_file" = "Seçilen dosya geçerli bir VeloSonic yedeği değil.";
+"settings.database" = "Veritabanı";
+"settings.backup.cleanup_history" = "Değişiklik Geçmişini Temizle";
+"settings.backup.icloud_sync" = "iCloud'a Senkronize Et";
+"settings.backup.icloud_import" = "iCloud'dan İçe Aktar";
+"settings.backup.error.icloud_unavailable" = "iCloud kullanılamıyor. Lütfen Ayarlar'dan iCloud'da oturum açın.";
+"settings.backup.error.icloud_no_backup" = "iCloud'da yedek bulunamadı. Önce veritabanınızı iCloud'a senkronize edin.";
+
+/* SharingSettings */
+"settings.sharing.default_link_type" = "Varsayılan Bağlantı Türü";
+"settings.sharing.link_type" = "Bağlantı Türü";
+"settings.sharing.public_link_footer" = "Navidrome sunucusunun web URL'sini paylaşır. Bağlantıya sahip herkes uygulama olmadan müzik akışı yapabilir.";
+"settings.sharing.app_link_footer" = "Bir velosonic:// derin bağlantısı paylaşır. Alıcının açabilmesi için VeloSonic'i yüklemiş olması gerekir.";
+"settings.sharing.type_public_link" = "Herkese Açık Bağlantı";
+"settings.sharing.type_app_link" = "Uygulama Bağlantısı";
+
+/* ShareSheet */
+"share.seven_days" = "7 Gün";
+"share.thirty_days" = "30 Gün";
+"share.options" = "Paylaşım Seçenekleri";
+"share.description_optional" = "Açıklama (isteğe bağlı)";
+"share.expires" = "Son Kullanma";
+"share.allow_downloads" = "İndirmelere İzin Ver";
+"share.share_type %@" = "%@ Paylaş";
+"share.create_failed" = "Sunucuda paylaşım oluşturulamadı. Lütfen bağlantınızı kontrol edin.";
+"share.invalid_url" = "Sunucu geçersiz bir URL döndürdü.";
+
+/* SyncView */
+"sync.title" = "Kitaplığı senkronize et";
+"sync.resync.deleting" = "Yerel veriler kaldırılıyor...";
+"sync.resync.artists" = "Sanatçılar yükleniyor...";
+"sync.resync.albums_progress" = "Albümler yükleniyor %d / %d";
+"sync.resync.tracks_progress" = "Şarkılar yükleniyor %d / %d";
+"sync.resync.playlists" = "Çalma listeleri senkronize ediliyor...";
+"sync.resync.playlists_progress" = "Çalma listesi %d / %d";
+"sync.resync.starred" = "Favoriler senkronize ediliyor...";
+"sync.resync.radio" = "Radyo istasyonları senkronize ediliyor...";
+"sync.resync.finalizing" = "Sonlandırılıyor...";
+"sync.resync.done" = "Kitaplık güncel";
+"sync.server_progress" = "Sunucu %d / %d: %@";
+"sync.description" = "İlk seferinde biraz zaman alabilir. Bu adım çevrimdışı işlevselliği sağlar.";
+"sync.preparing" = "Hazırlanıyor...";
+"sync.live_activity.title" = "Kitaplık senkronize ediliyor";
+
+/* TrackRow */
+"track.unlike" = "Beğenmekten Vazgeç";
+"track.like" = "Beğen";
+"track.play_next" = "Sırada Çal";
+"track.instant_mix" = "Anında Karışım";
+"track.add_to_playlist" = "Çalma Listesine Ekle";
+"track.share_song" = "Şarkıyı Paylaş";
+"track.show_info" = "Bilgileri Göster";
+"track.create_playlist_first" = "Önce Navidrome'da bir çalma listesi oluşturun.";
+
+/* UpNext */
+"up_next.empty" = "Sıra boş";
+"up_next.delete_queue" = "Sırayı Sil";
+"up_next.delete_confirm" = "Tüm şarkılar sıradan kaldırılacak ve oynatıcı sıfırlanacak.";
+"up_next.refetch" = "Senkronize Sırayı Yeniden Getir";
+"up_next.fetch_failed" = "Sıra sunucudan yüklenemedi";
+
+/* Queue History */
+"queue_history.title" = "Sıra Geçmişi";
+"queue_history.empty" = "Henüz önceki bir sıra yok";
+"queue_history.untitled" = "Şarkılar";
+"queue_history.songs_count %lld" = "%lld şarkı";
+
+/* Lyrics */
+"lyrics.loading" = "Şarkı sözü yükleniyor…";
+"lyrics.not_available" = "Şarkı sözü yok";
+
+/* Login */
+"login.server_connection" = "Sunucu Bağlantısı";
+"login.server_url" = "Sunucu URL'si";
+"login.username" = "Kullanıcı Adı";
+"login.password" = "Parola";
+"login.connect" = "Bağlan";
+"login.failed" = "Bağlantı başarısız oldu. Lütfen kimlik bilgilerinizi veya sunucu adresini kontrol edin.";
+
+/* Servers */
+"login.show_logs" = "Hata Ayıklama Günlüklerini Göster";
+"login.hide_logs" = "Hata Ayıklama Günlüklerini Gizle";
+"login.or" = "veya";
+"login.restore_from_backup" = "Yedekten Geri Yükle";
+"login.restore_from_icloud" = "iCloud'dan Geri Yükle";
+"login.restore_from_backup_footer" = "Önce oturum açmadan kitaplığınızı geri yüklemek için bir VeloSonic yedeği içe aktarın.";
+
+"servers.add_server" = "Sunucu Ekle";
+"servers.edit_server" = "Sunucuyu Düzenle";
+"servers.name_optional" = "Ad (isteğe bağlı)";
+"servers.delete_title" = "Sunucuyu Kaldır";
+"servers.delete_confirm %@" = "\"%@\" ve tüm yerel kitaplık verileri kaldırılsın mı?";
+"servers.migrate_title" = "Sunucu Adresi Değişti";
+"servers.migrate_message" = "Önbelleğe alınmış dosyalar ve veritabanı kayıtları hâlâ eski adresi referans alıyor. Şimdi yeni adrese taşınsın mı?";
+"servers.migrate_confirm" = "Taşı";
+"servers.migrating" = "Veriler taşınıyor…";
+"player.menu.add_to_playlist" = "Çalma Listesine Ekle";
+"player.menu.show_info" = "Bilgileri Göster";
+"player.menu.go_to_artist" = "Sanatçıya Git";
+"player.about.similar_songs" = "Benzer Şarkılar";
+"player.about.no_similar_songs" = "Benzer şarkı bulunamadı";
+"player.about.similar_artists" = "Benzer Sanatçılar";
+"player.about.no_similar_artists" = "Benzer sanatçı bulunamadı";
+"player.about.song_info" = "Şarkı Bilgisi";
+"player.about.album" = "Albüm";
+"player.about.album_artist" = "Albüm Sanatçısı";
+"player.about.artist" = "Sanatçı";
+"player.about.year" = "Yıl";
+"player.about.genre" = "Tür";
+"player.about.format" = "Format";
+"player.about.play_count" = "Çalınma Sayısı";
+"player.about.comment" = "Yorum";
+"player.about.about_artist" = "Sanatçı Hakkında";
+"player.about.unknown_artist" = "Bilinmeyen Sanatçı";
+"player.about.no_biography" = "Biyografi bulunmuyor.";
+"player.about.nothing_playing" = "Hiçbir şey çalmıyor";
+"player.about.bio_show_more" = "Daha fazla göster";
+"player.about.bio_show_less" = "Daha az göster";
+"player.about.file_details" = "Dosya Ayrıntıları";
+"player.menu.go_to_album" = "Albüme Git";
+"player.lyrics.badge.radiant" = "Radiant Lyrics";
+"player.lyrics.badge.word_by_word" = "Kelime kelime";
+"player.lyrics.badge.line_by_line" = "Satır satır";
+"player.lyrics.badge.plain" = "Düz metin";
+"player.lyrics.badge.source_server" = "Sunucu";
+"player.lyrics.badge.source_lrclib" = "LRCLIB";
+"player.lyrics.badge.source_local" = "Yerel";
+"player.lyrics.badge.source_embedded" = "Gömülü";
+"player.lyrics.badge.source_caption" = "Kaynak";
+"player.lyrics.badge.mode_caption" = "Mod";
+
+"song_info.title" = "Şarkı Bilgisi";
+"song_info.section.basic" = "Temel";
+"song_info.section.audio" = "Ses";
+"song_info.section.extended" = "Genişletilmiş";
+"song_info.field.id" = "Kimlik";
+"song_info.field.title" = "Başlık";
+"song_info.field.parent" = "Üst Klasör";
+"song_info.field.album" = "Albüm";
+"song_info.field.artist" = "Sanatçı";
+"song_info.field.album_id" = "Albüm Kimliği";
+"song_info.field.artist_id" = "Sanatçı Kimliği";
+"song_info.field.genre" = "Tür";
+"song_info.field.genres" = "Türler";
+"song_info.field.track" = "Parça";
+"song_info.field.year" = "Yıl";
+"song_info.field.content_type" = "İçerik Türü";
+"song_info.field.suffix" = "Uzantı";
+"song_info.field.bitrate" = "Bit Hızı";
+"song_info.field.bit_depth" = "Bit Derinliği";
+"song_info.field.size" = "Boyut";
+"song_info.field.duration" = "Süre";
+"song_info.field.path" = "Yol";
+"song_info.field.created" = "Oluşturulma";
+"song_info.field.played" = "Çalınma";
+"song_info.field.starred" = "Yıldızlı";
+"song_info.field.play_count" = "Çalınma Sayısı";
+"song_info.field.user_rating" = "Kullanıcı Puanı";
+"song_info.field.sampling_rate" = "Örnekleme Hızı";
+"song_info.field.channel_count" = "Kanal Sayısı";
+"song_info.field.comment" = "Yorum";
+"song_info.field.sort_name" = "Sıralama Adı";
+"song_info.field.musicbrainz_id" = "MusicBrainz Kimliği";
+"song_info.field.bpm" = "BPM";
+"song_info.field.display_artist" = "Görüntülenen Sanatçı";
+"song_info.field.display_album_artist" = "Görüntülenen Albüm Sanatçısı";
+"song_info.field.display_composer" = "Görüntülenen Besteci";
+"song_info.field.explicit_status" = "Müstehcen İçerik Durumu";
+"song_info.field.isrc" = "ISRC";
+"song_info.section.local_file" = "Yerel Dosya";
+"song_info.field.local_storage" = "Depolama";
+"song_info.field.local_format" = "Format";
+"song_info.field.local_bitrate" = "Bit Hızı";
+"song_info.field.local_size" = "Dosya Boyutu";
+"song_info.value.downloaded" = "İndirildi";
+"song_info.value.cached" = "Geçici Önbellek";
+
+/* AlbumInfoSheet */
+"album_info.title" = "Albüm Bilgisi";
+"album_info.section.basic" = "Temel";
+"album_info.section.playback" = "Oynatma";
+"album_info.section.extended" = "Genişletilmiş";
+"album_info.field.id" = "Kimlik";
+"album_info.field.name" = "Ad";
+"album_info.field.artist" = "Sanatçı";
+"album_info.field.year" = "Yıl";
+"album_info.field.genre" = "Tür";
+"album_info.field.display_artist" = "Görüntülenen Sanatçı";
+"album_info.field.sort_name" = "Sıralama Adı";
+"album_info.field.musicbrainz_id" = "MusicBrainz Kimliği";
+"album_info.field.artist_id" = "Sanatçı Kimliği";
+"album_info.field.played" = "Çalınma";
+"album_info.field.play_count" = "Çalınma Sayısı";
+"album_info.field.created" = "Oluşturulma";
+"album_info.field.user_rating" = "Kullanıcı Puanı";
+"album_info.field.starred" = "Yıldızlı";
+"album_info.field.song_count" = "Şarkı Sayısı";
+"album_info.field.duration" = "Süre";
+"album_info.field.compilation" = "Derleme";
+"album_info.field.artists" = "Sanatçılar";
+"album_info.field.genres" = "Türler";
+"album_info.field.moods" = "Ruh Halleri";
+"album_info.field.release_types" = "Yayın Türleri";
+"album_info.field.explicit_status" = "Müstehcen İçerik Durumu";
+
+"album.like" = "Beğen";
+"album.unlike" = "Beğenmekten Vazgeç";
+"album.play_next" = "Sırada Çal";
+"album.add_to_playlist" = "Çalma Listesine Ekle";
+
+/* Audio Analysis */
+"settings.audio_analysis" = "Ses Analizi";
+"analysis.section.status" = "Analiz Durumu";
+"analysis.section.options" = "Seçenekler";
+"analysis.section.features" = "Analiz Edilen Özellikler";
+"analysis.section.features_footer" = "Tüm özellikler cihaz üzerinde hesaplanır. İndirilmemiş şarkılar için sunucu bağlantısı gereklidir.";
+"analysis.label.analyzed" = "Analiz Edilen Şarkılar";
+"analysis.action.analyze" = "Kitaplığı Analiz Et";
+"analysis.action.reanalyze" = "Kitaplığı Yeniden Analiz Et";
+"analysis.action.stop" = "Analizi Durdur";
+"analysis.action.delete_data" = "Analiz Verilerini Sil";
+"analysis.delete_confirm_message" = "Yerel olarak depolanan tüm analiz verileri silinecek. Analizi istediğiniz zaman yeniden çalıştırabilirsiniz.";
+"analysis.status.preparing" = "Hazırlanıyor…";
+"analysis.status.analyzing" = "Analiz ediliyor…";
+"analysis.status.up_to_date" = "Tüm şarkılar analiz edildi";
+"analysis.option.non_downloaded" = "İndirilmemiş şarkıları da analiz et";
+"analysis.option.non_downloaded_desc" = "Sunucunuzdan kısa bir bölüm akışa alır. Sunucu bağlantısı gerektirir.";
+"analysis.option.concurrent_songs %lld" = "Paralel Şarkı Sayısı: %lld";
+"analysis.option.concurrent_songs_desc" = "Aynı anda analiz edilen şarkı sayısı. Daha yüksek değerler daha hızlıdır ancak daha fazla CPU kullanır.";
+"analysis.feature.energy" = "Enerji";
+"analysis.feature.loudness" = "Ses Yüksekliği";
+"analysis.feature.danceability" = "Danslık";
+"analysis.feature.acousticness" = "Akustiklik";
+"analysis.feature.key_mode" = "Ton ve Mod";
+"analysis.feature.genre_style" = "Tür ve Stil";
+"analysis.feature.instruments" = "Enstrümanlar";
+"analysis.feature.vocal" = "Vokal / Enstrümantal";
+"analysis.feature.language" = "Dil";
+"analysis.feature.server_note" = "İndirilmemiş şarkıların analizi için akış, internet değil sunucu bağlantısı gerektirir.";
+"analysis.live_activity.title" = "Ses Analizi";
+"analysis.live_activity.count" = "%d / %d şarkı";
+"analysis.label.skipped %lld %lld" = "%lld atlandı (%lld× başarısız)";
+"analysis.action.scan_skipped %lld" = "Atlananları Yeniden Dene (%lld)";
+"analysis.action.clear_skipped" = "Atlama Sırasını Temizle";
+"analysis.action.clear_skipped %lld" = "Atlama Sırasını Temizle (%lld)";
+"analysis.clear_skipped_confirm_message %lld" = "Kayıtlı %lld hata silinecek. Bu şarkılar bir sonraki taramada yeniden denenecek.";
+
+// MARK: - Lyrics Sync
+
+"lyrics_sync.section.status_footer" = "Şarkı sözlerini sunucunuzdan sessizce arka planda, birer birer alır — bu, büyük kitaplıklarda biraz zaman alabilir. Daha önce kontrol edilmiş şarkılar sonraki senkronizasyonlarda atlanır, böylece uygulama yeniden başlatılsa bile işlem her zaman kaldığı yerden devam eder. Otomatik senkronizasyon kapalıyken bile aşağıdaki düğmeleri kullanarak manuel olarak senkronize edebilirsiniz.";
+"settings.lyrics_sync.auto_enabled" = "Şarkı Sözlerini Otomatik Senkronize Et";
+"lyrics_sync.status.preparing" = "Hazırlanıyor…";
+"lyrics_sync.status.syncing" = "Senkronize ediliyor…";
+"lyrics_sync.action.stop" = "Senkronizasyonu Durdur";
+"lyrics_sync.label.checked" = "Kontrol Edilen Şarkılar";
+"lyrics_sync.action.sync" = "Şarkı Sözlerini Senkronize Et";
+"lyrics_sync.action.resync" = "Şarkı Sözlerini Yeniden Senkronize Et";
+"lyrics_sync.action.full_resync" = "Tam Yeniden Senkronizasyon";
+"lyrics_sync.full_resync_confirm_message" = "Daha önce kontrol edilenler dahil tüm şarkılar, şarkı sözleri için sıfırdan yeniden kontrol edilecek. Son senkronizasyondan bu yana sunucunuza şarkı sözü eklendiyse bunu kullanın.";
+
+// MARK: - Database Viewer
+"settings.db_viewer" = "Veritabanı Görüntüleyici";
+"settings.db_viewer.tables" = "Tablolar";
+"settings.db_viewer.search_tables" = "Tablolarda ara…";
+"settings.db_viewer.danger_zone" = "Tehlike Bölgesi";
+"settings.db_viewer.danger_warning" = "Doğrudan düzenlemeler uygulama mantığını atlar ve verilerin bozulmasına veya beklenmeyen davranışlara neden olabilir.";
+"settings.db_viewer.load_more" = "Daha Fazla Yükle";
+"settings.db_viewer.enable_editing" = "Düzenlemeyi Etkinleştir";
+"settings.db_viewer.enable_editing_title" = "Doğrudan Düzenleme Etkinleştirilsin mi?";
+"settings.db_viewer.enable_editing_message" = "SQLite değerlerini doğrudan düzenlemek, tüm uygulama mantığını atlar ve verilerin bozulmasına veya beklenmeyen davranışlara neden olabilir. Yalnızca ne yaptığınızı biliyorsanız devam edin.";
+"settings.db_viewer.enable_editing_confirm" = "Düzenlemeyi Etkinleştir";
+"settings.db_viewer.disable_editing" = "Düzenlemeyi Devre Dışı Bırak";
+"settings.db_viewer.save_changes" = "Değişiklikleri Kaydet";
+"settings.db_viewer.save_confirm_title" = "Veritabanına Kaydedilsin mi?";
+"settings.db_viewer.save_confirm_message" = "Değişiklikler doğrudan SQLite dosyasına yazılacak. Ardından uygulamanın veri katmanı yeniden başlatılacak.";
+"settings.db_viewer.save_confirm_action" = "Kaydet";
+"settings.db_viewer.null_value" = "NULL";
+
+// MARK: - Smart Playlists
+"playlists.smart.type_toggle" = "Akıllı Çalma Listesi";
+"playlists.smart.match_prefix" = "Şununla eşleş:";
+"playlists.smart.match_all" = "tümü";
+"playlists.smart.match_any" = "herhangi biri";
+"playlists.smart.match_suffix" = "aşağıdaki kurallardan";
+"playlists.smart.rules" = "Kurallar";
+"playlists.smart.add_rule" = "Kural Ekle";
+"playlists.smart.sort" = "Sırala";
+"playlists.smart.sort_by" = "Sıralama Ölçütü";
+"playlists.smart.sort_random" = "Rastgele";
+"playlists.smart.sort_order" = "Sıra";
+"playlists.smart.ascending" = "Artan";
+"playlists.smart.descending" = "Azalan";
+"playlists.smart.limit_results" = "Sonuçları Sınırla";
+"playlists.smart.limit_count" = "%lld şarkı";
+"playlists.smart.loading_rules" = "Kurallar yükleniyor…";
+"playlists.smart.value_true" = "Doğru";
+"playlists.smart.value_false" = "Yanlış";
+"playlists.smart.value_placeholder" = "Değer";
+"playlists.smart.value_number" = "Sayı";
+"playlists.smart.range_min" = "Min";
+"playlists.smart.range_max" = "Maks";
+"playlists.smart.days" = "gün";
+"playlists.smart.rules_load_failed" = "Kurallar yüklenemedi. Bağlantınızı kontrol edin.";
+
+/* Workout Settings */
+"settings.watch" = "Watch";
+"settings.workout.zone_crossfade" = "Nabız Bölgesine Göre Geçiş";
+"settings.workout.crossfade_footer" = "Etkinleştirildiğinde, nabız bölgeniz değiştiğinde şarkının ortasında uygun tempoda (BPM) bir şarkıya yumuşak geçiş yapar. Varsayılan olarak kapalıdır.";
+
+/* API Settings */
+"settings.api" = "API";
+"api.spotify" = "Spotify";
+"api.spotify.footer" = "Çalma listesi içe aktarmayı etkinleştirmek için Spotify Geliştirici kimlik bilgilerinizi girin. developer.spotify.com'da bir uygulama oluşturun ve Client ID ile Client Secret'ı kullanın.";
+"api.spotify.client_id" = "Client ID";
+"api.spotify.client_secret" = "Client Secret";
+"common.status.saved" = "Kaydedildi";
+
+/* Playlist Import */
+"playlists.import_playlist" = "Çalma Listesi İçe Aktarma";
+"import.title" = "Çalma Listesi İçe Aktarma";
+"import.url_section" = "Çalma Listesi URL'si";
+"import.url_placeholder" = "Spotify veya başka bir URL";
+"import.load_button" = "Çalma Listesini Yükle";
+"import.loading" = "Yükleniyor…";
+"import.matching" = "Şarkılar eşleştiriliyor…";
+"import.source_section" = "Kaynak Çalma Listesi";
+"import.existing_section" = "Sunucudaki Mevcut Çalma Listesi";
+"import.existing_will_update" = "Güncellenecek (kimlik korunur)";
+"import.existing_empty" = "Henüz şarkı yok";
+"import.target_server" = "Hedef Sunucu";
+"import.import_section" = "İçe Aktar";
+"import.start_button" = "İçe Aktarmayı Başlat";
+"import.importing" = "İçe aktarılıyor…";
+"import.done" = "İçe Aktarma Tamamlandı";
+"import.tracks" = "Şarkılar";
+"import.not_found" = "bulunamadı";
+"import.matched" = "eşleşti";
+"import.skipped" = "atlandı (bulunamadı)";
+
+/* Import Errors */
+"import.error.missing_credentials" = "Spotify kimlik bilgileri ayarlanmadı. Eklemek için Ayarlar → API'ye gidin.";
+"import.error.invalid_url" = "Bu URL'den bir çalma listesi kimliği okunamadı.";
+"import.error.auth_failed" = "Spotify kimlik doğrulaması başarısız oldu. Client ID ve Secret'ınızı kontrol edin.";
+"import.error.fetch_failed %@" = "Çalma listesi alınamadı: %@";
+"import.error.import_failed" = "İçe aktarma başarısız oldu. Lütfen tekrar deneyin.";
+"import.error.playlist_not_accessible" = "Bu çalma listesi içe aktarılamıyor. Spotify tarafından oluşturulan çalma listelerine (Daily Mixes, Discover Weekly, editoryal çalma listeleri vb.) kullanıcı oturumu açılmadan erişilemez.";
+"import.close" = "Kapat";
+"import.paste" = "Yapıştır";
+"import.clear_field" = "Temizle";
+"import.csv_source" = "Exportify CSV";
+"import.csv_import" = "CSV Dosyasını İçe Aktar (Exportify)";
+"import.csv_pick_other" = "Başka Bir CSV Dosyası…";
+"romaji_info.title" = "Romaji Başlıklar Hakkında";
+"romaji_info.navidrome_only_title" = "Yalnızca Navidrome";
+"romaji_info.navidrome_only_body" = "Bu özellik yalnızca Navidrome sunucularıyla çalışır. Standart Subsonic ve OpenSubsonic sunucuları bu etiketleri hiç sunmadığından, dosyaların kendisi etiketlenmiş olsa bile orada Romaji başlıklar asla görünmez.";
+"romaji_info.setup_title" = "Sunucu Yapılandırması Gerekli";
+"romaji_info.setup_body" = "Navidrome bunları okuyup sunabilmek için önce ROMAJI_TITLE, ROMAJI_ARTIST ve ROMAJI_ALBUM özel etiketlerinin yapılandırılmış olması gerekir (navidrome.toml içindeki Tags ayarı üzerinden).";
+"romaji_info.tagging_title" = "Dosya Etiketleme Gerekli";
+"romaji_info.tagging_body" = "Müzik dosyalarınızın da gerçekten ROMAJI_TITLE, ROMAJI_ARTIST ve ROMAJI_ALBUM etiketlerini taşıması gerekir. Özel etiketleri yalnızca sunucuda yapılandırmak yeterli değildir — Romaji başlık, sanatçı veya albüm göstermesi gereken her parçanın, dosyanın içine yazılmış ilgili etikete ihtiyacı vardır.";
+"romaji_info.fallback_note" = "Sunucu yapılandırması veya dosya etiketlerinden biri eksikse, bunun yerine orijinal ad gösterilir — hiçbir şey bozulmaz, ama o parça için Romaji başlık görünmez.";
+
+/* Windows only */
+"windows.add_to_queue" = "Sıraya Ekle";
+"windows.shuffle" = "Karıştır";
+"windows.repeat" = "Yinele";
+"windows.back" = "Geri";
+"windows.previous" = "Önceki";
+"windows.next" = "Sonraki";
+"windows.play_pause" = "Oynat/Duraklat";
+"windows.volume" = "Ses Düzeyi";
+"windows.play_all" = "Tümünü Çal";
+"windows.more" = "Daha Fazla";
+"windows.now_playing" = "Şu An Çalınan";
+"windows.cached" = "Önbellekte";

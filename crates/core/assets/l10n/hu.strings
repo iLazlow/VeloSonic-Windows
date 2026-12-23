@@ -1,0 +1,843 @@
+/* Tabs */
+"tab.home" = "Kezdőlap";
+"tab.library" = "Könyvtár";
+"tab.playlists" = "Lejátszási listák";
+"tab.settings" = "Beállítások";
+"tab.search" = "Keresés";
+
+/* Library sections */
+"library.artists" = "Előadók";
+"library.albums" = "Albumok";
+"library.songs" = "Dalok";
+"library.genres" = "Műfajok";
+"library.downloads" = "Letöltések";
+"library.favorites" = "Kedvencek";
+"library.radio" = "Rádió";
+"library.artists.empty_title" = "Még nincsenek előadók";
+"library.artists.empty_description" = "Az előadóid itt jelennek meg, amint szinkronizálva vannak.";
+"library.albums.empty_title" = "Még nincsenek albumok";
+"library.albums.empty_description" = "Az albumaid itt jelennek meg, amint szinkronizálva vannak.";
+"library.radio.empty" = "Nincsenek rádióadók. Adj hozzá adókat a Navidrome-ban.";
+"library.radio.live_stream" = "Élő adás";
+"common.label.unknown" = "Ismeretlen";
+"status.offline_mode" = "Offline mód";
+"status.no_network" = "Nincs hálózat";
+
+/* Common actions */
+"common.action.play" = "Lejátszás";
+"common.action.done" = "Kész";
+"common.action.cancel" = "Mégse";
+"common.action.delete" = "Törlés";
+"common.action.clear" = "Ürítés";
+"common.action.remove" = "Eltávolítás";
+"common.action.share" = "Megosztás";
+"common.action.download" = "Letöltés";
+"common.action.remove_download" = "Letöltés eltávolítása";
+"common.action.create" = "Létrehozás";
+"common.action.ok" = "OK";
+"common.action.resync" = "Újraszinkronizálás";
+"common.action.full_resync" = "Teljes újraszinkronizálás";
+"sync.partial.checking" = "Könyvtár ellenőrzése...";
+"sync.partial.removing_deleted" = "Törölt elemek eltávolítása...";
+"sync.partial.scanning" = "Előadók keresése...";
+"common.action.reset" = "Visszaállítás";
+"common.action.edit" = "Szerkesztés";
+"common.action.save" = "Mentés";
+"common.action.retry" = "Újrapróbálkozás";
+"artwork.load_failed" = "Nem elérhető";
+"common.label.name" = "Név";
+
+/* Common status */
+"common.status.loading" = "Betöltés...";
+"common.status.paused" = "Szüneteltetve";
+"common.status.lossless" = "Veszteségmentes";
+"common.status.streaming" = "Streamelés";
+"common.status.cached" = "Gyorsítótárazva";
+"common.status.original" = "Eredeti";
+"common.status.synchronized" = "Szinkronizálva";
+"common.status.local" = "Helyi";
+"common.status.unlimited" = "Korlátlan";
+"common.status.public" = "Nyilvános";
+"common.status.never" = "Soha";
+"common.status.error" = "Hiba";
+"common.status.not_found" = "Nem található";
+"common.label.system" = "Rendszer";
+"common.label.status" = "Állapot";
+"common.label.mode" = "Mód";
+"common.label.quality" = "Minőség";
+"common.label.server" = "Szerver";
+"common.label.user" = "Felhasználó";
+"common.label.artist" = "Előadó";
+"common.label.song" = "Dal";
+"common.label.album" = "Album";
+"common.label.playlist" = "Lejátszási lista";
+"common.status.off" = "Kikapcsolva";
+"common.label.bitrate" = "Bitráta";
+"common.label.custom" = "Egyéni";
+
+/* Player */
+"player.unknown_artist" = "Ismeretlen előadó";
+
+/* Home */
+"home.recent_playlists" = "Legutóbbi lejátszási listák";
+"home.recently_played" = "Nemrég lejátszott";
+"home.recently_added" = "Nemrég hozzáadott";
+"home.frequently_played" = "Gyakran lejátszott";
+"home.surprise_me" = "Lepj meg";
+"home.up_next" = "Következő";
+"home.queue_loaded" = "Lejátszási sor betöltve";
+"home.downloading" = "Letöltés";
+"home.server_filter.combined" = "Minden szerver";
+"home.server_filter.count %lld" = "%lld szerver";
+
+/* Not found alert */
+"common.alert.item_not_found" = "Ez az elem nem található a szervereden. Lehet, hogy másik szerverhez tartozik, vagy törölték.";
+
+/* AlbumDetail */
+"album_detail.track_count" = "%d szám";
+"album.more_from %@" = "Több ettől: %@";
+"album.you_may_also_like" = "Ez is tetszhet";
+"album.download" = "Album letöltése";
+"album.share" = "Album megosztása";
+"album.show_info" = "Információ megjelenítése";
+
+/* ArtistDetail */
+"artist.download" = "Előadó letöltése";
+"artist.remove_downloads" = "Letöltések eltávolítása";
+"artist.share" = "Előadó megosztása";
+"artist.view_on_lastfm" = "Megtekintés a Last.fm-en";
+"artist.view_on_spotify" = "Megtekintés a Spotify-on";
+"artist.about %@" = "Erről: %@";
+"artist.top_tracks" = "Legnépszerűbb dalok";
+"artist.similar" = "Hasonló előadók";
+"artist.appears_also_in" = "Megjelenik még itt";
+"artist.albums_filter.all" = "Összes";
+"artist.albums_filter.albums" = "Albumok";
+"artist.albums_filter.singles" = "Kislemezek";
+
+/* DownloadQueue */
+"downloads.empty_title" = "Nincs letöltés";
+"downloads.empty_description" = "Tölts le lejátszási listákat, albumokat vagy dalokat, hogy itt láthasd őket.";
+"downloads.in_progress" = "Folyamatban";
+"downloads.failed" = "Sikertelen";
+"downloads.completed" = "Befejezve";
+"downloads.queue_title" = "Letöltési sor";
+"downloads.cancel_queue" = "Sor megszakítása";
+"downloads.cancel_queue_confirm" = "Megszakítod az összes függőben lévő és aktív letöltést?";
+"downloads.retry" = "Újrapróbálkozás";
+"downloads.retry_all" = "Összes újrapróbálása";
+
+/* Playlists */
+"playlists.syncing" = "Lejátszási listák szinkronizálása...";
+"playlists.empty_title" = "Nincs lejátszási lista";
+"playlists.empty_description" = "Még nincs lejátszási listád. Húzd lefelé a szinkronizáláshoz.";
+"playlists.my_playlists" = "Saját lejátszási listáim";
+"playlists.shared_playlists" = "Megosztott lejátszási listák";
+"playlists.new_playlist" = "Új lejátszási lista";
+"playlists.create_failed" = "A lejátszási listát nem sikerült létrehozni.";
+"playlists.search_prompt" = "Keresés a lejátszási listákban";
+"playlists.delete" = "Lejátszási lista törlése";
+"playlists.share" = "Lejátszási lista megosztása";
+"playlists.delete_confirm %@" = "Biztosan törlöd ezt: „%@”? Ez a művelet nem vonható vissza.";
+"playlists.not_found" = "Ez a lejátszási lista nem található a szervereden. Lehet, hogy másik szerverhez tartozik, vagy törölték.";
+"playlists.server_picker" = "Szerver";
+"playlists.pin" = "Kitűzés";
+"playlists.unpin" = "Kitűzés megszüntetése";
+"playlists.edit_playlist" = "Lejátszási lista szerkesztése";
+"playlists.edit_failed" = "A lejátszási listát nem sikerült frissíteni.";
+"playlists.artwork" = "Borítókép";
+"share.offline_public_link_unavailable" = "A nyilvános linkekhez szerverkapcsolat szükséges. Offline megosztáshoz válts alkalmazáslinkre.";
+"share.offline_private_playlist_unavailable" = "A privát lejátszási listák offline nem oszthatók meg alkalmazáslinken keresztül. Először tedd nyilvánossá a listát, vagy csatlakozz a szerverhez.";
+
+/* Playlists sort / view / filter */
+"playlists.sort.name" = "Név szerint";
+"playlists.sort.date_created" = "Létrehozás dátuma szerint";
+"playlists.sort.last_modified" = "Utolsó módosítás szerint";
+"playlists.sort.duration" = "Időtartam szerint";
+"playlists.sort.song_count" = "Dalok száma szerint";
+"playlists.view.list" = "Lista";
+"playlists.view.grid" = "Rács";
+"playlists.filter.all" = "Minden lejátszási lista";
+"playlists.filter.downloaded" = "Letöltött";
+"playlists.filter.owner" = "Szűrés tulajdonos szerint";
+"playlists.filter.all_owners" = "Minden tulajdonos";
+
+/* Liked Songs pseudo-playlist */
+"playlists.liked_songs" = "Kedvelt dalok";
+"playlists.liked_songs.empty_title" = "Nincs kedvelt dal";
+"playlists.liked_songs.empty_description" = "Kedvelj dalokat, hogy itt megjelenjenek.";
+"playlists.liked_songs.copy_link" = "Alkalmazáslink másolása";
+"liked_songs.sort.date_added" = "Hozzáadás dátuma szerint";
+"liked_songs.sort.artist" = "Előadó";
+
+/* PlaylistDetail */
+"playlist_detail.no_tracks" = "Nincsenek dalok";
+"playlist_detail.empty_description" = "Ez a lejátszási lista üres, vagy még nincs szinkronizálva.";
+"playlist_detail.search_in %@" = "Keresés itt: %@";
+"playlist_detail.sort" = "Rendezés";
+"playlist_detail.sort.custom" = "Alapértelmezett";
+"playlist_detail.sort.title" = "Cím";
+"playlist_detail.sort.duration" = "Időtartam";
+"playlist_detail.sort.reversed" = "Fordított sorrend";
+"playlist_detail.remove_downloads" = "Letöltések eltávolítása";
+"playlist_detail.remove_downloads_confirm %@" = "Eltávolítod az összes letöltött dalt és borítóképet a(z) „%@” listából? A más letöltött listákkal közös dalok megmaradnak.";
+
+/* Duration formats */
+"common.duration.hours_minutes" = "%d ó %d p";
+"common.duration.minutes" = "%d p";
+
+/* LibraryDownloads */
+"library.downloads.no_playlists" = "Nincs letöltött lejátszási lista";
+"library.downloads.no_playlists_desc" = "Tölts le egy lejátszási listát az offline eléréshez.";
+"library.downloads.no_albums" = "Nincs letöltött album";
+"library.downloads.no_albums_desc" = "Tölts le egy albumot az offline eléréshez.";
+"library.downloads.no_songs" = "Nincs letöltött dal";
+"library.downloads.no_songs_desc" = "A tartósan letöltött dalok itt jelennek meg.";
+"library.downloads.no_artists" = "Nincs letöltött előadó";
+"library.downloads.no_artists_desc" = "Azok az előadók, akiknek a dalait letöltötted, itt jelennek meg.";
+"library.downloads.no_singles" = "Nincs letöltött kislemez";
+"library.downloads.no_singles_desc" = "A letöltött kislemezek és EP-k itt jelennek meg.";
+"library.downloads.filter.albums" = "Albumok";
+"library.downloads.filter.singles" = "Kislemezek";
+
+/* LibraryFavorites */
+"library.favorites.empty_title" = "Nincsenek kedvencek";
+"library.favorites.empty_description" = "Csillagozz meg dalokat, albumokat és előadókat a Navidrome-ban, hogy itt láthasd őket.";
+"library.favorites.artists" = "Kedvenc előadók";
+"library.favorites.albums" = "Kedvenc albumok";
+"library.favorites.songs" = "Kedvenc dalok";
+
+/* Search */
+"search.top_hits" = "Legjobb találatok";
+"search.prompt" = "Előadók, albumok, dalok";
+"search.find_prompt" = "Előadók, albumok és dalok keresése";
+"search.recent_searches" = "Legutóbbi keresések";
+
+/* Settings */
+"settings.offline_mode" = "Offline mód";
+"settings.offline_mode_footer" = "Ha be van kapcsolva, az alkalmazás nem kommunikál a szerverrel, és csak a helyi adatokat használja. A scrobble-ok elmentődnek, és az offline mód kikapcsolása után automatikusan elküldődnek.";
+"settings.manage_servers" = "Szerverek kezelése";
+"settings.playback" = "Lejátszás";
+"settings.storage" = "Tárhely";
+"settings.appearance" = "Megjelenés";
+"settings.lyrics" = "Dalszövegek";
+"settings.lyrics.radiant_lyrics" = "Radiant Lyrics";
+"settings.lyrics.radiant_lyrics_footer" = "A Radiant Lyrics akkor működik a legjobban, ha a számaid ISRC-kóddal vannak megjelölve.";
+"settings.lyrics.radiant_lyrics_enabled" = "Radiant Lyrics engedélyezése";
+"settings.lyrics.radiant_lyrics_romanization" = "Latin betűs átírás";
+"settings.lyrics.radiant_lyrics_sparkles" = "Csillogó effekt";
+"settings.lyrics.ai_synthesize" = "AI szintézis";
+"settings.lyrics.ai_synthesize_footer" = "Ha engedélyezve van, a Radiant Lyrics szerveroldali AI-modellt használ, hogy szavankénti időzítést hozzon létre azoknál a számoknál, amelyeknek csak soronkénti szövege van. Alapértelmezés szerint ki van kapcsolva — bekapcsolásakor a kérésed elküldésre kerül ennek az AI-modellnek.";
+"settings.lyrics.radiant_lyrics_credit" = "Köszönet a meowarexnek a VeloSonic támogatásáért";
+"settings.lyrics.radiant_lyrics_clear_cache" = "Gyorsítótárazott dalszövegek törlése";
+"settings.lyrics.radiant_lyrics_clear_cache_confirm" = "Ez eltávolítja az összes gyorsítótárazott Radiant Lyrics dalszöveget. Ezek minden dal következő lejátszásakor újra letöltődnek.";
+"settings.lyrics.cache_list.title" = "Gyorsítótárazott dalszövegek";
+"settings.lyrics.cache_list.count %lld" = "%lld gyorsítótárazva";
+"settings.lyrics.cache_list.empty" = "Még nincs gyorsítótárazott dalszöveg";
+"settings.lyrics.cache_detail.lines" = "Sorok";
+"settings.lyrics.cache_detail.cached_at" = "Gyorsítótárazva";
+"settings.lyrics.cache_detail.content" = "Dalszöveg";
+"settings.lyrics.cache_detail.raw_content" = "Nyers tartalom";
+"settings.lyrics.cache_detail.delete_confirm_title" = "Törlöd a gyorsítótárazott dalszöveget?";
+"settings.lyrics.cache_detail.delete_confirm_message" = "Ez eltávolítja a gyorsítótárazott dalszöveget ennél a számnál. A következő lejátszáskor újra letöltődik.";
+"settings.lyrics_sync" = "Dalszövegek szinkronizálása";
+"settings.sharing" = "Megosztás";
+"settings.language" = "Nyelv";
+"settings.language.change" = "Alkalmazás nyelvének módosítása";
+"settings.support" = "Támogatás";
+"settings.support.github" = "GitHub";
+"settings.support.discord" = "Discord";
+"settings.account" = "Fiók";
+"settings.logout" = "Kijelentkezés";
+"settings.log_out" = "Kijelentkezés";
+"settings.logout_confirm" = "Biztosan kijelentkezel? Minden helyi adat, beleértve az adatbázisokat, a gyorsítótárat és a tartós letöltéseket, véglegesen törlődik.";
+
+/* ManageServers */
+"settings.servers.offline_mode_active" = "Offline mód aktív – a szinkronizálás kikapcsolva";
+"settings.servers.manage_addresses" = "Címek kezelése";
+"settings.servers.manage_shares" = "Megosztások kezelése";
+"settings.servers.sync_status" = "Szinkronizálás állapota";
+"settings.servers.sync_footer" = "Ha eltéréseket tapasztalsz a szerver adataival kapcsolatban, próbálj újraszinkronizálni, hogy frissítsd az alkalmazás helyi adatbázisát.";
+"settings.servers.last_sync" = "Utolsó szinkronizálás";
+"settings.servers.ago" = "ezelőtt";
+"settings.servers.album_artists" = "Album előadói";
+"settings.servers.all_artists" = "Minden előadó";
+"settings.servers.local_database" = "Helyi adatbázis";
+"settings.servers.downloaded_songs" = "Letöltött dalok";
+"settings.servers.eta" = "Becsült idő";
+"server_detail.section.info" = "Információ";
+"server_detail.domain" = "Domain";
+"server_detail.server_type" = "Szerver típusa";
+"server_detail.server_version" = "Szerver verziója";
+"server_detail.connection" = "Kapcsolat";
+"server_detail.online" = "Online";
+"server_detail.offline" = "Offline";
+"server_detail.section.actions" = "Szerverkönyvtár beolvasása";
+"server_detail.section.actions_footer" = "Megkéri a szervert, hogy olvassa be újra a lemezen lévő zenefájlokat az új, módosított vagy törölt dalok felderítéséhez. Ez független az alkalmazás saját szinkronizálásától, amely csak azt frissíti, amit a VeloSonic helyileg tárol — csak az ezen a szerveren rendszergazdai jogosultsággal rendelkező fiókok számára érhető el.";
+"server_detail.action.quick_scan" = "Gyors beolvasás";
+"server_detail.action.full_scan" = "Teljes beolvasás";
+"server_detail.scan.remote_folders" = "Mappák a szerveren";
+"server_detail.scan.remote_songs" = "Dalok a szerveren";
+"server_detail.scan.last_scan" = "Utolsó beolvasás";
+"server_detail.scan.scanning" = "Szerverkönyvtár beolvasása…";
+"server_detail.scan.scanning_count %lld" = "Szerverkönyvtár beolvasása… %lld dal található";
+"server_detail.section.now_playing" = "Most szól";
+"server_detail.section.now_playing_footer" = "Valós időben megtekintheted, mit hallgatnak éppen a szerver összes felhasználója — csak a szerveren rendszergazdai joggal rendelkező fiókok számára érhető el.";
+"server_detail.now_playing.empty" = "Jelenleg senki sem hallgat semmit.";
+"server_detail.now_playing.offline" = "Offline mód aktív – jelenleg nem érhető el";
+"server_detail.delete_connection" = "Kapcsolat törlése";
+
+/* ManageShares */
+"settings.shares.empty_title" = "Nincsenek megosztások";
+"settings.shares.empty_description" = "Az általad létrehozott megosztások itt jelennek meg.";
+"settings.shares.my_shares" = "Saját megosztásaim";
+"settings.shares.delete" = "Megosztás törlése";
+"settings.shares.delete_confirm" = "Biztosan törlöd ezt a megosztást? A link nem fog tovább működni.";
+"settings.shares.copy_link" = "Link másolása";
+"settings.shares.no_expiry" = "Nincs lejárat";
+"settings.shares.expires %@" = "Lejár: %@";
+
+/* PlaybackSettings */
+"settings.playback.scrobble" = "Scrobble";
+"settings.playback.scrobble_after" = "Scrobble ennyi után";
+"settings.playback.percent_10" = "10% lejátszva";
+"settings.playback.percent_20" = "20% lejátszva";
+"settings.playback.percent_25" = "25% lejátszva";
+"settings.playback.percent_50" = "50% lejátszva";
+"settings.playback.percent_75" = "75% lejátszva";
+"settings.playback.percent_90" = "90% lejátszva";
+"settings.playback.queued_offline" = "Offline sorba állítva";
+"settings.playback.replaygain_footer" = "Metaadatokon alapuló hangerő-normalizálás";
+"settings.playback.replaygain" = "ReplayGain";
+"settings.playback.gapless_footer" = "Megszünteti a szünetet az egymást követő számok között, ha mindkettő már le van töltve vagy gyorsítótárazva van. Nincs hatással azokra a számokra, amelyeket a szerverről kell streamelni.";
+"settings.playback.gapless" = "Zökkenőmentes lejátszás";
+"settings.playback.crossfade_footer" = "Az alább beállított időtartam alatt átfedésbe hozza az egyik szám végét a következő elejével. Csak akkor működik, ha mindkét szám már le van töltve vagy gyorsítótárazva van, és elsőbbséget élvez a Zökkenőmentes lejátszással szemben, ha mindkettő be van kapcsolva.";
+"settings.playback.crossfade" = "Áttűnés";
+"settings.playback.crossfade_duration" = "Áttűnés időtartama";
+"settings.playback.continuous_playback" = "Folyamatos lejátszás";
+"settings.playback.sync_queue_footer" = "Kísérleti funkció! Ha be van kapcsolva, az alkalmazás szinkronizálja a lejátszási sort és a pozíciót minden olyan eszközön, amely támogatja ezt a funkciót. A lejátszási sor folytatásához koppints a „Következő” cím melletti gombra a kezdőképernyőn.";
+"settings.playback.sync_queue" = "Lejátszási sor szinkronizálása eszközök között";
+"settings.playback.transcoding" = "Átkódolás";
+"settings.playback.transcoding_footer" = "Alapértelmezés szerint az alkalmazás a szerveren lévő eredeti fájlformátumot streameli.";
+"settings.playback.cellular" = "Mobiladat";
+"settings.playback.wifi" = "Wi-Fi";
+"settings.playback.cellular_settings" = "Mobiladat-beállítások";
+"settings.playback.wifi_settings" = "Wi-Fi beállítások";
+"settings.playback.streaming_mode" = "Streamelési mód";
+"settings.playback.streaming_mode_footer" = "A még nem gyorsítótárazott vagy le nem töltött dalokat közvetlenül a szerverről streameli, anélkül, hogy elmentené őket a helyi gyorsítótárba. A már gyorsítótárazott vagy letöltött dalok továbbra is a lemezről játszódnak le, mint eddig.";
+"settings.playback.prefer_lossless" = "Veszteségmentes előnyben részesítése Wi-Fi-n";
+"settings.playback.prefer_lossless_footer" = "Ez a beállítás megpróbálja az eredeti, veszteségmentes fájlformátumot használni Wi-Fi kapcsolat esetén, ha a gyorsítótárazott vagy letöltött fájlt veszteséges formátumra kódolták át.";
+"settings.playback.lyrics_source_footer" = "„Automatikus” – először a szerveredről próbálja lekérni, ha nem található, akkor a Lrclib-ből\n„Szerver” – csak a szerveredről\n„Lrclib” – csak a Lrclib-ből";
+"settings.playback.lyrics_source" = "Dalszöveg forrása";
+"settings.playback.lyrics_source_auto" = "Automatikus";
+"settings.playback.lyrics_source_server" = "Szerver";
+"settings.appearance.player" = "Lejátszó";
+"settings.appearance.show_player_rating" = "Csillagos értékelés megjelenítése a lejátszóban";
+"settings.appearance.romaji" = "Romaji";
+"settings.appearance.romaji_footer" = "A japán szám-, album- és előadóneveket romaji átírásban jeleníti meg, ha a szerver biztosítja őket. A bekapcsoláshoz szinkronizálás szükséges az adatok lekéréséhez.";
+"settings.appearance.show_romaji_titles" = "Romaji címek megjelenítése";
+"settings.appearance.romaji_learn_more" = "További információ";
+"settings.playback.screen_awake_footer" = "Megakadályozza a képernyő elalvását lejátszás közben.";
+"settings.playback.keep_screen_awake" = "Képernyő ébren tartása";
+"settings.playback.mix_limit" = "Dalok adagonként";
+"settings.playback.mode_similar_mix" = "Hasonló mix";
+"settings.playback.mode_artist_mix" = "Előadói mix";
+"settings.playback.mode_genre_mix" = "Műfaji mix";
+"settings.playback.mode_global_mix" = "Általános mix";
+"settings.playback.sonic_similar_songs" = "Hangzásban hasonló dalok";
+"settings.playback.sonic_similar_songs_footer" = "Szerveroldali hangelemzés (pl. AudioMuse-AI) segítségével betölti a jelenlegi számhoz hangzásban hasonló dalokat. Navidrome 0.62 vagy újabb verziót igényel, kompatibilis elemzőbővítménnyel telepítve.";
+"settings.playback.sfw_mode" = "Megfelelő tartalom mód";
+"settings.playback.sfw_mode_footer" = "A trágár tartalmú dalok elhalványítva jelennek meg, és nem játszhatók le, illetve nem adhatók a lejátszási sorhoz — ez vonatkozik az albumokra, lejátszási listákra, előadói mixekre és a folyamatos lejátszásra is.";
+
+/* EQ Settings */
+"settings.eq" = "Hangszínszabályzó";
+"settings.eq.enabled" = "Hangszínszabályzó";
+"settings.eq.footer" = "A hangszínszabályzó rendszerkorlátozás miatt nem érhető el rádióadások streameléséhez.";
+"settings.eq.presets" = "Előbeállítások";
+"settings.eq.bands" = "Sávok";
+"settings.eq.reset" = "Visszaállítás lapos hangzásra";
+"settings.eq.preset" = "Előbeállítás";
+"settings.eq.preset_none" = "Egyéni";
+"settings.eq.save_as_preset" = "Mentés előbeállításként";
+"settings.eq.save_preset_title" = "Mentés előbeállításként";
+"settings.eq.preset_name_placeholder" = "Név";
+"settings.eq.manage_presets" = "Előbeállítások kezelése";
+"settings.eq.edit_preset" = "Előbeállítás szerkesztése";
+"settings.eq.reset_to_default" = "Alapértelmezett visszaállítása";
+
+/* StorageSettings */
+"settings.storage.information" = "Tárhelyadatok";
+"settings.storage.temp_cache" = "Ideiglenes gyorsítótár";
+"settings.storage.permanent_downloads" = "Tartós letöltések";
+"settings.storage.artwork_cache" = "Borítókép-gyorsítótár";
+"settings.storage.confirm_clear_cache" = "Biztosan törlöd az ideiglenes gyorsítótárat?";
+"settings.storage.clear_temp_cache" = "Ideiglenes gyorsítótár ürítése";
+"settings.storage.confirm_clear_downloads" = "Biztosan törlöd az összes tartós letöltést?";
+"settings.storage.clear_downloads" = "Tartós letöltések törlése";
+"settings.storage.confirm_clear_artworks" = "Biztosan törlöd a borítókép-gyorsítótárat?";
+"settings.storage.clear_artworks" = "Borítókép-gyorsítótár ürítése";
+"settings.storage.confirm_clear_all" = "Biztosan törlöd az alkalmazás teljes gyorsítótárát?";
+"settings.storage.clear_all" = "Alkalmazás teljes gyorsítótárának ürítése";
+"settings.storage.pre_caching" = "Előzetes gyorsítótárazás";
+"settings.storage.pre_caching_footer" = "Az aktuális dal mindig gyorsítótárba kerül lejátszás előtt. Kapcsold be az előzetes gyorsítótárazást, hogy a sorban következő dalok is letöltődjenek.";
+"settings.storage.cache_limit" = "Gyorsítótár-korlát";
+"settings.storage.cache_limit_label" = "Ideiglenes gyorsítótár korlátja";
+"settings.storage.cache_limit_footer" = "Az ideiglenes gyorsítótár automatikusan törlődik, ha meghaladja ezt a korlátot, csak az aktuális és a soron következő, előre gyorsítótárazott dalokat megtartva.";
+"settings.storage.pre_cache_next" = "Következő dalok előzetes gyorsítótárazása";
+"settings.storage.download_quality" = "Letöltési minőség";
+"settings.storage.download_quality_footer" = "Állítsd be a formátumot és a bitrátát a tartós offline letöltésekhez.";
+"settings.storage.download_via" = "Letöltés ezen keresztül";
+"settings.storage.network_wifi_only" = "Csak Wi-Fi";
+"settings.storage.network_wifi_cellular" = "Wi-Fi + mobiladat";
+"settings.storage.clear_cache" = "Gyorsítótár ürítése";
+"settings.storage.maintenance" = "Karbantartás";
+"settings.storage.maintenance_footer" = "A tisztítás eltávolítja a minőségi beállítás módosítása után visszamaradt elavult duplikátumokat, valamint azokat a fájlokat, amelyek már nem tartoznak egyetlen lejátszási listához, albumhoz vagy letöltött dalhoz sem. A letöltött zenéd soha nem törlődik.";
+"settings.storage.cleanup_orphans" = "Nem használt fájlok tisztítása";
+"settings.storage.cleanup_orphans_none" = "Nem található nem használt fájl.";
+"settings.storage.cleanup_orphans_result" = "%d nem használt fájl eltávolítva.";
+"settings.storage.verify_playlists" = "Letöltött lejátszási listák ellenőrzése";
+"settings.storage.verify_playlists_offline" = "Nincs internetkapcsolat — próbáld újra, ha online vagy.";
+"settings.storage.verify_playlists_ok" = "A teljesen letöltött lejátszási listák minden dala elérhető helyileg.";
+"settings.storage.verify_playlists_result" = "%d hiányzó dal sorba állítva letöltésre, %d lejátszási listában.";
+
+/* AppearanceSettings */
+"settings.appearance.animated_artwork" = "Animált borítóképek";
+"settings.appearance.animated_artwork_footer" = "Az animált borítóképek WebP formátumot használnak, és erőforrás-hatékonyabbak, mint a videofájlok. Ennek ellenére növelhetik az akkumulátor-fogyasztást. Kapcsold ki őket az akkumulátor-fogyasztás csökkentéséhez vagy teljesítményproblémák megoldásához.";
+"settings.appearance.animated_artworks" = "Animált borítóképek";
+"settings.appearance.animated_album_grid" = "Albumrács animálása";
+"settings.appearance.disable_animated_lockscreen" = "Animált borítókép kikapcsolása a lezárási képernyőn";
+"settings.appearance.apply_missing_artworks" = "Hiányzó animált borítóképek lekérése";
+"settings.appearance.api_enabled" = "API engedélyezése";
+"settings.appearance.artwork_source" = "Animált borítókép forrása";
+"settings.appearance.artwork_api" = "Borítókép API";
+"settings.appearance.api_url" = "API URL";
+"settings.appearance.api_url_footer" = "Az API videofájlokat szolgáltat, ami növelheti az akkumulátor-fogyasztást. URL-sablon: használd az {artistName}, {albumName}, {songName} és {isrc} helyőrzőket. Az API-nak egy JSON-objektumot kell visszaadnia az url (1:1) és url_tall (3:4) mezőkkel.";
+"settings.appearance.reset_to_default" = "Alapértelmezett visszaállítása";
+"settings.appearance.reset_confirm" = "Visszaállítod az API URL-t az alapértelmezettre?";
+
+/* TranscodingDetail */
+"settings.transcoding.format" = "Átkódolási formátum";
+"settings.transcoding.unlimited" = "Korlátlan";
+"settings.transcoding.maximum" = "Maximális";
+"settings.transcoding.only_lossless" = "Csak veszteségmentes fájlok átkódolása";
+"settings.transcoding.custom" = "Egyéni";
+"settings.transcoding.custom_placeholder" = "Formátum (pl. ogg)";
+"settings.transcoding.custom_bitrate_placeholder" = "Bitráta kbps-ben (pl. 480)";
+
+/* DebugSettings */
+"settings.debug" = "Hibakeresés";
+"settings.debug.enable_logs" = "Naplózás engedélyezése";
+"settings.debug.enable_logs_footer" = "Ha engedélyezve van, az alkalmazás teljes kimenete egy naplófájlba íródik a Documents/logs mappában. A naplók munkamenetenként vannak rendezve, és megoszthatók távoli hibakereséshez.";
+"settings.debug.privacy" = "Naplók adatvédelme";
+"settings.debug.privacy_footer" = "Az érzékeny értékek minden naplófájlban [REDACTED] vagy [REDACTED_HOST] jelzéssel helyettesítődnek. Csak akkor kapcsold ki, ha hibakereséshez szükséges, mivel ekkor a naplók hitelesítő adatokat is tartalmazhatnak.";
+"settings.debug.redact_host" = "Szervercím elrejtése";
+"settings.debug.redact_user_details" = "Felhasználói hitelesítő adatok elrejtése";
+"settings.debug.memory_diagnostics" = "Memóriadiagnosztika";
+"settings.debug.memory_diagnostics_footer" = "5 másodpercenként naplózza az app memóriahasználatát, hogy segítsen diagnosztizálni a túlzott RAM-használatot. Alapértelmezés szerint kikapcsolva, mivel sok naplóbejegyzést hoz létre.";
+"settings.debug.radiant_lyrics_logging" = "Radiant Lyrics naplózás";
+"settings.debug.radiant_lyrics_logging_footer" = "Naplózza a Radiant Lyrics API-kéréseket — a kérés URL-jét, a válaszidőt és az elemzés eredményét — egy sor lekérdezésenként. Alapértelmezés szerint kikapcsolva.";
+"settings.debug.radiant_lyrics_timing_logging" = "Radiant Lyrics időzítés naplózása";
+"settings.debug.radiant_lyrics_timing_logging_footer" = "Naplózza, hogy melyik szó jelenik meg a lejátszás előrehaladtával, akár másodpercenként kb. 10-szer, amíg egy szavankénti szinkronizált sor látható. Külön a fenti kéréslogolástól, mivel ez sokkal bőbeszédűbb — alapértelmezés szerint kikapcsolva.";
+"settings.debug.current_session" = "Jelenlegi munkamenet";
+"settings.debug.no_entries" = "Még nincsenek bejegyzések.";
+"settings.debug.filter_placeholder" = "Szűrés kulcsszó alapján…";
+"settings.debug.refresh" = "Frissítés";
+"settings.debug.copy_log" = "Másolás a vágólapra";
+"settings.debug.view_full_log" = "Teljes napló megtekintése";
+"settings.debug.copied" = "Másolva!";
+"settings.debug.share" = "Megosztás és kezelés";
+"settings.debug.share_log" = "Jelenlegi napló megosztása";
+"settings.debug.share_all_logs" = "Összes napló megosztása";
+"settings.debug.log_file" = "Naplófájl";
+"settings.debug.all_logs" = "Összes naplófájl";
+"settings.debug.clear_logs" = "Összes napló törlése";
+"settings.debug.clear_logs_confirm" = "Törlöd az összes naplófájlt? Ez a művelet nem vonható vissza.";
+
+/* Backup & Restore */
+"settings.backup" = "Biztonsági mentés és visszaállítás";
+"settings.backup.db_size" = "Adatbázis mérete";
+"settings.backup.export" = "Adatbázis exportálása";
+"settings.backup.export_footer" = "Biztonsági mentést készít a helyi könyvtáradról, amelyet elmenthetsz a Fájlok alkalmazásba, vagy megoszthatsz.";
+"settings.backup.export_success" = "Biztonsági mentés elkészült";
+"settings.backup.export_done_title" = "Exportálás befejezve";
+"settings.backup.share" = "Biztonsági mentés megosztása";
+"settings.backup.import" = "Adatbázis importálása";
+"settings.backup.import_footer" = "Lecseréli a helyi könyvtáradat a kiválasztott biztonsági mentésre. Minden jelenlegi helyi adat törlődik. A szerver hitelesítő adatait ez nem érinti.";
+"settings.backup.import_confirm_title" = "Lecseréled az adatbázist?";
+"settings.backup.import_confirm_message" = "Ez törli a jelenlegi helyi könyvtáradat, és lecseréli a kiválasztott biztonsági mentésre. A szerver hitelesítő adatai változatlanok maradnak.";
+"settings.backup.import_confirm_action" = "Importálás és csere";
+"settings.backup.error.store_missing" = "Nem található exportálható helyi adatbázis.";
+"settings.backup.error.invalid_file" = "A kiválasztott fájl nem érvényes VeloSonic biztonsági mentés.";
+"settings.database" = "Adatbázis";
+"settings.backup.cleanup_history" = "Módosítási előzmények törlése";
+"settings.backup.icloud_sync" = "Szinkronizálás az iCloud-dal";
+"settings.backup.icloud_import" = "Importálás az iCloud-ból";
+"settings.backup.error.icloud_unavailable" = "Az iCloud nem elérhető. Jelentkezz be az iCloud-ba a Beállításokban.";
+"settings.backup.error.icloud_no_backup" = "Nem található biztonsági mentés az iCloud-ban. Először szinkronizáld az adatbázisodat az iCloud-dal.";
+
+/* SharingSettings */
+"settings.sharing.default_link_type" = "Alapértelmezett link típusa";
+"settings.sharing.link_type" = "Link típusa";
+"settings.sharing.public_link_footer" = "Megosztja a Navidrome szerver webes URL-jét. A link birtokában bárki streamelhet zenét az alkalmazás nélkül.";
+"settings.sharing.app_link_footer" = "Egy velosonic:// mélylinket oszt meg. A címzettnek telepítve kell lennie a VeloSonic-nak a megnyitáshoz.";
+"settings.sharing.type_public_link" = "Nyilvános link";
+"settings.sharing.type_app_link" = "Alkalmazáslink";
+
+/* ShareSheet */
+"share.seven_days" = "7 nap";
+"share.thirty_days" = "30 nap";
+"share.options" = "Megosztási beállítások";
+"share.description_optional" = "Leírás (nem kötelező)";
+"share.expires" = "Lejárat";
+"share.allow_downloads" = "Letöltések engedélyezése";
+"share.share_type %@" = "%@ megosztása";
+"share.create_failed" = "Nem sikerült létrehozni a megosztást a szerveren. Ellenőrizd a kapcsolatot.";
+"share.invalid_url" = "A szerver érvénytelen URL-t adott vissza.";
+
+/* SyncView */
+"sync.title" = "Könyvtár szinkronizálása";
+"sync.resync.deleting" = "Helyi adatok eltávolítása...";
+"sync.resync.artists" = "Előadók betöltése...";
+"sync.resync.albums_progress" = "Albumok betöltése %d / %d";
+"sync.resync.tracks_progress" = "Dalok betöltése %d / %d";
+"sync.resync.playlists" = "Lejátszási listák szinkronizálása...";
+"sync.resync.playlists_progress" = "Lejátszási lista %d / %d";
+"sync.resync.starred" = "Kedvencek szinkronizálása...";
+"sync.resync.radio" = "Rádióadók szinkronizálása...";
+"sync.resync.finalizing" = "Véglegesítés...";
+"sync.resync.done" = "A könyvtár naprakész";
+"sync.server_progress" = "%d / %d szerver: %@";
+"sync.description" = "Ez első alkalommal eltarthat egy ideig. Ez a lépés biztosítja az offline működést.";
+"sync.preparing" = "Előkészítés...";
+"sync.live_activity.title" = "Könyvtár szinkronizálása";
+
+/* TrackRow */
+"track.unlike" = "Kedvelés visszavonása";
+"track.like" = "Kedvelés";
+"track.play_next" = "Lejátszás következőként";
+"track.instant_mix" = "Azonnali mix";
+"track.add_to_playlist" = "Hozzáadás lejátszási listához";
+"track.share_song" = "Dal megosztása";
+"track.show_info" = "Információ megjelenítése";
+"track.create_playlist_first" = "Először hozz létre egy lejátszási listát a Navidrome-ban.";
+
+/* UpNext */
+"up_next.empty" = "A sor üres";
+"up_next.delete_queue" = "Sor törlése";
+"up_next.delete_confirm" = "Az összes dal eltávolításra kerül a sorból, és a lejátszó visszaáll.";
+"up_next.refetch" = "Szinkronizált sor újratöltése";
+"up_next.fetch_failed" = "Nem sikerült betölteni a sort a szerverről";
+
+/* Queue History */
+"queue_history.title" = "Lejátszási sor előzményei";
+"queue_history.empty" = "Még nincsenek korábbi sorok";
+"queue_history.untitled" = "Számok";
+"queue_history.songs_count %lld" = "%lld szám";
+
+/* Lyrics */
+"lyrics.loading" = "Dalszöveg betöltése…";
+"lyrics.not_available" = "Nem érhető el dalszöveg";
+
+/* Login */
+"login.server_connection" = "Szerverkapcsolat";
+"login.server_url" = "Szerver URL";
+"login.username" = "Felhasználónév";
+"login.password" = "Jelszó";
+"login.connect" = "Csatlakozás";
+"login.failed" = "A kapcsolódás sikertelen. Ellenőrizd a hitelesítő adataidat vagy a szerver címét.";
+
+/* Servers */
+"login.show_logs" = "Hibakeresési naplók megjelenítése";
+"login.hide_logs" = "Hibakeresési naplók elrejtése";
+"login.or" = "vagy";
+"login.restore_from_backup" = "Visszaállítás biztonsági mentésből";
+"login.restore_from_icloud" = "Visszaállítás iCloud-ból";
+"login.restore_from_backup_footer" = "Importálj egy VeloSonic biztonsági mentést a könyvtárad visszaállításához bejelentkezés nélkül.";
+
+"servers.add_server" = "Szerver hozzáadása";
+"servers.edit_server" = "Szerver szerkesztése";
+"servers.name_optional" = "Név (nem kötelező)";
+"servers.delete_title" = "Szerver eltávolítása";
+"servers.delete_confirm %@" = "Eltávolítod ezt: „%@”, valamint az összes hozzá tartozó helyi könyvtáradatot?";
+"servers.migrate_title" = "A szerver címe megváltozott";
+"servers.migrate_message" = "A gyorsítótárazott fájlok és az adatbázis-bejegyzések még a régi címre hivatkoznak. Átköltöztetjük őket most az új címre?";
+"servers.migrate_confirm" = "Átköltöztetés";
+"servers.migrating" = "Adatok átköltöztetése…";
+"player.menu.add_to_playlist" = "Hozzáadás lejátszási listához";
+"player.menu.show_info" = "Információ megjelenítése";
+"player.menu.go_to_artist" = "Ugrás az előadóhoz";
+"player.about.similar_songs" = "Hasonló dalok";
+"player.about.no_similar_songs" = "Nem találhatók hasonló dalok";
+"player.about.similar_artists" = "Hasonló előadók";
+"player.about.no_similar_artists" = "Nem találhatók hasonló előadók";
+"player.about.song_info" = "Dal információi";
+"player.about.album" = "Album";
+"player.about.album_artist" = "Album előadója";
+"player.about.artist" = "Előadó";
+"player.about.year" = "Év";
+"player.about.genre" = "Műfaj";
+"player.about.format" = "Formátum";
+"player.about.play_count" = "Lejátszások száma";
+"player.about.comment" = "Megjegyzés";
+"player.about.about_artist" = "Az előadóról";
+"player.about.unknown_artist" = "Ismeretlen előadó";
+"player.about.no_biography" = "Nem érhető el életrajz.";
+"player.about.nothing_playing" = "Nincs lejátszás";
+"player.about.bio_show_more" = "Több megjelenítése";
+"player.about.bio_show_less" = "Kevesebb megjelenítése";
+"player.about.file_details" = "Fájl adatai";
+"player.menu.go_to_album" = "Ugrás az albumhoz";
+"player.lyrics.badge.radiant" = "Radiant Lyrics";
+"player.lyrics.badge.word_by_word" = "Szavanként";
+"player.lyrics.badge.line_by_line" = "Soronként";
+"player.lyrics.badge.plain" = "Egyszerű szöveg";
+"player.lyrics.badge.source_server" = "Szerver";
+"player.lyrics.badge.source_lrclib" = "LRCLIB";
+"player.lyrics.badge.source_local" = "Helyi";
+"player.lyrics.badge.source_embedded" = "Beágyazott";
+"player.lyrics.badge.source_caption" = "Forrás";
+"player.lyrics.badge.mode_caption" = "Mód";
+
+"song_info.title" = "Dal információi";
+"song_info.section.basic" = "Alapadatok";
+"song_info.section.audio" = "Hang";
+"song_info.section.extended" = "Kiterjesztett";
+"song_info.field.id" = "Azonosító";
+"song_info.field.title" = "Cím";
+"song_info.field.parent" = "Szülőmappa";
+"song_info.field.album" = "Album";
+"song_info.field.artist" = "Előadó";
+"song_info.field.album_id" = "Album azonosítója";
+"song_info.field.artist_id" = "Előadó azonosítója";
+"song_info.field.genre" = "Műfaj";
+"song_info.field.genres" = "Műfajok";
+"song_info.field.track" = "Szám";
+"song_info.field.year" = "Év";
+"song_info.field.content_type" = "Tartalomtípus";
+"song_info.field.suffix" = "Kiterjesztés";
+"song_info.field.bitrate" = "Bitráta";
+"song_info.field.bit_depth" = "Bitmélység";
+"song_info.field.size" = "Méret";
+"song_info.field.duration" = "Időtartam";
+"song_info.field.path" = "Elérési út";
+"song_info.field.created" = "Létrehozva";
+"song_info.field.played" = "Lejátszva";
+"song_info.field.starred" = "Csillagozva";
+"song_info.field.play_count" = "Lejátszások száma";
+"song_info.field.user_rating" = "Felhasználói értékelés";
+"song_info.field.sampling_rate" = "Mintavételi frekvencia";
+"song_info.field.channel_count" = "Csatornák száma";
+"song_info.field.comment" = "Megjegyzés";
+"song_info.field.sort_name" = "Rendezési név";
+"song_info.field.musicbrainz_id" = "MusicBrainz azonosító";
+"song_info.field.bpm" = "BPM";
+"song_info.field.display_artist" = "Megjelenített előadó";
+"song_info.field.display_album_artist" = "Megjelenített album előadó";
+"song_info.field.display_composer" = "Megjelenített zeneszerző";
+"song_info.field.explicit_status" = "Trágár tartalom állapota";
+"song_info.field.isrc" = "ISRC";
+"song_info.section.local_file" = "Helyi fájl";
+"song_info.field.local_storage" = "Tárolás";
+"song_info.field.local_format" = "Formátum";
+"song_info.field.local_bitrate" = "Bitráta";
+"song_info.field.local_size" = "Fájlméret";
+"song_info.value.downloaded" = "Letöltve";
+"song_info.value.cached" = "Ideiglenes gyorsítótár";
+
+/* AlbumInfoSheet */
+"album_info.title" = "Album információi";
+"album_info.section.basic" = "Alapadatok";
+"album_info.section.playback" = "Lejátszás";
+"album_info.section.extended" = "Kiterjesztett";
+"album_info.field.id" = "Azonosító";
+"album_info.field.name" = "Név";
+"album_info.field.artist" = "Előadó";
+"album_info.field.year" = "Év";
+"album_info.field.genre" = "Műfaj";
+"album_info.field.display_artist" = "Megjelenített előadó";
+"album_info.field.sort_name" = "Rendezési név";
+"album_info.field.musicbrainz_id" = "MusicBrainz azonosító";
+"album_info.field.artist_id" = "Előadó azonosítója";
+"album_info.field.played" = "Lejátszva";
+"album_info.field.play_count" = "Lejátszások száma";
+"album_info.field.created" = "Létrehozva";
+"album_info.field.user_rating" = "Felhasználói értékelés";
+"album_info.field.starred" = "Csillagozva";
+"album_info.field.song_count" = "Dalok száma";
+"album_info.field.duration" = "Időtartam";
+"album_info.field.compilation" = "Válogatás";
+"album_info.field.artists" = "Előadók";
+"album_info.field.genres" = "Műfajok";
+"album_info.field.moods" = "Hangulatok";
+"album_info.field.release_types" = "Kiadás típusai";
+"album_info.field.explicit_status" = "Trágár tartalom állapota";
+
+"album.like" = "Kedvelés";
+"album.unlike" = "Kedvelés visszavonása";
+"album.play_next" = "Lejátszás következőként";
+"album.add_to_playlist" = "Hozzáadás lejátszási listához";
+
+/* Audio Analysis */
+"settings.audio_analysis" = "Hangelemzés";
+"analysis.section.status" = "Elemzés állapota";
+"analysis.section.options" = "Beállítások";
+"analysis.section.features" = "Elemzett jellemzők";
+"analysis.section.features_footer" = "Minden jellemzőt az eszközön számol ki az alkalmazás. A le nem töltött dalokhoz szerverkapcsolat szükséges.";
+"analysis.label.analyzed" = "Elemzett dalok";
+"analysis.action.analyze" = "Könyvtár elemzése";
+"analysis.action.reanalyze" = "Könyvtár újraelemzése";
+"analysis.action.stop" = "Elemzés leállítása";
+"analysis.action.delete_data" = "Elemzési adatok törlése";
+"analysis.delete_confirm_message" = "Minden helyileg tárolt elemzési adat törlődik. Az elemzést bármikor újra futtathatod.";
+"analysis.status.preparing" = "Előkészítés…";
+"analysis.status.analyzing" = "Elemzés…";
+"analysis.status.up_to_date" = "Minden dal elemezve";
+"analysis.option.non_downloaded" = "A le nem töltött dalok elemzése is";
+"analysis.option.non_downloaded_desc" = "Rövid részletet streamel a szerveredről. Szerverkapcsolat szükséges.";
+"analysis.option.concurrent_songs %lld" = "Párhuzamos dalok: %lld";
+"analysis.option.concurrent_songs_desc" = "Az egyszerre elemzett dalok száma. A magasabb érték gyorsabb, de több processzort igényel.";
+"analysis.feature.energy" = "Energia";
+"analysis.feature.loudness" = "Hangosság";
+"analysis.feature.danceability" = "Táncolhatóság";
+"analysis.feature.acousticness" = "Akusztikusság";
+"analysis.feature.key_mode" = "Hangnem és mód";
+"analysis.feature.genre_style" = "Műfaj és stílus";
+"analysis.feature.instruments" = "Hangszerek";
+"analysis.feature.vocal" = "Vokál / instrumentális";
+"analysis.feature.language" = "Nyelv";
+"analysis.feature.server_note" = "A le nem töltött dalok elemzéséhez szükséges streameléshez szerverkapcsolat kell (nem elég az internetkapcsolat).";
+"analysis.live_activity.title" = "Hangelemzés";
+"analysis.live_activity.count" = "%d / %d dal";
+"analysis.label.skipped %lld %lld" = "%lld kihagyva (%lld×  sikertelen)";
+"analysis.action.scan_skipped %lld" = "Kihagyottak újrapróbálása (%lld)";
+"analysis.action.clear_skipped" = "Kihagyási sor törlése";
+"analysis.action.clear_skipped %lld" = "Kihagyási sor törlése (%lld)";
+"analysis.clear_skipped_confirm_message %lld" = "A tárolt %lld hiba törlődik. Ezeket a dalokat a következő átvizsgáláskor újra megpróbálja az alkalmazás.";
+
+// MARK: - Lyrics Sync
+
+"lyrics_sync.section.status_footer" = "Egyesével lekéri a dalszövegeket a szerveredről, csendben a háttérben — ez nagy könyvtáraknál eltarthat egy ideig. A már ellenőrzött dalok kimaradnak a következő szinkronizálásokból, így a folyamat mindig ott folytatódik, ahol abbamaradt, még az alkalmazás újraindítása után is. Ha az automatikus szinkronizálás ki van kapcsolva, továbbra is szinkronizálhatsz kézzel az alábbi gombokkal.";
+"settings.lyrics_sync.auto_enabled" = "Dalszövegek automatikus szinkronizálása";
+"lyrics_sync.status.preparing" = "Előkészítés…";
+"lyrics_sync.status.syncing" = "Szinkronizálás…";
+"lyrics_sync.action.stop" = "Szinkronizálás leállítása";
+"lyrics_sync.label.checked" = "Ellenőrzött dalok";
+"lyrics_sync.action.sync" = "Dalszövegek szinkronizálása";
+"lyrics_sync.action.resync" = "Dalszövegek újraszinkronizálása";
+"lyrics_sync.action.full_resync" = "Teljes újraszinkronizálás";
+"lyrics_sync.full_resync_confirm_message" = "Minden dal dalszövegét újra, elölről ellenőrzi az alkalmazás, beleértve a már ellenőrzötteket is. Akkor használd, ha az utolsó szinkronizálás óta új dalszövegek kerültek a szerveredre.";
+
+// MARK: - Database Viewer
+"settings.db_viewer" = "Adatbázis-megtekintő";
+"settings.db_viewer.tables" = "Táblák";
+"settings.db_viewer.search_tables" = "Táblák keresése…";
+"settings.db_viewer.danger_zone" = "Veszélyzóna";
+"settings.db_viewer.danger_warning" = "A közvetlen szerkesztések megkerülik az alkalmazás logikáját, és adatvesztést vagy váratlan viselkedést okozhatnak.";
+"settings.db_viewer.load_more" = "További betöltése";
+"settings.db_viewer.enable_editing" = "Szerkesztés engedélyezése";
+"settings.db_viewer.enable_editing_title" = "Engedélyezed a közvetlen szerkesztést?";
+"settings.db_viewer.enable_editing_message" = "Az SQLite-értékek közvetlen szerkesztése megkerüli az alkalmazás teljes logikáját, és adatvesztést vagy váratlan viselkedést okozhat. Csak akkor folytasd, ha tudod, mit csinálsz.";
+"settings.db_viewer.enable_editing_confirm" = "Szerkesztés engedélyezése";
+"settings.db_viewer.disable_editing" = "Szerkesztés letiltása";
+"settings.db_viewer.save_changes" = "Módosítások mentése";
+"settings.db_viewer.save_confirm_title" = "Mented az adatbázisba?";
+"settings.db_viewer.save_confirm_message" = "A módosítások közvetlenül az SQLite-fájlba íródnak. Ezután az alkalmazás adatrétege újrainicializálódik.";
+"settings.db_viewer.save_confirm_action" = "Mentés";
+"settings.db_viewer.null_value" = "NULL";
+
+// MARK: - Smart Playlists
+"playlists.smart.type_toggle" = "Intelligens lejátszási lista";
+"playlists.smart.match_prefix" = "Illeszkedjen";
+"playlists.smart.match_all" = "az összes";
+"playlists.smart.match_any" = "bármelyik";
+"playlists.smart.match_suffix" = "a következő szabály közül";
+"playlists.smart.rules" = "Szabályok";
+"playlists.smart.add_rule" = "Szabály hozzáadása";
+"playlists.smart.sort" = "Rendezés";
+"playlists.smart.sort_by" = "Rendezés eszerint";
+"playlists.smart.sort_random" = "Véletlenszerű";
+"playlists.smart.sort_order" = "Sorrend";
+"playlists.smart.ascending" = "Növekvő";
+"playlists.smart.descending" = "Csökkenő";
+"playlists.smart.limit_results" = "Eredmények korlátozása";
+"playlists.smart.limit_count" = "%lld dal";
+"playlists.smart.loading_rules" = "Szabályok betöltése…";
+"playlists.smart.value_true" = "Igaz";
+"playlists.smart.value_false" = "Hamis";
+"playlists.smart.value_placeholder" = "Érték";
+"playlists.smart.value_number" = "Szám";
+"playlists.smart.range_min" = "Min";
+"playlists.smart.range_max" = "Max";
+"playlists.smart.days" = "nap";
+"playlists.smart.rules_load_failed" = "Nem sikerült betölteni a szabályokat. Ellenőrizd a kapcsolatot.";
+
+/* Workout Settings */
+"settings.watch" = "Watch";
+"settings.workout.zone_crossfade" = "Áttűnés pulzuszóna szerint";
+"settings.workout.crossfade_footer" = "Ha be van kapcsolva, a dal közepén áttűnik egy megfelelő tempójú (BPM) dalra, ha megváltozik a pulzuszónád. Alapértelmezés szerint kikapcsolva.";
+
+/* API Settings */
+"settings.api" = "API";
+"api.spotify" = "Spotify";
+"api.spotify.footer" = "Add meg a Spotify fejlesztői hitelesítő adataidat a lejátszási listák importálásának engedélyezéséhez. Hozz létre egy alkalmazást a developer.spotify.com oldalon, és használd a Client ID-t és a Client Secret-et.";
+"api.spotify.client_id" = "Client ID";
+"api.spotify.client_secret" = "Client Secret";
+"common.status.saved" = "Mentve";
+
+/* Playlist Import */
+"playlists.import_playlist" = "Lejátszási lista importálása";
+"import.title" = "Lejátszási lista importálása";
+"import.url_section" = "Lejátszási lista URL-je";
+"import.url_placeholder" = "Spotify vagy más URL";
+"import.load_button" = "Lejátszási lista betöltése";
+"import.loading" = "Betöltés…";
+"import.matching" = "Dalok párosítása…";
+"import.source_section" = "Forrás lejátszási lista";
+"import.existing_section" = "Meglévő lejátszási lista a szerveren";
+"import.existing_will_update" = "Frissülni fog (azonosító megmarad)";
+"import.existing_empty" = "Még nincsenek dalok";
+"import.target_server" = "Célszerver";
+"import.import_section" = "Importálás";
+"import.start_button" = "Importálás indítása";
+"import.importing" = "Importálás…";
+"import.done" = "Importálás befejezve";
+"import.tracks" = "Dalok";
+"import.not_found" = "nem található";
+"import.matched" = "párosítva";
+"import.skipped" = "kihagyva (nem található)";
+
+/* Import Errors */
+"import.error.missing_credentials" = "Nincsenek beállítva Spotify hitelesítő adatok. Menj a Beállítások → API menübe a hozzáadásukhoz.";
+"import.error.invalid_url" = "Nem sikerült lejátszásilista-azonosítót kiolvasni ebből az URL-ből.";
+"import.error.auth_failed" = "A Spotify hitelesítés sikertelen. Ellenőrizd a Client ID-t és a Secret-et.";
+"import.error.fetch_failed %@" = "Nem sikerült lekérni a lejátszási listát: %@";
+"import.error.import_failed" = "Az importálás sikertelen. Kérjük, próbáld újra.";
+"import.error.playlist_not_accessible" = "Ez a lejátszási lista nem importálható. A Spotify által generált listák (Daily Mixes, Discover Weekly, szerkesztői listák stb.) felhasználói bejelentkezés nélkül nem érhetők el.";
+"import.close" = "Bezárás";
+"import.paste" = "Beillesztés";
+"import.clear_field" = "Törlés";
+"import.csv_source" = "Exportify CSV";
+"import.csv_import" = "CSV-fájl importálása (Exportify)";
+"import.csv_pick_other" = "Másik CSV-fájl…";
+"romaji_info.title" = "A romaji címekről";
+"romaji_info.navidrome_only_title" = "Csak Navidrome";
+"romaji_info.navidrome_only_body" = "Ez a funkció csak Navidrome szerverekkel működik. A szabványos Subsonic és OpenSubsonic szerverek egyáltalán nem adják át ezeket a címkéket, így ott soha nem jelenhet meg romaji cím, még akkor sem, ha maguk a fájlok fel vannak címkézve.";
+"romaji_info.setup_title" = "Szerverkonfiguráció szükséges";
+"romaji_info.setup_body" = "A Navidrome-on be kell állítani a ROMAJI_TITLE, ROMAJI_ARTIST és ROMAJI_ALBUM egyéni címkéket (a navidrome.toml Tags beállításán keresztül), mielőtt beolvasná és átadná őket.";
+"romaji_info.tagging_title" = "Fájlcímkézés szükséges";
+"romaji_info.tagging_body" = "A zenefájlokban is ténylegesen szerepelniük kell a ROMAJI_TITLE, ROMAJI_ARTIST és ROMAJI_ALBUM címkéknek. Önmagában nem elég az egyéni címkéket csak a szerveren beállítani — minden számnak, amelynél romaji cím, előadó vagy album jelenjen meg, szüksége van a megfelelő, közvetlenül a fájlba írt címkére.";
+"romaji_info.fallback_note" = "Ha hiányzik a szerverkonfiguráció vagy a fájlcímke, helyette az eredeti név jelenik meg — semmi nem törik el, de az adott számnál nem jelenik meg romaji cím.";
+
+/* Windows only */
+"windows.add_to_queue" = "Hozzáadás a sorhoz";
+"windows.shuffle" = "Keverés";
+"windows.repeat" = "Ismétlés";
+"windows.back" = "Vissza";
+"windows.previous" = "Előző";
+"windows.next" = "Következő";
+"windows.play_pause" = "Lejátszás/szünet";
+"windows.volume" = "Hangerő";
+"windows.play_all" = "Összes lejátszása";
+"windows.more" = "Továbbiak";
+"windows.now_playing" = "Most szól";
+"windows.cached" = "Gyorsítótárazva";

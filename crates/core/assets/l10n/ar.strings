@@ -1,0 +1,843 @@
+/* Tabs */
+"tab.home" = "الرئيسية";
+"tab.library" = "المكتبة";
+"tab.playlists" = "قوائم التشغيل";
+"tab.settings" = "الإعدادات";
+"tab.search" = "بحث";
+
+/* Library sections */
+"library.artists" = "الفنانون";
+"library.albums" = "الألبومات";
+"library.songs" = "الأغاني";
+"library.genres" = "الأنواع";
+"library.downloads" = "التنزيلات";
+"library.favorites" = "المفضلة";
+"library.radio" = "الراديو";
+"library.artists.empty_title" = "لا يوجد فنانون بعد";
+"library.artists.empty_description" = "سيظهر الفنانون هنا بمجرد مزامنتهم.";
+"library.albums.empty_title" = "لا توجد ألبومات بعد";
+"library.albums.empty_description" = "ستظهر الألبومات هنا بمجرد مزامنتها.";
+"library.radio.empty" = "لا توجد محطات راديو. أضِف محطات في Navidrome.";
+"library.radio.live_stream" = "بث مباشر";
+"common.label.unknown" = "غير معروف";
+"status.offline_mode" = "وضع عدم الاتصال";
+"status.no_network" = "لا يوجد اتصال بالشبكة";
+
+/* Common actions */
+"common.action.play" = "تشغيل";
+"common.action.done" = "تم";
+"common.action.cancel" = "إلغاء";
+"common.action.delete" = "حذف";
+"common.action.clear" = "مسح";
+"common.action.remove" = "إزالة";
+"common.action.share" = "مشاركة";
+"common.action.download" = "تنزيل";
+"common.action.remove_download" = "إزالة التنزيل";
+"common.action.create" = "إنشاء";
+"common.action.ok" = "حسنًا";
+"common.action.resync" = "إعادة المزامنة";
+"common.action.full_resync" = "إعادة مزامنة كاملة";
+"sync.partial.checking" = "جارٍ التحقق من المكتبة...";
+"sync.partial.removing_deleted" = "جارٍ إزالة العناصر المحذوفة...";
+"sync.partial.scanning" = "جارٍ فحص الفنانين...";
+"common.action.reset" = "إعادة تعيين";
+"common.action.edit" = "تعديل";
+"common.action.save" = "حفظ";
+"common.action.retry" = "إعادة المحاولة";
+"artwork.load_failed" = "غير متاح";
+"common.label.name" = "الاسم";
+
+/* Common status */
+"common.status.loading" = "جارٍ التحميل...";
+"common.status.paused" = "متوقف مؤقتًا";
+"common.status.lossless" = "بلا فقدان";
+"common.status.streaming" = "بث مباشر";
+"common.status.cached" = "مخزَّن مؤقتًا";
+"common.status.original" = "أصلي";
+"common.status.synchronized" = "متزامن";
+"common.status.local" = "محلي";
+"common.status.unlimited" = "غير محدود";
+"common.status.public" = "عام";
+"common.status.never" = "أبدًا";
+"common.status.error" = "خطأ";
+"common.status.not_found" = "غير موجود";
+"common.label.system" = "النظام";
+"common.label.status" = "الحالة";
+"common.label.mode" = "الوضع";
+"common.label.quality" = "الجودة";
+"common.label.server" = "الخادم";
+"common.label.user" = "المستخدم";
+"common.label.artist" = "الفنان";
+"common.label.song" = "الأغنية";
+"common.label.album" = "الألبوم";
+"common.label.playlist" = "قائمة التشغيل";
+"common.status.off" = "متوقف";
+"common.label.bitrate" = "معدل البت";
+"common.label.custom" = "مخصص";
+
+/* Player */
+"player.unknown_artist" = "فنان غير معروف";
+
+/* Home */
+"home.recent_playlists" = "قوائم التشغيل الأخيرة";
+"home.recently_played" = "المشغَّلة مؤخرًا";
+"home.recently_added" = "المضافة مؤخرًا";
+"home.frequently_played" = "الأكثر تشغيلًا";
+"home.surprise_me" = "فاجئني";
+"home.up_next" = "التالي";
+"home.queue_loaded" = "تم تحميل قائمة الانتظار";
+"home.downloading" = "جارٍ التنزيل";
+"home.server_filter.combined" = "كل الخوادم";
+"home.server_filter.count %lld" = "%lld خادمًا";
+
+/* Not found alert */
+"common.alert.item_not_found" = "لم يُعثر على هذا العنصر في خادمك. قد يكون تابعًا لخادم آخر أو تم حذفه.";
+
+/* AlbumDetail */
+"album_detail.track_count" = "%d أغنية";
+"album.more_from %@" = "المزيد من %@";
+"album.you_may_also_like" = "قد يعجبك أيضًا";
+"album.download" = "تنزيل الألبوم";
+"album.share" = "مشاركة الألبوم";
+"album.show_info" = "عرض المعلومات";
+
+/* ArtistDetail */
+"artist.download" = "تنزيل أعمال الفنان";
+"artist.remove_downloads" = "إزالة التنزيلات";
+"artist.share" = "مشاركة الفنان";
+"artist.view_on_lastfm" = "عرض على Last.fm";
+"artist.view_on_spotify" = "عرض على Spotify";
+"artist.about %@" = "عن %@";
+"artist.top_tracks" = "أشهر الأغاني";
+"artist.similar" = "فنانون مشابهون";
+"artist.appears_also_in" = "يظهر أيضًا في";
+"artist.albums_filter.all" = "الكل";
+"artist.albums_filter.albums" = "الألبومات";
+"artist.albums_filter.singles" = "الأغاني المنفردة";
+
+/* DownloadQueue */
+"downloads.empty_title" = "لا توجد تنزيلات";
+"downloads.empty_description" = "نزِّل قوائم التشغيل أو الألبومات أو الأغاني لتظهر هنا.";
+"downloads.in_progress" = "قيد التنفيذ";
+"downloads.failed" = "فشل";
+"downloads.completed" = "مكتمل";
+"downloads.queue_title" = "قائمة انتظار التنزيل";
+"downloads.cancel_queue" = "إلغاء قائمة الانتظار";
+"downloads.cancel_queue_confirm" = "هل تريد إلغاء جميع التنزيلات المعلَّقة والنشطة؟";
+"downloads.retry" = "إعادة المحاولة";
+"downloads.retry_all" = "إعادة محاولة الكل";
+
+/* Playlists */
+"playlists.syncing" = "جارٍ مزامنة قوائم التشغيل...";
+"playlists.empty_title" = "لا توجد قوائم تشغيل";
+"playlists.empty_description" = "ليس لديك أي قائمة تشغيل بعد. اسحب للأسفل للمزامنة.";
+"playlists.my_playlists" = "قوائم تشغيلي";
+"playlists.shared_playlists" = "قوائم التشغيل المشتركة";
+"playlists.new_playlist" = "قائمة تشغيل جديدة";
+"playlists.create_failed" = "تعذّر إنشاء قائمة التشغيل.";
+"playlists.search_prompt" = "البحث في قوائم التشغيل";
+"playlists.delete" = "حذف قائمة التشغيل";
+"playlists.share" = "مشاركة قائمة التشغيل";
+"playlists.delete_confirm %@" = "هل تريد حذف \"%@\"؟ لا يمكن التراجع عن هذا الإجراء.";
+"playlists.not_found" = "لم يُعثر على قائمة التشغيل هذه في خادمك. قد تكون تابعة لخادم آخر أو تم حذفها.";
+"playlists.server_picker" = "الخادم";
+"playlists.pin" = "تثبيت";
+"playlists.unpin" = "إلغاء التثبيت";
+"playlists.edit_playlist" = "تعديل قائمة التشغيل";
+"playlists.edit_failed" = "تعذّر تحديث قائمة التشغيل.";
+"playlists.artwork" = "صورة الغلاف";
+"share.offline_public_link_unavailable" = "تتطلب الروابط العامة اتصالًا بالخادم. استخدم رابط التطبيق للمشاركة دون اتصال.";
+"share.offline_private_playlist_unavailable" = "لا يمكن مشاركة قوائم التشغيل الخاصة عبر رابط التطبيق دون اتصال. اجعل القائمة عامة أولًا أو اتصل بالخادم.";
+
+/* Playlists sort / view / filter */
+"playlists.sort.name" = "الاسم";
+"playlists.sort.date_created" = "تاريخ الإنشاء";
+"playlists.sort.last_modified" = "آخر تعديل";
+"playlists.sort.duration" = "المدة";
+"playlists.sort.song_count" = "عدد الأغاني";
+"playlists.view.list" = "قائمة";
+"playlists.view.grid" = "شبكة";
+"playlists.filter.all" = "كل قوائم التشغيل";
+"playlists.filter.downloaded" = "المُنزَّلة";
+"playlists.filter.owner" = "تصفية حسب المالك";
+"playlists.filter.all_owners" = "كل الملاك";
+
+/* Liked Songs pseudo-playlist */
+"playlists.liked_songs" = "الأغاني المفضّلة";
+"playlists.liked_songs.empty_title" = "لا توجد أغاني مفضّلة";
+"playlists.liked_songs.empty_description" = "أضِف إعجابك على أغانٍ لتظهر هنا.";
+"playlists.liked_songs.copy_link" = "نسخ رابط التطبيق";
+"liked_songs.sort.date_added" = "تاريخ الإضافة";
+"liked_songs.sort.artist" = "الفنان";
+
+/* PlaylistDetail */
+"playlist_detail.no_tracks" = "لا توجد أغانٍ";
+"playlist_detail.empty_description" = "قائمة التشغيل هذه فارغة أو لم تتم مزامنتها بعد.";
+"playlist_detail.search_in %@" = "البحث في %@";
+"playlist_detail.sort" = "ترتيب";
+"playlist_detail.sort.custom" = "افتراضي";
+"playlist_detail.sort.title" = "العنوان";
+"playlist_detail.sort.duration" = "المدة";
+"playlist_detail.sort.reversed" = "معكوس";
+"playlist_detail.remove_downloads" = "إزالة التنزيلات";
+"playlist_detail.remove_downloads_confirm %@" = "إزالة جميع الأغاني وصور الغلاف المنزَّلة لـ \"%@\"؟ سيتم الاحتفاظ بالأغاني المشتركة مع قوائم تشغيل أخرى منزَّلة.";
+
+/* Duration formats */
+"common.duration.hours_minutes" = "%d سا %d د";
+"common.duration.minutes" = "%d د";
+
+/* LibraryDownloads */
+"library.downloads.no_playlists" = "لا توجد قوائم تشغيل منزَّلة";
+"library.downloads.no_playlists_desc" = "نزِّل قائمة تشغيل للوصول إليها دون اتصال.";
+"library.downloads.no_albums" = "لا توجد ألبومات منزَّلة";
+"library.downloads.no_albums_desc" = "نزِّل ألبومًا للوصول إليه دون اتصال.";
+"library.downloads.no_songs" = "لا توجد أغانٍ منزَّلة";
+"library.downloads.no_songs_desc" = "ستظهر هنا الأغاني التي تنزّلها بشكل دائم.";
+"library.downloads.no_artists" = "لا يوجد فنانون منزَّلون";
+"library.downloads.no_artists_desc" = "سيظهر هنا الفنانون الذين تنزّل أغانيهم.";
+"library.downloads.no_singles" = "لا توجد أغانٍ منفردة منزَّلة";
+"library.downloads.no_singles_desc" = "ستظهر هنا الأغاني المنفردة والألبومات المصغّرة التي تنزّلها.";
+"library.downloads.filter.albums" = "الألبومات";
+"library.downloads.filter.singles" = "الأغاني المنفردة";
+
+/* LibraryFavorites */
+"library.favorites.empty_title" = "لا توجد عناصر مفضّلة";
+"library.favorites.empty_description" = "ضع نجمة على الأغاني والألبومات والفنانين في Navidrome لتظهر هنا.";
+"library.favorites.artists" = "الفنانون المفضّلون";
+"library.favorites.albums" = "الألبومات المفضّلة";
+"library.favorites.songs" = "الأغاني المفضّلة";
+
+/* Search */
+"search.top_hits" = "أفضل النتائج";
+"search.prompt" = "الفنانون، الألبومات، الأغاني";
+"search.find_prompt" = "ابحث عن الفنانين والألبومات والأغاني";
+"search.recent_searches" = "عمليات البحث الأخيرة";
+
+/* Settings */
+"settings.offline_mode" = "وضع عدم الاتصال";
+"settings.offline_mode_footer" = "عند التفعيل، لن يتواصل التطبيق مع الخادم وسيستخدم البيانات المحلية فقط. تُحفظ سجلات الاستماع وتُرسَل تلقائيًا عند إيقاف وضع عدم الاتصال.";
+"settings.manage_servers" = "إدارة الخوادم";
+"settings.playback" = "التشغيل";
+"settings.storage" = "التخزين";
+"settings.appearance" = "المظهر";
+"settings.lyrics" = "كلمات الأغاني";
+"settings.lyrics.radiant_lyrics" = "Radiant Lyrics";
+"settings.lyrics.radiant_lyrics_footer" = "يعمل Radiant Lyrics بشكل أفضل عندما تكون أغانيك موسومة برمز ISRC.";
+"settings.lyrics.radiant_lyrics_enabled" = "تفعيل Radiant Lyrics";
+"settings.lyrics.radiant_lyrics_romanization" = "الكتابة اللاتينية";
+"settings.lyrics.radiant_lyrics_sparkles" = "تأثير التلألؤ";
+"settings.lyrics.ai_synthesize" = "توليف بالذكاء الاصطناعي";
+"settings.lyrics.ai_synthesize_footer" = "عند التفعيل، يستخدم Radiant Lyrics نموذج ذكاء اصطناعي على الخادم لإنشاء توقيت كلمة بكلمة للأغاني التي تحتوي فقط على كلمات سطرًا بسطر. معطّل افتراضيًا — تفعيله يرسل طلبك إلى نموذج الذكاء الاصطناعي هذا.";
+"settings.lyrics.radiant_lyrics_credit" = "شكرًا لـ meowarex على دعمه لـ VeloSonic";
+"settings.lyrics.radiant_lyrics_clear_cache" = "مسح كلمات الأغاني المخزّنة مؤقتًا";
+"settings.lyrics.radiant_lyrics_clear_cache_confirm" = "سيؤدي هذا إلى إزالة جميع كلمات Radiant Lyrics المخزّنة مؤقتًا. سيتم تنزيلها مرة أخرى في المرة التالية التي تُشغَّل فيها كل أغنية.";
+"settings.lyrics.cache_list.title" = "كلمات الأغاني المخزّنة";
+"settings.lyrics.cache_list.count %lld" = "%lld مخزّنة";
+"settings.lyrics.cache_list.empty" = "لا توجد كلمات أغاني مخزّنة بعد";
+"settings.lyrics.cache_detail.lines" = "الأسطر";
+"settings.lyrics.cache_detail.cached_at" = "تاريخ التخزين";
+"settings.lyrics.cache_detail.content" = "كلمات الأغنية";
+"settings.lyrics.cache_detail.raw_content" = "المحتوى الخام";
+"settings.lyrics.cache_detail.delete_confirm_title" = "حذف كلمات الأغنية المخزّنة؟";
+"settings.lyrics.cache_detail.delete_confirm_message" = "سيؤدي هذا إلى إزالة كلمات الأغنية المخزّنة لهذا المقطع. سيتم تنزيلها مرة أخرى في المرة التالية التي يتم تشغيله فيها.";
+"settings.lyrics_sync" = "مزامنة كلمات الأغاني";
+"settings.sharing" = "المشاركة";
+"settings.language" = "اللغة";
+"settings.language.change" = "تغيير لغة التطبيق";
+"settings.support" = "الدعم";
+"settings.support.github" = "GitHub";
+"settings.support.discord" = "Discord";
+"settings.account" = "الحساب";
+"settings.logout" = "تسجيل الخروج";
+"settings.log_out" = "تسجيل الخروج";
+"settings.logout_confirm" = "هل تريد تسجيل الخروج؟ سيتم حذف جميع البيانات المحلية نهائيًا، بما في ذلك قواعد البيانات والذاكرة المؤقتة والتنزيلات الدائمة.";
+
+/* ManageServers */
+"settings.servers.offline_mode_active" = "وضع عدم الاتصال مفعّل — المزامنة معطّلة";
+"settings.servers.manage_addresses" = "إدارة العناوين";
+"settings.servers.manage_shares" = "إدارة المشاركات";
+"settings.servers.sync_status" = "حالة المزامنة";
+"settings.servers.sync_footer" = "إذا لاحظت عدم تطابق البيانات مع الخادم، فحاول إعادة المزامنة لتحديث قاعدة بيانات التطبيق المحلية.";
+"settings.servers.last_sync" = "آخر مزامنة";
+"settings.servers.ago" = "منذ";
+"settings.servers.album_artists" = "فنانو الألبومات";
+"settings.servers.all_artists" = "جميع الفنانين";
+"settings.servers.local_database" = "قاعدة البيانات المحلية";
+"settings.servers.downloaded_songs" = "الأغاني المنزَّلة";
+"settings.servers.eta" = "الوقت المتوقع";
+"server_detail.section.info" = "المعلومات";
+"server_detail.domain" = "النطاق";
+"server_detail.server_type" = "نوع الخادم";
+"server_detail.server_version" = "إصدار الخادم";
+"server_detail.connection" = "الاتصال";
+"server_detail.online" = "متصل";
+"server_detail.offline" = "غير متصل";
+"server_detail.section.actions" = "فحص مكتبة الخادم";
+"server_detail.section.actions_footer" = "يطلب من الخادم إعادة فحص ملفات الموسيقى على القرص بحثًا عن أغانٍ جديدة أو معدَّلة أو محذوفة. هذا منفصل عن مزامنة التطبيق نفسه، التي تحدّث فقط ما خزّنه VeloSonic محليًا — متاح فقط للحسابات التي تملك صلاحيات المسؤول على هذا الخادم.";
+"server_detail.action.quick_scan" = "فحص سريع";
+"server_detail.action.full_scan" = "فحص كامل";
+"server_detail.scan.remote_folders" = "المجلدات على الخادم";
+"server_detail.scan.remote_songs" = "الأغاني على الخادم";
+"server_detail.scan.last_scan" = "آخر فحص";
+"server_detail.scan.scanning" = "جارٍ فحص مكتبة الخادم…";
+"server_detail.scan.scanning_count %lld" = "جارٍ فحص مكتبة الخادم… تم العثور على %lld أغنية";
+"server_detail.section.now_playing" = "قيد التشغيل الآن";
+"server_detail.section.now_playing_footer" = "تابع لحظيًا ما يستمع إليه جميع المستخدمين على هذا الخادم حاليًا — متاح فقط للحسابات التي تملك صلاحيات المسؤول على هذا الخادم.";
+"server_detail.now_playing.empty" = "لا أحد يستمع إلى شيء الآن.";
+"server_detail.now_playing.offline" = "وضع عدم الاتصال مفعّل — غير متاح حاليًا";
+"server_detail.delete_connection" = "حذف الاتصال";
+
+/* ManageShares */
+"settings.shares.empty_title" = "لا توجد مشاركات";
+"settings.shares.empty_description" = "ستظهر هنا المشاركات التي تنشئها.";
+"settings.shares.my_shares" = "مشاركاتي";
+"settings.shares.delete" = "حذف المشاركة";
+"settings.shares.delete_confirm" = "هل تريد حذف هذه المشاركة؟ لن يعمل الرابط بعد الآن.";
+"settings.shares.copy_link" = "نسخ الرابط";
+"settings.shares.no_expiry" = "بلا انتهاء صلاحية";
+"settings.shares.expires %@" = "تنتهي في %@";
+
+/* PlaybackSettings */
+"settings.playback.scrobble" = "تسجيل الاستماع (Scrobble)";
+"settings.playback.scrobble_after" = "سجِّل الاستماع بعد";
+"settings.playback.percent_10" = "اكتمال 10٪";
+"settings.playback.percent_20" = "اكتمال 20٪";
+"settings.playback.percent_25" = "اكتمال 25٪";
+"settings.playback.percent_50" = "اكتمال 50٪";
+"settings.playback.percent_75" = "اكتمال 75٪";
+"settings.playback.percent_90" = "اكتمال 90٪";
+"settings.playback.queued_offline" = "أُضيف إلى قائمة الانتظار دون اتصال";
+"settings.playback.replaygain_footer" = "توحيد مستوى الصوت استنادًا إلى البيانات الوصفية";
+"settings.playback.replaygain" = "ReplayGain";
+"settings.playback.gapless_footer" = "يزيل التوقف بين الأغاني المتتالية عندما تكون كلتاهما قد نُزِّلت أو خُزِّنت مؤقتًا بالفعل. لا يؤثر على الأغاني التي يجب بثها من الخادم.";
+"settings.playback.gapless" = "تشغيل بدون فواصل";
+"settings.playback.crossfade_footer" = "يُداخل نهاية أغنية مع بداية الأغنية التالية طوال المدة المحددة أدناه. يُطبَّق فقط عندما تكون الأغنيتان قد نُزِّلتا أو خُزِّنتا مؤقتًا بالفعل، وله الأولوية على تشغيل بدون فواصل عند تفعيل كليهما.";
+"settings.playback.crossfade" = "التلاشي المتدرج";
+"settings.playback.crossfade_duration" = "مدة التلاشي المتدرج";
+"settings.playback.continuous_playback" = "التشغيل المتواصل";
+"settings.playback.sync_queue_footer" = "ميزة تجريبية! عند التفعيل، سيقوم التطبيق بمزامنة قائمة التشغيل والموضع الحالي عبر جميع الأجهزة التي تدعم هذه الميزة. لاستئناف قائمة تشغيل، اضغط على الزر بجانب عنوان \"التالي\" في الشاشة الرئيسية.";
+"settings.playback.sync_queue" = "مزامنة قائمة التشغيل بين الأجهزة";
+"settings.playback.transcoding" = "إعادة الترميز";
+"settings.playback.transcoding_footer" = "يبث التطبيق افتراضيًا صيغة الملف الأصلية من الخادم.";
+"settings.playback.cellular" = "بيانات الجوال";
+"settings.playback.wifi" = "Wi-Fi";
+"settings.playback.cellular_settings" = "إعدادات بيانات الجوال";
+"settings.playback.wifi_settings" = "إعدادات Wi-Fi";
+"settings.playback.streaming_mode" = "وضع البث المباشر";
+"settings.playback.streaming_mode_footer" = "يبث مباشرة من الخادم الأغاني غير المخزَّنة مؤقتًا أو المنزَّلة، دون حفظها في الذاكرة المؤقتة المحلية. تستمر الأغاني المخزَّنة مؤقتًا أو المنزَّلة بالتشغيل من الجهاز كالمعتاد.";
+"settings.playback.prefer_lossless" = "تفضيل الجودة بلا فقدان عبر Wi-Fi";
+"settings.playback.prefer_lossless_footer" = "ستحاول هذه الميزة استخدام الصيغة الأصلية بلا فقدان عبر Wi-Fi إذا كان الملف المخزَّن أو المنزَّل قد أُعيد ترميزه إلى صيغة ذات فقدان.";
+"settings.playback.lyrics_source_footer" = "\"تلقائي\" – يبحث أولًا في خادمك ثم في Lrclib إن لم يُعثر عليها\n\"الخادم\" – من خادمك فقط\n\"Lrclib\" – من Lrclib فقط";
+"settings.playback.lyrics_source" = "مصدر كلمات الأغاني";
+"settings.playback.lyrics_source_auto" = "تلقائي";
+"settings.playback.lyrics_source_server" = "الخادم";
+"settings.appearance.player" = "المشغّل";
+"settings.appearance.show_player_rating" = "إظهار تقييم النجوم في المشغّل";
+"settings.appearance.romaji" = "روماجي";
+"settings.appearance.romaji_footer" = "إظهار أسماء المقاطع والألبومات والفنانين اليابانية بحروف روماجي عندما يوفّرها الخادم. يتطلب التفعيل مزامنة لجلب البيانات.";
+"settings.appearance.show_romaji_titles" = "إظهار العناوين بالروماجي";
+"settings.appearance.romaji_learn_more" = "معرفة المزيد";
+"settings.playback.screen_awake_footer" = "يمنع قفل الشاشة أثناء التشغيل.";
+"settings.playback.keep_screen_awake" = "إبقاء الشاشة مضاءة";
+"settings.playback.mix_limit" = "عدد الأغاني في كل دفعة";
+"settings.playback.mode_similar_mix" = "مزيج مشابه";
+"settings.playback.mode_artist_mix" = "مزيج الفنان";
+"settings.playback.mode_genre_mix" = "مزيج النوع";
+"settings.playback.mode_global_mix" = "مزيج عام";
+"settings.playback.sonic_similar_songs" = "أغانٍ متشابهة صوتيًا";
+"settings.playback.sonic_similar_songs_footer" = "يحمّل أغانٍ ذات صوت مشابه للأغنية الحالية باستخدام تحليل صوتي على جانب الخادم (مثل AudioMuse-AI). يتطلب Navidrome 0.62 أو أحدث مع إضافة تحليل متوافقة مثبَّتة.";
+"settings.playback.sfw_mode" = "وضع المحتوى الملائم";
+"settings.playback.sfw_mode_footer" = "تُعطَّل الأغاني ذات المحتوى الصريح ولا يمكن تشغيلها أو إضافتها إلى قائمة الانتظار — بما في ذلك الألبومات وقوائم التشغيل ومزيج الفنان والتشغيل المتواصل.";
+
+/* EQ Settings */
+"settings.eq" = "المعادل الصوتي";
+"settings.eq.enabled" = "المعادل الصوتي";
+"settings.eq.footer" = "المعادل الصوتي غير متاح لبث الراديو بسبب قيد في النظام.";
+"settings.eq.presets" = "الإعدادات المسبقة";
+"settings.eq.bands" = "النطاقات";
+"settings.eq.reset" = "إعادة التعيين إلى مسطّح";
+"settings.eq.preset" = "إعداد مسبق";
+"settings.eq.preset_none" = "مخصص";
+"settings.eq.save_as_preset" = "حفظ كإعداد مسبق";
+"settings.eq.save_preset_title" = "حفظ كإعداد مسبق";
+"settings.eq.preset_name_placeholder" = "الاسم";
+"settings.eq.manage_presets" = "إدارة الإعدادات المسبقة";
+"settings.eq.edit_preset" = "تعديل الإعداد المسبق";
+"settings.eq.reset_to_default" = "إعادة التعيين إلى الافتراضي";
+
+/* StorageSettings */
+"settings.storage.information" = "معلومات التخزين";
+"settings.storage.temp_cache" = "الذاكرة المؤقتة المؤقتة";
+"settings.storage.permanent_downloads" = "التنزيلات الدائمة";
+"settings.storage.artwork_cache" = "ذاكرة صور الغلاف المؤقتة";
+"settings.storage.confirm_clear_cache" = "هل تريد حذف الذاكرة المؤقتة المؤقتة؟";
+"settings.storage.clear_temp_cache" = "مسح الذاكرة المؤقتة المؤقتة";
+"settings.storage.confirm_clear_downloads" = "هل تريد حذف جميع التنزيلات الدائمة؟";
+"settings.storage.clear_downloads" = "حذف التنزيلات الدائمة";
+"settings.storage.confirm_clear_artworks" = "هل تريد حذف ذاكرة صور الغلاف المؤقتة؟";
+"settings.storage.clear_artworks" = "مسح ذاكرة صور الغلاف المؤقتة";
+"settings.storage.confirm_clear_all" = "هل تريد حذف كل ذاكرة التطبيق المؤقتة؟";
+"settings.storage.clear_all" = "مسح كل ذاكرة التطبيق المؤقتة";
+"settings.storage.pre_caching" = "التخزين المؤقت المسبق";
+"settings.storage.pre_caching_footer" = "تُخزَّن الأغنية الحالية دائمًا مؤقتًا قبل التشغيل. فعّل التخزين المؤقت المسبق لتنزيل الأغاني التالية في قائمة الانتظار أيضًا.";
+"settings.storage.cache_limit" = "حد الذاكرة المؤقتة";
+"settings.storage.cache_limit_label" = "حد الذاكرة المؤقتة المؤقتة";
+"settings.storage.cache_limit_footer" = "تُمسَح الذاكرة المؤقتة المؤقتة تلقائيًا عند تجاوز هذا الحد، مع الاحتفاظ فقط بالأغنية الحالية والأغاني المقبلة المخزَّنة مسبقًا.";
+"settings.storage.pre_cache_next" = "تخزين الأغاني التالية مسبقًا";
+"settings.storage.download_quality" = "جودة التنزيل";
+"settings.storage.download_quality_footer" = "حدِّد الصيغة ومعدل البت للتنزيلات الدائمة دون اتصال.";
+"settings.storage.download_via" = "التنزيل عبر";
+"settings.storage.network_wifi_only" = "Wi-Fi فقط";
+"settings.storage.network_wifi_cellular" = "Wi-Fi + بيانات الجوال";
+"settings.storage.clear_cache" = "مسح الذاكرة المؤقتة";
+"settings.storage.maintenance" = "الصيانة";
+"settings.storage.maintenance_footer" = "يزيل التنظيف النُسخ المكررة القديمة الناتجة عن تغيير إعدادات الجودة، بالإضافة إلى الملفات غير المرتبطة بعد الآن بأي قائمة تشغيل أو ألبوم أو أغنية منزَّلة. لن تُحذف موسيقاك المنزَّلة أبدًا.";
+"settings.storage.cleanup_orphans" = "تنظيف الملفات غير المستخدَمة";
+"settings.storage.cleanup_orphans_none" = "لم يُعثر على ملفات غير مستخدَمة.";
+"settings.storage.cleanup_orphans_result" = "تمت إزالة %d ملف غير مستخدَم.";
+"settings.storage.verify_playlists" = "التحقق من قوائم التشغيل المنزَّلة";
+"settings.storage.verify_playlists_offline" = "لا يوجد اتصال بالإنترنت — أعد المحاولة عند الاتصال.";
+"settings.storage.verify_playlists_ok" = "جميع أغاني قوائم التشغيل المنزَّلة بالكامل متوفرة محليًا.";
+"settings.storage.verify_playlists_result" = "أُضيفت %d أغنية مفقودة إلى قائمة التنزيل عبر %d قائمة تشغيل.";
+
+/* AppearanceSettings */
+"settings.appearance.animated_artwork" = "صور غلاف متحركة";
+"settings.appearance.animated_artwork_footer" = "تستخدم صور الغلاف المتحركة صيغة WebP وهي أكثر كفاءة في استهلاك الموارد من ملفات الفيديو، لكنها قد تزيد استهلاك البطارية. عطّلها لتقليل استهلاك البطارية أو لحل مشكلات الأداء.";
+"settings.appearance.animated_artworks" = "صور غلاف متحركة";
+"settings.appearance.animated_album_grid" = "تحريك شبكة الألبومات";
+"settings.appearance.disable_animated_lockscreen" = "تعطيل صورة الغلاف المتحركة على شاشة القفل";
+"settings.appearance.apply_missing_artworks" = "جلب صور الغلاف المتحركة الناقصة";
+"settings.appearance.api_enabled" = "تفعيل واجهة برمجة التطبيقات";
+"settings.appearance.artwork_source" = "مصدر صور الغلاف المتحركة";
+"settings.appearance.artwork_api" = "واجهة برمجة صور الغلاف";
+"settings.appearance.api_url" = "رابط واجهة البرمجة";
+"settings.appearance.api_url_footer" = "توفّر واجهة البرمجة ملفات فيديو وقد تزيد استهلاك البطارية. قالب الرابط: استخدم {artistName} و{albumName} و{songName} و{isrc} كعناصر نائبة. يجب أن تُعيد واجهة البرمجة كائن JSON يحتوي على الحقلين url (1:1) وurl_tall (3:4).";
+"settings.appearance.reset_to_default" = "إعادة التعيين إلى الافتراضي";
+"settings.appearance.reset_confirm" = "إعادة تعيين رابط واجهة البرمجة إلى الافتراضي؟";
+
+/* TranscodingDetail */
+"settings.transcoding.format" = "صيغة إعادة الترميز";
+"settings.transcoding.unlimited" = "غير محدود";
+"settings.transcoding.maximum" = "الحد الأقصى";
+"settings.transcoding.only_lossless" = "إعادة ترميز الملفات بلا فقدان فقط";
+"settings.transcoding.custom" = "مخصص";
+"settings.transcoding.custom_placeholder" = "الصيغة (مثال: ogg)";
+"settings.transcoding.custom_bitrate_placeholder" = "معدل البت بالكيلوبت/ثانية (مثال: 480)";
+
+/* DebugSettings */
+"settings.debug" = "التصحيح";
+"settings.debug.enable_logs" = "تفعيل تسجيل السجلات";
+"settings.debug.enable_logs_footer" = "عند التفعيل، يُكتب كل ناتج التطبيق في ملف سجل ضمن مجلد Documents/logs. تُنظَّم السجلات حسب الجلسة ويمكن مشاركتها لأغراض التصحيح عن بُعد.";
+"settings.debug.privacy" = "خصوصية السجلات";
+"settings.debug.privacy_footer" = "تُستبدل القيم الحساسة بـ [REDACTED] أو [REDACTED_HOST] في جميع ملفات السجل. لا تعطِّل هذا الخيار إلا عند الحاجة للتصحيح، لأن السجلات قد تحتوي حينها على بيانات اعتماد.";
+"settings.debug.redact_host" = "إخفاء عنوان الخادم";
+"settings.debug.redact_user_details" = "إخفاء بيانات اعتماد المستخدم";
+"settings.debug.memory_diagnostics" = "تشخيص الذاكرة";
+"settings.debug.memory_diagnostics_footer" = "يسجّل استخدام التطبيق للذاكرة كل 5 ثوانٍ للمساعدة في تشخيص الاستهلاك المفرط لذاكرة الوصول العشوائي. معطّل افتراضيًا لأنه يضيف عددًا كبيرًا من إدخالات السجل.";
+"settings.debug.radiant_lyrics_logging" = "تسجيل Radiant Lyrics";
+"settings.debug.radiant_lyrics_logging_footer" = "يسجّل طلبات واجهة برمجة تطبيقات Radiant Lyrics — عنوان URL للطلب ووقت الاستجابة ونتيجة التحليل — سطر واحد لكل طلب. معطّل افتراضيًا.";
+"settings.debug.radiant_lyrics_timing_logging" = "تسجيل توقيت Radiant Lyrics";
+"settings.debug.radiant_lyrics_timing_logging_footer" = "يسجّل الكلمة التي يتم عرضها أثناء تقدّم التشغيل، حتى نحو 10 مرات في الثانية أثناء عرض سطر متزامن مع الكلمات. منفصل عن تسجيل الطلبات أعلاه لأن هذا أكثر إسهابًا بكثير — معطّل افتراضيًا.";
+"settings.debug.current_session" = "الجلسة الحالية";
+"settings.debug.no_entries" = "لا توجد إدخالات بعد.";
+"settings.debug.filter_placeholder" = "تصفية حسب كلمة مفتاحية…";
+"settings.debug.refresh" = "تحديث";
+"settings.debug.copy_log" = "نسخ إلى الحافظة";
+"settings.debug.view_full_log" = "عرض السجل الكامل";
+"settings.debug.copied" = "تم النسخ!";
+"settings.debug.share" = "مشاركة وإدارة";
+"settings.debug.share_log" = "مشاركة السجل الحالي";
+"settings.debug.share_all_logs" = "مشاركة جميع السجلات";
+"settings.debug.log_file" = "ملف السجل";
+"settings.debug.all_logs" = "جميع ملفات السجل";
+"settings.debug.clear_logs" = "حذف جميع السجلات";
+"settings.debug.clear_logs_confirm" = "حذف جميع ملفات السجل؟ لا يمكن التراجع عن هذا الإجراء.";
+
+/* Backup & Restore */
+"settings.backup" = "النسخ الاحتياطي والاستعادة";
+"settings.backup.db_size" = "حجم قاعدة البيانات";
+"settings.backup.export" = "تصدير قاعدة البيانات";
+"settings.backup.export_footer" = "ينشئ نسخة احتياطية من مكتبتك المحلية يمكنك حفظها في تطبيق الملفات أو مشاركتها.";
+"settings.backup.export_success" = "تم إنشاء النسخة الاحتياطية";
+"settings.backup.export_done_title" = "اكتمل التصدير";
+"settings.backup.share" = "مشاركة النسخة الاحتياطية";
+"settings.backup.import" = "استيراد قاعدة البيانات";
+"settings.backup.import_footer" = "يستبدل مكتبتك المحلية بالنسخة الاحتياطية المحدَّدة. ستُحذف جميع البيانات المحلية الحالية. لن تتأثر بيانات اعتماد الخادم.";
+"settings.backup.import_confirm_title" = "استبدال قاعدة البيانات؟";
+"settings.backup.import_confirm_message" = "سيؤدي هذا إلى حذف مكتبتك المحلية الحالية واستبدالها بالنسخة الاحتياطية المحدَّدة. ستبقى بيانات اعتماد الخادم دون تغيير.";
+"settings.backup.import_confirm_action" = "استيراد واستبدال";
+"settings.backup.error.store_missing" = "لم يُعثر على قاعدة بيانات محلية للتصدير.";
+"settings.backup.error.invalid_file" = "الملف المحدَّد ليس نسخة احتياطية صالحة من VeloSonic.";
+"settings.database" = "قاعدة البيانات";
+"settings.backup.cleanup_history" = "مسح سجل التغييرات";
+"settings.backup.icloud_sync" = "المزامنة مع iCloud";
+"settings.backup.icloud_import" = "الاستيراد من iCloud";
+"settings.backup.error.icloud_unavailable" = "خدمة iCloud غير متاحة. يرجى تسجيل الدخول إلى iCloud من الإعدادات.";
+"settings.backup.error.icloud_no_backup" = "لم يُعثر على نسخة احتياطية على iCloud. زامِن قاعدة بياناتك مع iCloud أولًا.";
+
+/* SharingSettings */
+"settings.sharing.default_link_type" = "نوع الرابط الافتراضي";
+"settings.sharing.link_type" = "نوع الرابط";
+"settings.sharing.public_link_footer" = "يشارك رابط الويب الخاص بخادم Navidrome. يمكن لأي شخص يملك الرابط بث الموسيقى دون الحاجة إلى التطبيق.";
+"settings.sharing.app_link_footer" = "يشارك رابطًا مباشرًا بصيغة velosonic://. يجب أن يكون التطبيق مثبَّتًا لدى المستلم لفتحه.";
+"settings.sharing.type_public_link" = "رابط عام";
+"settings.sharing.type_app_link" = "رابط التطبيق";
+
+/* ShareSheet */
+"share.seven_days" = "7 أيام";
+"share.thirty_days" = "30 يومًا";
+"share.options" = "خيارات المشاركة";
+"share.description_optional" = "الوصف (اختياري)";
+"share.expires" = "تنتهي الصلاحية";
+"share.allow_downloads" = "السماح بالتنزيل";
+"share.share_type %@" = "مشاركة %@";
+"share.create_failed" = "تعذّر إنشاء المشاركة على الخادم. تحقق من اتصالك.";
+"share.invalid_url" = "أعاد الخادم رابطًا غير صالح.";
+
+/* SyncView */
+"sync.title" = "مزامنة المكتبة";
+"sync.resync.deleting" = "جارٍ إزالة البيانات المحلية...";
+"sync.resync.artists" = "جارٍ تحميل الفنانين...";
+"sync.resync.albums_progress" = "جارٍ تحميل الألبومات %d / %d";
+"sync.resync.tracks_progress" = "جارٍ تحميل الأغاني %d / %d";
+"sync.resync.playlists" = "جارٍ مزامنة قوائم التشغيل...";
+"sync.resync.playlists_progress" = "قائمة التشغيل %d / %d";
+"sync.resync.starred" = "جارٍ مزامنة المفضّلة...";
+"sync.resync.radio" = "جارٍ مزامنة محطات الراديو...";
+"sync.resync.finalizing" = "جارٍ الإنهاء...";
+"sync.resync.done" = "المكتبة محدَّثة";
+"sync.server_progress" = "الخادم %d من %d: %@";
+"sync.description" = "قد يستغرق هذا بعض الوقت في المرة الأولى. تضمن هذه الخطوة عمل التطبيق دون اتصال.";
+"sync.preparing" = "جارٍ التحضير...";
+"sync.live_activity.title" = "جارٍ مزامنة المكتبة";
+
+/* TrackRow */
+"track.unlike" = "إلغاء الإعجاب";
+"track.like" = "إعجاب";
+"track.play_next" = "التشغيل التالي";
+"track.instant_mix" = "مزيج فوري";
+"track.add_to_playlist" = "إضافة إلى قائمة تشغيل";
+"track.share_song" = "مشاركة الأغنية";
+"track.show_info" = "عرض المعلومات";
+"track.create_playlist_first" = "أنشئ قائمة تشغيل على Navidrome أولًا.";
+
+/* UpNext */
+"up_next.empty" = "قائمة الانتظار فارغة";
+"up_next.delete_queue" = "حذف قائمة الانتظار";
+"up_next.delete_confirm" = "ستُزال جميع الأغاني من قائمة الانتظار وسيُعاد ضبط المشغّل.";
+"up_next.refetch" = "إعادة جلب قائمة الانتظار المتزامنة";
+"up_next.fetch_failed" = "تعذّر تحميل قائمة الانتظار من الخادم";
+
+/* Queue History */
+"queue_history.title" = "سجل قائمة التشغيل";
+"queue_history.empty" = "لا توجد قوائم تشغيل سابقة بعد";
+"queue_history.untitled" = "أغاني";
+"queue_history.songs_count %lld" = "%lld أغنية";
+
+/* Lyrics */
+"lyrics.loading" = "جارٍ تحميل كلمات الأغنية…";
+"lyrics.not_available" = "لا توجد كلمات متاحة";
+
+/* Login */
+"login.server_connection" = "الاتصال بالخادم";
+"login.server_url" = "رابط الخادم";
+"login.username" = "اسم المستخدم";
+"login.password" = "كلمة المرور";
+"login.connect" = "اتصال";
+"login.failed" = "فشل الاتصال. تحقق من بيانات الاعتماد أو عنوان الخادم.";
+
+/* Servers */
+"login.show_logs" = "إظهار سجلات التصحيح";
+"login.hide_logs" = "إخفاء سجلات التصحيح";
+"login.or" = "أو";
+"login.restore_from_backup" = "الاستعادة من نسخة احتياطية";
+"login.restore_from_icloud" = "الاستعادة من iCloud";
+"login.restore_from_backup_footer" = "استورد نسخة احتياطية من VeloSonic لاستعادة مكتبتك دون تسجيل الدخول أولًا.";
+
+"servers.add_server" = "إضافة خادم";
+"servers.edit_server" = "تعديل الخادم";
+"servers.name_optional" = "الاسم (اختياري)";
+"servers.delete_title" = "إزالة الخادم";
+"servers.delete_confirm %@" = "إزالة \"%@\" وجميع بيانات المكتبة المحلية الخاصة به؟";
+"servers.migrate_title" = "تغيّر عنوان الخادم";
+"servers.migrate_message" = "لا تزال الملفات المخزَّنة مؤقتًا وسجلات قاعدة البيانات تشير إلى العنوان القديم. هل تريد نقلها إلى العنوان الجديد الآن؟";
+"servers.migrate_confirm" = "نقل";
+"servers.migrating" = "جارٍ نقل البيانات…";
+"player.menu.add_to_playlist" = "إضافة إلى قائمة تشغيل";
+"player.menu.show_info" = "عرض المعلومات";
+"player.menu.go_to_artist" = "الانتقال إلى الفنان";
+"player.about.similar_songs" = "أغانٍ مشابهة";
+"player.about.no_similar_songs" = "لم يُعثر على أغانٍ مشابهة";
+"player.about.similar_artists" = "فنانون مشابهون";
+"player.about.no_similar_artists" = "لم يُعثر على فنانين مشابهين";
+"player.about.song_info" = "معلومات الأغنية";
+"player.about.album" = "الألبوم";
+"player.about.album_artist" = "فنان الألبوم";
+"player.about.artist" = "الفنان";
+"player.about.year" = "السنة";
+"player.about.genre" = "النوع";
+"player.about.format" = "الصيغة";
+"player.about.play_count" = "عدد مرات التشغيل";
+"player.about.comment" = "تعليق";
+"player.about.about_artist" = "عن الفنان";
+"player.about.unknown_artist" = "فنان غير معروف";
+"player.about.no_biography" = "لا تتوفر سيرة ذاتية.";
+"player.about.nothing_playing" = "لا يوجد تشغيل حاليًا";
+"player.about.bio_show_more" = "عرض المزيد";
+"player.about.bio_show_less" = "عرض أقل";
+"player.about.file_details" = "تفاصيل الملف";
+"player.menu.go_to_album" = "الانتقال إلى الألبوم";
+"player.lyrics.badge.radiant" = "Radiant Lyrics";
+"player.lyrics.badge.word_by_word" = "كلمة بكلمة";
+"player.lyrics.badge.line_by_line" = "سطر بسطر";
+"player.lyrics.badge.plain" = "نص عادي";
+"player.lyrics.badge.source_server" = "الخادم";
+"player.lyrics.badge.source_lrclib" = "LRCLIB";
+"player.lyrics.badge.source_local" = "محلي";
+"player.lyrics.badge.source_embedded" = "مضمّن";
+"player.lyrics.badge.source_caption" = "المصدر";
+"player.lyrics.badge.mode_caption" = "الوضع";
+
+"song_info.title" = "معلومات الأغنية";
+"song_info.section.basic" = "أساسي";
+"song_info.section.audio" = "الصوت";
+"song_info.section.extended" = "إضافي";
+"song_info.field.id" = "المعرّف";
+"song_info.field.title" = "العنوان";
+"song_info.field.parent" = "المجلد الأصل";
+"song_info.field.album" = "الألبوم";
+"song_info.field.artist" = "الفنان";
+"song_info.field.album_id" = "معرّف الألبوم";
+"song_info.field.artist_id" = "معرّف الفنان";
+"song_info.field.genre" = "النوع";
+"song_info.field.genres" = "الأنواع";
+"song_info.field.track" = "رقم المقطوعة";
+"song_info.field.year" = "السنة";
+"song_info.field.content_type" = "نوع المحتوى";
+"song_info.field.suffix" = "الامتداد";
+"song_info.field.bitrate" = "معدل البت";
+"song_info.field.bit_depth" = "عمق البت";
+"song_info.field.size" = "الحجم";
+"song_info.field.duration" = "المدة";
+"song_info.field.path" = "المسار";
+"song_info.field.created" = "تاريخ الإنشاء";
+"song_info.field.played" = "تاريخ التشغيل";
+"song_info.field.starred" = "مميَّز بنجمة";
+"song_info.field.play_count" = "عدد مرات التشغيل";
+"song_info.field.user_rating" = "تقييم المستخدم";
+"song_info.field.sampling_rate" = "معدل أخذ العينات";
+"song_info.field.channel_count" = "عدد القنوات";
+"song_info.field.comment" = "تعليق";
+"song_info.field.sort_name" = "اسم الترتيب";
+"song_info.field.musicbrainz_id" = "معرّف MusicBrainz";
+"song_info.field.bpm" = "BPM";
+"song_info.field.display_artist" = "الفنان المعروض";
+"song_info.field.display_album_artist" = "فنان الألبوم المعروض";
+"song_info.field.display_composer" = "الملحّن المعروض";
+"song_info.field.explicit_status" = "حالة المحتوى الصريح";
+"song_info.field.isrc" = "ISRC";
+"song_info.section.local_file" = "الملف المحلي";
+"song_info.field.local_storage" = "التخزين";
+"song_info.field.local_format" = "الصيغة";
+"song_info.field.local_bitrate" = "معدل البت";
+"song_info.field.local_size" = "حجم الملف";
+"song_info.value.downloaded" = "مُنزَّل";
+"song_info.value.cached" = "ذاكرة مؤقتة مؤقتة";
+
+/* AlbumInfoSheet */
+"album_info.title" = "معلومات الألبوم";
+"album_info.section.basic" = "أساسي";
+"album_info.section.playback" = "التشغيل";
+"album_info.section.extended" = "إضافي";
+"album_info.field.id" = "المعرّف";
+"album_info.field.name" = "الاسم";
+"album_info.field.artist" = "الفنان";
+"album_info.field.year" = "السنة";
+"album_info.field.genre" = "النوع";
+"album_info.field.display_artist" = "الفنان المعروض";
+"album_info.field.sort_name" = "اسم الترتيب";
+"album_info.field.musicbrainz_id" = "معرّف MusicBrainz";
+"album_info.field.artist_id" = "معرّف الفنان";
+"album_info.field.played" = "تاريخ التشغيل";
+"album_info.field.play_count" = "عدد مرات التشغيل";
+"album_info.field.created" = "تاريخ الإنشاء";
+"album_info.field.user_rating" = "تقييم المستخدم";
+"album_info.field.starred" = "مميَّز بنجمة";
+"album_info.field.song_count" = "عدد الأغاني";
+"album_info.field.duration" = "المدة";
+"album_info.field.compilation" = "مجموعة منوَّعة";
+"album_info.field.artists" = "الفنانون";
+"album_info.field.genres" = "الأنواع";
+"album_info.field.moods" = "الأجواء";
+"album_info.field.release_types" = "أنواع الإصدار";
+"album_info.field.explicit_status" = "حالة المحتوى الصريح";
+
+"album.like" = "إعجاب";
+"album.unlike" = "إلغاء الإعجاب";
+"album.play_next" = "التشغيل التالي";
+"album.add_to_playlist" = "إضافة إلى قائمة تشغيل";
+
+/* Audio Analysis */
+"settings.audio_analysis" = "تحليل الصوت";
+"analysis.section.status" = "حالة التحليل";
+"analysis.section.options" = "الخيارات";
+"analysis.section.features" = "الخصائص المحلَّلة";
+"analysis.section.features_footer" = "تُحسَب جميع الخصائص على الجهاز. يتطلب الأمر اتصالًا بالخادم للأغاني غير المنزَّلة.";
+"analysis.label.analyzed" = "الأغاني المحلَّلة";
+"analysis.action.analyze" = "تحليل المكتبة";
+"analysis.action.reanalyze" = "إعادة تحليل المكتبة";
+"analysis.action.stop" = "إيقاف التحليل";
+"analysis.action.delete_data" = "حذف بيانات التحليل";
+"analysis.delete_confirm_message" = "ستُحذف جميع بيانات التحليل المخزَّنة محليًا. يمكنك إعادة تشغيل التحليل في أي وقت.";
+"analysis.status.preparing" = "جارٍ التحضير…";
+"analysis.status.analyzing" = "جارٍ التحليل…";
+"analysis.status.up_to_date" = "تم تحليل جميع الأغاني";
+"analysis.option.non_downloaded" = "تحليل الأغاني غير المنزَّلة أيضًا";
+"analysis.option.non_downloaded_desc" = "يبث مقطعًا قصيرًا من الخادم. يتطلب اتصالًا بالخادم.";
+"analysis.option.concurrent_songs %lld" = "الأغاني المتوازية: %lld";
+"analysis.option.concurrent_songs_desc" = "عدد الأغاني التي تُحلَّل في وقت واحد. القيم الأعلى أسرع لكنها تستهلك معالجًا أكبر.";
+"analysis.feature.energy" = "الحيوية";
+"analysis.feature.loudness" = "شدة الصوت";
+"analysis.feature.danceability" = "قابلية الرقص";
+"analysis.feature.acousticness" = "الطابع الصوتي الأكوستيكي";
+"analysis.feature.key_mode" = "المقام والنمط";
+"analysis.feature.genre_style" = "النوع والأسلوب";
+"analysis.feature.instruments" = "الآلات الموسيقية";
+"analysis.feature.vocal" = "غنائي / آلي";
+"analysis.feature.language" = "اللغة";
+"analysis.feature.server_note" = "يتطلب بث الأغاني غير المنزَّلة للتحليل اتصالًا بالخادم (وليس الإنترنت فقط).";
+"analysis.live_activity.title" = "تحليل الصوت";
+"analysis.live_activity.count" = "%d / %d أغنية";
+"analysis.label.skipped %lld %lld" = "تم تخطي %lld (فشلت %lld مرة)";
+"analysis.action.scan_skipped %lld" = "إعادة محاولة المتخطاة (%lld)";
+"analysis.action.clear_skipped" = "مسح قائمة المتخطاة";
+"analysis.action.clear_skipped %lld" = "مسح قائمة المتخطاة (%lld)";
+"analysis.clear_skipped_confirm_message %lld" = "سيتم حذف الأخطاء المخزَّنة البالغ عددها %lld. ستُعاد محاولة هذه الأغاني في الفحص التالي.";
+
+// MARK: - Lyrics Sync
+
+"lyrics_sync.section.status_footer" = "يجلب كلمات الأغاني من خادمك، أغنية تلو الأخرى، ويعمل بهدوء في الخلفية — قد يستغرق ذلك وقتًا في المكتبات الكبيرة. تُتخطى الأغاني التي فُحصت مسبقًا في المزامنات القادمة، لذا يستأنف العمل دائمًا من حيث توقف، حتى بعد إعادة تشغيل التطبيق. عند إيقاف المزامنة التلقائية، لا يزال بإمكانك المزامنة يدويًا باستخدام الأزرار أدناه.";
+"settings.lyrics_sync.auto_enabled" = "مزامنة كلمات الأغاني تلقائيًا";
+"lyrics_sync.status.preparing" = "جارٍ التحضير…";
+"lyrics_sync.status.syncing" = "جارٍ المزامنة…";
+"lyrics_sync.action.stop" = "إيقاف المزامنة";
+"lyrics_sync.label.checked" = "الأغاني المفحوصة";
+"lyrics_sync.action.sync" = "مزامنة كلمات الأغاني";
+"lyrics_sync.action.resync" = "إعادة مزامنة كلمات الأغاني";
+"lyrics_sync.action.full_resync" = "إعادة مزامنة كاملة";
+"lyrics_sync.full_resync_confirm_message" = "سيُعاد فحص جميع الأغاني بحثًا عن الكلمات من جديد، بما فيها التي فُحصت مسبقًا. استخدم هذا الخيار إذا أُضيفت كلمات جديدة إلى خادمك منذ آخر مزامنة.";
+
+// MARK: - Database Viewer
+"settings.db_viewer" = "عارض قاعدة البيانات";
+"settings.db_viewer.tables" = "الجداول";
+"settings.db_viewer.search_tables" = "البحث في الجداول…";
+"settings.db_viewer.danger_zone" = "منطقة الخطر";
+"settings.db_viewer.danger_warning" = "التعديلات المباشرة تتجاوز منطق التطبيق وقد تتلف البيانات أو تسبب سلوكًا غير متوقع.";
+"settings.db_viewer.load_more" = "تحميل المزيد";
+"settings.db_viewer.enable_editing" = "تفعيل التعديل";
+"settings.db_viewer.enable_editing_title" = "تفعيل التعديل المباشر؟";
+"settings.db_viewer.enable_editing_message" = "تعديل قيم SQLite مباشرة يتجاوز منطق التطبيق بالكامل وقد يتلف البيانات أو يسبب سلوكًا غير متوقع. تابع فقط إذا كنت تعرف ما تفعله.";
+"settings.db_viewer.enable_editing_confirm" = "تفعيل التعديل";
+"settings.db_viewer.disable_editing" = "تعطيل التعديل";
+"settings.db_viewer.save_changes" = "حفظ التغييرات";
+"settings.db_viewer.save_confirm_title" = "الحفظ في قاعدة البيانات؟";
+"settings.db_viewer.save_confirm_message" = "ستُكتب التغييرات مباشرة في ملف SQLite. بعد ذلك ستُعاد تهيئة طبقة بيانات التطبيق.";
+"settings.db_viewer.save_confirm_action" = "حفظ";
+"settings.db_viewer.null_value" = "NULL";
+
+// MARK: - Smart Playlists
+"playlists.smart.type_toggle" = "قائمة تشغيل ذكية";
+"playlists.smart.match_prefix" = "مطابقة";
+"playlists.smart.match_all" = "جميع";
+"playlists.smart.match_any" = "أي";
+"playlists.smart.match_suffix" = "من القواعد التالية";
+"playlists.smart.rules" = "القواعد";
+"playlists.smart.add_rule" = "إضافة قاعدة";
+"playlists.smart.sort" = "الترتيب";
+"playlists.smart.sort_by" = "الترتيب حسب";
+"playlists.smart.sort_random" = "عشوائي";
+"playlists.smart.sort_order" = "اتجاه الترتيب";
+"playlists.smart.ascending" = "تصاعدي";
+"playlists.smart.descending" = "تنازلي";
+"playlists.smart.limit_results" = "تحديد عدد النتائج";
+"playlists.smart.limit_count" = "%lld أغنية";
+"playlists.smart.loading_rules" = "جارٍ تحميل القواعد…";
+"playlists.smart.value_true" = "صحيح";
+"playlists.smart.value_false" = "خطأ";
+"playlists.smart.value_placeholder" = "القيمة";
+"playlists.smart.value_number" = "رقم";
+"playlists.smart.range_min" = "الحد الأدنى";
+"playlists.smart.range_max" = "الحد الأقصى";
+"playlists.smart.days" = "أيام";
+"playlists.smart.rules_load_failed" = "تعذّر تحميل القواعد. تحقق من الاتصال.";
+
+/* Workout Settings */
+"settings.watch" = "الساعة";
+"settings.workout.zone_crossfade" = "التلاشي المتدرج حسب نطاق النبض";
+"settings.workout.crossfade_footer" = "عند التفعيل، يتلاشى التشغيل تدريجيًا إلى أغنية بإيقاع (BPM) مناسب في منتصف الأغنية عند تغيّر نطاق معدل ضربات قلبك. معطَّل افتراضيًا.";
+
+/* API Settings */
+"settings.api" = "واجهة البرمجة (API)";
+"api.spotify" = "Spotify";
+"api.spotify.footer" = "أدخل بيانات اعتماد مطوّري Spotify الخاصة بك لتفعيل استيراد قوائم التشغيل. أنشئ تطبيقًا على developer.spotify.com واستخدم Client ID وClient Secret.";
+"api.spotify.client_id" = "Client ID";
+"api.spotify.client_secret" = "Client Secret";
+"common.status.saved" = "تم الحفظ";
+
+/* Playlist Import */
+"playlists.import_playlist" = "استيراد قائمة تشغيل";
+"import.title" = "استيراد قائمة تشغيل";
+"import.url_section" = "رابط قائمة التشغيل";
+"import.url_placeholder" = "رابط Spotify أو رابط آخر";
+"import.load_button" = "تحميل قائمة التشغيل";
+"import.loading" = "جارٍ التحميل…";
+"import.matching" = "جارٍ مطابقة الأغاني…";
+"import.source_section" = "قائمة التشغيل المصدر";
+"import.existing_section" = "قائمة تشغيل موجودة على الخادم";
+"import.existing_will_update" = "سيتم تحديثها (مع الاحتفاظ بالمعرّف)";
+"import.existing_empty" = "لا توجد أغانٍ بعد";
+"import.target_server" = "الخادم الهدف";
+"import.import_section" = "الاستيراد";
+"import.start_button" = "بدء الاستيراد";
+"import.importing" = "جارٍ الاستيراد…";
+"import.done" = "اكتمل الاستيراد";
+"import.tracks" = "الأغاني";
+"import.not_found" = "غير موجود";
+"import.matched" = "تمت المطابقة";
+"import.skipped" = "تم التخطي (غير موجود)";
+
+/* Import Errors */
+"import.error.missing_credentials" = "لم تُضبَط بيانات اعتماد Spotify. اذهب إلى الإعدادات ← واجهة البرمجة لإضافتها.";
+"import.error.invalid_url" = "تعذّر قراءة معرّف قائمة تشغيل من هذا الرابط.";
+"import.error.auth_failed" = "فشلت مصادقة Spotify. تحقق من Client ID وClient Secret.";
+"import.error.fetch_failed %@" = "تعذّر جلب قائمة التشغيل: %@";
+"import.error.import_failed" = "فشل الاستيراد. يرجى المحاولة مرة أخرى.";
+"import.error.playlist_not_accessible" = "لا يمكن استيراد قائمة التشغيل هذه. قوائم التشغيل التي ينشئها Spotify تلقائيًا (مثل Daily Mixes وDiscover Weekly والقوائم التحريرية وغيرها) لا يمكن الوصول إليها دون تسجيل دخول المستخدم.";
+"import.close" = "إغلاق";
+"import.paste" = "لصق";
+"import.clear_field" = "مسح";
+"import.csv_source" = "ملف CSV من Exportify";
+"import.csv_import" = "استيراد ملف CSV (Exportify)";
+"import.csv_pick_other" = "اختيار ملف CSV آخر…";
+"romaji_info.title" = "حول عناوين الروماجي";
+"romaji_info.navidrome_only_title" = "خاص بخوادم Navidrome فقط";
+"romaji_info.navidrome_only_body" = "تعمل هذه الميزة فقط مع خوادم Navidrome. خوادم Subsonic وOpenSubsonic القياسية لا توفّر هذه الوسوم إطلاقًا، لذا لن تظهر عناوين الروماجي هناك أبدًا حتى لو كانت الملفات نفسها موسومة.";
+"romaji_info.setup_title" = "يتطلب إعداد الخادم";
+"romaji_info.setup_body" = "يجب أن تكون الوسوم المخصّصة ROMAJI_TITLE وROMAJI_ARTIST وROMAJI_ALBUM مُهيّأة في Navidrome (عبر إعداد Tags في navidrome.toml) قبل أن يتمكن من قراءتها وتوفيرها.";
+"romaji_info.tagging_title" = "يتطلب وسم الملفات";
+"romaji_info.tagging_body" = "يجب أيضًا أن تحمل ملفاتك الموسيقية فعليًا وسوم ROMAJI_TITLE وROMAJI_ARTIST وROMAJI_ALBUM. لا يكفي إعداد الوسوم المخصّصة على الخادم وحده — كل مقطوعة يجب أن يظهر لها عنوان أو فنان أو ألبوم بالروماجي تحتاج إلى الوسم المطابق مكتوبًا داخل الملف نفسه.";
+"romaji_info.fallback_note" = "إذا كان إعداد الخادم أو وسوم الملفات ناقصة، يُعرض الاسم الأصلي بدلاً من ذلك — لن يتعطل شيء، لكن لن يظهر عنوان بالروماجي لتلك المقطوعة.";
+
+/* Windows only */
+"windows.add_to_queue" = "إضافة إلى قائمة الانتظار";
+"windows.shuffle" = "خلط";
+"windows.repeat" = "تكرار";
+"windows.back" = "رجوع";
+"windows.previous" = "السابق";
+"windows.next" = "التالي";
+"windows.play_pause" = "تشغيل/إيقاف مؤقت";
+"windows.volume" = "مستوى الصوت";
+"windows.play_all" = "تشغيل الكل";
+"windows.more" = "المزيد";
+"windows.now_playing" = "قيد التشغيل";
+"windows.cached" = "مخزّن مؤقتًا";

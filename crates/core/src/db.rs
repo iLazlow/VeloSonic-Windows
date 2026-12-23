@@ -1,0 +1,265 @@
+//! Local copy of the library. Items are stored as JSON; columns exist only for lookups.
+use rusqlite::{Connection, OptionalExtension, params};
+use serde::Serialize;
+use serde::de::DeserializeOwned;
+
+use crate::models::*;
+
+pub type Result<T> = rusqlite::Result<T>;
+
+pub struct Db(Connection);
+
+const SCHEMA: &str = "
+CREATE TABLE IF NOT EXISTS servers(
+    id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, host TEXT, username TEXT, visible INTEGER,
+    synced_at INTEGER);
+CREATE TABLE IF NOT EXISTS artists(
+    server INTEGER, id TEXT, name TEXT, json TEXT, PRIMARY KEY(server, id));
+CREATE TABLE IF NOT EXISTS albums(
+    server INTEGER, id TEXT, artist_id TEXT, name TEXT, json TEXT, PRIMARY KEY(server, id));
+CREATE TABLE IF NOT EXISTS tracks(
+    server INTEGER, id TEXT, album_id TEXT, artist_id TEXT, title TEXT, genre TEXT, json TEXT,
+    PRIMARY KEY(server, id));
+CREATE INDEX IF NOT EXISTS tracks_album ON tracks(server, album_id);
+CREATE TABLE IF NOT EXISTS downloads(
+    server INTEGER, id TEXT, path TEXT, PRIMARY KEY(server, id));
+";
+
+const VISIBLE: &str = "server IN (SELECT id FROM servers WHERE visible = 1)";
+
+impl Db {
+    pub fn open() -> Result<Self> {
+        Self::init(Connection::open(
+            crate::paths::data_dir().join("library.db"),
+        )?)
+    }
+
+    pub fn open_in_memory() -> Result<Self> {
+        Self::init(Connection::open_in_memory()?)
+    }
+
+    fn init(connection: Connection) -> Result<Self> {
+        connection.busy_timeout(std::time::Duration::from_secs(10))?;
+        // Returns a row, so it cannot go through execute_batch with the schema.
+        connection
+            .query_row("PRAGMA journal_mode = WAL", [], |_| Ok(()))
+            .optional()?;
+        connection.execute_batch(SCHEMA)?;
+        Ok(Self(connection))
+    }
+
+    pub fn servers(&self) -> Result<Vec<Server>> {
+        self.0
+            .prepare("SELECT id, name, host, username, visible FROM servers ORDER BY id")?
+            .query_map([], |r| {
+                Ok(Server {
+                    id: r.get(0)?,
+                    name: r.get(1)?,
+                    host: r.get(2)?,
+                    username: r.get(3)?,
+                    visible: r.get(4)?,
+                })
+            })?
+            .collect()
+    }
+
+    pub fn add_server(&self, server: &Server) -> Result<i64> {
+        self.0.execute(
+            "INSERT INTO servers(name, host, username, visible) VALUES (?1, ?2, ?3, 1)",
+            params![server.name, server.host, server.username],
+        )?;
+        Ok(self.0.last_insert_rowid())
+    }
+
+    pub fn set_server_visible(&self, id: i64, visible: bool) -> Result<()> {
+        self.0.execute(
+            "UPDATE servers SET visible = ?2 WHERE id = ?1",
+            params![id, visible],
+        )?;
+        Ok(())
+    }
+
+    pub fn delete_server(&self, id: i64) -> Result<()> {
+        for table in ["artists", "albums", "tracks", "downloads"] {
+            self.0
+                .execute(&format!("DELETE FROM {table} WHERE server = ?1"), [id])?;
+        }
+        self.0.execute("DELETE FROM servers WHERE id = ?1", [id])?;
+        Ok(())
+    }
+
+    pub fn synced_at(&self, server: i64) -> Result<Option<i64>> {
+        self.0
+            .query_row(
+                "SELECT synced_at FROM servers WHERE id = ?1",
+                [server],
+                |r| r.get(0),
+            )
+            .optional()
+            .map(Option::flatten)
+    }
+
+    /// Replaces one server's library in a single transaction, so readers never see a half sync.
+    pub fn replace_library(
+        &mut self,
+        server: i64,
+        artists: &[Artist],
+        albums: &[Album],
+        tracks: &[Track],
+    ) -> Result<()> {
+        let tx = self.0.transaction()?;
+        for table in ["artists", "albums", "tracks"] {
+            tx.execute(&format!("DELETE FROM {table} WHERE server = ?1"), [server])?;
+        }
+        {
+            let mut insert =
+                tx.prepare("INSERT OR REPLACE INTO artists VALUES (?1, ?2, ?3, ?4)")?;
+            for a in artists {
+                insert.execute(params![server, a.id, a.name, json(a)])?;
+            }
+            let mut insert =
+                tx.prepare("INSERT OR REPLACE INTO albums VALUES (?1, ?2, ?3, ?4, ?5)")?;
+            for a in albums {
+                insert.execute(params![
+                    server,
+                    a.id,
+                    a.artist_id,
+                    a.display_name(),
+                    json(a)
+                ])?;
+            }
+            let mut insert =
+                tx.prepare("INSERT OR REPLACE INTO tracks VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)")?;
+            for t in tracks {
+                insert.execute(params![
+                    server,
+                    t.id,
+                    t.album_id,
+                    t.artist_id,
+                    t.title,
+                    t.genre,
+                    json(t)
+                ])?;
+            }
+        }
+        tx.execute(
+            "UPDATE servers SET synced_at = unixepoch() WHERE id = ?1",
+            [server],
+        )?;
+        tx.commit()
+    }
+
+    fn items<T: DeserializeOwned>(&self, sql: &str, args: impl rusqlite::Params) -> Result<Vec<T>> {
+        let mut statement = self.0.prepare(sql)?;
+        let rows = statement.query_map(args, |r| r.get::<_, String>(0))?;
+        Ok(rows
+            .filter_map(|r| r.ok())
+            .filter_map(|j| serde_json::from_str(&j).ok())
+            .collect())
+    }
+
+    pub fn artists(&self) -> Result<Vec<Artist>> {
+        self.items(
+            &format!("SELECT json FROM artists WHERE {VISIBLE} ORDER BY name COLLATE NOCASE"),
+            [],
+        )
+    }
+
+    pub fn albums(&self) -> Result<Vec<Album>> {
+        self.items(
+            &format!("SELECT json FROM albums WHERE {VISIBLE} ORDER BY name COLLATE NOCASE"),
+            [],
+        )
+    }
+
+    pub fn tracks(&self) -> Result<Vec<Track>> {
+        self.items(
+            &format!("SELECT json FROM tracks WHERE {VISIBLE} ORDER BY title COLLATE NOCASE"),
+            [],
+        )
+    }
+
+    pub fn genres(&self) -> Result<Vec<(String, u32)>> {
+        self.0
+            .prepare(&format!(
+                "SELECT genre, COUNT(*) FROM tracks WHERE {VISIBLE} AND genre <> ''
+                 GROUP BY genre ORDER BY genre COLLATE NOCASE"
+            ))?
+            .query_map([], |r| Ok((r.get(0)?, r.get(1)?)))?
+            .collect()
+    }
+
+    pub fn genre_tracks(&self, genre: &str) -> Result<Vec<Track>> {
+        self.items(
+            &format!(
+                "SELECT json FROM tracks WHERE {VISIBLE} AND genre = ?1
+                 ORDER BY title COLLATE NOCASE"
+            ),
+            [genre],
+        )
+    }
+
+    pub fn set_download(&self, track: &Track, path: &str) -> Result<()> {
+        self.0.execute(
+            "INSERT OR REPLACE INTO downloads VALUES (?1, ?2, ?3)",
+            params![track.server, track.id, path],
+        )?;
+        Ok(())
+    }
+
+    pub fn remove_download(&self, track: &Track) -> Result<()> {
+        self.0.execute(
+            "DELETE FROM downloads WHERE server = ?1 AND id = ?2",
+            params![track.server, track.id],
+        )?;
+        Ok(())
+    }
+
+    pub fn download_path(&self, track: &Track) -> Result<Option<String>> {
+        self.0
+            .query_row(
+                "SELECT path FROM downloads WHERE server = ?1 AND id = ?2",
+                params![track.server, track.id],
+                |r| r.get(0),
+            )
+            .optional()
+    }
+
+    pub fn downloaded_tracks(&self) -> Result<Vec<Track>> {
+        self.items(
+            "SELECT t.json FROM tracks t JOIN downloads d ON d.server = t.server AND d.id = t.id
+             ORDER BY t.title COLLATE NOCASE",
+            [],
+        )
+    }
+}
+
+fn json<T: Serialize>(value: &T) -> String {
+    serde_json::to_string(value).unwrap_or_default()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn library_round_trip_and_visibility() {
+        let mut db = Db::open_in_memory().unwrap();
+        let id = db.add_server(&Server::default()).unwrap();
+        let track = Track {
+            server: id,
+            id: "t1".into(),
+            title: "Song".into(),
+            genre: Some("Rock".into()),
+            ..Default::default()
+        };
+        db.replace_library(id, &[], &[], std::slice::from_ref(&track))
+            .unwrap();
+        assert_eq!(db.tracks().unwrap(), vec![track]);
+        assert_eq!(db.genres().unwrap(), vec![("Rock".to_string(), 1)]);
+        assert!(db.synced_at(id).unwrap().is_some());
+
+        db.set_server_visible(id, false).unwrap();
+        assert!(db.tracks().unwrap().is_empty());
+    }
+}

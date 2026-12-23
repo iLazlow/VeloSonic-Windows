@@ -1,0 +1,843 @@
+/* Tabs */
+"tab.home" = "Почетна";
+"tab.library" = "Библиотека";
+"tab.playlists" = "Плејлисте";
+"tab.settings" = "Подешавања";
+"tab.search" = "Претрага";
+
+/* Library sections */
+"library.artists" = "Извођачи";
+"library.albums" = "Албуми";
+"library.songs" = "Песме";
+"library.genres" = "Жанрови";
+"library.downloads" = "Преузимања";
+"library.favorites" = "Омиљено";
+"library.radio" = "Радио";
+"library.artists.empty_title" = "Још нема извођача";
+"library.artists.empty_description" = "Ваши извођачи ће се појавити овде када се синхронизују.";
+"library.albums.empty_title" = "Још нема албума";
+"library.albums.empty_description" = "Ваши албуми ће се појавити овде када се синхронизују.";
+"library.radio.empty" = "Нема радио станица. Додајте станице у Navidrome-у.";
+"library.radio.live_stream" = "Уживо";
+"common.label.unknown" = "Непознато";
+"status.offline_mode" = "Режим ван мреже";
+"status.no_network" = "Нема мреже";
+
+/* Common actions */
+"common.action.play" = "Пусти";
+"common.action.done" = "Готово";
+"common.action.cancel" = "Откажи";
+"common.action.delete" = "Обриши";
+"common.action.clear" = "Испразни";
+"common.action.remove" = "Уклони";
+"common.action.share" = "Подели";
+"common.action.download" = "Преузми";
+"common.action.remove_download" = "Уклони преузимање";
+"common.action.create" = "Направи";
+"common.action.ok" = "У реду";
+"common.action.resync" = "Поново синхронизуј";
+"common.action.full_resync" = "Потпуна поновна синхронизација";
+"sync.partial.checking" = "Проверавање библиотеке...";
+"sync.partial.removing_deleted" = "Уклањање обрисаних ставки...";
+"sync.partial.scanning" = "Претраживање извођача...";
+"common.action.reset" = "Ресетуј";
+"common.action.edit" = "Измени";
+"common.action.save" = "Сачувај";
+"common.action.retry" = "Покушај поново";
+"artwork.load_failed" = "Није доступно";
+"common.label.name" = "Назив";
+
+/* Common status */
+"common.status.loading" = "Учитавање...";
+"common.status.paused" = "Паузирано";
+"common.status.lossless" = "Без губитака";
+"common.status.streaming" = "Стримовање";
+"common.status.cached" = "У кешу";
+"common.status.original" = "Оригинал";
+"common.status.synchronized" = "Синхронизовано";
+"common.status.local" = "Локално";
+"common.status.unlimited" = "Неограничено";
+"common.status.public" = "Јавно";
+"common.status.never" = "Никада";
+"common.status.error" = "Грешка";
+"common.status.not_found" = "Није пронађено";
+"common.label.system" = "Систем";
+"common.label.status" = "Статус";
+"common.label.mode" = "Режим";
+"common.label.quality" = "Квалитет";
+"common.label.server" = "Сервер";
+"common.label.user" = "Корисник";
+"common.label.artist" = "Извођач";
+"common.label.song" = "Песма";
+"common.label.album" = "Албум";
+"common.label.playlist" = "Плејлиста";
+"common.status.off" = "Искључено";
+"common.label.bitrate" = "Проток бита";
+"common.label.custom" = "Прилагођено";
+
+/* Player */
+"player.unknown_artist" = "Непознат извођач";
+
+/* Home */
+"home.recent_playlists" = "Недавне плејлисте";
+"home.recently_played" = "Недавно пуштано";
+"home.recently_added" = "Недавно додато";
+"home.frequently_played" = "Често пуштано";
+"home.surprise_me" = "Изненади ме";
+"home.up_next" = "Следеће";
+"home.queue_loaded" = "Ред чекања учитан";
+"home.downloading" = "Преузимање";
+"home.server_filter.combined" = "Сви сервери";
+"home.server_filter.count %lld" = "%lld сервера";
+
+/* Not found alert */
+"common.alert.item_not_found" = "Ова ставка није пронађена на вашем серверу. Можда припада другом серверу или је уклоњена.";
+
+/* AlbumDetail */
+"album_detail.track_count" = "%d песама";
+"album.more_from %@" = "Још од извођача %@";
+"album.you_may_also_like" = "Можда ће вам се свидети и ово";
+"album.download" = "Преузми албум";
+"album.share" = "Подели албум";
+"album.show_info" = "Прикажи информације";
+
+/* ArtistDetail */
+"artist.download" = "Преузми извођача";
+"artist.remove_downloads" = "Уклони преузето";
+"artist.share" = "Подели извођача";
+"artist.view_on_lastfm" = "Прикажи на Last.fm-у";
+"artist.view_on_spotify" = "Прикажи на Spotify-ју";
+"artist.about %@" = "О извођачу %@";
+"artist.top_tracks" = "Најпопуларније песме";
+"artist.similar" = "Слични извођачи";
+"artist.appears_also_in" = "Такође се појављује у";
+"artist.albums_filter.all" = "Све";
+"artist.albums_filter.albums" = "Албуми";
+"artist.albums_filter.singles" = "Синглови";
+
+/* DownloadQueue */
+"downloads.empty_title" = "Нема преузимања";
+"downloads.empty_description" = "Преузмите плејлисте, албуме или песме да бисте их видели овде.";
+"downloads.in_progress" = "У току";
+"downloads.failed" = "Неуспешно";
+"downloads.completed" = "Завршено";
+"downloads.queue_title" = "Ред чекања за преузимање";
+"downloads.cancel_queue" = "Откажи ред чекања";
+"downloads.cancel_queue_confirm" = "Отказати сва преузимања на чекању и активна преузимања?";
+"downloads.retry" = "Покушај поново";
+"downloads.retry_all" = "Покушај поново све";
+
+/* Playlists */
+"playlists.syncing" = "Синхронизација плејлиста...";
+"playlists.empty_title" = "Нема плејлиста";
+"playlists.empty_description" = "Још немате плејлисте. Повуците надоле да бисте синхронизовали.";
+"playlists.my_playlists" = "Моје плејлисте";
+"playlists.shared_playlists" = "Дељене плејлисте";
+"playlists.new_playlist" = "Нова плејлиста";
+"playlists.create_failed" = "Плејлиста није могла да буде направљена.";
+"playlists.search_prompt" = "Претражи плејлисте";
+"playlists.delete" = "Обриши плејлисту";
+"playlists.share" = "Подели плејлисту";
+"playlists.delete_confirm %@" = "Да ли сигурно желите да обришете „%@”? Ова радња се не може опозвати.";
+"playlists.not_found" = "Ова плејлиста није пронађена на вашем серверу. Можда припада другом серверу или је уклоњена.";
+"playlists.server_picker" = "Сервер";
+"playlists.pin" = "Закачи";
+"playlists.unpin" = "Откачи";
+"playlists.edit_playlist" = "Измени плејлисту";
+"playlists.edit_failed" = "Плејлиста није могла да буде ажурирана.";
+"playlists.artwork" = "Насловна слика";
+"share.offline_public_link_unavailable" = "Јавни линкови захтевају везу са сервером. Пребаците се на линк апликације да бисте делили ван мреже.";
+"share.offline_private_playlist_unavailable" = "Приватне плејлисте не могу да се деле путем линка апликације ван мреже. Прво поставите плејлисту као јавну или се повежите са сервером.";
+
+/* Playlists sort / view / filter */
+"playlists.sort.name" = "Назив";
+"playlists.sort.date_created" = "Датум креирања";
+"playlists.sort.last_modified" = "Последња измена";
+"playlists.sort.duration" = "Трајање";
+"playlists.sort.song_count" = "Број песама";
+"playlists.view.list" = "Листа";
+"playlists.view.grid" = "Мрежа";
+"playlists.filter.all" = "Све плејлисте";
+"playlists.filter.downloaded" = "Преузето";
+"playlists.filter.owner" = "Филтрирај по власнику";
+"playlists.filter.all_owners" = "Сви власници";
+
+/* Liked Songs pseudo-playlist */
+"playlists.liked_songs" = "Омиљене песме";
+"playlists.liked_songs.empty_title" = "Нема омиљених песама";
+"playlists.liked_songs.empty_description" = "Означите песме као омиљене да бисте их видели овде.";
+"playlists.liked_songs.copy_link" = "Копирај линк апликације";
+"liked_songs.sort.date_added" = "Датум додавања";
+"liked_songs.sort.artist" = "Извођач";
+
+/* PlaylistDetail */
+"playlist_detail.no_tracks" = "Нема песама";
+"playlist_detail.empty_description" = "Ова плејлиста је празна или још увек није синхронизована.";
+"playlist_detail.search_in %@" = "Претражи у: %@";
+"playlist_detail.sort" = "Сортирај";
+"playlist_detail.sort.custom" = "Подразумевано";
+"playlist_detail.sort.title" = "Наслов";
+"playlist_detail.sort.duration" = "Трајање";
+"playlist_detail.sort.reversed" = "Обрнути редослед";
+"playlist_detail.remove_downloads" = "Уклони преузето";
+"playlist_detail.remove_downloads_confirm %@" = "Уклонити све преузете песме и насловне слике за „%@”? Песме дељене са другим преузетим плејлистама биће задржане.";
+
+/* Duration formats */
+"common.duration.hours_minutes" = "%d ч %d мин";
+"common.duration.minutes" = "%d мин";
+
+/* LibraryDownloads */
+"library.downloads.no_playlists" = "Нема преузетих плејлиста";
+"library.downloads.no_playlists_desc" = "Преузмите плејлисту да бисте јој приступили ван мреже.";
+"library.downloads.no_albums" = "Нема преузетих албума";
+"library.downloads.no_albums_desc" = "Преузмите албум да бисте му приступили ван мреже.";
+"library.downloads.no_songs" = "Нема преузетих песама";
+"library.downloads.no_songs_desc" = "Песме које трајно преузмете појавиће се овде.";
+"library.downloads.no_artists" = "Нема преузетих извођача";
+"library.downloads.no_artists_desc" = "Извођачи чије песме преузмете појавиће се овде.";
+"library.downloads.no_singles" = "Нема преузетих синглова";
+"library.downloads.no_singles_desc" = "Синглови и EP-ови које преузмете појавиће се овде.";
+"library.downloads.filter.albums" = "Албуми";
+"library.downloads.filter.singles" = "Синглови";
+
+/* LibraryFavorites */
+"library.favorites.empty_title" = "Нема омиљеног";
+"library.favorites.empty_description" = "Означите звездицом песме, албуме и извођаче у Navidrome-у да бисте их видели овде.";
+"library.favorites.artists" = "Омиљени извођачи";
+"library.favorites.albums" = "Омиљени албуми";
+"library.favorites.songs" = "Омиљене песме";
+
+/* Search */
+"search.top_hits" = "Најбољи резултати";
+"search.prompt" = "Извођачи, албуми, песме";
+"search.find_prompt" = "Пронађи извођаче, албуме и песме";
+"search.recent_searches" = "Недавне претраге";
+
+/* Settings */
+"settings.offline_mode" = "Режим ван мреже";
+"settings.offline_mode_footer" = "Када је омогућено, апликација неће комуницирати са сервером и користиће само локалне податке. Scrobble-ови се чувају и аутоматски шаљу након искључивања режима ван мреже.";
+"settings.manage_servers" = "Управљање серверима";
+"settings.playback" = "Репродукција";
+"settings.storage" = "Складиште";
+"settings.appearance" = "Изглед";
+"settings.lyrics" = "Текстови песама";
+"settings.lyrics.radiant_lyrics" = "Radiant Lyrics";
+"settings.lyrics.radiant_lyrics_footer" = "Radiant Lyrics најбоље ради када су ваше песме означене ISRC кодом.";
+"settings.lyrics.radiant_lyrics_enabled" = "Омогући Radiant Lyrics";
+"settings.lyrics.radiant_lyrics_romanization" = "Романизација";
+"settings.lyrics.radiant_lyrics_sparkles" = "Ефекат искрица";
+"settings.lyrics.ai_synthesize" = "AI синтеза";
+"settings.lyrics.ai_synthesize_footer" = "Када је омогућено, Radiant Lyrics користи AI модел на серверу за генерисање синхронизације реч по реч за песме које имају само текст ред по ред. Подразумевано искључено — укључивањем се ваш захтев шаље том AI моделу.";
+"settings.lyrics.radiant_lyrics_credit" = "Хвала meowarex-у на подршци VeloSonic-у";
+"settings.lyrics.radiant_lyrics_clear_cache" = "Обриши сачуване текстове песама";
+"settings.lyrics.radiant_lyrics_clear_cache_confirm" = "Ово уклања све сачуване Radiant Lyrics текстове. Биће поново преузети следећи пут када се свака песма пусти.";
+"settings.lyrics.cache_list.title" = "Сачувани текстови";
+"settings.lyrics.cache_list.count %lld" = "%lld сачувано";
+"settings.lyrics.cache_list.empty" = "Још нема сачуваних текстова";
+"settings.lyrics.cache_detail.lines" = "Редови";
+"settings.lyrics.cache_detail.cached_at" = "Сачувано";
+"settings.lyrics.cache_detail.content" = "Текст песме";
+"settings.lyrics.cache_detail.raw_content" = "Необрађен садржај";
+"settings.lyrics.cache_detail.delete_confirm_title" = "Обрисати сачувани текст?";
+"settings.lyrics.cache_detail.delete_confirm_message" = "Ово уклања сачувани текст за ову песму. Биће поново преузет следећи пут када се пусти.";
+"settings.lyrics_sync" = "Синхронизација текстова песама";
+"settings.sharing" = "Дељење";
+"settings.language" = "Језик";
+"settings.language.change" = "Промени језик апликације";
+"settings.support" = "Подршка";
+"settings.support.github" = "GitHub";
+"settings.support.discord" = "Discord";
+"settings.account" = "Налог";
+"settings.logout" = "Одјава";
+"settings.log_out" = "Одјави се";
+"settings.logout_confirm" = "Да ли сигурно желите да се одјавите? Сви локални подаци, укључујући базе података, кеш и трајна преузимања, биће трајно обрисани.";
+
+/* ManageServers */
+"settings.servers.offline_mode_active" = "Режим ван мреже активан – синхронизација онемогућена";
+"settings.servers.manage_addresses" = "Управљање адресама";
+"settings.servers.manage_shares" = "Управљање дељењима";
+"settings.servers.sync_status" = "Статус синхронизације";
+"settings.servers.sync_footer" = "Ако приметите неусклађеност података са сервером, покушајте поновну синхронизацију да бисте освежили локалну базу података апликације.";
+"settings.servers.last_sync" = "Последња синхронизација";
+"settings.servers.ago" = "пре";
+"settings.servers.album_artists" = "Извођачи албума";
+"settings.servers.all_artists" = "Сви извођачи";
+"settings.servers.local_database" = "Локална база података";
+"settings.servers.downloaded_songs" = "Преузете песме";
+"settings.servers.eta" = "Процењено време";
+"server_detail.section.info" = "Информације";
+"server_detail.domain" = "Домен";
+"server_detail.server_type" = "Тип сервера";
+"server_detail.server_version" = "Верзија сервера";
+"server_detail.connection" = "Веза";
+"server_detail.online" = "На мрежи";
+"server_detail.offline" = "Ван мреже";
+"server_detail.section.actions" = "Скенирање библиотеке сервера";
+"server_detail.section.actions_footer" = "Тражи од сервера да поново скенира музичке фајлове на диску ради нових, измењених или уклоњених песама. Ово је одвојено од сопствене синхронизације апликације, која ажурира само оно што је VeloSonic локално сачувао — доступно само налозима са администраторским правима на овом серверу.";
+"server_detail.action.quick_scan" = "Брзо скенирање";
+"server_detail.action.full_scan" = "Потпуно скенирање";
+"server_detail.scan.remote_folders" = "Фасцикле на серверу";
+"server_detail.scan.remote_songs" = "Песме на серверу";
+"server_detail.scan.last_scan" = "Последње скенирање";
+"server_detail.scan.scanning" = "Скенирање библиотеке сервера…";
+"server_detail.scan.scanning_count %lld" = "Скенирање библиотеке сервера… пронађено песама: %lld";
+"server_detail.section.now_playing" = "Тренутно свира";
+"server_detail.section.now_playing_footer" = "Пратите уживо шта сви корисници на овом серверу тренутно слушају — доступно само налозима са администраторским правима на овом серверу.";
+"server_detail.now_playing.empty" = "Тренутно нико не слуша.";
+"server_detail.now_playing.offline" = "Режим ван мреже активан – тренутно недоступно";
+"server_detail.delete_connection" = "Обриши везу";
+
+/* ManageShares */
+"settings.shares.empty_title" = "Нема дељења";
+"settings.shares.empty_description" = "Дељења која направите појавиће се овде.";
+"settings.shares.my_shares" = "Моја дељења";
+"settings.shares.delete" = "Обриши дељење";
+"settings.shares.delete_confirm" = "Да ли сигурно желите да обришете ово дељење? Линк више неће радити.";
+"settings.shares.copy_link" = "Копирај линк";
+"settings.shares.no_expiry" = "Без истека";
+"settings.shares.expires %@" = "Истиче %@";
+
+/* PlaybackSettings */
+"settings.playback.scrobble" = "Scrobbling";
+"settings.playback.scrobble_after" = "Scrobble након";
+"settings.playback.percent_10" = "10% завршено";
+"settings.playback.percent_20" = "20% завршено";
+"settings.playback.percent_25" = "25% завршено";
+"settings.playback.percent_50" = "50% завршено";
+"settings.playback.percent_75" = "75% завршено";
+"settings.playback.percent_90" = "90% завршено";
+"settings.playback.queued_offline" = "Додато у ред чекања ван мреже";
+"settings.playback.replaygain_footer" = "Нормализација звука на основу метаподатака";
+"settings.playback.replaygain" = "ReplayGain";
+"settings.playback.gapless_footer" = "Уклања паузу између узастопних песама када су обе већ преузете или сачуване у кешу. Нема утицаја на песме које морају да се стримују са сервера.";
+"settings.playback.gapless" = "Репродукција без пауза";
+"settings.playback.crossfade_footer" = "Преклапа крај једне песме са почетком следеће током трајања подешеног испод. Примењује се само када су обе песме већ преузете или сачуване у кешу, и има предност над Репродукцијом без пауза када су обе укључене.";
+"settings.playback.crossfade" = "Постепени прелаз";
+"settings.playback.crossfade_duration" = "Трајање прелаза";
+"settings.playback.continuous_playback" = "Непрекидна репродукција";
+"settings.playback.sync_queue_footer" = "Експериментално! Ако је омогућено, апликација ће синхронизовати ред чекања и позицију репродукције на свим уређајима који подржавају ову функцију. Да бисте наставили ред чекања, додирните дугме поред наслова „Следеће” на почетном екрану.";
+"settings.playback.sync_queue" = "Синхронизуј ред чекања између уређаја";
+"settings.playback.transcoding" = "Транскодирање";
+"settings.playback.transcoding_footer" = "Апликација подразумевано стримује оригинални формат фајла са сервера.";
+"settings.playback.cellular" = "Мобилни подаци";
+"settings.playback.wifi" = "Wi-Fi";
+"settings.playback.cellular_settings" = "Подешавања мобилних података";
+"settings.playback.wifi_settings" = "Wi-Fi подешавања";
+"settings.playback.streaming_mode" = "Режим стримовања";
+"settings.playback.streaming_mode_footer" = "Пушта песме које још нису кеширане или преузете директно са сервера, без чувања у локалном кешу. Песме које су већ кеширане или преузете и даље се пуштају са диска као и обично.";
+"settings.playback.prefer_lossless" = "Предност формату без губитака на Wi-Fi-ју";
+"settings.playback.prefer_lossless_footer" = "Ова опција ће покушати да користи оригинални формат без губитака на Wi-Fi вези ако је кеширани или преузети фајл транскодиран у формат са губицима.";
+"settings.playback.lyrics_source_footer" = "„Аутоматски” – прво преузима са твог сервера, а ако не пронађе, са Lrclib-а\n„Сервер” – преузима само са твог сервера\n„Lrclib” – преузима само са Lrclib-а";
+"settings.playback.lyrics_source" = "Извор текста песме";
+"settings.playback.lyrics_source_auto" = "Аутоматски";
+"settings.playback.lyrics_source_server" = "Сервер";
+"settings.appearance.player" = "Плејер";
+"settings.appearance.show_player_rating" = "Прикажи оцену звездицама у плејеру";
+"settings.appearance.romaji" = "Ромађи";
+"settings.appearance.romaji_footer" = "Приказује јапанске називе песама, албума и извођача у ромађију када их сервер обезбеди. За преузимање података након укључивања потребна је синхронизација.";
+"settings.appearance.show_romaji_titles" = "Прикажи наслове у ромађију";
+"settings.appearance.romaji_learn_more" = "Сазнај више";
+"settings.playback.screen_awake_footer" = "Спречава закључавање екрана током репродукције.";
+"settings.playback.keep_screen_awake" = "Одржавај екран укљученим";
+"settings.playback.mix_limit" = "Песама по групи";
+"settings.playback.mode_similar_mix" = "Слична мешавина";
+"settings.playback.mode_artist_mix" = "Мешавина извођача";
+"settings.playback.mode_genre_mix" = "Мешавина жанра";
+"settings.playback.mode_global_mix" = "Општа мешавина";
+"settings.playback.sonic_similar_songs" = "Звучно сличне песме";
+"settings.playback.sonic_similar_songs_footer" = "Учитава песме које звучно личе на тренутну песму помоћу анализе звука на страни сервера (нпр. AudioMuse-AI). Захтева Navidrome 0.62 или новији са инсталираним компатибилним додатком за анализу.";
+"settings.playback.sfw_mode" = "Режим прикладног садржаја";
+"settings.playback.sfw_mode_footer" = "Песме са експлицитним садржајем приказују се засивљене и не могу да се пусте нити додају у ред чекања — укључујући албуме, плејлисте, мешавине извођача и непрекидну репродукцију.";
+
+/* EQ Settings */
+"settings.eq" = "Еквилајзер";
+"settings.eq.enabled" = "Еквилајзер";
+"settings.eq.footer" = "Еквилајзер није доступан за радио токове због системског ограничења.";
+"settings.eq.presets" = "Пресети";
+"settings.eq.bands" = "Опсези";
+"settings.eq.reset" = "Ресетуј на равно";
+"settings.eq.preset" = "Пресет";
+"settings.eq.preset_none" = "Прилагођено";
+"settings.eq.save_as_preset" = "Сачувај као пресет";
+"settings.eq.save_preset_title" = "Сачувај као пресет";
+"settings.eq.preset_name_placeholder" = "Назив";
+"settings.eq.manage_presets" = "Управљање пресетима";
+"settings.eq.edit_preset" = "Измени пресет";
+"settings.eq.reset_to_default" = "Ресетуј на подразумевано";
+
+/* StorageSettings */
+"settings.storage.information" = "Информације о складишту";
+"settings.storage.temp_cache" = "Привремени кеш";
+"settings.storage.permanent_downloads" = "Трајна преузимања";
+"settings.storage.artwork_cache" = "Кеш насловних слика";
+"settings.storage.confirm_clear_cache" = "Да ли сигурно желите да обришете привремени кеш?";
+"settings.storage.clear_temp_cache" = "Обриши привремени кеш";
+"settings.storage.confirm_clear_downloads" = "Да ли сигурно желите да обришете сва трајна преузимања?";
+"settings.storage.clear_downloads" = "Обриши трајна преузимања";
+"settings.storage.confirm_clear_artworks" = "Да ли сигурно желите да обришете кеш насловних слика?";
+"settings.storage.clear_artworks" = "Обриши кеш насловних слика";
+"settings.storage.confirm_clear_all" = "Да ли сигурно желите да обришете сав кеш апликације?";
+"settings.storage.clear_all" = "Обриши сав кеш апликације";
+"settings.storage.pre_caching" = "Унапред кеширање";
+"settings.storage.pre_caching_footer" = "Тренутна песма се увек кешира пре пуштања. Омогућите унапред кеширање да бисте преузели и наредне песме у реду чекања.";
+"settings.storage.cache_limit" = "Ограничење кеша";
+"settings.storage.cache_limit_label" = "Ограничење привременог кеша";
+"settings.storage.cache_limit_footer" = "Привремени кеш се аутоматски брише када премаши ово ограничење, задржавајући само тренутну и наредне унапред кеширане песме.";
+"settings.storage.pre_cache_next" = "Унапред кеширај наредне песме";
+"settings.storage.download_quality" = "Квалитет преузимања";
+"settings.storage.download_quality_footer" = "Подесите формат и проток бита за трајна преузимања ван мреже.";
+"settings.storage.download_via" = "Преузми преко";
+"settings.storage.network_wifi_only" = "Само Wi-Fi";
+"settings.storage.network_wifi_cellular" = "Wi-Fi + мобилни подаци";
+"settings.storage.clear_cache" = "Обриши кеш";
+"settings.storage.maintenance" = "Одржавање";
+"settings.storage.maintenance_footer" = "Чишћење уклања застареле дупликате настале променом подешавања квалитета, као и фајлове који више нису повезани ни са једном плејлистом, албумом или преузетом песмом. Ваша преузета музика се никада не уклања.";
+"settings.storage.cleanup_orphans" = "Очисти напуштене фајлове";
+"settings.storage.cleanup_orphans_none" = "Нису пронађени напуштени фајлови.";
+"settings.storage.cleanup_orphans_result" = "Уклоњено напуштених фајлова: %d.";
+"settings.storage.verify_playlists" = "Провери преузете плејлисте";
+"settings.storage.verify_playlists_offline" = "Нема интернет везе — покушајте поново када будете на мрежи.";
+"settings.storage.verify_playlists_ok" = "Све песме из потпуно преузетих плејлиста доступне су локално.";
+"settings.storage.verify_playlists_result" = "У ред чекања за преузимање додато недостајућих песама: %d (у плејлистама: %d).";
+
+/* AppearanceSettings */
+"settings.appearance.animated_artwork" = "Анимиране насловне слике";
+"settings.appearance.animated_artwork_footer" = "Анимиране насловне слике користе WebP формат и ефикасније су у погледу ресурса од видео фајлова. Ипак, могу повећати потрошњу батерије. Онемогућите их да бисте смањили потрошњу батерије или решили проблеме са перформансама.";
+"settings.appearance.animated_artworks" = "Анимиране насловне слике";
+"settings.appearance.animated_album_grid" = "Анимирај мрежу албума";
+"settings.appearance.disable_animated_lockscreen" = "Онемогући анимирану насловну слику на закључаном екрану";
+"settings.appearance.apply_missing_artworks" = "Преузми недостајуће анимиране насловне слике";
+"settings.appearance.api_enabled" = "Омогући API";
+"settings.appearance.artwork_source" = "Извор анимиране насловне слике";
+"settings.appearance.artwork_api" = "API насловних слика";
+"settings.appearance.api_url" = "URL API-ја";
+"settings.appearance.api_url_footer" = "API испоручује видео фајлове и може повећати потрошњу батерије. Шаблон URL-а: користите {artistName}, {albumName}, {songName} и {isrc} као заменске ознаке. API мора да врати JSON објекат са пољима url (1:1) и url_tall (3:4).";
+"settings.appearance.reset_to_default" = "Ресетуј на подразумевано";
+"settings.appearance.reset_confirm" = "Вратити URL API-ја на подразумевано?";
+
+/* TranscodingDetail */
+"settings.transcoding.format" = "Формат транскодирања";
+"settings.transcoding.unlimited" = "Неограничено";
+"settings.transcoding.maximum" = "Максимално";
+"settings.transcoding.only_lossless" = "Транскодирај само фајлове без губитака";
+"settings.transcoding.custom" = "Прилагођено";
+"settings.transcoding.custom_placeholder" = "Формат (нпр. ogg)";
+"settings.transcoding.custom_bitrate_placeholder" = "Проток бита у kbps (нпр. 480)";
+
+/* DebugSettings */
+"settings.debug" = "Отклањање грешака";
+"settings.debug.enable_logs" = "Омогући бележење";
+"settings.debug.enable_logs_footer" = "Када је омогућено, сав излаз апликације се уписује у лог фајл у фасцикли Documents/logs. Логови су организовани по сесијама и могу да се деле ради удаљеног отклањања грешака.";
+"settings.debug.privacy" = "Приватност логова";
+"settings.debug.privacy_footer" = "Осетљиве вредности се замењују са [REDACTED] или [REDACTED_HOST] у свим лог фајловима. Онемогућите само када је потребно за отклањање грешака, јер логови тада могу да садрже акредитиве.";
+"settings.debug.redact_host" = "Сакриј адресу сервера";
+"settings.debug.redact_user_details" = "Сакриј корисничке акредитиве";
+"settings.debug.memory_diagnostics" = "Дијагностика меморије";
+"settings.debug.memory_diagnostics_footer" = "Бележи потрошњу меморије апликације сваких 5 секунди како би помогла у дијагностиковању прекомерне потрошње RAM-а. Подразумевано искључено јер додаје много уноса у дневник.";
+"settings.debug.radiant_lyrics_logging" = "Radiant Lyrics бележење";
+"settings.debug.radiant_lyrics_logging_footer" = "Бележи захтеве Radiant Lyrics API-ја — URL захтева, време одговора и резултат обраде — један ред по упиту. Подразумевано искључено.";
+"settings.debug.radiant_lyrics_timing_logging" = "Бележење времена Radiant Lyrics";
+"settings.debug.radiant_lyrics_timing_logging_footer" = "Бележи која се реч приказује како репродукција напредује, до отприлике 10 пута у секунди док је приказан ред синхронизован по речима. Одвојено од бележења захтева изнад јер је ово много опширније — подразумевано искључено.";
+"settings.debug.current_session" = "Тренутна сесија";
+"settings.debug.no_entries" = "Још увек нема уноса.";
+"settings.debug.filter_placeholder" = "Филтрирај по кључној речи…";
+"settings.debug.refresh" = "Освежи";
+"settings.debug.copy_log" = "Копирај у клипборд";
+"settings.debug.view_full_log" = "Прикажи цео лог";
+"settings.debug.copied" = "Копирано!";
+"settings.debug.share" = "Подели и управљај";
+"settings.debug.share_log" = "Подели тренутни лог";
+"settings.debug.share_all_logs" = "Подели све логове";
+"settings.debug.log_file" = "Лог фајл";
+"settings.debug.all_logs" = "Сви лог фајлови";
+"settings.debug.clear_logs" = "Обриши све логове";
+"settings.debug.clear_logs_confirm" = "Обрисати све лог фајлове? Ова радња се не може опозвати.";
+
+/* Backup & Restore */
+"settings.backup" = "Резервна копија и враћање";
+"settings.backup.db_size" = "Величина базе података";
+"settings.backup.export" = "Извези базу података";
+"settings.backup.export_footer" = "Прави резервну копију ваше локалне библиотеке коју можете сачувати у Фајловима или поделити.";
+"settings.backup.export_success" = "Резервна копија направљена";
+"settings.backup.export_done_title" = "Извоз завршен";
+"settings.backup.share" = "Подели резервну копију";
+"settings.backup.import" = "Увези базу података";
+"settings.backup.import_footer" = "Замењује вашу локалну библиотеку изабраном резервном копијом. Сви тренутни локални подаци биће обрисани. Акредитиви сервера нису погођени.";
+"settings.backup.import_confirm_title" = "Заменити базу података?";
+"settings.backup.import_confirm_message" = "Ово ће обрисати вашу тренутну локалну библиотеку и заменити је изабраном резервном копијом. Акредитиви сервера остају непромењени.";
+"settings.backup.import_confirm_action" = "Увези и замени";
+"settings.backup.error.store_missing" = "Није пронађена локална база података за извоз.";
+"settings.backup.error.invalid_file" = "Изабрани фајл није важећа VeloSonic резервна копија.";
+"settings.database" = "База података";
+"settings.backup.cleanup_history" = "Очисти историју измена";
+"settings.backup.icloud_sync" = "Синхронизуј са iCloud-ом";
+"settings.backup.icloud_import" = "Увези из iCloud-а";
+"settings.backup.error.icloud_unavailable" = "iCloud није доступан. Пријавите се на iCloud у Подешавањима.";
+"settings.backup.error.icloud_no_backup" = "Није пронађена резервна копија на iCloud-у. Прво синхронизујте базу података са iCloud-ом.";
+
+/* SharingSettings */
+"settings.sharing.default_link_type" = "Подразумевани тип линка";
+"settings.sharing.link_type" = "Тип линка";
+"settings.sharing.public_link_footer" = "Дели веб-адресу Navidrome сервера. Свако ко има линк може да стримује музику без апликације.";
+"settings.sharing.app_link_footer" = "Дели velosonic:// директан линк. Прималац мора да има инсталиран VeloSonic да би га отворио.";
+"settings.sharing.type_public_link" = "Јавна веза";
+"settings.sharing.type_app_link" = "Веза апликације";
+
+/* ShareSheet */
+"share.seven_days" = "7 дана";
+"share.thirty_days" = "30 дана";
+"share.options" = "Опције дељења";
+"share.description_optional" = "Опис (необавезно)";
+"share.expires" = "Истиче";
+"share.allow_downloads" = "Дозволи преузимања";
+"share.share_type %@" = "Подели %@";
+"share.create_failed" = "Дељење није могло да буде направљено на серверу. Проверите вашу везу.";
+"share.invalid_url" = "Сервер је вратио неважећи URL.";
+
+/* SyncView */
+"sync.title" = "Синхронизација библиотеке";
+"sync.resync.deleting" = "Уклањање локалних података...";
+"sync.resync.artists" = "Учитавање извођача...";
+"sync.resync.albums_progress" = "Учитавање албума %d / %d";
+"sync.resync.tracks_progress" = "Учитавање песама %d / %d";
+"sync.resync.playlists" = "Синхронизација плејлиста...";
+"sync.resync.playlists_progress" = "Плејлиста %d / %d";
+"sync.resync.starred" = "Синхронизација омиљеног...";
+"sync.resync.radio" = "Синхронизација радио станица...";
+"sync.resync.finalizing" = "Финализовање...";
+"sync.resync.done" = "Библиотека је ажурна";
+"sync.server_progress" = "Сервер %d од %d: %@";
+"sync.description" = "Ово може да потраје први пут. Овај корак обезбеђује функционалност ван мреже.";
+"sync.preparing" = "Припрема...";
+"sync.live_activity.title" = "Синхронизација библиотеке";
+
+/* TrackRow */
+"track.unlike" = "Уклони омиљено";
+"track.like" = "Означи као омиљено";
+"track.play_next" = "Пусти следеће";
+"track.instant_mix" = "Тренутна мешавина";
+"track.add_to_playlist" = "Додај у плејлисту";
+"track.share_song" = "Подели песму";
+"track.show_info" = "Прикажи информације";
+"track.create_playlist_first" = "Прво направите плејлисту на Navidrome-у.";
+
+/* UpNext */
+"up_next.empty" = "Ред чекања је празан";
+"up_next.delete_queue" = "Обриши ред чекања";
+"up_next.delete_confirm" = "Све песме ће бити уклоњене из реда чекања, а плејер ће бити ресетован.";
+"up_next.refetch" = "Поново преузми синхронизовани ред чекања";
+"up_next.fetch_failed" = "Ред чекања није могао да буде учитан са сервера";
+
+/* Queue History */
+"queue_history.title" = "Историја реда";
+"queue_history.empty" = "Још нема претходних редова";
+"queue_history.untitled" = "Песме";
+"queue_history.songs_count %lld" = "%lld песама";
+
+/* Lyrics */
+"lyrics.loading" = "Учитавање текста песме…";
+"lyrics.not_available" = "Текст песме није доступан";
+
+/* Login */
+"login.server_connection" = "Веза са сервером";
+"login.server_url" = "URL сервера";
+"login.username" = "Корисничко име";
+"login.password" = "Лозинка";
+"login.connect" = "Повежи се";
+"login.failed" = "Повезивање није успело. Проверите ваше акредитиве или адресу сервера.";
+
+/* Servers */
+"login.show_logs" = "Прикажи логове за отклањање грешака";
+"login.hide_logs" = "Сакриј логове за отклањање грешака";
+"login.or" = "или";
+"login.restore_from_backup" = "Врати из резервне копије";
+"login.restore_from_icloud" = "Врати из iCloud-а";
+"login.restore_from_backup_footer" = "Увезите VeloSonic резервну копију да бисте вратили библиотеку без претходне пријаве.";
+
+"servers.add_server" = "Додај сервер";
+"servers.edit_server" = "Измени сервер";
+"servers.name_optional" = "Назив (необавезно)";
+"servers.delete_title" = "Уклони сервер";
+"servers.delete_confirm %@" = "Уклонити „%@” и све његове локалне податке библиотеке?";
+"servers.migrate_title" = "Адреса сервера је промењена";
+"servers.migrate_message" = "Кеширани фајлови и уноси у бази података и даље упућују на стару адресу. Мигрирати их сада на нову адресу?";
+"servers.migrate_confirm" = "Мигрирај";
+"servers.migrating" = "Миграција података…";
+"player.menu.add_to_playlist" = "Додај у плејлисту";
+"player.menu.show_info" = "Прикажи информације";
+"player.menu.go_to_artist" = "Иди на извођача";
+"player.about.similar_songs" = "Сличне песме";
+"player.about.no_similar_songs" = "Нису пронађене сличне песме";
+"player.about.similar_artists" = "Слични извођачи";
+"player.about.no_similar_artists" = "Нису пронађени слични извођачи";
+"player.about.song_info" = "Информације о песми";
+"player.about.album" = "Албум";
+"player.about.album_artist" = "Извођач албума";
+"player.about.artist" = "Извођач";
+"player.about.year" = "Година";
+"player.about.genre" = "Жанр";
+"player.about.format" = "Формат";
+"player.about.play_count" = "Број пуштања";
+"player.about.comment" = "Коментар";
+"player.about.about_artist" = "О извођачу";
+"player.about.unknown_artist" = "Непознат извођач";
+"player.about.no_biography" = "Биографија није доступна.";
+"player.about.nothing_playing" = "Ништа се не пушта";
+"player.about.bio_show_more" = "Прикажи више";
+"player.about.bio_show_less" = "Прикажи мање";
+"player.about.file_details" = "Детаљи фајла";
+"player.menu.go_to_album" = "Иди на албум";
+"player.lyrics.badge.radiant" = "Radiant Lyrics";
+"player.lyrics.badge.word_by_word" = "Реч по реч";
+"player.lyrics.badge.line_by_line" = "Ред по ред";
+"player.lyrics.badge.plain" = "Обичан текст";
+"player.lyrics.badge.source_server" = "Сервер";
+"player.lyrics.badge.source_lrclib" = "LRCLIB";
+"player.lyrics.badge.source_local" = "Локално";
+"player.lyrics.badge.source_embedded" = "Уграђено";
+"player.lyrics.badge.source_caption" = "Извор";
+"player.lyrics.badge.mode_caption" = "Режим";
+
+"song_info.title" = "Информације о песми";
+"song_info.section.basic" = "Основно";
+"song_info.section.audio" = "Звук";
+"song_info.section.extended" = "Проширено";
+"song_info.field.id" = "ID";
+"song_info.field.title" = "Наслов";
+"song_info.field.parent" = "Надређена фасцикла";
+"song_info.field.album" = "Албум";
+"song_info.field.artist" = "Извођач";
+"song_info.field.album_id" = "ID албума";
+"song_info.field.artist_id" = "ID извођача";
+"song_info.field.genre" = "Жанр";
+"song_info.field.genres" = "Жанрови";
+"song_info.field.track" = "Нумера";
+"song_info.field.year" = "Година";
+"song_info.field.content_type" = "Тип садржаја";
+"song_info.field.suffix" = "Наставак";
+"song_info.field.bitrate" = "Проток бита";
+"song_info.field.bit_depth" = "Дубина бита";
+"song_info.field.size" = "Величина";
+"song_info.field.duration" = "Трајање";
+"song_info.field.path" = "Путања";
+"song_info.field.created" = "Направљено";
+"song_info.field.played" = "Пуштено";
+"song_info.field.starred" = "Означено звездицом";
+"song_info.field.play_count" = "Број пуштања";
+"song_info.field.user_rating" = "Корисничка оцена";
+"song_info.field.sampling_rate" = "Учестаност узорковања";
+"song_info.field.channel_count" = "Број канала";
+"song_info.field.comment" = "Коментар";
+"song_info.field.sort_name" = "Назив за сортирање";
+"song_info.field.musicbrainz_id" = "MusicBrainz ID";
+"song_info.field.bpm" = "BPM";
+"song_info.field.display_artist" = "Приказани извођач";
+"song_info.field.display_album_artist" = "Приказани извођач албума";
+"song_info.field.display_composer" = "Приказани композитор";
+"song_info.field.explicit_status" = "Статус експлицитног садржаја";
+"song_info.field.isrc" = "ISRC";
+"song_info.section.local_file" = "Локални фајл";
+"song_info.field.local_storage" = "Складиште";
+"song_info.field.local_format" = "Формат";
+"song_info.field.local_bitrate" = "Проток бита";
+"song_info.field.local_size" = "Величина фајла";
+"song_info.value.downloaded" = "Преузето";
+"song_info.value.cached" = "Привремени кеш";
+
+/* AlbumInfoSheet */
+"album_info.title" = "Информације о албуму";
+"album_info.section.basic" = "Основно";
+"album_info.section.playback" = "Репродукција";
+"album_info.section.extended" = "Проширено";
+"album_info.field.id" = "ID";
+"album_info.field.name" = "Назив";
+"album_info.field.artist" = "Извођач";
+"album_info.field.year" = "Година";
+"album_info.field.genre" = "Жанр";
+"album_info.field.display_artist" = "Приказани извођач";
+"album_info.field.sort_name" = "Назив за сортирање";
+"album_info.field.musicbrainz_id" = "MusicBrainz ID";
+"album_info.field.artist_id" = "ID извођача";
+"album_info.field.played" = "Пуштено";
+"album_info.field.play_count" = "Број пуштања";
+"album_info.field.created" = "Направљено";
+"album_info.field.user_rating" = "Корисничка оцена";
+"album_info.field.starred" = "Означено звездицом";
+"album_info.field.song_count" = "Број песама";
+"album_info.field.duration" = "Трајање";
+"album_info.field.compilation" = "Компилација";
+"album_info.field.artists" = "Извођачи";
+"album_info.field.genres" = "Жанрови";
+"album_info.field.moods" = "Расположења";
+"album_info.field.release_types" = "Типови издања";
+"album_info.field.explicit_status" = "Статус експлицитног садржаја";
+
+"album.like" = "Означи као омиљено";
+"album.unlike" = "Уклони омиљено";
+"album.play_next" = "Пусти следеће";
+"album.add_to_playlist" = "Додај у плејлисту";
+
+/* Audio Analysis */
+"settings.audio_analysis" = "Анализа звука";
+"analysis.section.status" = "Статус анализе";
+"analysis.section.options" = "Опције";
+"analysis.section.features" = "Анализирана својства";
+"analysis.section.features_footer" = "Сва својства се израчунавају на уређају. За песме које нису преузете потребна је веза са сервером.";
+"analysis.label.analyzed" = "Анализиране песме";
+"analysis.action.analyze" = "Анализирај библиотеку";
+"analysis.action.reanalyze" = "Поново анализирај библиотеку";
+"analysis.action.stop" = "Заустави анализу";
+"analysis.action.delete_data" = "Обриши податке анализе";
+"analysis.delete_confirm_message" = "Сви локално сачувани подаци анализе биће обрисани. Анализу можете поново покренути у било ком тренутку.";
+"analysis.status.preparing" = "Припрема…";
+"analysis.status.analyzing" = "Анализирање…";
+"analysis.status.up_to_date" = "Све песме су анализиране";
+"analysis.option.non_downloaded" = "Анализирај и песме које нису преузете";
+"analysis.option.non_downloaded_desc" = "Стримује кратак сегмент са вашег сервера. Захтева везу са сервером.";
+"analysis.option.concurrent_songs %lld" = "Песама паралелно: %lld";
+"analysis.option.concurrent_songs_desc" = "Број песама које се анализирају истовремено. Веће вредности су брже, али користе више процесора.";
+"analysis.feature.energy" = "Енергија";
+"analysis.feature.loudness" = "Гласноћа";
+"analysis.feature.danceability" = "Плесност";
+"analysis.feature.acousticness" = "Акустичност";
+"analysis.feature.key_mode" = "Тоналитет и мод";
+"analysis.feature.genre_style" = "Жанр и стил";
+"analysis.feature.instruments" = "Инструменти";
+"analysis.feature.vocal" = "Вокал / инструментал";
+"analysis.feature.language" = "Језик";
+"analysis.feature.server_note" = "Стримовање ради анализе песама које нису преузете захтева везу са сервером (не само интернет).";
+"analysis.live_activity.title" = "Анализа звука";
+"analysis.live_activity.count" = "%d / %d песама";
+"analysis.label.skipped %lld %lld" = "Прескочено: %lld (неуспех %lld пута)";
+"analysis.action.scan_skipped %lld" = "Понови прескочене (%lld)";
+"analysis.action.clear_skipped" = "Очисти ред прескочених";
+"analysis.action.clear_skipped %lld" = "Очисти ред прескочених (%lld)";
+"analysis.clear_skipped_confirm_message %lld" = "Сачуване грешке (%lld) биће обрисане. Ове песме ће бити поново покушане при следећем скенирању.";
+
+// MARK: - Lyrics Sync
+
+"lyrics_sync.section.status_footer" = "Преузима текстове песама са вашег сервера, једну по једну, тихо у позадини — на великим библиотекама то може да потраје. Већ проверене песме се прескачу при будућим синхронизацијама, тако да поступак увек наставља тамо где је стао, чак и након поновног покретања апликације. Када је аутоматска синхронизација искључена, и даље можете ручно да синхронизујете помоћу дугмади испод.";
+"settings.lyrics_sync.auto_enabled" = "Аутоматски синхронизуј текстове песама";
+"lyrics_sync.status.preparing" = "Припрема…";
+"lyrics_sync.status.syncing" = "Синхронизација…";
+"lyrics_sync.action.stop" = "Заустави синхронизацију";
+"lyrics_sync.label.checked" = "Проверене песме";
+"lyrics_sync.action.sync" = "Синхронизуј текстове песама";
+"lyrics_sync.action.resync" = "Поново синхронизуј текстове песама";
+"lyrics_sync.action.full_resync" = "Потпуна поновна синхронизација";
+"lyrics_sync.full_resync_confirm_message" = "Све песме ће поново бити проверене од почетка ради текстова, укључујући и оне које су већ проверене. Користите ово ако су текстови додати на сервер од последње синхронизације.";
+
+// MARK: - Database Viewer
+"settings.db_viewer" = "Приказивач базе података";
+"settings.db_viewer.tables" = "Табеле";
+"settings.db_viewer.search_tables" = "Претражи табеле…";
+"settings.db_viewer.danger_zone" = "Опасна зона";
+"settings.db_viewer.danger_warning" = "Директне измене заобилазе логику апликације и могу да оштете податке или изазову неочекивано понашање.";
+"settings.db_viewer.load_more" = "Учитај још";
+"settings.db_viewer.enable_editing" = "Омогући измену";
+"settings.db_viewer.enable_editing_title" = "Омогућити директну измену?";
+"settings.db_viewer.enable_editing_message" = "Директна измена SQLite вредности заобилази целокупну логику апликације и може да оштети податке или изазове неочекивано понашање. Наставите само ако знате шта радите.";
+"settings.db_viewer.enable_editing_confirm" = "Омогући измену";
+"settings.db_viewer.disable_editing" = "Онемогући измену";
+"settings.db_viewer.save_changes" = "Сачувај измене";
+"settings.db_viewer.save_confirm_title" = "Сачувати у базу података?";
+"settings.db_viewer.save_confirm_message" = "Измене ће бити директно уписане у SQLite фајл. Након тога, слој података апликације ће се поново иницијализовати.";
+"settings.db_viewer.save_confirm_action" = "Сачувај";
+"settings.db_viewer.null_value" = "NULL";
+
+// MARK: - Smart Playlists
+"playlists.smart.type_toggle" = "Паметна плејлиста";
+"playlists.smart.match_prefix" = "Подудара се са";
+"playlists.smart.match_all" = "свим";
+"playlists.smart.match_any" = "било којим";
+"playlists.smart.match_suffix" = "од следећих правила";
+"playlists.smart.rules" = "Правила";
+"playlists.smart.add_rule" = "Додај правило";
+"playlists.smart.sort" = "Сортирање";
+"playlists.smart.sort_by" = "Сортирај по";
+"playlists.smart.sort_random" = "Насумично";
+"playlists.smart.sort_order" = "Редослед";
+"playlists.smart.ascending" = "Растуће";
+"playlists.smart.descending" = "Опадајуће";
+"playlists.smart.limit_results" = "Ограничи резултате";
+"playlists.smart.limit_count" = "%lld песама";
+"playlists.smart.loading_rules" = "Учитавање правила…";
+"playlists.smart.value_true" = "Тачно";
+"playlists.smart.value_false" = "Нетачно";
+"playlists.smart.value_placeholder" = "Вредност";
+"playlists.smart.value_number" = "Број";
+"playlists.smart.range_min" = "Мин";
+"playlists.smart.range_max" = "Макс";
+"playlists.smart.days" = "дана";
+"playlists.smart.rules_load_failed" = "Правила нису могла да буду учитана. Проверите везу.";
+
+/* Workout Settings */
+"settings.watch" = "Watch";
+"settings.workout.zone_crossfade" = "Прелаз по зони пулса";
+"settings.workout.crossfade_footer" = "Када је омогућено, прелази на песму са одговарајућим темпом (BPM) усред песме ако се промени ваша зона пулса. Подразумевано искључено.";
+
+/* API Settings */
+"settings.api" = "API";
+"api.spotify" = "Spotify";
+"api.spotify.footer" = "Унесите ваше Spotify Developer акредитиве да бисте омогућили увоз плејлиста. Направите апликацију на developer.spotify.com и користите Client ID и Client Secret.";
+"api.spotify.client_id" = "Client ID";
+"api.spotify.client_secret" = "Client Secret";
+"common.status.saved" = "Сачувано";
+
+/* Playlist Import */
+"playlists.import_playlist" = "Увоз плејлисте";
+"import.title" = "Увоз плејлисте";
+"import.url_section" = "URL плејлисте";
+"import.url_placeholder" = "Spotify или други URL";
+"import.load_button" = "Учитај плејлисту";
+"import.loading" = "Учитавање…";
+"import.matching" = "Подударање песама…";
+"import.source_section" = "Изворна плејлиста";
+"import.existing_section" = "Постојећа плејлиста на серверу";
+"import.existing_will_update" = "Биће ажурирана (ID задржан)";
+"import.existing_empty" = "Још нема песама";
+"import.target_server" = "Циљни сервер";
+"import.import_section" = "Увоз";
+"import.start_button" = "Покрени увоз";
+"import.importing" = "Увоз у току…";
+"import.done" = "Увоз завршен";
+"import.tracks" = "Песме";
+"import.not_found" = "није пронађено";
+"import.matched" = "подудара се";
+"import.skipped" = "прескочено (није пронађено)";
+
+/* Import Errors */
+"import.error.missing_credentials" = "Spotify акредитиви нису постављени. Идите на Подешавања → API да бисте их додали.";
+"import.error.invalid_url" = "Није могуће прочитати ID плејлисте из овог URL-а.";
+"import.error.auth_failed" = "Spotify аутентификација није успела. Проверите Client ID и Secret.";
+"import.error.fetch_failed %@" = "Преузимање плејлисте није успело: %@";
+"import.error.import_failed" = "Увоз није успео. Покушајте поново.";
+"import.error.playlist_not_accessible" = "Ова плејлиста не може да се увезе. Плејлистама које генерише Spotify (Daily Mixes, Discover Weekly, уредничке плејлисте итд.) не може да се приступи без корисничке пријаве.";
+"import.close" = "Затвори";
+"import.paste" = "Налепи";
+"import.clear_field" = "Испразни";
+"import.csv_source" = "Exportify CSV";
+"import.csv_import" = "Увези CSV фајл (Exportify)";
+"import.csv_pick_other" = "Други CSV фајл…";
+"romaji_info.title" = "О насловима у ромађију";
+"romaji_info.navidrome_only_title" = "Само Navidrome";
+"romaji_info.navidrome_only_body" = "Ова функција ради само са Navidrome серверима. Стандардни Subsonic и OpenSubsonic сервери уопште не прослеђују ове ознаке, па се наслови у ромађију тамо никада неће појавити, чак и ако су саме датотеке означене.";
+"romaji_info.setup_title" = "Потребна конфигурација сервера";
+"romaji_info.setup_body" = "Navidrome мора имати конфигурисане прилагођене ознаке ROMAJI_TITLE, ROMAJI_ARTIST и ROMAJI_ALBUM (преко подешавања Tags у navidrome.toml) пре него што их прочита и прикаже.";
+"romaji_info.tagging_title" = "Потребно означавање датотека";
+"romaji_info.tagging_body" = "Ваше музичке датотеке такође морају заиста да садрже ознаке ROMAJI_TITLE, ROMAJI_ARTIST и ROMAJI_ALBUM. Само конфигурисање прилагођених ознака на серверу није довољно — свакој песми која треба да прикаже наслов, извођача или албум у ромађију потребна је одговарајућа ознака уписана директно у датотеку.";
+"romaji_info.fallback_note" = "Ако недостаје конфигурација сервера или ознаке датотеке, уместо тога приказује се оригинални назив — ништа се не квари, али за ту песму се неће појавити наслов у ромађију.";
+
+/* Windows only */
+"windows.add_to_queue" = "Додај у ред";
+"windows.shuffle" = "Насумично";
+"windows.repeat" = "Понављање";
+"windows.back" = "Назад";
+"windows.previous" = "Претходно";
+"windows.next" = "Следеће";
+"windows.play_pause" = "Пусти/паузирај";
+"windows.volume" = "Јачина звука";
+"windows.play_all" = "Пусти све";
+"windows.more" = "Још";
+"windows.now_playing" = "Сада се пушта";
+"windows.cached" = "У кешу";

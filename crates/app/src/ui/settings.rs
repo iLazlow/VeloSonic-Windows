@@ -1,0 +1,493 @@
+//! Login and settings.
+use std::rc::Rc;
+
+use velosonic_core::l10n::{t, tf};
+use velosonic_core::settings::*;
+use windows_reactor::*;
+
+use super::widgets::*;
+use super::{Emit, send};
+use crate::app::{CACHE_LIMITS, Message, PRECACHE_COUNTS, STREAM_QUALITIES, VeloSonic};
+use crate::state::*;
+
+fn field(emit: &Emit, field: Field, label: &str, value: &str, hint: &str) -> View {
+    let emit = emit.clone();
+    StackPanel::new()
+        .spacing(4.0)
+        .children((
+            line(label),
+            TextBox::new()
+                .text(value)
+                .placeholder_text(hint)
+                .on_text_changed(move |v: Rc<str>| emit.call(Message::Field(field, v.to_string()))),
+        ))
+        .into()
+}
+
+pub fn login(app: &VeloSonic, emit: &Emit) -> View {
+    let form = &app.login;
+    let password = emit.clone();
+    let back: View = if app.servers.is_empty() {
+        StackPanel::new().into()
+    } else {
+        Button::new()
+            .horizontal_alignment(HorizontalAlignment::Stretch)
+            .on_click(send(emit, Message::Back))
+            .content(t("common.action.cancel").to_string())
+            .into()
+    };
+    StackPanel::new()
+        .width(360.0)
+        .spacing(12.0)
+        .horizontal_alignment(HorizontalAlignment::Center)
+        .vertical_alignment(VerticalAlignment::Center)
+        .children((
+            title("VeloSonic").horizontal_alignment(HorizontalAlignment::Center),
+            field(
+                emit,
+                Field::Name,
+                t("servers.name_optional"),
+                &form.name,
+                "",
+            ),
+            field(
+                emit,
+                Field::Host,
+                t("login.server_url"),
+                &form.host,
+                "https://music.example.com",
+            ),
+            field(
+                emit,
+                Field::Username,
+                t("login.username"),
+                &form.username,
+                "",
+            ),
+            line(t("login.password")),
+            PasswordBox::new().on_password_changed(move |v: Rc<str>| {
+                password.call(Message::Field(Field::Password, v.to_string()))
+            }),
+            InfoBar::new()
+                .is_open(form.error.is_some())
+                .is_closable(false)
+                .severity(InfoBarSeverity::Error)
+                .message(form.error.as_deref().unwrap_or_default()),
+            Button::new()
+                .style(ButtonStyle::Accent)
+                .horizontal_alignment(HorizontalAlignment::Stretch)
+                .is_enabled(!form.busy)
+                .on_click(send(emit, Message::Login))
+                .content(t("login.connect").to_string()),
+            back,
+        ))
+        .into()
+}
+
+/// One setting: a name, perhaps an explanation, and its control on the right.
+fn card(name: &str, description: &str, control: impl Into<View>) -> View {
+    let mut text: Vec<View> = vec![line(name).into()];
+    if !description.is_empty() {
+        text.push(dim(description).text_wrapping(TextWrapping::Wrap).into());
+    }
+    let content = Grid::new()
+        .columns([GridLength::STAR, GridLength::Auto])
+        .column_spacing(16.0)
+        .children((
+            Border::new()
+                .vertical_alignment(VerticalAlignment::Center)
+                .content(column(2.0, text)),
+            Border::new()
+                .grid_column(1)
+                .vertical_alignment(VerticalAlignment::Center)
+                .content(control),
+        ));
+    card_row(
+        Border::new()
+            .padding(Thickness::new(16.0, 12.0, 16.0, 12.0))
+            .content(content),
+    )
+    .into()
+}
+
+/// A row that leads to a settings page of its own.
+fn link(emit: &Emit, icon: &str, name: &str, target: Page) -> View {
+    let content = Grid::new()
+        .columns([GridLength::Auto, GridLength::STAR, GridLength::Auto])
+        .column_spacing(16.0)
+        .children((
+            glyph(icon, 18.0),
+            line(name)
+                .grid_column(1)
+                .vertical_alignment(VerticalAlignment::Center),
+            Border::new()
+                .grid_column(2)
+                .vertical_alignment(VerticalAlignment::Center)
+                .content(glyph("\u{E76C}", 12.0).opacity(0.5)),
+        ));
+    clickable_row(
+        Border::new()
+            .padding(Thickness::new(6.0, 8.0, 6.0, 8.0))
+            .content(content),
+        send(emit, Message::Navigate(target)),
+    )
+}
+
+fn section(name: &str) -> View {
+    line(name)
+        .font_size(14.0)
+        .font_weight(FontWeight::SEMI_BOLD)
+        .margin(Thickness::new(0.0, 14.0, 0.0, 2.0))
+        .into()
+}
+
+/// Every settings page: a title above a column of limited width.
+fn settings_page(name: &str, rows: Vec<View>) -> View {
+    super::widgets::page(
+        title(name),
+        scroll(Border::new().max_width(900.0).content(column(4.0, rows))),
+    )
+}
+
+fn switch(on: bool, emit: &Emit, message: fn(bool) -> Message) -> View {
+    let emit = emit.clone();
+    ToggleSwitch::new()
+        .is_on(on)
+        .on_content("")
+        .off_content("")
+        .min_width(0.0)
+        .on_toggled(move |v| emit.call(message(v)))
+        .into()
+}
+
+fn combo(
+    items: Vec<String>,
+    selected: Option<usize>,
+    emit: &Emit,
+    message: fn(usize) -> Message,
+) -> View {
+    let emit = emit.clone();
+    ComboBox::new()
+        .width(200.0)
+        .items_source(items)
+        .selected_index(selected)
+        .on_selection_changed(move |i: Option<usize>| {
+            if let Some(i) = i {
+                emit.call(message(i))
+            }
+        })
+        .into()
+}
+
+fn equalizer(app: &VeloSonic, emit: &Emit) -> View {
+    let settings = &app.settings;
+    let bands = EQ_FREQUENCIES.iter().enumerate().map(|(i, hz)| {
+        let emit = emit.clone();
+        let label = if *hz >= 1000.0 {
+            format!("{}k", hz / 1000.0)
+        } else {
+            hz.to_string()
+        };
+        let column = StackPanel::new().spacing(4.0).width(44.0).children((
+            Slider::new()
+                .orientation(Orientation::Vertical)
+                .height(160.0)
+                .horizontal_alignment(HorizontalAlignment::Center)
+                .minimum(-12.0)
+                .maximum(12.0)
+                .step_frequency(0.5)
+                .value(f64::from(settings.eq_gains[i]))
+                .is_enabled(settings.eq_enabled)
+                .on_value_changed(move |v| emit.call(Message::EqBand(i, v))),
+            dim(label).horizontal_alignment(HorizontalAlignment::Center),
+        ));
+        KeyedView::new(i as u64, column)
+    });
+    let preset = EQ_PRESETS.iter().position(|p| p.1 == settings.eq_gains);
+    StackPanel::new()
+        .spacing(4.0)
+        .children((
+            card(
+                t("settings.eq.enabled"),
+                "",
+                switch(settings.eq_enabled, emit, Message::EqEnabled),
+            ),
+            card(
+                t("settings.eq.preset"),
+                "",
+                combo(
+                    EQ_PRESETS.iter().map(|p| p.0.to_string()).collect(),
+                    preset,
+                    emit,
+                    Message::EqPreset,
+                ),
+            ),
+            StackPanel::new()
+                .orientation(Orientation::Horizontal)
+                .keyed_children(bands),
+        ))
+        .into()
+}
+
+fn servers(app: &VeloSonic, emit: &Emit) -> View {
+    let rows = app.servers.iter().map(|server| {
+        let id = server.id;
+        let toggled = emit.clone();
+        let detail = if app.client(id).is_some() {
+            format!("{} · {}", server.username, server.host)
+        } else {
+            format!("{} · {}", t("common.status.error"), server.host)
+        };
+        let visible = ToggleSwitch::new()
+            .is_on(server.visible)
+            .on_content("")
+            .off_content("")
+            .min_width(0.0)
+            .on_toggled(move |v| toggled.call(Message::ServerVisible(id, v)));
+        let delete = Button::new()
+            .on_click(send(
+                emit,
+                Message::ShowDialog(Dialog::DeleteServer(
+                    id,
+                    tf("servers.delete_confirm %@", &[server.display_name()]),
+                )),
+            ))
+            .content(t("common.action.delete").to_string());
+        let controls = row(16.0, vec![visible.into(), delete.into()]);
+        let row = card(server.display_name(), &detail, controls);
+        KeyedView::new(id as u64, row)
+    });
+    StackPanel::new()
+        .spacing(8.0)
+        .children((
+            StackPanel::new().spacing(8.0).keyed_children(rows),
+            StackPanel::new()
+                .orientation(Orientation::Horizontal)
+                .spacing(8.0)
+                .children((
+                    Button::new()
+                        .on_click(send(emit, Message::AddServer))
+                        .content(t("servers.add_server").to_string()),
+                    Button::new()
+                        .is_enabled(!app.syncing && !app.settings.offline)
+                        .on_click(send(emit, Message::Sync))
+                        .content(t("common.action.resync").to_string()),
+                )),
+        ))
+        .into()
+}
+
+pub fn page(app: &VeloSonic, emit: &Emit) -> View {
+    let offline = card(
+        t("settings.offline_mode"),
+        t("settings.offline_mode_footer"),
+        switch(app.settings.offline, emit, Message::Offline),
+    );
+    settings_page(
+        t("tab.settings"),
+        vec![
+            offline,
+            Border::new().height(12.0).into(),
+            link(
+                emit,
+                "\u{E968}",
+                t("settings.manage_servers"),
+                Page::SettingsServers,
+            ),
+            link(
+                emit,
+                "\u{E768}",
+                t("settings.playback"),
+                Page::SettingsPlayback,
+            ),
+            link(emit, "\u{E8D2}", t("settings.lyrics"), Page::SettingsLyrics),
+            link(
+                emit,
+                "\u{E74E}",
+                t("settings.storage"),
+                Page::SettingsStorage,
+            ),
+            dim(format!("VeloSonic {}", env!("CARGO_PKG_VERSION")))
+                .horizontal_alignment(HorizontalAlignment::Center)
+                .margin(Thickness::new(0.0, 20.0, 0.0, 0.0))
+                .into(),
+        ],
+    )
+}
+
+pub fn servers_page(app: &VeloSonic, emit: &Emit) -> View {
+    settings_page(t("settings.manage_servers"), vec![servers(app, emit)])
+}
+
+pub fn playback_page(app: &VeloSonic, emit: &Emit) -> View {
+    let settings = &app.settings;
+    let gain = match settings.replay_gain {
+        ReplayGainMode::Off => 0,
+        ReplayGainMode::Track => 1,
+        ReplayGainMode::Album => 2,
+    };
+    let quality = STREAM_QUALITIES
+        .iter()
+        .position(|q| q.1 == settings.stream_format.as_deref() && q.2 == settings.stream_kbps);
+    settings_page(
+        t("settings.playback"),
+        vec![
+            card(
+                t("settings.playback.scrobble"),
+                "",
+                switch(settings.scrobble, emit, Message::Scrobble),
+            ),
+            card(
+                t("settings.playback.sync_queue"),
+                "",
+                switch(settings.sync_queue, emit, Message::SyncQueueEnabled),
+            ),
+            card(
+                t("common.label.quality"),
+                "",
+                combo(
+                    STREAM_QUALITIES.iter().map(|q| q.0.to_string()).collect(),
+                    quality,
+                    emit,
+                    Message::StreamQuality,
+                ),
+            ),
+            card(
+                t("settings.playback.replaygain"),
+                "",
+                combo(
+                    vec![
+                        t("common.status.off").to_string(),
+                        t("song_info.field.track").to_string(),
+                        t("common.label.album").to_string(),
+                    ],
+                    Some(gain),
+                    emit,
+                    Message::ReplayGain,
+                ),
+            ),
+            section(t("settings.eq")),
+            equalizer(app, emit),
+        ],
+    )
+}
+
+pub fn lyrics_page(app: &VeloSonic, emit: &Emit) -> View {
+    settings_page(
+        t("settings.lyrics"),
+        vec![card(
+            t("settings.lyrics"),
+            "",
+            switch(app.settings.show_lyrics, emit, Message::ShowLyrics),
+        )],
+    )
+}
+
+fn size_text(bytes: u64) -> String {
+    let megabytes = bytes as f64 / (1024.0 * 1024.0);
+    if megabytes >= 1024.0 {
+        format!("{:.1} GB", megabytes / 1024.0)
+    } else {
+        format!("{megabytes:.0} MB")
+    }
+}
+
+fn clear_button(emit: &Emit, storage: Storage, name: &str, question: &str) -> View {
+    let dialog = Dialog::ClearStorage(storage, name.to_string(), question.to_string());
+    Button::new()
+        .on_click(send(emit, Message::ShowDialog(dialog)))
+        .content(t("common.action.clear").to_string())
+        .into()
+}
+
+pub fn storage_page(app: &VeloSonic, emit: &Emit) -> View {
+    let settings = &app.settings;
+    let used = |pick: fn(&StorageUse) -> (usize, u64)| match &app.storage {
+        Some(storage) => {
+            let (files, bytes) = pick(storage);
+            format!("{files} · {}", size_text(bytes))
+        }
+        None => "…".to_string(),
+    };
+    let limits = CACHE_LIMITS
+        .iter()
+        .map(|mb| size_text(u64::from(*mb) * 1024 * 1024))
+        .collect();
+    let mut rows = vec![
+        section(t("settings.storage.information")),
+        card(
+            t("settings.storage.temp_cache"),
+            &used(|s| s.cache),
+            clear_button(
+                emit,
+                Storage::Cache,
+                t("settings.storage.clear_temp_cache"),
+                t("settings.storage.confirm_clear_cache"),
+            ),
+        ),
+        card(
+            t("settings.storage.permanent_downloads"),
+            &used(|s| s.downloads),
+            clear_button(
+                emit,
+                Storage::Downloads,
+                t("settings.storage.clear_downloads"),
+                t("settings.storage.confirm_clear_downloads"),
+            ),
+        ),
+        card(
+            t("settings.storage.artwork_cache"),
+            &used(|s| s.artwork),
+            clear_button(
+                emit,
+                Storage::Artwork,
+                t("settings.storage.clear_artworks"),
+                t("settings.storage.confirm_clear_artworks"),
+            ),
+        ),
+        card(
+            t("settings.storage.clear_all"),
+            "",
+            clear_button(
+                emit,
+                Storage::All,
+                t("settings.storage.clear_all"),
+                t("settings.storage.confirm_clear_all"),
+            ),
+        ),
+        section(t("settings.storage.cache_limit")),
+        card(
+            t("settings.storage.cache_limit_label"),
+            t("settings.storage.cache_limit_footer"),
+            combo(
+                limits,
+                CACHE_LIMITS
+                    .iter()
+                    .position(|mb| *mb == settings.cache_limit_mb),
+                emit,
+                Message::CacheLimit,
+            ),
+        ),
+        section(t("settings.storage.pre_caching")),
+        card(
+            t("settings.storage.pre_caching"),
+            t("settings.storage.pre_caching_footer"),
+            switch(settings.precache, emit, Message::Precache),
+        ),
+    ];
+    if settings.precache {
+        rows.push(card(
+            t("settings.storage.pre_cache_next"),
+            "",
+            combo(
+                PRECACHE_COUNTS.iter().map(u32::to_string).collect(),
+                PRECACHE_COUNTS
+                    .iter()
+                    .position(|n| *n == settings.precache_count),
+                emit,
+                Message::PrecacheCount,
+            ),
+        ));
+    }
+    settings_page(t("settings.storage"), rows)
+}

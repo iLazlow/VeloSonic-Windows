@@ -1,0 +1,284 @@
+//! Checks the client against a real server, using a throwaway account.
+//!
+//! `VELOSONIC_TEST_LOGIN` points to a file with `Address=`, `Username=` and `Password=` lines.
+//! Everything the test changes on the server it changes back.
+use std::collections::BTreeMap;
+use std::sync::mpsc::Receiver;
+use std::time::{Duration, Instant};
+
+use velosonic_core::api::Client;
+use velosonic_core::audio::{Command, Engine, Event, Source, playable};
+use velosonic_core::db::Db;
+use velosonic_core::models::Server;
+use velosonic_core::sync;
+
+pub fn login() -> (Server, String) {
+    let path = std::env::var("VELOSONIC_TEST_LOGIN").expect("VELOSONIC_TEST_LOGIN");
+    let text = std::fs::read_to_string(path).unwrap();
+    let get = |key: &str| {
+        text.lines()
+            .find_map(|l| l.trim().strip_prefix(key)?.strip_prefix('='))
+            .unwrap_or_else(|| panic!("{key} missing"))
+            .to_string()
+    };
+    let server = Server {
+        id: 1,
+        name: "live".into(),
+        host: get("Address"),
+        username: get("Username"),
+        visible: true,
+    };
+    (server, get("Password"))
+}
+
+fn report<T>(
+    what: &str,
+    result: velosonic_core::api::Result<T>,
+    size: impl Fn(&T) -> usize,
+) -> Option<T> {
+    match result {
+        Ok(value) => {
+            println!("ok   {what}: {}", size(&value));
+            Some(value)
+        }
+        Err(e) => {
+            println!("FAIL {what}: {e}");
+            None
+        }
+    }
+}
+
+#[test]
+#[ignore = "needs a real server"]
+fn live_server() {
+    let (server, password) = login();
+    let client = Client::new(&server, &password);
+    let info = client.ping().expect("ping");
+    println!("server: {:?} {:?}", info.server_type, info.version);
+    assert!(
+        Client::new(&server, "wrong password").ping().is_err(),
+        "a wrong password must be rejected"
+    );
+
+    let mut db = Db::open_in_memory().unwrap();
+    db.add_server(&server).unwrap();
+    let started = Instant::now();
+    let count = sync::sync(&client, &mut db, &|_, _| {}).expect("sync");
+    println!("ok   sync: {count} tracks in {:?}", started.elapsed());
+    let tracks = db.tracks().unwrap();
+    let albums = db.albums().unwrap();
+    let artists = db.artists().unwrap();
+    println!("     {} artists, {} albums", artists.len(), albums.len());
+    assert_eq!(tracks.len(), count, "tracks lost between sync and database");
+
+    let mut suffixes = BTreeMap::<String, usize>::new();
+    for t in &tracks {
+        *suffixes
+            .entry(t.suffix.clone().unwrap_or_default())
+            .or_default() += 1;
+    }
+    println!("     formats: {suffixes:?}");
+    let artist_ids: std::collections::HashSet<_> = artists.iter().map(|a| &a.id).collect();
+    println!(
+        "     albums whose artist is not in the artist list: {}",
+        albums
+            .iter()
+            .filter(|a| a
+                .artist_id
+                .as_ref()
+                .is_none_or(|id| !artist_ids.contains(id)))
+            .count()
+    );
+    println!(
+        "     tracks without album / cover / duration / replay gain: {} / {} / {} / {}",
+        tracks.iter().filter(|t| t.album_id.is_none()).count(),
+        tracks.iter().filter(|t| t.cover_art.is_none()).count(),
+        tracks.iter().filter(|t| t.duration == 0).count(),
+        tracks.iter().filter(|t| t.replay_gain.is_none()).count(),
+    );
+
+    for kind in ["newest", "recent", "frequent", "random"] {
+        report(kind, client.album_list(kind, 20, 0), Vec::len);
+    }
+    report("starred", client.starred(), |s| s.tracks.len());
+    report("radio", client.radio_stations(), Vec::len);
+    let lists = report("playlists", client.playlists(), Vec::len).unwrap_or_default();
+    if let Some(list) = lists.first() {
+        report("playlist", client.playlist(&list.id), |p| p.entry.len());
+    }
+    let album = &albums[0];
+    report("album", client.album(&album.id), |a| a.1.len());
+    if let Some(id) = &album.artist_id {
+        report("artist albums", client.artist_albums(id), Vec::len);
+    }
+    report("similar", client.similar_songs(&tracks[0].id, 5), Vec::len);
+
+    let mut with_lyrics = 0;
+    let mut synced = 0;
+    for t in tracks.iter().step_by((tracks.len() / 40).max(1)) {
+        match client.lyrics(&t.id) {
+            Ok(l) => {
+                with_lyrics += usize::from(!l.lines.is_empty());
+                synced += usize::from(l.synced);
+            }
+            Err(e) => {
+                println!("FAIL lyrics: {e}");
+                break;
+            }
+        }
+    }
+    println!("ok   lyrics sample: {with_lyrics} with text, {synced} synced");
+
+    // Writes, all undone again.
+    let track = &tracks[0];
+    let was_starred = track.starred.is_some();
+    if !was_starred {
+        client.set_star("id", &track.id, true).expect("star");
+        let stars = client.starred().unwrap();
+        assert!(stars.tracks.iter().any(|t| t.id == track.id));
+        client.set_star("id", &track.id, false).expect("unstar");
+        println!("ok   star / unstar");
+    }
+    let name = "VeloSonic Selbsttest";
+    client.create_playlist(name).expect("create playlist");
+    let created = client
+        .playlists()
+        .unwrap()
+        .into_iter()
+        .find(|p| p.name == name && p.owner.as_deref() == Some(server.username.as_str()))
+        .expect("new playlist is listed");
+    let added = client
+        .add_to_playlist(&created.id, &tracks[0].id)
+        .and_then(|()| client.add_to_playlist(&created.id, &tracks[1].id))
+        .and_then(|()| client.remove_from_playlist(&created.id, 0))
+        .and_then(|()| client.playlist(&created.id));
+    client
+        .delete_playlist(&created.id)
+        .expect("delete playlist");
+    let entries = added.expect("edit playlist").entry;
+    assert_eq!(entries.len(), 1);
+    assert_eq!(entries[0].id, tracks[1].id);
+    println!("ok   playlist create / add / remove / delete");
+}
+
+/// Plays one track of every format in the library and every radio station, silently.
+#[test]
+#[ignore = "needs a real server and an audio device"]
+fn live_playback() {
+    let (server, password) = login();
+    let client = Client::new(&server, &password);
+    let mut db = Db::open_in_memory().unwrap();
+    db.add_server(&server).unwrap();
+    sync::sync(&client, &mut db, &|_, _| {}).expect("sync");
+    let tracks = db.tracks().unwrap();
+
+    let (engine, events) = Engine::start();
+    engine.send(Command::Volume(0.0));
+    let mut failures = Vec::new();
+
+    let mut picks = BTreeMap::new();
+    for t in tracks.iter().filter(|t| t.duration > 90) {
+        picks
+            .entry(t.suffix.clone().unwrap_or_default())
+            .or_insert(t);
+    }
+    // The largest file is the hardest case for seeking while it still downloads.
+    if let Some(longest) = tracks.iter().max_by_key(|t| t.duration) {
+        picks.insert("longest".into(), longest);
+    }
+    for (label, track) in &picks {
+        let format = (!playable(track.suffix.as_deref())).then_some("mp3");
+        let source = Source::Stream(client.stream_url(&track.id, format, None), None);
+        let what = format!(
+            "{label} ({:?}, {} s, {:?} kbps)",
+            track.suffix, track.duration, track.bit_rate
+        );
+        let target = f64::from(track.duration) * 0.7;
+        let outcome = start(&engine, &events, source).and_then(|first| {
+            engine.send(Command::Seek(target));
+            let seek = until(
+                &events,
+                60,
+                |e| matches!(e, Event::Position(p) if *p > target + 0.5 && *p < target + 5.0),
+            )?;
+            engine.send(Command::Seek(5.0));
+            let back = until(
+                &events,
+                20,
+                |e| matches!(e, Event::Position(p) if *p > 5.5 && *p < 10.0),
+            )?;
+            Ok(format!(
+                "start {first:.1?}, seek {seek:.1?}, back {back:.1?}"
+            ))
+        });
+        match outcome {
+            Ok(times) => println!("ok   {what}: {times}"),
+            Err(e) => {
+                println!("FAIL {what}: {e}");
+                failures.push(what);
+            }
+        }
+        engine.send(Command::Stop);
+        while events.recv_timeout(Duration::from_millis(300)).is_ok() {}
+    }
+
+    for station in client.radio_stations().unwrap() {
+        let source = Source::Radio(station.stream_url.clone());
+        match start(&engine, &events, source) {
+            Ok(first) => println!("ok   radio {}: start {first:.1?}", station.name),
+            Err(e) => println!("FAIL radio {} ({}): {e}", station.name, station.stream_url),
+        }
+        engine.send(Command::Stop);
+        while events.recv_timeout(Duration::from_millis(300)).is_ok() {}
+    }
+    assert!(failures.is_empty(), "{failures:?}");
+}
+
+/// Waits for a matching event and says how long it took.
+fn until(
+    events: &Receiver<Event>,
+    secs: u64,
+    wanted: impl Fn(&Event) -> bool,
+) -> Result<Duration, String> {
+    let started = Instant::now();
+    while started.elapsed() < Duration::from_secs(secs) {
+        match events.recv_timeout(Duration::from_millis(100)) {
+            Ok(e) if wanted(&e) => return Ok(started.elapsed()),
+            Ok(Event::Error(e)) => return Err(e),
+            _ => {}
+        }
+    }
+    Err(format!("nothing after {secs} s"))
+}
+
+fn start(engine: &Engine, events: &Receiver<Event>, source: Source) -> Result<Duration, String> {
+    engine.send(Command::Load {
+        source,
+        fallback: None,
+        gain: 1.0,
+        play: true,
+        start: 0.0,
+    });
+    until(events, 30, |e| matches!(e, Event::Position(p) if *p > 0.5))
+}
+
+/// Saves a queue, reads it back and leaves the server without one.
+#[test]
+#[ignore = "needs a real server; overwrites the account's saved queue"]
+fn live_play_queue() {
+    let (server, password) = login();
+    let client = Client::new(&server, &password);
+    let songs = client.all_songs(50_000, 0).expect("songs");
+    for count in [3, songs.len()] {
+        let ids: Vec<&str> = songs[..count].iter().map(|s| s.id.as_str()).collect();
+        client
+            .save_play_queue(&ids, Some(ids[1]), 4200)
+            .expect("save");
+        let saved = client.play_queue().expect("read").expect("a queue");
+        assert_eq!((saved.entry.len(), saved.index()), (count.min(5000), 1));
+        assert_eq!(saved.position, 4200);
+        println!("ok   play queue of {count} songs");
+    }
+    client.save_play_queue(&[], None, 0).expect("clear");
+    assert!(client.play_queue().expect("read").is_none());
+}

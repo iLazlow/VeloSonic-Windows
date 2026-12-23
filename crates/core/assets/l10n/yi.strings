@@ -1,0 +1,843 @@
+/* Tabs */
+"tab.home" = "היים";
+"tab.library" = "ביבליאָטעק";
+"tab.playlists" = "פּלייליסטן";
+"tab.settings" = "אײַנשטעלונגען";
+"tab.search" = "זוכן";
+
+/* Library sections */
+"library.artists" = "קינסטלער";
+"library.albums" = "אלבאָמען";
+"library.songs" = "לידער";
+"library.genres" = "זשאַנערן";
+"library.downloads" = "אראָפּלאָדן";
+"library.favorites" = "ליבלינגען";
+"library.radio" = "ראַדיאָ";
+"library.artists.empty_title" = "נאָך קיין קינסטלער";
+"library.artists.empty_description" = "אײַערע קינסטלער וועלן דערשײַנען דאָ נאָך זיי זענען סינכראָניזירט.";
+"library.albums.empty_title" = "נאָך קיין אַלבאָמס";
+"library.albums.empty_description" = "אײַערע אַלבאָמס וועלן דערשײַנען דאָ נאָך זיי זענען סינכראָניזירט.";
+"library.radio.empty" = "קײן ראַדיאָ־סטאַנציעס נישטאָ. לייגט צו סטאַנציעס אין Navidrome.";
+"library.radio.live_stream" = "לעבעדיקער סטרים";
+"common.label.unknown" = "ניט באַקאַנט";
+"status.offline_mode" = "אָפליין־מאָדוס";
+"status.no_network" = "קײן נעץ נישטאָ";
+
+/* Common actions */
+"common.action.play" = "שפּילן";
+"common.action.done" = "פֿאַרטיק";
+"common.action.cancel" = "אָפּזאָגן";
+"common.action.delete" = "מעקן";
+"common.action.clear" = "רײניקן";
+"common.action.remove" = "אַראָפּנעמען";
+"common.action.share" = "טיילן";
+"common.action.download" = "אראָפּלאָדן";
+"common.action.remove_download" = "אַראָפּנעמען דעם דאונלאָוד";
+"common.action.create" = "שאַפֿן";
+"common.action.ok" = "גוט";
+"common.action.resync" = "איבער־סינכראָניזירן";
+"common.action.full_resync" = "פֿולע איבער־סינכראָניזאַציע";
+"sync.partial.checking" = "מען קאָנטראָלירט די ביבליאָטעק...";
+"sync.partial.removing_deleted" = "מען נעמט אַראָפּ געמעקטע זאַכן...";
+"sync.partial.scanning" = "מען זוכט קינסטלער...";
+"common.action.reset" = "צוריקשטעלן";
+"common.action.edit" = "בעאַרבעטן";
+"common.action.save" = "אָפּהיטן";
+"common.action.retry" = "פּרוּווט נאָך אַ מאָל";
+"artwork.load_failed" = "נישט פֿאַראַנען";
+"common.label.name" = "נאָמען";
+
+/* Common status */
+"common.status.loading" = "מען לאָדט אַרײַן...";
+"common.status.paused" = "אײַנגעהאַלטן";
+"common.status.lossless" = "אָן פֿאַרלוסט";
+"common.status.streaming" = "סטרימינג";
+"common.status.cached" = "אין קאַש";
+"common.status.original" = "אָריגינעל";
+"common.status.synchronized" = "סינכראָניזירט";
+"common.status.local" = "לאָקאַל";
+"common.status.unlimited" = "אומבאַגרענעצט";
+"common.status.public" = "עפֿנטלעך";
+"common.status.never" = "קײנמאָל";
+"common.status.error" = "טעות";
+"common.status.not_found" = "נישט געפֿונען";
+"common.label.system" = "סיסטעם";
+"common.label.status" = "סטאַטוס";
+"common.label.mode" = "מאָדוס";
+"common.label.quality" = "קוואַליטעט";
+"common.label.server" = "סערווער";
+"common.label.user" = "באַניצער";
+"common.label.artist" = "קינסטלער";
+"common.label.song" = "ליד";
+"common.label.album" = "אלבאָם";
+"common.label.playlist" = "פּלייליסט";
+"common.status.off" = "פֿאַרמאַכט";
+"common.label.bitrate" = "ביטרייט";
+"common.label.custom" = "באַזונדער";
+
+/* Player */
+"player.unknown_artist" = "ניט באַקאַנטער קינסטלער";
+
+/* Home */
+"home.recent_playlists" = "לעצטע פּלייליסטן";
+"home.recently_played" = "לעצטנס געשפּילט";
+"home.recently_added" = "לעצטנס צוגעלייגט";
+"home.frequently_played" = "אָפֿט געשפּילט";
+"home.surprise_me" = "איבערראַשט מיך";
+"home.up_next" = "דער קומענדיקער";
+"home.queue_loaded" = "די רייע איז אַרײַנגעלאָדן";
+"home.downloading" = "מען לאָדט אַראָפּ";
+"home.server_filter.combined" = "פֿאַראייניקט";
+"home.server_filter.count %lld" = "%lld סערווערס";
+
+/* Not found alert */
+"common.alert.item_not_found" = "דער דאָזיקער זאַך איז נישט געפֿונען געוואָרן אויף אײַער סערווער. ער קען געהערן צו אַן אַנדער סערווער אָדער איז אַראָפּגענומען געוואָרן.";
+
+/* AlbumDetail */
+"album_detail.track_count" = "%d לידער";
+"album.more_from %@" = "מער פֿון %@";
+"album.you_may_also_like" = "אפֿשר וועט אײַך אויך געפֿעלן";
+"album.download" = "אראָפּלאָדן דעם אלבאָם";
+"album.share" = "טיילן דעם אלבאָם";
+"album.show_info" = "ווײַזן אינפֿאָרמאַציע";
+
+/* ArtistDetail */
+"artist.download" = "אראָפּלאָדן דעם קינסטלער";
+"artist.remove_downloads" = "אַראָפּנעמען די אראָפּלאָדן";
+"artist.share" = "טיילן דעם קינסטלער";
+"artist.view_on_lastfm" = "קוקן אויף Last.fm";
+"artist.view_on_spotify" = "קוקן אויף Spotify";
+"artist.about %@" = "וועגן %@";
+"artist.top_tracks" = "פּאָפּולערסטע לידער";
+"artist.similar" = "ענלעכע קינסטלער";
+"artist.appears_also_in" = "געפֿינט זיך אויך אין";
+"artist.albums_filter.all" = "אַלע";
+"artist.albums_filter.albums" = "אַלבאָמס";
+"artist.albums_filter.singles" = "סינגלס";
+
+/* DownloadQueue */
+"downloads.empty_title" = "קײן אראָפּלאָדן נישטאָ";
+"downloads.empty_description" = "לאָדט אַראָפּ פּלייליסטן, אלבאָמען אָדער לידער כּדי זיי דאָ צו זען.";
+"downloads.in_progress" = "אין גאַנג";
+"downloads.failed" = "ניט געלונגען";
+"downloads.completed" = "פֿאַרענדיקט";
+"downloads.queue_title" = "רייע פֿון אראָפּלאָדן";
+"downloads.cancel_queue" = "אָפּזאָגן די רייע";
+"downloads.cancel_queue_confirm" = "אָפּזאָגן אַלע וואַרטנדיקע און אַקטיווע אראָפּלאָדן?";
+"downloads.retry" = "פּרוּווט נאָך אַ מאָל";
+"downloads.retry_all" = "פּרוּווט נאָך אַ מאָל אַלץ";
+
+/* Playlists */
+"playlists.syncing" = "מען סינכראָניזירט פּלייליסטן...";
+"playlists.empty_title" = "קײן פּלייליסטן נישטאָ";
+"playlists.empty_description" = "איר האָט נאָך נישט קײן פּלייליסטן. ציט אַראָפּ כּדי צו סינכראָניזירן.";
+"playlists.my_playlists" = "מײַנע פּלייליסטן";
+"playlists.shared_playlists" = "געטיילטע פּלייליסטן";
+"playlists.new_playlist" = "אַ נײַער פּלייליסט";
+"playlists.create_failed" = "מען האָט נישט געקאָנט שאַפֿן דעם פּלייליסט.";
+"playlists.search_prompt" = "זוכן אין פּלייליסטן";
+"playlists.delete" = "מעקן דעם פּלייליסט";
+"playlists.share" = "טיילן דעם פּלייליסט";
+"playlists.delete_confirm %@" = "זענט איר זיכער אַז איר ווילט מעקן \"%@\"? דאָס קען מען נישט צוריקנעמען.";
+"playlists.not_found" = "דער דאָזיקער פּלייליסט איז נישט געפֿונען געוואָרן אויף אײַער סערווער. ער קען געהערן צו אַן אַנדער סערווער אָדער איז אַראָפּגענומען געוואָרן.";
+"playlists.server_picker" = "סערווער";
+"playlists.pin" = "אָנשפּיליען";
+"playlists.unpin" = "אָפּשפּיליען";
+"playlists.edit_playlist" = "בעאַרבעטן דעם פּלייליסט";
+"playlists.edit_failed" = "מען האָט נישט געקאָנט אַקטואַליזירן דעם פּלייליסט.";
+"playlists.artwork" = "קאָווער־בילד";
+"share.offline_public_link_unavailable" = "עפֿנטלעכע לינקס דאַרפֿן אַ סערווער־פֿאַרבינדונג. נוצט דעם אַפּ־לינק כּדי צו טיילן אָן אינטערנעץ.";
+"share.offline_private_playlist_unavailable" = "פּריוואַטע פּלייליסטן קען מען נישט טיילן דורכן אַפּ־לינק אָן אינטערנעץ. מאַכט פֿריִער דעם פּלייליסט עפֿנטלעך אָדער פֿאַרבינדט זיך צום סערווער.";
+
+/* Playlists sort / view / filter */
+"playlists.sort.name" = "נאָמען";
+"playlists.sort.date_created" = "דאַטע פֿון שאַפֿונג";
+"playlists.sort.last_modified" = "לעצטע ענדערונג";
+"playlists.sort.duration" = "לענג";
+"playlists.sort.song_count" = "צאָל לידער";
+"playlists.view.list" = "ליסטע";
+"playlists.view.grid" = "נעץ";
+"playlists.filter.all" = "אַלע פּלייליסטן";
+"playlists.filter.downloaded" = "אראָפּגעלאָדן";
+"playlists.filter.owner" = "פֿילטערן לויט באַזיצער";
+"playlists.filter.all_owners" = "אַלע באַזיצער";
+
+/* Liked Songs pseudo-playlist */
+"playlists.liked_songs" = "באַליבטע לידער";
+"playlists.liked_songs.empty_title" = "קײן באַליבטע לידער נישטאָ";
+"playlists.liked_songs.empty_description" = "מאַרקירט לידער כּדי זיי דאָ צו זען.";
+"playlists.liked_songs.copy_link" = "קאָפּירן דעם אַפּ־לינק";
+"liked_songs.sort.date_added" = "דאַטע פֿון צוגאָב";
+"liked_songs.sort.artist" = "קינסטלער";
+
+/* PlaylistDetail */
+"playlist_detail.no_tracks" = "קײן לידער נישטאָ";
+"playlist_detail.empty_description" = "דער דאָזיקער פּלייליסט איז ליידיק אָדער נאָך נישט סינכראָניזירט.";
+"playlist_detail.search_in %@" = "זוכן אין %@";
+"playlist_detail.sort" = "סאָרטירן";
+"playlist_detail.sort.custom" = "סטאַנדאַרד";
+"playlist_detail.sort.title" = "טיטל";
+"playlist_detail.sort.duration" = "לענג";
+"playlist_detail.sort.reversed" = "פֿאַרקערט";
+"playlist_detail.remove_downloads" = "אַראָפּנעמען די אראָפּלאָדן";
+"playlist_detail.remove_downloads_confirm %@" = "אַראָפּנעמען אַלע אראָפּגעלאָדענע לידער און קאָווערס פֿון \"%@\"? לידער וואָס ווערן געטיילט מיט אַנדערע אראָפּגעלאָדענע פּלייליסטן בלײַבן.";
+
+/* Duration formats */
+"common.duration.hours_minutes" = "%d שעה, %d מין";
+"common.duration.minutes" = "%d מין";
+
+/* LibraryDownloads */
+"library.downloads.no_playlists" = "קײן אראָפּגעלאָדענע פּלייליסטן נישטאָ";
+"library.downloads.no_playlists_desc" = "לאָדט אַראָפּ אַ פּלייליסט כּדי צו נוצן אים אָן אינטערנעץ.";
+"library.downloads.no_albums" = "קײן אראָפּגעלאָדענע אלבאָמען נישטאָ";
+"library.downloads.no_albums_desc" = "לאָדט אַראָפּ אַן אלבאָם כּדי צו נוצן אים אָן אינטערנעץ.";
+"library.downloads.no_songs" = "קײן אראָפּגעלאָדענע לידער נישטאָ";
+"library.downloads.no_songs_desc" = "לידער וואָס איר לאָדט אַראָפּ אויף שטענדיק וועלן דאָ דערשײַנען.";
+"library.downloads.no_artists" = "קײן אראָפּגעלאָדענע קינסטלער נישטאָ";
+"library.downloads.no_artists_desc" = "קינסטלער וועמענס לידער איר לאָדט אַראָפּ וועלן דאָ דערשײַנען.";
+"library.downloads.no_singles" = "קײן אראָפּגעלאָדענע סינגלען נישטאָ";
+"library.downloads.no_singles_desc" = "סינגלען און EPs וואָס איר לאָדט אַראָפּ וועלן דאָ דערשײַנען.";
+"library.downloads.filter.albums" = "אלבאָמען";
+"library.downloads.filter.singles" = "סינגלען";
+
+/* LibraryFavorites */
+"library.favorites.empty_title" = "קײן ליבלינגען נישטאָ";
+"library.favorites.empty_description" = "מאַרקירט מיט אַ שטערן לידער, אלבאָמען און קינסטלער אין Navidrome כּדי זיי דאָ צו זען.";
+"library.favorites.artists" = "באַליבטע קינסטלער";
+"library.favorites.albums" = "באַליבטע אלבאָמען";
+"library.favorites.songs" = "באַליבטע לידער";
+
+/* Search */
+"search.top_hits" = "בעסטע רעזולטאַטן";
+"search.prompt" = "קינסטלער, אלבאָמען, לידער";
+"search.find_prompt" = "געפֿינט קינסטלער, אלבאָמען און לידער";
+"search.recent_searches" = "לעצטע זוכענישן";
+
+/* Settings */
+"settings.offline_mode" = "אָפליין־מאָדוס";
+"settings.offline_mode_footer" = "אויב אָנגעצונדן, וועט די אַפּ נישט קאָמוניקירן מיטן סערווער און וועט נוצן בלויז לאָקאַלע דאַטן. סקראָבלען ווערן אָפּגעהיט און אויטאָמאַטיש געשיקט ווען דער אָפליין־מאָדוס ווערט פֿאַרמאַכט.";
+"settings.manage_servers" = "פֿאַרוואַלטן סערווערס";
+"settings.playback" = "שפּילן";
+"settings.storage" = "אָפּהיטונג";
+"settings.appearance" = "אויסזען";
+"settings.lyrics" = "ווערטער";
+"settings.lyrics.radiant_lyrics" = "Radiant Lyrics";
+"settings.lyrics.radiant_lyrics_footer" = "Radiant Lyrics ארבעט בעסטער ווען אײַערע לידער זענען מארקירט מיט אַן ISRC.";
+"settings.lyrics.radiant_lyrics_enabled" = "אַקטיווירן Radiant Lyrics";
+"settings.lyrics.radiant_lyrics_romanization" = "רומאניזאציע";
+"settings.lyrics.radiant_lyrics_sparkles" = "פֿונק־עפֿעקט";
+"settings.lyrics.ai_synthesize" = "AI סינטעז";
+"settings.lyrics.ai_synthesize_footer" = "ווען אַקטיווירט, ניצט Radiant Lyrics אַ AI מאָדעל אויפֿן סערווער צו שאַפֿן וואָרט-נאָך-וואָרט טיימינג פֿאַר לידער וואָס האָבן נאָר שורה-נאָך-שורה ווערטער. פֿאַרמאַכט בײַ סטאַנדאַרד — אַקטיווירן דאָס שיקט אײַער בקשה צו יענעם AI מאָדעל.";
+"settings.lyrics.radiant_lyrics_credit" = "אַ דאַנק צו meowarex פֿאַר שטיצן VeloSonic";
+"settings.lyrics.radiant_lyrics_clear_cache" = "אויסמעקן קעשירטע ווערטער";
+"settings.lyrics.radiant_lyrics_clear_cache_confirm" = "דאָס נעמט אַוועק אַלע קעשירטע Radiant Lyrics. זיי וועלן ווערן אַראָפּגעלאָדן נאָך אַ מאָל דעם קומענדיקן מאָל וואָס יעדער ליד שפּילט.";
+"settings.lyrics.cache_list.title" = "קעשירטע ווערטער";
+"settings.lyrics.cache_list.count %lld" = "%lld קעשירט";
+"settings.lyrics.cache_list.empty" = "נאָך קיין קעשירטע ווערטער";
+"settings.lyrics.cache_detail.lines" = "שורות";
+"settings.lyrics.cache_detail.cached_at" = "קעשירט";
+"settings.lyrics.cache_detail.content" = "ווערטער";
+"settings.lyrics.cache_detail.raw_content" = "רוי אינהאַלט";
+"settings.lyrics.cache_detail.delete_confirm_title" = "אויסמעקן קעשירטע ווערטער?";
+"settings.lyrics.cache_detail.delete_confirm_message" = "דאָס נעמט אַוועק די קעשירטע ווערטער פֿאַר דעם ליד. עס וועט ווערן אַראָפּגעלאָדן נאָך אַ מאָל בײַם קומענדיקן שפּילן.";
+"settings.lyrics_sync" = "סינכראָניזאַציע פֿון ווערטער";
+"settings.sharing" = "טיילן";
+"settings.language" = "שפּראַך";
+"settings.language.change" = "בײַטן די שפּראַך פֿון דער אַפּ";
+"settings.support" = "הילף";
+"settings.support.github" = "GitHub";
+"settings.support.discord" = "Discord";
+"settings.account" = "קאָנטע";
+"settings.logout" = "אַרויסלאָגירן";
+"settings.log_out" = "אַרויסלאָגירן";
+"settings.logout_confirm" = "זענט איר זיכער אַז איר ווילט זיך אַרויסלאָגירן? אַלע לאָקאַלע דאַטן, אַרײַנגערעכנט דאַטנבאַנקען, קאַש און שטענדיקע אראָפּלאָדן, וועלן זיכער געמעקט ווערן.";
+
+/* ManageServers */
+"settings.servers.offline_mode_active" = "אָפליין־מאָדוס איז אָנגעצונדן – סינכראָניזאַציע איז פֿאַרמאַכט";
+"settings.servers.manage_addresses" = "פֿאַרוואַלטן אַדרעסן";
+"settings.servers.manage_shares" = "פֿאַרוואַלטן געטיילטע לינקס";
+"settings.servers.sync_status" = "סטאַטוס פֿון סינכראָניזאַציע";
+"settings.servers.sync_footer" = "אויב איר באַמערקט אַ נישט־שטימיקייט צווישן די דאַטן פֿון אײַער סערווער, פּרוּווט איבער־סינכראָניזירן כּדי צו דערפֿרישן די לאָקאַלע דאַטנבאַנק פֿון דער אַפּ.";
+"settings.servers.last_sync" = "לעצטע סינכראָניזאַציע";
+"settings.servers.ago" = "צוריק";
+"settings.servers.album_artists" = "קינסטלער פֿון אלבאָמען";
+"settings.servers.all_artists" = "אַלע קינסטלער";
+"settings.servers.local_database" = "לאָקאַלע דאַטנבאַנק";
+"settings.servers.downloaded_songs" = "אראָפּגעלאָדענע לידער";
+"settings.servers.eta" = "געשאַצטע צײַט";
+"server_detail.section.info" = "אינפֿאָרמאַציע";
+"server_detail.domain" = "דאָמאַין";
+"server_detail.server_type" = "טיפּ פֿון סערווער";
+"server_detail.server_version" = "ווערסיע פֿון סערווער";
+"server_detail.connection" = "פֿאַרבינדונג";
+"server_detail.online" = "אָנליין";
+"server_detail.offline" = "אָפליין";
+"server_detail.section.actions" = "דורכזוכן די סערווער־ביבליאָטעק";
+"server_detail.section.actions_footer" = "בעט דעם סערווער דורכצוזוכן נאָך אַ מאָל זײַנע מוזיק־פֿײלן אויפֿן דיסק צוליב נײַע, געביטענע אָדער אַראָפּגענומענע לידער. דאָס איז אַנדערש פֿון דער אייגענער סינכראָניזאַציע פֿון דער אַפּ, וואָס אַקטואַליזירט בלויז וואָס VeloSonic האָט לאָקאַל אָפּגעהיט — פֿאַראַנען בלויז פֿאַר קאָנטעס מיט אַדמינ־רעכט אויף דעם דאָזיקן סערווער.";
+"server_detail.action.quick_scan" = "גיכע דורכזוכונג";
+"server_detail.action.full_scan" = "פֿולע דורכזוכונג";
+"server_detail.scan.remote_folders" = "ווײַטע פּאַפּקעס";
+"server_detail.scan.remote_songs" = "ווײַטע לידער";
+"server_detail.scan.last_scan" = "לעצטע דורכזוכונג";
+"server_detail.scan.scanning" = "מען זוכט דורך די סערווער־ביבליאָטעק…";
+"server_detail.scan.scanning_count %lld" = "מען זוכט דורך די סערווער־ביבליאָטעק… %lld לידער געפֿונען";
+"server_detail.section.now_playing" = "עס שפּילט איצט";
+"server_detail.section.now_playing_footer" = "זעט וואָס יעדער איינער אויף דעם דאָזיקן סערווער הערט איצט, אַקטואַליזירט לעבעדיק — פֿאַראַנען בלויז פֿאַר קאָנטעס מיט אַדמינ־רעכט אויף דעם דאָזיקן סערווער.";
+"server_detail.now_playing.empty" = "קײנער הערט איצט נישט קײן מוזיק.";
+"server_detail.now_playing.offline" = "אָפליין־מאָדוס איז אָנגעצונדן — נישט פֿאַראַנען איצט";
+"server_detail.delete_connection" = "מעקן די פֿאַרבינדונג";
+
+/* ManageShares */
+"settings.shares.empty_title" = "קײן געטיילטע לינקס נישטאָ";
+"settings.shares.empty_description" = "געטיילטע לינקס וואָס איר שאַפֿט וועלן דאָ דערשײַנען.";
+"settings.shares.my_shares" = "מײַנע געטיילטע לינקס";
+"settings.shares.delete" = "מעקן דעם געטיילטן לינק";
+"settings.shares.delete_confirm" = "זענט איר זיכער אַז איר ווילט מעקן דעם דאָזיקן געטיילטן לינק? דער לינק וועט מער נישט אַרבעטן.";
+"settings.shares.copy_link" = "קאָפּירן דעם לינק";
+"settings.shares.no_expiry" = "קײן טערמין נישטאָ";
+"settings.shares.expires %@" = "לויפֿט אויס %@";
+
+/* PlaybackSettings */
+"settings.playback.scrobble" = "סקראָבל";
+"settings.playback.scrobble_after" = "סקראָבלען נאָך";
+"settings.playback.percent_10" = "10% פֿאַרטיק";
+"settings.playback.percent_20" = "20% פֿאַרטיק";
+"settings.playback.percent_25" = "25% פֿאַרטיק";
+"settings.playback.percent_50" = "50% פֿאַרטיק";
+"settings.playback.percent_75" = "75% פֿאַרטיק";
+"settings.playback.percent_90" = "90% פֿאַרטיק";
+"settings.playback.queued_offline" = "אין דער אָפליין־רייע";
+"settings.playback.replaygain_footer" = "אַ נאָרמאַליזירונג פֿון קלאַנג לויט מעטאַדאַטן־ווערטן";
+"settings.playback.replaygain" = "ReplayGain";
+"settings.playback.gapless_footer" = "אַנטפֿערנט דעם הפֿסק צווישן די לידער אין ריי ווען ביידע זענען שוין אַראָפּגעלאָדן אָדער אין קאַש. עס האָט קיין השפּעה נישט אויף לידער וואָס דאַרפֿן זײַן געשטרימט פֿונעם סערווער.";
+"settings.playback.gapless" = "שפּילן אָן הפֿסקות";
+"settings.playback.crossfade_footer" = "לייגט איבער דעם סוף פֿון איין ליד מיטן אָנהייב פֿונעם קומענדיקן, פֿאַר די צײַט באַשטימט אונטן. אַרבעט נאָר ווען ביידע לידער זענען שוין אַראָפּגעלאָדן אָדער אין קאַש, און האָט פֿאַרראַנג איבער שפּילן אָן הפֿסקות ווען ביידע זענען אָנגעצונדן.";
+"settings.playback.crossfade" = "קראָספֿייד";
+"settings.playback.crossfade_duration" = "קראָספֿייד־צײַט";
+"settings.playback.continuous_playback" = "אומאויפֿהערלעך שפּילן";
+"settings.playback.sync_queue_footer" = "עקספּערימענטאַל! אויב אָנגעצונדן, וועט די אַפּ סינכראָניזירן די רייע פֿון שפּילן און דעם אָרט אויף אַלע געצײַגן וואָס נוצן אַ קליענט וואָס שטיצט די דאָזיקע אייגנשאַפֿט. כּדי איבערצונעמען אַ רייע פֿון שפּילן, טאַפּט אויפֿן קנעפּל לעבן דעם טיטל \"דער קומענדיקער\" אויפֿן היים־עקראַן.";
+"settings.playback.sync_queue" = "סינכראָניזירן די רייע צווישן געצײַגן";
+"settings.playback.transcoding" = "טראַנסקאָדירונג";
+"settings.playback.transcoding_footer" = "לויט סטאַנדאַרד סטרימט די אַפּ דעם אָריגינעלן פֿײל־פֿאָרמאַט פֿונעם סערווער.";
+"settings.playback.cellular" = "מאָבילע דאַטן";
+"settings.playback.wifi" = "וויי־פֿײַ";
+"settings.playback.cellular_settings" = "אײַנשטעלונגען פֿון מאָבילע דאַטן";
+"settings.playback.wifi_settings" = "אײַנשטעלונגען פֿון וויי־פֿײַ";
+"settings.playback.streaming_mode" = "סטרימינג־מאָדוס";
+"settings.playback.streaming_mode_footer" = "שפּילט לידער וואָס זענען נאָך נישט אין קאַש אָדער אראָפּגעלאָדן דורך סטרימען זיי גלײַך פֿונעם סערווער, אָן זיי אָפּצוהיטן אין דער לאָקאַלער קאַש. שוין אראָפּגעלאָדענע אָדער אין קאַש געהיטענע לידער שפּילן ווײַטער ווי געוויינטלעך פֿונעם דיסק.";
+"settings.playback.prefer_lossless" = "בעסער אָן פֿאַרלוסט אויף וויי־פֿײַ";
+"settings.playback.prefer_lossless_footer" = "ווען אָנגעצונדן, וועט די אַפּ פּרוּוון צו נוצן דעם אָריגינעלן פֿאָרמאַט אָן פֿאַרלוסט אויף וויי־פֿײַ־פֿאַרבינדונגען, אויב דער אין קאַש געהיטענער אָדער אראָפּגעלאָדענער פֿײל איז געטראַנסקאָדירט געוואָרן צו אַ פֿאָרמאַט מיט פֿאַרלוסט.";
+"settings.playback.lyrics_source_footer" = "'אויטאָמאַטיש' - זוכט ערשט אין דיין סערווער און דערנאָך אין Lrclib אויב נישט געפֿונען\n'סערווער' - זוכט בלויז אין דיין סערווער\n'Lrclib' - זוכט בלויז אין Lrclib";
+"settings.playback.lyrics_source" = "מקור פֿון ווערטער";
+"settings.playback.lyrics_source_auto" = "אויטאָמאַטיש";
+"settings.playback.lyrics_source_server" = "סערווער";
+"settings.appearance.player" = "שפּילער";
+"settings.appearance.show_player_rating" = "ווײַזן שטערן־באַוואַרטונג אינעם שפּילער";
+"settings.appearance.romaji" = "ראָמאַדזשי";
+"settings.appearance.romaji_footer" = "ווײַזן יאַפּאַנישע טרעק־, אַלבאָם־ און אַרטיסט־נעמען אין ראָמאַדזשי ווען דער סערווער גיט זיי צו. אַקטיווירן פֿאָדערט אַ סינכראָניזאַציע צו כאַפּן די דאַטן.";
+"settings.appearance.show_romaji_titles" = "ווײַזן ראָמאַדזשי טיטלען";
+"settings.appearance.romaji_learn_more" = "לערנען מער";
+"settings.playback.screen_awake_footer" = "פֿאַרמײַדט דעם עקראַן פֿון אַרײַנשלאָפֿן בעתן שפּילן.";
+"settings.playback.keep_screen_awake" = "האַלטן דעם עקראַן וואַך";
+"settings.playback.mix_limit" = "לידער אין יעדער גרופּע";
+"settings.playback.mode_similar_mix" = "ענלעכער מיקס";
+"settings.playback.mode_artist_mix" = "קינסטלער־מיקס";
+"settings.playback.mode_genre_mix" = "זשאַנער־מיקס";
+"settings.playback.mode_global_mix" = "אַלגעמיינער מיקס";
+"settings.playback.sonic_similar_songs" = "קלאַנג־ענלעכע לידער";
+"settings.playback.sonic_similar_songs_footer" = "לאָדט אַרײַן לידער וואָס קלינגען ענלעך צום איצטיקן ליד דורך אַן אַנאַליז פֿונעם קלאַנג אויפֿן סערווער (למשל AudioMuse-AI). דאַרף Navidrome 0.62 אָדער נײַער מיט אַן אײַנגעשטעלטן פּאַסיקן אַנאַליז־פּלוגין.";
+"settings.playback.sfw_mode" = "SFW־מאָדוס";
+"settings.playback.sfw_mode_footer" = "לידער מיט אַרויסזאָגיקן אינהאַלט ווערן גרוי געוויזן און קען מען נישט שפּילן אָדער צולייגן צו דער רייע — אַרײַנגערעכנט אלבאָמען, פּלייליסטן, קינסטלער־מיקסן און אומאויפֿהערלעך שפּילן.";
+
+/* EQ Settings */
+"settings.eq" = "עקוואַלײַזער";
+"settings.eq.enabled" = "עקוואַלײַזער";
+"settings.eq.footer" = "דער עקוואַלײַזער איז נישט פֿאַראַנען פֿאַר ראַדיאָ־סטרימען צוליב אַ סיסטעם־באַגרענעצונג.";
+"settings.eq.presets" = "פֿאָראויסאײַנשטעלונגען";
+"settings.eq.bands" = "באַנדן";
+"settings.eq.reset" = "צוריקשטעלן אויף פֿלאַך";
+"settings.eq.preset" = "פֿאָראויסאײַנשטעלונג";
+"settings.eq.preset_none" = "באַזונדער";
+"settings.eq.save_as_preset" = "אָפּהיטן ווי אַ פֿאָראויסאײַנשטעלונג";
+"settings.eq.save_preset_title" = "אָפּהיטן ווי אַ פֿאָראויסאײַנשטעלונג";
+"settings.eq.preset_name_placeholder" = "נאָמען";
+"settings.eq.manage_presets" = "פֿאַרוואַלטן פֿאָראויסאײַנשטעלונגען";
+"settings.eq.edit_preset" = "בעאַרבעטן די פֿאָראויסאײַנשטעלונג";
+"settings.eq.reset_to_default" = "צוריקשטעלן אויפֿן סטאַנדאַרד";
+
+/* StorageSettings */
+"settings.storage.information" = "אינפֿאָרמאַציע וועגן אָפּהיטונג";
+"settings.storage.temp_cache" = "צײַטווײַליקע קאַש";
+"settings.storage.permanent_downloads" = "שטענדיקע אראָפּלאָדן";
+"settings.storage.artwork_cache" = "קאַש פֿון קאָווערס";
+"settings.storage.confirm_clear_cache" = "זענט איר זיכער אַז איר ווילט מעקן די צײַטווײַליקע קאַש?";
+"settings.storage.clear_temp_cache" = "רײניקן די צײַטווײַליקע קאַש";
+"settings.storage.confirm_clear_downloads" = "זענט איר זיכער אַז איר ווילט מעקן אַלע שטענדיקע אראָפּלאָדן?";
+"settings.storage.clear_downloads" = "רײניקן די שטענדיקע אראָפּלאָדן";
+"settings.storage.confirm_clear_artworks" = "זענט איר זיכער אַז איר ווילט מעקן די קאַש פֿון קאָווערס?";
+"settings.storage.clear_artworks" = "רײניקן די קאַש פֿון קאָווערס";
+"settings.storage.confirm_clear_all" = "זענט איר זיכער אַז איר ווילט מעקן אַלע קאַשן פֿון דער אַפּ?";
+"settings.storage.clear_all" = "רײניקן אַלע קאַשן פֿון דער אַפּ";
+"settings.storage.pre_caching" = "פֿאָרויס־קאַשירונג";
+"settings.storage.pre_caching_footer" = "דאָס איצטיקע ליד ווערט תמיד אָפּגעהיט אין קאַש איידער עס שפּילט. שאַלט אָן פֿאָרויס־קאַשירונג כּדי אויך אַראָפּצולאָדן די קומענדיקע לידער אין דער רייע.";
+"settings.storage.cache_limit" = "גרענעץ פֿון קאַש";
+"settings.storage.cache_limit_label" = "גרענעץ פֿון צײַטווײַליקער קאַש";
+"settings.storage.cache_limit_footer" = "די צײַטווײַליקע קאַש ווערט אויטאָמאַטיש גערײניקט ווען זי גייט אַריבער די דאָזיקע גרענעץ, און האַלט בלויז דאָס איצטיקע און די קומענדיקע פֿאָרויס־געקאַשירטע לידער.";
+"settings.storage.pre_cache_next" = "פֿאָרויס־קאַשירן קומענדיקע לידער";
+"settings.storage.download_quality" = "קוואַליטעט פֿון אראָפּלאָדן";
+"settings.storage.download_quality_footer" = "שטעלט דעם פֿאָרמאַט און דעם ביטרייט פֿאַר שטענדיקע אָפליין־אראָפּלאָדן.";
+"settings.storage.download_via" = "אראָפּלאָדן דורך";
+"settings.storage.network_wifi_only" = "בלויז וויי־פֿײַ";
+"settings.storage.network_wifi_cellular" = "וויי־פֿײַ + מאָבילע דאַטן";
+"settings.storage.clear_cache" = "רײניקן די קאַש";
+"settings.storage.maintenance" = "אָפּהיטונג און פֿלעג";
+"settings.storage.maintenance_footer" = "די רײניקונג נעמט אַראָפּ אַלטע דופּליקאַטן וואָס זענען פֿאַרבליבן פֿון ענדערונגען אין קוואַליטעט, און אויך יעדער פֿײל וואָס איז מער נישט פֿאַרבונדן מיט קײן פּלייליסט, אלבאָם אָדער אראָפּגעלאָדן ליד. אײַער אראָפּגעלאָדענע מוזיק ווערט קײנמאָל נישט אַראָפּגענומען.";
+"settings.storage.cleanup_orphans" = "רײניקן פֿאַרלאָזענע פֿײלן";
+"settings.storage.cleanup_orphans_none" = "קײן פֿאַרלאָזענע פֿײלן נישט געפֿונען.";
+"settings.storage.cleanup_orphans_result" = "%d פֿאַרלאָזענע פֿײל(ן) אַראָפּגענומען.";
+"settings.storage.verify_playlists" = "קאָנטראָלירן אראָפּגעלאָדענע פּלייליסטן";
+"settings.storage.verify_playlists_offline" = "קײן פֿאַרבינדונג צום אינטערנעץ נישטאָ — פּרוּווט נאָך אַ מאָל ווען איר זענט אָנליין.";
+"settings.storage.verify_playlists_ok" = "אַלע לידער פֿון גאָר אראָפּגעלאָדענע פּלייליסטן זענען פֿאַראַנען לאָקאַל.";
+"settings.storage.verify_playlists_result" = "%d פֿעלנדיקע ליד(ער) צוגעלייגט צו דער אראָפּלאָד־רייע איבער %d פּלייליסט(ן).";
+
+/* AppearanceSettings */
+"settings.appearance.animated_artwork" = "אַנימירטער קאָווער";
+"settings.appearance.animated_artwork_footer" = "אַנימירטע קאָווערס נוצן דעם WebP־פֿאָרמאַט און זענען מער עפֿעקטיוו מיט רעסורסן ווי ווידעאָ־פֿײלן. זיי קענען פֿאָרט מערן די באַטעריע־נוצונג. שאַלט זיי אָפּ כּדי צו פֿאַרמינערן די באַטעריע־נוצונג אָדער כּדי צו פֿאַרריכטן פּראָבלעמען מיט דער אַרבעט.";
+"settings.appearance.animated_artworks" = "אַנימירטע קאָווערס";
+"settings.appearance.animated_album_grid" = "אַנימירן דעם אלבאָם־נעץ";
+"settings.appearance.disable_animated_lockscreen" = "פֿאַרמאַכן אַנימירטע קאָווערס אויפֿן פֿאַרשלאָסענעם עקראַן";
+"settings.appearance.apply_missing_artworks" = "אָנווענדן פֿעלנדיקע אַנימירטע קאָווערס";
+"settings.appearance.api_enabled" = "אָנצינדן דעם API";
+"settings.appearance.artwork_source" = "מקור פֿונעם אַנימירטן קאָווער";
+"settings.appearance.artwork_api" = "API פֿון קאָווערס";
+"settings.appearance.api_url" = "URL פֿונעם API";
+"settings.appearance.api_url_footer" = "דער API ליפֿערט ווידעאָ־פֿײלן און קען מערן די באַטעריע־נוצונג. URL־מוסטער: נוצט {artistName}, {albumName}, {songName} און {isrc} ווי אָרט־האַלטער. דער API מוז צוריקגעבן אַן JSON־אָביעקט מיט די פֿעלדער url (1:1) און url_tall (3:4).";
+"settings.appearance.reset_to_default" = "צוריקשטעלן אויפֿן סטאַנדאַרד";
+"settings.appearance.reset_confirm" = "צוריקשטעלן דעם API־URL אויפֿן סטאַנדאַרד?";
+
+/* TranscodingDetail */
+"settings.transcoding.format" = "פֿאָרמאַט פֿון טראַנסקאָדירונג";
+"settings.transcoding.unlimited" = "אומבאַגרענעצט";
+"settings.transcoding.maximum" = "מאַקסימום";
+"settings.transcoding.only_lossless" = "טראַנסקאָדירן בלויז פֿײלן אָן פֿאַרלוסט";
+"settings.transcoding.custom" = "באַזונדער";
+"settings.transcoding.custom_placeholder" = "פֿאָרמאַט (למשל ogg)";
+"settings.transcoding.custom_bitrate_placeholder" = "ביטרייט אין kbps (למשל 480)";
+
+/* DebugSettings */
+"settings.debug" = "דיבאַג";
+"settings.debug.enable_logs" = "אָנצינדן פּראָטאָקאָלירונג";
+"settings.debug.enable_logs_footer" = "אויב אָנגעצונדן, ווערט אַלע אַרויסגאַנג פֿון דער אַפּ געשריבן אין אַ לאָג־פֿײל אין דער Documents/logs־פּאַפּקע פֿון דער אַפּ. לאָגן זענען לויט זיצונג און קען מען טיילן פֿאַר ווײַטן דיבאַג.";
+"settings.debug.privacy" = "פּריוואַטקייט פֿון לאָגן";
+"settings.debug.privacy_footer" = "סענסיטיווע ווערטן ווערן פֿאַרביטן מיט [REDACTED] אָדער [REDACTED_HOST] אין אַלע לאָג־פֿײלן. שאַלט דאָס אָפּ בלויז ווען נייטיק פֿאַר דיבאַג, ווײַל לאָגן קענען דעמאָלט אַנטהאַלטן קרעדענציאַלן.";
+"settings.debug.redact_host" = "באַהאַלטן דעם סערווער־האָסט";
+"settings.debug.redact_user_details" = "באַהאַלטן די באַניצער־קרעדענציאַלן";
+"settings.debug.memory_diagnostics" = "זכּרון-דיאַגנאָז";
+"settings.debug.memory_diagnostics_footer" = "פֿאַרשרײַבט דעם זכּרון-פֿאַרברויך פֿון דער אַפּ יעדע 5 סעקונדעס כּדי צו העלפֿן דיאַגנאָזירן איבעריקן RAM-פֿאַרברויך. שטאַנדאַרדמעסיק אויסגעשטעלט אויס, ווײַל עס לייגט צו אַ סך לאָג-אײַנטראָגונגען.";
+"settings.debug.radiant_lyrics_logging" = "Radiant Lyrics לאָגירונג";
+"settings.debug.radiant_lyrics_logging_footer" = "רעגיסטרירט Radiant Lyrics API פֿאָדערונגען — די URL, ענטפֿער-צײַט, און רעזולטאַט — איין שורה פֿאַר יעדער פֿאָדערונג. אויסגעשאַלטן בײַ שטייגער.";
+"settings.debug.radiant_lyrics_timing_logging" = "Radiant Lyrics צײַט־רעגיסטרירונג";
+"settings.debug.radiant_lyrics_timing_logging_footer" = "רעגיסטרירט וועלכעס וואָרט ווערט געוויזן בעת שפּילן גייט פֿאָרויס, ביז אַרום 10 מאָל אַ סעקונדע בעת אַ וואָרט-סינכראָניזירטע שורה איז זעעוודיק. באַזונדער פֿון דער פֿאָדערונג-רעגיסטרירונג אויבן ווײַל דאָס איז פֿיל מער גערעדעוודיק — אויסגעשאַלטן בײַ שטייגער.";
+"settings.debug.current_session" = "איצטיקע זיצונג";
+"settings.debug.no_entries" = "נאָך קײן לאָג־אָנצייכענונגען נישטאָ.";
+"settings.debug.filter_placeholder" = "פֿילטערן לויט שליסל־וואָרט…";
+"settings.debug.refresh" = "דערפֿרישן";
+"settings.debug.copy_log" = "קאָפּירן צום קלעמברעט";
+"settings.debug.view_full_log" = "קוקן דעם גאַנצן לאָג";
+"settings.debug.copied" = "קאָפּירט!";
+"settings.debug.share" = "טיילן און פֿאַרוואַלטן";
+"settings.debug.share_log" = "טיילן דעם איצטיקן לאָג";
+"settings.debug.share_all_logs" = "טיילן אַלע לאָגן";
+"settings.debug.log_file" = "לאָג־פֿײל";
+"settings.debug.all_logs" = "אַלע לאָג־פֿײלן";
+"settings.debug.clear_logs" = "רײניקן אַלע לאָגן";
+"settings.debug.clear_logs_confirm" = "מעקן אַלע לאָג־פֿײלן? דאָס קען מען נישט צוריקנעמען.";
+
+/* Backup & Restore */
+"settings.backup" = "רעזערוו־קאָפּיע און איבערשטעל";
+"settings.backup.db_size" = "גרייס פֿון דער דאַטנבאַנק";
+"settings.backup.export" = "עקספּאָרטירן די דאַטנבאַנק";
+"settings.backup.export_footer" = "שאַפֿט אַ רעזערוו־קאָפּיע פֿון דער לאָקאַלער דאַטנבאַנק פֿון אײַער ביבליאָטעק, וואָס איר קענט אָפּהיטן אין Files אָדער טיילן.";
+"settings.backup.export_success" = "רעזערוו־קאָפּיע געשאַפֿן";
+"settings.backup.export_done_title" = "עקספּאָרט פֿאַרענדיקט";
+"settings.backup.share" = "טיילן די רעזערוו־קאָפּיע";
+"settings.backup.import" = "אימפּאָרטירן די דאַטנבאַנק";
+"settings.backup.import_footer" = "פֿאַרביטן אײַער לאָקאַלע ביבליאָטעק מיטן אויסגעקליבענעם רעזערוו־קאָפּיע. אַלע איצטיקע לאָקאַלע דאַטן וועלן געמעקט ווערן. די סערווער־קרעדענציאַלן בלײַבן נישט באַרירט.";
+"settings.backup.import_confirm_title" = "פֿאַרביטן די דאַטנבאַנק?";
+"settings.backup.import_confirm_message" = "דאָס וועט מעקן אײַער איצטיקע לאָקאַלע ביבליאָטעק און זי פֿאַרביטן מיטן אויסגעקליבענעם רעזערוו־קאָפּיע. די סערווער־קרעדענציאַלן בלײַבן אומגעביטן.";
+"settings.backup.import_confirm_action" = "אימפּאָרטירן און פֿאַרביטן";
+"settings.backup.error.store_missing" = "קײן לאָקאַלע דאַטנבאַנק נישט געפֿונען צום עקספּאָרטירן.";
+"settings.backup.error.invalid_file" = "דער אויסגעקליבענער פֿײל איז נישט קײן גילטיקע VeloSonic־רעזערוו־קאָפּיע.";
+"settings.database" = "דאַטנבאַנק";
+"settings.backup.cleanup_history" = "רײניקן דעם היסטאָריע פֿון ענדערונגען";
+"settings.backup.icloud_sync" = "סינכראָניזירן מיט iCloud";
+"settings.backup.icloud_import" = "אימפּאָרטירן פֿון iCloud";
+"settings.backup.error.icloud_unavailable" = "iCloud איז נישט פֿאַראַנען. לאָגירט אײַן אין iCloud אין די אײַנשטעלונגען.";
+"settings.backup.error.icloud_no_backup" = "קײן iCloud־רעזערוו־קאָפּיע נישט געפֿונען. סינכראָניזירט פֿריִער אײַער דאַטנבאַנק מיט iCloud.";
+
+/* SharingSettings */
+"settings.sharing.default_link_type" = "סטאַנדאַרד־טיפּ פֿון לינק";
+"settings.sharing.link_type" = "טיפּ פֿון לינק";
+"settings.sharing.public_link_footer" = "טיילט דעם וועב־URL פֿונעם Navidrome־סערווער. יעדער וואָס האָט דעם לינק קען סטרימען מוזיק אָן דער אַפּ.";
+"settings.sharing.app_link_footer" = "טיילט אַ גלײַכן velosonic://־לינק. דער עמפֿענגער מוז האָבן VeloSonic אײַנגעשטעלט כּדי אים צו עפֿענען.";
+"settings.sharing.type_public_link" = "עפֿנטלעכער לינק";
+"settings.sharing.type_app_link" = "אַפּ־לינק";
+
+/* ShareSheet */
+"share.seven_days" = "7 טעג";
+"share.thirty_days" = "30 טעג";
+"share.options" = "אָפּציעס פֿון טיילן";
+"share.description_optional" = "באַשרײַבונג (נישט־געמוזט)";
+"share.expires" = "לויפֿט אויס";
+"share.allow_downloads" = "דערלויבן אראָפּלאָדן";
+"share.share_type %@" = "טיילן %@";
+"share.create_failed" = "מען האָט נישט געקאָנט שאַפֿן דעם געטיילטן לינק אויפֿן סערווער. קאָנטראָלירט אײַער פֿאַרבינדונג.";
+"share.invalid_url" = "דער סערווער האָט צוריקגעגעבן אַן אומגילטיקן URL.";
+
+/* SyncView */
+"sync.title" = "סינכראָניזירן די ביבליאָטעק";
+"sync.resync.deleting" = "מען נעמט אַראָפּ לאָקאַלע דאַטן...";
+"sync.resync.artists" = "מען לאָדט אַרײַן קינסטלער...";
+"sync.resync.albums_progress" = "מען לאָדט אַרײַן אלבאָמען %d / %d";
+"sync.resync.tracks_progress" = "מען לאָדט אַרײַן לידער %d / %d";
+"sync.resync.playlists" = "מען סינכראָניזירט פּלייליסטן...";
+"sync.resync.playlists_progress" = "פּלייליסט %d / %d";
+"sync.resync.starred" = "מען סינכראָניזירט ליבלינגען...";
+"sync.resync.radio" = "מען סינכראָניזירט ראַדיאָ־סטאַנציעס...";
+"sync.resync.finalizing" = "מען פֿאַרענדיקט...";
+"sync.resync.done" = "די ביבליאָטעק איז אַקטואַל";
+"sync.server_progress" = "סערווער %d פֿון %d: %@";
+"sync.description" = "דאָס קען נעמען אַ ווײַלע דאָס ערשטע מאָל. דער דאָזיקער שריט זיכערט די אָפליין־פֿונקציאָנירונג.";
+"sync.preparing" = "מען גרייט צו...";
+"sync.live_activity.title" = "מען סינכראָניזירט די ביבליאָטעק";
+
+/* TrackRow */
+"track.unlike" = "אַראָפּנעמען פֿון ליבלינגען";
+"track.like" = "מאַרקירן ווי אַ ליבלינג";
+"track.play_next" = "שפּילן ווי דער קומענדיקער";
+"track.instant_mix" = "מיידיקער מיקס";
+"track.add_to_playlist" = "צולייגן צום פּלייליסט";
+"track.share_song" = "טיילן דאָס ליד";
+"track.show_info" = "ווײַזן אינפֿאָרמאַציע";
+"track.create_playlist_first" = "שאַפֿט פֿריִער אַ פּלייליסט אין Navidrome.";
+
+/* UpNext */
+"up_next.empty" = "די רייע איז ליידיק";
+"up_next.delete_queue" = "מעקן די רייע";
+"up_next.delete_confirm" = "אַלע לידער וועלן אַראָפּגענומען ווערן פֿון דער רייע און דער שפּילער וועט צוריקגעשטעלט ווערן.";
+"up_next.refetch" = "נעמען נאָך אַ מאָל די סינכראָניזירטע רייע";
+"up_next.fetch_failed" = "מען האָט נישט געקאָנט אַרײַנלאָדן די רייע פֿונעם סערווער";
+
+/* Queue History */
+"queue_history.title" = "רייע־געשיכטע";
+"queue_history.empty" = "נאָך נישט קיין פֿריערדיקע רייען";
+"queue_history.untitled" = "לידער";
+"queue_history.songs_count %lld" = "%lld לידער";
+
+/* Lyrics */
+"lyrics.loading" = "מען לאָדט אַרײַן ווערטער\u{2026}";
+"lyrics.not_available" = "קײן ווערטער נישטאָ";
+
+/* Login */
+"login.server_connection" = "סערווער־פֿאַרבינדונג";
+"login.server_url" = "URL פֿונעם סערווער";
+"login.username" = "באַניצער־נאָמען";
+"login.password" = "פּאַראָל";
+"login.connect" = "פֿאַרבינדן";
+"login.failed" = "די פֿאַרבינדונג איז נישט געלונגען. קאָנטראָלירט אײַערע קרעדענציאַלן אָדער דעם סערווער־אַדרעס.";
+
+/* Servers */
+"login.show_logs" = "ווײַזן דיבאַג־לאָגן";
+"login.hide_logs" = "באַהאַלטן דיבאַג־לאָגן";
+"login.or" = "אָדער";
+"login.restore_from_backup" = "איבערשטעלן פֿון אַ רעזערוו־קאָפּיע";
+"login.restore_from_icloud" = "איבערשטעלן פֿון iCloud";
+"login.restore_from_backup_footer" = "אימפּאָרטירט אַ VeloSonic־רעזערוו־קאָפּיע כּדי איבערצושטעלן אײַער ביבליאָטעק אָן פֿריִער אײַנצולאָגירן.";
+
+"servers.add_server" = "צולייגן אַ סערווער";
+"servers.edit_server" = "בעאַרבעטן דעם סערווער";
+"servers.name_optional" = "נאָמען (נישט־געמוזט)";
+"servers.delete_title" = "אַראָפּנעמען דעם סערווער";
+"servers.delete_confirm %@" = "אַראָפּנעמען \"%@\" און אַלע זײַנע לאָקאַלע ביבליאָטעק־דאַטן?";
+"servers.migrate_title" = "דער סערווער־אַדרעס האָט זיך געביטן";
+"servers.migrate_message" = "אין קאַש געהיטענע פֿײלן און דאַטנבאַנק־אָנצייכענונגען ווײַזן נאָך אָן אויפֿן אַלטן אַדרעס. זאָל מען זיי איצט אַריבערפֿירן צום נײַעם אַדרעס?";
+"servers.migrate_confirm" = "אַריבערפֿירן";
+"servers.migrating" = "מען פֿירט אַריבער די דאַטן…";
+"player.menu.add_to_playlist" = "צולייגן צום פּלייליסט";
+"player.menu.show_info" = "ווײַזן אינפֿאָרמאַציע";
+"player.menu.go_to_artist" = "גיין צום קינסטלער";
+"player.about.similar_songs" = "ענלעכע לידער";
+"player.about.no_similar_songs" = "קײן ענלעכע לידער נישט געפֿונען";
+"player.about.similar_artists" = "ענלעכע קינסטלער";
+"player.about.no_similar_artists" = "קײן ענלעכע קינסטלער נישט געפֿונען";
+"player.about.song_info" = "אינפֿאָרמאַציע וועגן דעם ליד";
+"player.about.album" = "אלבאָם";
+"player.about.album_artist" = "קינסטלער פֿונעם אלבאָם";
+"player.about.artist" = "קינסטלער";
+"player.about.year" = "יאָר";
+"player.about.genre" = "זשאַנער";
+"player.about.format" = "פֿאָרמאַט";
+"player.about.play_count" = "צאָל שפּילן";
+"player.about.comment" = "באַמערקונג";
+"player.about.about_artist" = "וועגן דעם קינסטלער";
+"player.about.unknown_artist" = "ניט באַקאַנטער קינסטלער";
+"player.about.no_biography" = "קײן ביאָגראַפֿיע נישטאָ.";
+"player.about.nothing_playing" = "עס שפּילט גאָרנישט";
+"player.about.bio_show_more" = "ווײַזן מער";
+"player.about.bio_show_less" = "ווײַזן ווייניקער";
+"player.about.file_details" = "פּרטים פֿונעם פֿײל";
+"player.menu.go_to_album" = "גיין צום אלבאָם";
+"player.lyrics.badge.radiant" = "Radiant Lyrics";
+"player.lyrics.badge.word_by_word" = "וואָרט נאָך וואָרט";
+"player.lyrics.badge.line_by_line" = "שורה נאָך שורה";
+"player.lyrics.badge.plain" = "פּראָסטער טעקסט";
+"player.lyrics.badge.source_server" = "סערווער";
+"player.lyrics.badge.source_lrclib" = "LRCLIB";
+"player.lyrics.badge.source_local" = "לאָקאַל";
+"player.lyrics.badge.source_embedded" = "אײַנגעבעט";
+"player.lyrics.badge.source_caption" = "מקור";
+"player.lyrics.badge.mode_caption" = "מאָדע";
+
+"song_info.title" = "אינפֿאָרמאַציע וועגן דעם ליד";
+"song_info.section.basic" = "יסודותדיק";
+"song_info.section.audio" = "קלאַנג";
+"song_info.section.extended" = "אויסגעברייטערט";
+"song_info.field.id" = "ID";
+"song_info.field.title" = "טיטל";
+"song_info.field.parent" = "מקור";
+"song_info.field.album" = "אלבאָם";
+"song_info.field.artist" = "קינסטלער";
+"song_info.field.album_id" = "ID פֿונעם אלבאָם";
+"song_info.field.artist_id" = "ID פֿונעם קינסטלער";
+"song_info.field.genre" = "זשאַנער";
+"song_info.field.genres" = "זשאַנערן";
+"song_info.field.track" = "ליד־נומער";
+"song_info.field.year" = "יאָר";
+"song_info.field.content_type" = "טיפּ פֿון אינהאַלט";
+"song_info.field.suffix" = "פֿײל־סוף";
+"song_info.field.bitrate" = "ביטרייט";
+"song_info.field.bit_depth" = "ביט־טיפֿקייט";
+"song_info.field.size" = "גרייס";
+"song_info.field.duration" = "לענג";
+"song_info.field.path" = "וועג";
+"song_info.field.created" = "באַשאַפֿן";
+"song_info.field.played" = "געשפּילט";
+"song_info.field.starred" = "מיט אַ שטערן";
+"song_info.field.play_count" = "צאָל שפּילן";
+"song_info.field.user_rating" = "באַניצער־באַוואַרטונג";
+"song_info.field.sampling_rate" = "סעמפּלינג־קורס";
+"song_info.field.channel_count" = "צאָל קאַנאַלן";
+"song_info.field.comment" = "באַמערקונג";
+"song_info.field.sort_name" = "נאָמען פֿאַר סאָרטירן";
+"song_info.field.musicbrainz_id" = "MusicBrainz ID";
+"song_info.field.bpm" = "BPM";
+"song_info.field.display_artist" = "געוויזענער קינסטלער";
+"song_info.field.display_album_artist" = "געוויזענער אלבאָם־קינסטלער";
+"song_info.field.display_composer" = "געוויזענער קאָמפּאָזיטאָר";
+"song_info.field.explicit_status" = "אַרויסזאָגיקער אינהאַלט";
+"song_info.field.isrc" = "ISRC";
+"song_info.section.local_file" = "לאָקאַלער פֿײל";
+"song_info.field.local_storage" = "אָפּהיטונג";
+"song_info.field.local_format" = "פֿאָרמאַט";
+"song_info.field.local_bitrate" = "ביטרייט";
+"song_info.field.local_size" = "גרייס פֿונעם פֿײל";
+"song_info.value.downloaded" = "אראָפּגעלאָדן";
+"song_info.value.cached" = "צײַטווײַליקע קאַש";
+
+/* AlbumInfoSheet */
+"album_info.title" = "אינפֿאָרמאַציע וועגן דעם אלבאָם";
+"album_info.section.basic" = "יסודותדיק";
+"album_info.section.playback" = "שפּילן";
+"album_info.section.extended" = "אויסגעברייטערט";
+"album_info.field.id" = "ID";
+"album_info.field.name" = "נאָמען";
+"album_info.field.artist" = "קינסטלער";
+"album_info.field.year" = "יאָר";
+"album_info.field.genre" = "זשאַנער";
+"album_info.field.display_artist" = "געוויזענער קינסטלער";
+"album_info.field.sort_name" = "נאָמען פֿאַר סאָרטירן";
+"album_info.field.musicbrainz_id" = "MusicBrainz ID";
+"album_info.field.artist_id" = "ID פֿונעם קינסטלער";
+"album_info.field.played" = "געשפּילט";
+"album_info.field.play_count" = "צאָל שפּילן";
+"album_info.field.created" = "באַשאַפֿן";
+"album_info.field.user_rating" = "באַניצער־באַוואַרטונג";
+"album_info.field.starred" = "מיט אַ שטערן";
+"album_info.field.song_count" = "צאָל לידער";
+"album_info.field.duration" = "לענג";
+"album_info.field.compilation" = "אַ זאַמלונג";
+"album_info.field.artists" = "קינסטלער";
+"album_info.field.genres" = "זשאַנערן";
+"album_info.field.moods" = "שטימונגען";
+"album_info.field.release_types" = "טיפּן פֿון אַרויסגאַבע";
+"album_info.field.explicit_status" = "אַרויסזאָגיקער אינהאַלט";
+
+"album.like" = "מאַרקירן ווי אַ ליבלינג";
+"album.unlike" = "אַראָפּנעמען פֿון ליבלינגען";
+"album.play_next" = "שפּילן ווי דער קומענדיקער";
+"album.add_to_playlist" = "צולייגן צום פּלייליסט";
+
+/* Audio Analysis */
+"settings.audio_analysis" = "אַנאַליז פֿון קלאַנג";
+"analysis.section.status" = "סטאַטוס פֿונעם אַנאַליז";
+"analysis.section.options" = "אָפּציעס";
+"analysis.section.features" = "אַנאַליזירטע אייגנשאַפֿטן";
+"analysis.section.features_footer" = "אַלע אייגנשאַפֿטן ווערן אויסגערעכנט אויפֿן געצײַג אַליין. אַ סערווער־פֿאַרבינדונג איז נייטיק פֿאַר לידער וואָס זענען נישט אראָפּגעלאָדן.";
+"analysis.label.analyzed" = "אַנאַליזירטע לידער";
+"analysis.action.analyze" = "אַנאַליזירן די ביבליאָטעק";
+"analysis.action.reanalyze" = "איבער־אַנאַליזירן די ביבליאָטעק";
+"analysis.action.stop" = "אָפּשטעלן דעם אַנאַליז";
+"analysis.action.delete_data" = "מעקן די אַנאַליז־דאַטן";
+"analysis.delete_confirm_message" = "אַלע לאָקאַל אָפּגעהיטענע אַנאַליז־דאַטן וועלן געמעקט ווערן. איר קענט ווידער אָנהייבן דעם אַנאַליז אין יעדער צײַט.";
+"analysis.status.preparing" = "מען גרייט צו…";
+"analysis.status.analyzing" = "מען אַנאַליזירט…";
+"analysis.status.up_to_date" = "אַלע לידער זענען אַנאַליזירט";
+"analysis.option.non_downloaded" = "אַנאַליזירן נישט־אראָפּגעלאָדענע לידער";
+"analysis.option.non_downloaded_desc" = "סטרימט אַ קורצן שטיקל פֿון אײַער סערווער. דאַרף אַ סערווער־פֿאַרבינדונג.";
+"analysis.option.concurrent_songs %lld" = "פּאַראַלעלע לידער: %lld";
+"analysis.option.concurrent_songs_desc" = "צאָל לידער וואָס ווערן אַנאַליזירט אין איין צײַט. העכערע ווערטן זענען גיכער אָבער נוצן מער CPU.";
+"analysis.feature.energy" = "ענערגיע";
+"analysis.feature.loudness" = "הילכקייט";
+"analysis.feature.danceability" = "טאַנץ־פֿעיִקייט";
+"analysis.feature.acousticness" = "אַקוסטישקייט";
+"analysis.feature.key_mode" = "טאָן און מאָדוס";
+"analysis.feature.genre_style" = "זשאַנער און סטיל";
+"analysis.feature.instruments" = "אינסטרומענטן";
+"analysis.feature.vocal" = "וואָקאַל / אינסטרומענטאַל";
+"analysis.feature.language" = "שפּראַך";
+"analysis.feature.server_note" = "נישט־אראָפּגעלאָדענע לידער דאַרפֿן אַ סערווער־פֿאַרבינדונג (נישט אינטערנעץ) פֿאַרן סטרימען פֿון קלאַנג.";
+"analysis.live_activity.title" = "אַנאַליז פֿון קלאַנג";
+"analysis.live_activity.count" = "%d / %d לידער";
+"analysis.label.skipped %lld %lld" = "%lld אַריבערגעשפּרונגען (%lld מאָל נישט געלונגען)";
+"analysis.action.scan_skipped %lld" = "פּרוּוון נאָך אַ מאָל די אַריבערגעשפּרונגענע (%lld)";
+"analysis.action.clear_skipped" = "רײניקן די רייע פֿון אַריבערשפּרינגען";
+"analysis.action.clear_skipped %lld" = "רײניקן די רייע פֿון אַריבערשפּרינגען (%lld)";
+"analysis.clear_skipped_confirm_message %lld" = "די %lld אָפּגעהיטענע טעותן וועלן געמעקט ווערן. די דאָזיקע לידער וועלן געפּרוּווט ווערן נאָך אַ מאָל בײַם קומענדיקן דורכזוכן.";
+
+// MARK: - Lyrics Sync
+
+"lyrics_sync.section.status_footer" = "נעמט ווערטער פֿון אײַער סערווער, איין ליד אין איין צײַט, כּדי צו אַרבעטן שטיל אין הינטערגרונט — דאָס קען נעמען אַ ווײַלע בײַ גרויסע ביבליאָטעקן. שוין קאָנטראָלירטע לידער ווערן אַריבערגעשפּרונגען בײַ קומענדיקע סינכראָניזאַציעס, אַזוי דער פּראָצעס נעמט תמיד איבער פֿון וווּ ער האָט אויפֿגעהערט, אַפֿילו נאָך אַ נײַע אָנהייב פֿון דער אַפּ. ווען אויטאָמאַטישע סינכראָניזאַציע איז אויסגעשאַלטן, קענט איר נאָך אַלץ סינכראָניזירן מיט האַנט דורך די קנעפּלעך אונטן.";
+"settings.lyrics_sync.auto_enabled" = "אויטאָמאַטיש סינכראָניזירן ווערטער";
+"lyrics_sync.status.preparing" = "מען גרייט צו…";
+"lyrics_sync.status.syncing" = "מען סינכראָניזירט…";
+"lyrics_sync.action.stop" = "אָפּשטעלן די סינכראָניזאַציע";
+"lyrics_sync.label.checked" = "קאָנטראָלירטע לידער";
+"lyrics_sync.action.sync" = "סינכראָניזירן ווערטער";
+"lyrics_sync.action.resync" = "איבער־סינכראָניזירן ווערטער";
+"lyrics_sync.action.full_resync" = "פֿולע איבער־סינכראָניזאַציע";
+"lyrics_sync.full_resync_confirm_message" = "אַלע לידער וועלן ווידער קאָנטראָלירט ווערן פֿון דער אָנהייב אָן פֿאַר ווערטער, אַפֿילו די וואָס זענען שוין קאָנטראָלירט. נוצט דאָס אויב ווערטער זענען צוגעלייגט געוואָרן צו אײַער סערווער זינט דער לעצטער סינכראָניזאַציע.";
+
+// MARK: - Database Viewer
+"settings.db_viewer" = "דאַטנבאַנק־קוקער";
+"settings.db_viewer.tables" = "טאַבעלן";
+"settings.db_viewer.search_tables" = "זוכן טאַבעלן…";
+"settings.db_viewer.danger_zone" = "געפֿערלעכע זאָנע";
+"settings.db_viewer.danger_warning" = "גלײַכע ענדערונגען גייען אַרום דער לאָגיק פֿון דער אַפּ און קענען קאַליע מאַכן דאַטן אָדער אַרויסרופֿן אומגעריכטע רעאַגירונגען.";
+"settings.db_viewer.load_more" = "לאָדן מער";
+"settings.db_viewer.enable_editing" = "אָנצינדן בעאַרבעטן";
+"settings.db_viewer.enable_editing_title" = "אָנצינדן גלײַכע בעאַרבעטן?";
+"settings.db_viewer.enable_editing_message" = "צו בעאַרבעטן רויע SQLite־ווערטן גייט אַרום אַלע לאָגיק פֿון דער אַפּ און קען קאַליע מאַכן דאַטן אָדער אַרויסרופֿן אומגעריכטע רעאַגירונגען. גייט ווײַטער בלויז אויב איר ווייסט וואָס איר טוט.";
+"settings.db_viewer.enable_editing_confirm" = "אָנצינדן בעאַרבעטן";
+"settings.db_viewer.disable_editing" = "פֿאַרמאַכן בעאַרבעטן";
+"settings.db_viewer.save_changes" = "אָפּהיטן די ענדערונגען";
+"settings.db_viewer.save_confirm_title" = "אָפּהיטן אין דער דאַטנבאַנק?";
+"settings.db_viewer.save_confirm_message" = "די ענדערונגען וועלן געשריבן ווערן גלײַך אינעם SQLite־פֿײל. די דאַטן־שיכט פֿון דער אַפּ וועט זיך דערנאָך נאָך אַ מאָל אָנהייבן.";
+"settings.db_viewer.save_confirm_action" = "אָפּהיטן";
+"settings.db_viewer.null_value" = "NULL";
+
+// MARK: - Smart Playlists
+"playlists.smart.type_toggle" = "קלוגער פּלייליסט";
+"playlists.smart.match_prefix" = "שטימען מיט";
+"playlists.smart.match_all" = "אַלע";
+"playlists.smart.match_any" = "עפּעס איינעם";
+"playlists.smart.match_suffix" = "פֿון די פֿאָלגנדיקע כּללים";
+"playlists.smart.rules" = "כּללים";
+"playlists.smart.add_rule" = "צולייגן אַ כּלל";
+"playlists.smart.sort" = "סאָרטירן";
+"playlists.smart.sort_by" = "סאָרטירן לויט";
+"playlists.smart.sort_random" = "צופֿעליק";
+"playlists.smart.sort_order" = "סדר";
+"playlists.smart.ascending" = "שטײַגנדיק";
+"playlists.smart.descending" = "פֿאַלנדיק";
+"playlists.smart.limit_results" = "באַגרענעצן די רעזולטאַטן";
+"playlists.smart.limit_count" = "%lld לידער";
+"playlists.smart.loading_rules" = "מען לאָדט אַרײַן די כּללים…";
+"playlists.smart.value_true" = "אמת";
+"playlists.smart.value_false" = "פֿאַלש";
+"playlists.smart.value_placeholder" = "ווערט";
+"playlists.smart.value_number" = "נומער";
+"playlists.smart.range_min" = "מינ.";
+"playlists.smart.range_max" = "מאַקס.";
+"playlists.smart.days" = "טעג";
+"playlists.smart.rules_load_failed" = "מען האָט נישט געקאָנט אַרײַנלאָדן די כּללים. קאָנטראָלירט די פֿאַרבינדונג.";
+
+/* Workout Settings */
+"settings.watch" = "Watch";
+"settings.workout.zone_crossfade" = "זאָנע־קראָספֿייד";
+"settings.workout.crossfade_footer" = "אויב אָנגעצונדן, גייט עס איבער צו אַ ליד מיטן פּאַסיקן BPM אין מיטן ליד, אויב אײַער האַרץ־שלאָג־זאָנע בײַט זיך. פֿאַרמאַכט לויט סטאַנדאַרד.";
+
+/* API Settings */
+"settings.api" = "API";
+"api.spotify" = "Spotify";
+"api.spotify.footer" = "גיט אַרײַן אײַערע Spotify־דעוועלאָפּער־קרעדענציאַלן כּדי אָנצוצינדן דעם אימפּאָרט פֿון פּלייליסטן. שאַפֿט אַן אַפּ אויף developer.spotify.com און נוצט דעם Client ID און דעם Client Secret.";
+"api.spotify.client_id" = "Client ID";
+"api.spotify.client_secret" = "Client Secret";
+"common.status.saved" = "אָפּגעהיט";
+
+/* Playlist Import */
+"playlists.import_playlist" = "אימפּאָרטירן אַ פּלייליסט";
+"import.title" = "אימפּאָרטירן אַ פּלייליסט";
+"import.url_section" = "URL פֿונעם פּלייליסט";
+"import.url_placeholder" = "Spotify אָדער אַן אַנדער URL";
+"import.load_button" = "אַרײַנלאָדן דעם פּלייליסט";
+"import.loading" = "מען לאָדט אַרײַן…";
+"import.matching" = "מען שטימט לידער צונויף…";
+"import.source_section" = "דער מקור־פּלייליסט";
+"import.existing_section" = "פֿאַראַנענער פּלייליסט אויפֿן סערווער";
+"import.existing_will_update" = "וועט אַקטואַליזירט ווערן (דער ID בלײַבט)";
+"import.existing_empty" = "נאָך קײן לידער נישטאָ";
+"import.target_server" = "דער ציל־סערווער";
+"import.import_section" = "אימפּאָרטירן";
+"import.start_button" = "אָנהייבן דעם אימפּאָרט";
+"import.importing" = "מען אימפּאָרטירט…";
+"import.done" = "דער אימפּאָרט איז פֿאַרטיק";
+"import.tracks" = "לידער";
+"import.not_found" = "נישט געפֿונען";
+"import.matched" = "צונויפֿגעשטימט";
+"import.skipped" = "אַריבערגעשפּרונגען (נישט געפֿונען)";
+
+/* Import Errors */
+"import.error.missing_credentials" = "קײן Spotify־קרעדענציאַלן נישט אײַנגעשטעלט. גייט צו אײַנשטעלונגען → API כּדי זיי צוצולייגן.";
+"import.error.invalid_url" = "מען האָט נישט געקאָנט אַרויסנעמען קײן פּלייליסט־ID פֿון דעם דאָזיקן URL.";
+"import.error.auth_failed" = "די Spotify־אָטענטיפֿיקאַציע איז נישט געלונגען. קאָנטראָלירט דעם Client ID און דעם Secret.";
+"import.error.fetch_failed %@" = "מען האָט נישט געקאָנט אַרײַננעמען דעם פּלייליסט: %@";
+"import.error.import_failed" = "דער אימפּאָרט איז נישט געלונגען. פּרוּווט נאָך אַ מאָל.";
+"import.error.playlist_not_accessible" = "דער דאָזיקער פּלייליסט קען מען נישט אימפּאָרטירן. Spotify־שאַפֿענע פּלייליסטן (Daily Mixes, Discover Weekly, רעדאַקציאָנעלע פּלייליסטן, אאַז״וו) זענען נישט צוטריטלעך אָן אַן אײַנלאָגירונג פֿונעם באַניצער.";
+"import.close" = "פֿאַרמאַכן";
+"import.paste" = "אַרײַנקלעפּן";
+"import.clear_field" = "רײניקן";
+"import.csv_source" = "Exportify CSV";
+"import.csv_import" = "אימפּאָרטירן אַ CSV־פֿײל (Exportify)";
+"import.csv_pick_other" = "אַן אַנדער CSV־פֿײל…";
+"romaji_info.title" = "וועגן ראָמאַדזשי טיטלען";
+"romaji_info.navidrome_only_title" = "נאָר Navidrome";
+"romaji_info.navidrome_only_body" = "די פֿונקציע פֿונקציאָנירט נאָר מיט Navidrome סערווערס. סטאַנדאַרד Subsonic און OpenSubsonic סערווערס גיבן בכלל נישט צו די טאַגס, אַזוי ראָמאַדזשי טיטלען קענען דאָרט קיינמאָל נישט אַרויסקומען, אַפֿילו אויב די דאַטייען אַליין זענען געטאַגט.";
+"romaji_info.setup_title" = "סערווער־קאָנפֿיגוראַציע פֿאָדערט זיך";
+"romaji_info.setup_body" = "Navidrome דאַרף האָבן די קאַסטאָם טאַגס ROMAJI_TITLE, ROMAJI_ARTIST און ROMAJI_ALBUM קאָנפֿיגורירט (דורך דעם Tags אײַנשטעלונג אין navidrome.toml) איידער עס קען זיי לייענען און צושטעלן.";
+"romaji_info.tagging_title" = "דאַטיי־טאַגינג פֿאָדערט זיך";
+"romaji_info.tagging_body" = "אײַערע מוזיק־דאַטייען דאַרפֿן אויך טאַקע טראָגן די טאַגס ROMAJI_TITLE, ROMAJI_ARTIST און ROMAJI_ALBUM. קאָנפֿיגורירן די קאַסטאָם טאַגס נאָר אויפֿן סערווער איז נישט גענוג — יעדער טרעק וואָס דאַרף ווײַזן אַ טיטל, אַרטיסט אָדער אַלבאָם אין ראָמאַדזשי דאַרף דעם פּאַסיקן טאַג געשריבן דירעקט אין דער דאַטיי.";
+"romaji_info.fallback_note" = "אויב פֿעלט אָדער די סערווער־קאָנפֿיגוראַציע אָדער די דאַטיי־טאַגס, ווערט אַנשטאָט געוויזן דער אָריגינעלער נאָמען — גאָרנישט צעברעכט זיך, אָבער קיין ראָמאַדזשי טיטל וועט נישט אַרויסקומען פֿאַר יענעם טרעק.";
+
+/* Windows only */
+"windows.add_to_queue" = "צולייגן צו דער ריי";
+"windows.shuffle" = "געמישט";
+"windows.repeat" = "איבערחזרן";
+"windows.back" = "צוריק";
+"windows.previous" = "פֿריִערדיקער";
+"windows.next" = "ווײַטער";
+"windows.play_pause" = "שפּילן/פּויזע";
+"windows.volume" = "הילך";
+"windows.play_all" = "שפּיל אַלץ";
+"windows.more" = "מער";
+"windows.now_playing" = "שפּילט איצט";
+"windows.cached" = "אין קעש";

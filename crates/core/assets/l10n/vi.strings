@@ -1,0 +1,843 @@
+/* Tabs */
+"tab.home" = "Trang chủ";
+"tab.library" = "Thư viện";
+"tab.playlists" = "Danh sách phát";
+"tab.settings" = "Cài đặt";
+"tab.search" = "Tìm kiếm";
+
+/* Library sections */
+"library.artists" = "Nghệ sĩ";
+"library.albums" = "Album";
+"library.songs" = "Bài hát";
+"library.genres" = "Thể loại";
+"library.downloads" = "Đã tải xuống";
+"library.favorites" = "Yêu thích";
+"library.radio" = "Radio";
+"library.artists.empty_title" = "Chưa có nghệ sĩ nào";
+"library.artists.empty_description" = "Nghệ sĩ của bạn sẽ xuất hiện ở đây sau khi đồng bộ.";
+"library.albums.empty_title" = "Chưa có album nào";
+"library.albums.empty_description" = "Album của bạn sẽ xuất hiện ở đây sau khi đồng bộ.";
+"library.radio.empty" = "Chưa có đài radio nào. Hãy thêm đài trong Navidrome.";
+"library.radio.live_stream" = "Phát trực tiếp";
+"common.label.unknown" = "Không xác định";
+"status.offline_mode" = "Chế độ ngoại tuyến";
+"status.no_network" = "Không có mạng";
+
+/* Common actions */
+"common.action.play" = "Phát";
+"common.action.done" = "Xong";
+"common.action.cancel" = "Hủy";
+"common.action.delete" = "Xóa";
+"common.action.clear" = "Xóa hết";
+"common.action.remove" = "Gỡ bỏ";
+"common.action.share" = "Chia sẻ";
+"common.action.download" = "Tải xuống";
+"common.action.remove_download" = "Xóa bản tải xuống";
+"common.action.create" = "Tạo";
+"common.action.ok" = "OK";
+"common.action.resync" = "Đồng bộ lại";
+"common.action.full_resync" = "Đồng bộ lại toàn bộ";
+"sync.partial.checking" = "Đang kiểm tra thư viện...";
+"sync.partial.removing_deleted" = "Đang xóa các mục đã bị xóa...";
+"sync.partial.scanning" = "Đang quét nghệ sĩ...";
+"common.action.reset" = "Đặt lại";
+"common.action.edit" = "Chỉnh sửa";
+"common.action.save" = "Lưu";
+"common.action.retry" = "Thử lại";
+"artwork.load_failed" = "Không khả dụng";
+"common.label.name" = "Tên";
+
+/* Common status */
+"common.status.loading" = "Đang tải...";
+"common.status.paused" = "Đã tạm dừng";
+"common.status.lossless" = "Không nén";
+"common.status.streaming" = "Phát trực tuyến";
+"common.status.cached" = "Đã lưu vào bộ nhớ đệm";
+"common.status.original" = "Gốc";
+"common.status.synchronized" = "Đã đồng bộ";
+"common.status.local" = "Cục bộ";
+"common.status.unlimited" = "Không giới hạn";
+"common.status.public" = "Công khai";
+"common.status.never" = "Chưa từng";
+"common.status.error" = "Lỗi";
+"common.status.not_found" = "Không tìm thấy";
+"common.label.system" = "Hệ thống";
+"common.label.status" = "Trạng thái";
+"common.label.mode" = "Chế độ";
+"common.label.quality" = "Chất lượng";
+"common.label.server" = "Máy chủ";
+"common.label.user" = "Người dùng";
+"common.label.artist" = "Nghệ sĩ";
+"common.label.song" = "Bài hát";
+"common.label.album" = "Album";
+"common.label.playlist" = "Danh sách phát";
+"common.status.off" = "Tắt";
+"common.label.bitrate" = "Bitrate";
+"common.label.custom" = "Tùy chỉnh";
+
+/* Player */
+"player.unknown_artist" = "Nghệ sĩ không xác định";
+
+/* Home */
+"home.recent_playlists" = "Danh sách phát gần đây";
+"home.recently_played" = "Đã phát gần đây";
+"home.recently_added" = "Mới thêm gần đây";
+"home.frequently_played" = "Nghe thường xuyên";
+"home.surprise_me" = "Ngẫu hứng cho tôi";
+"home.up_next" = "Tiếp theo";
+"home.queue_loaded" = "Đã tải hàng đợi";
+"home.downloading" = "Đang tải xuống";
+"home.server_filter.combined" = "Tất cả máy chủ";
+"home.server_filter.count %lld" = "%lld máy chủ";
+
+/* Not found alert */
+"common.alert.item_not_found" = "Không tìm thấy mục này trên máy chủ của bạn. Có thể mục này thuộc máy chủ khác hoặc đã bị xóa.";
+
+/* AlbumDetail */
+"album_detail.track_count" = "%d bài hát";
+"album.more_from %@" = "Thêm từ %@";
+"album.you_may_also_like" = "Có thể bạn cũng thích";
+"album.download" = "Tải album";
+"album.share" = "Chia sẻ album";
+"album.show_info" = "Xem thông tin";
+
+/* ArtistDetail */
+"artist.download" = "Tải nhạc của nghệ sĩ";
+"artist.remove_downloads" = "Xóa nội dung đã tải";
+"artist.share" = "Chia sẻ nghệ sĩ";
+"artist.view_on_lastfm" = "Xem trên Last.fm";
+"artist.view_on_spotify" = "Xem trên Spotify";
+"artist.about %@" = "Giới thiệu về %@";
+"artist.top_tracks" = "Bài hát nổi bật";
+"artist.similar" = "Nghệ sĩ tương tự";
+"artist.appears_also_in" = "Cũng xuất hiện trong";
+"artist.albums_filter.all" = "Tất cả";
+"artist.albums_filter.albums" = "Album";
+"artist.albums_filter.singles" = "Đĩa đơn";
+
+/* DownloadQueue */
+"downloads.empty_title" = "Chưa có gì được tải xuống";
+"downloads.empty_description" = "Tải danh sách phát, album hoặc bài hát để xem tại đây.";
+"downloads.in_progress" = "Đang xử lý";
+"downloads.failed" = "Thất bại";
+"downloads.completed" = "Đã hoàn tất";
+"downloads.queue_title" = "Hàng đợi tải xuống";
+"downloads.cancel_queue" = "Hủy hàng đợi";
+"downloads.cancel_queue_confirm" = "Hủy tất cả các lượt tải đang chờ và đang thực hiện?";
+"downloads.retry" = "Thử lại";
+"downloads.retry_all" = "Thử lại tất cả";
+
+/* Playlists */
+"playlists.syncing" = "Đang đồng bộ danh sách phát...";
+"playlists.empty_title" = "Chưa có danh sách phát";
+"playlists.empty_description" = "Bạn chưa có danh sách phát nào. Kéo xuống để đồng bộ.";
+"playlists.my_playlists" = "Danh sách phát của tôi";
+"playlists.shared_playlists" = "Danh sách phát được chia sẻ";
+"playlists.new_playlist" = "Danh sách phát mới";
+"playlists.create_failed" = "Không thể tạo danh sách phát.";
+"playlists.search_prompt" = "Tìm trong danh sách phát";
+"playlists.delete" = "Xóa danh sách phát";
+"playlists.share" = "Chia sẻ danh sách phát";
+"playlists.delete_confirm %@" = "Bạn có chắc muốn xóa \"%@\" không? Hành động này không thể hoàn tác.";
+"playlists.not_found" = "Không tìm thấy danh sách phát này trên máy chủ của bạn. Có thể nó thuộc máy chủ khác hoặc đã bị xóa.";
+"playlists.server_picker" = "Máy chủ";
+"playlists.pin" = "Ghim";
+"playlists.unpin" = "Bỏ ghim";
+"playlists.edit_playlist" = "Chỉnh sửa danh sách phát";
+"playlists.edit_failed" = "Không thể cập nhật danh sách phát.";
+"playlists.artwork" = "Ảnh bìa";
+"share.offline_public_link_unavailable" = "Liên kết công khai cần có kết nối máy chủ. Hãy chuyển sang liên kết ứng dụng để chia sẻ khi ngoại tuyến.";
+"share.offline_private_playlist_unavailable" = "Không thể chia sẻ danh sách phát riêng tư qua liên kết ứng dụng khi ngoại tuyến. Hãy đặt danh sách phát thành công khai hoặc kết nối với máy chủ trước.";
+
+/* Playlists sort / view / filter */
+"playlists.sort.name" = "Theo tên";
+"playlists.sort.date_created" = "Ngày tạo";
+"playlists.sort.last_modified" = "Sửa đổi gần nhất";
+"playlists.sort.duration" = "Thời lượng";
+"playlists.sort.song_count" = "Số bài hát";
+"playlists.view.list" = "Danh sách";
+"playlists.view.grid" = "Lưới";
+"playlists.filter.all" = "Tất cả danh sách phát";
+"playlists.filter.downloaded" = "Đã tải xuống";
+"playlists.filter.owner" = "Lọc theo chủ sở hữu";
+"playlists.filter.all_owners" = "Tất cả chủ sở hữu";
+
+/* Liked Songs pseudo-playlist */
+"playlists.liked_songs" = "Bài hát yêu thích";
+"playlists.liked_songs.empty_title" = "Chưa có bài hát yêu thích";
+"playlists.liked_songs.empty_description" = "Thích các bài hát để xem chúng tại đây.";
+"playlists.liked_songs.copy_link" = "Sao chép liên kết ứng dụng";
+"liked_songs.sort.date_added" = "Ngày thêm";
+"liked_songs.sort.artist" = "Nghệ sĩ";
+
+/* PlaylistDetail */
+"playlist_detail.no_tracks" = "Không có bài hát nào";
+"playlist_detail.empty_description" = "Danh sách phát này trống hoặc chưa được đồng bộ.";
+"playlist_detail.search_in %@" = "Tìm trong %@";
+"playlist_detail.sort" = "Sắp xếp";
+"playlist_detail.sort.custom" = "Mặc định";
+"playlist_detail.sort.title" = "Tiêu đề";
+"playlist_detail.sort.duration" = "Thời lượng";
+"playlist_detail.sort.reversed" = "Đảo ngược";
+"playlist_detail.remove_downloads" = "Xóa nội dung đã tải";
+"playlist_detail.remove_downloads_confirm %@" = "Xóa tất cả bài hát và ảnh bìa đã tải xuống cho \"%@\"? Các bài hát dùng chung với danh sách phát khác đã tải xuống sẽ được giữ lại.";
+
+/* Duration formats */
+"common.duration.hours_minutes" = "%d giờ %d phút";
+"common.duration.minutes" = "%d phút";
+
+/* LibraryDownloads */
+"library.downloads.no_playlists" = "Chưa tải danh sách phát nào";
+"library.downloads.no_playlists_desc" = "Tải một danh sách phát để dùng ngoại tuyến.";
+"library.downloads.no_albums" = "Chưa tải album nào";
+"library.downloads.no_albums_desc" = "Tải một album để dùng ngoại tuyến.";
+"library.downloads.no_songs" = "Chưa tải bài hát nào";
+"library.downloads.no_songs_desc" = "Các bài hát bạn tải xuống vĩnh viễn sẽ xuất hiện tại đây.";
+"library.downloads.no_artists" = "Chưa tải nghệ sĩ nào";
+"library.downloads.no_artists_desc" = "Các nghệ sĩ mà bạn đã tải bài hát sẽ xuất hiện tại đây.";
+"library.downloads.no_singles" = "Chưa tải đĩa đơn nào";
+"library.downloads.no_singles_desc" = "Các đĩa đơn và EP bạn tải xuống sẽ xuất hiện tại đây.";
+"library.downloads.filter.albums" = "Album";
+"library.downloads.filter.singles" = "Đĩa đơn";
+
+/* LibraryFavorites */
+"library.favorites.empty_title" = "Chưa có mục yêu thích";
+"library.favorites.empty_description" = "Đánh dấu sao cho bài hát, album và nghệ sĩ trong Navidrome để xem tại đây.";
+"library.favorites.artists" = "Nghệ sĩ yêu thích";
+"library.favorites.albums" = "Album yêu thích";
+"library.favorites.songs" = "Bài hát yêu thích";
+
+/* Search */
+"search.top_hits" = "Kết quả phù hợp nhất";
+"search.prompt" = "Nghệ sĩ, album, bài hát";
+"search.find_prompt" = "Tìm nghệ sĩ, album và bài hát";
+"search.recent_searches" = "Tìm kiếm gần đây";
+
+/* Settings */
+"settings.offline_mode" = "Chế độ ngoại tuyến";
+"settings.offline_mode_footer" = "Khi bật, ứng dụng sẽ không kết nối với máy chủ và chỉ dùng dữ liệu cục bộ. Lượt nghe được lưu lại và tự động gửi đi khi bạn tắt chế độ ngoại tuyến.";
+"settings.manage_servers" = "Quản lý máy chủ";
+"settings.playback" = "Phát nhạc";
+"settings.storage" = "Bộ nhớ";
+"settings.appearance" = "Giao diện";
+"settings.lyrics" = "Lời bài hát";
+"settings.lyrics.radiant_lyrics" = "Radiant Lyrics";
+"settings.lyrics.radiant_lyrics_footer" = "Radiant Lyrics hoạt động tốt nhất khi bài hát của bạn được gắn thẻ ISRC.";
+"settings.lyrics.radiant_lyrics_enabled" = "Bật Radiant Lyrics";
+"settings.lyrics.radiant_lyrics_romanization" = "Phiên âm La-tinh";
+"settings.lyrics.radiant_lyrics_sparkles" = "Hiệu ứng lấp lánh";
+"settings.lyrics.ai_synthesize" = "Tổng hợp AI";
+"settings.lyrics.ai_synthesize_footer" = "Khi bật, Radiant Lyrics sẽ dùng mô hình AI phía máy chủ để tạo thời gian đồng bộ theo từng từ cho các bài hát chỉ có lời theo từng dòng. Mặc định tắt — bật tính năng này sẽ gửi yêu cầu của bạn đến mô hình AI đó.";
+"settings.lyrics.radiant_lyrics_credit" = "Cảm ơn meowarex đã hỗ trợ VeloSonic";
+"settings.lyrics.radiant_lyrics_clear_cache" = "Xóa lời bài hát đã lưu bộ nhớ đệm";
+"settings.lyrics.radiant_lyrics_clear_cache_confirm" = "Thao tác này sẽ xóa toàn bộ Radiant Lyrics đã lưu trong bộ nhớ đệm. Chúng sẽ được tải lại vào lần phát tiếp theo của mỗi bài hát.";
+"settings.lyrics.cache_list.title" = "Lời bài hát đã lưu";
+"settings.lyrics.cache_list.count %lld" = "%lld đã lưu";
+"settings.lyrics.cache_list.empty" = "Chưa có lời bài hát nào được lưu";
+"settings.lyrics.cache_detail.lines" = "Số dòng";
+"settings.lyrics.cache_detail.cached_at" = "Đã lưu lúc";
+"settings.lyrics.cache_detail.content" = "Lời bài hát";
+"settings.lyrics.cache_detail.raw_content" = "Nội dung thô";
+"settings.lyrics.cache_detail.delete_confirm_title" = "Xóa lời bài hát đã lưu?";
+"settings.lyrics.cache_detail.delete_confirm_message" = "Thao tác này sẽ xóa lời bài hát đã lưu cho bài hát này. Nó sẽ được tải lại vào lần phát tiếp theo.";
+"settings.lyrics_sync" = "Đồng bộ lời bài hát";
+"settings.sharing" = "Chia sẻ";
+"settings.language" = "Ngôn ngữ";
+"settings.language.change" = "Đổi ngôn ngữ ứng dụng";
+"settings.support" = "Hỗ trợ";
+"settings.support.github" = "GitHub";
+"settings.support.discord" = "Discord";
+"settings.account" = "Tài khoản";
+"settings.logout" = "Đăng xuất";
+"settings.log_out" = "Đăng xuất";
+"settings.logout_confirm" = "Bạn có chắc muốn đăng xuất không? Toàn bộ dữ liệu cục bộ, bao gồm cơ sở dữ liệu, bộ nhớ đệm và nội dung tải xuống vĩnh viễn, sẽ bị xóa hoàn toàn.";
+
+/* ManageServers */
+"settings.servers.offline_mode_active" = "Đang bật chế độ ngoại tuyến – đồng bộ đã bị tắt";
+"settings.servers.manage_addresses" = "Quản lý địa chỉ";
+"settings.servers.manage_shares" = "Quản lý liên kết chia sẻ";
+"settings.servers.sync_status" = "Trạng thái đồng bộ";
+"settings.servers.sync_footer" = "Nếu bạn thấy dữ liệu không khớp với máy chủ, hãy thử đồng bộ lại để làm mới cơ sở dữ liệu cục bộ của ứng dụng.";
+"settings.servers.last_sync" = "Lần đồng bộ gần nhất";
+"settings.servers.ago" = "trước";
+"settings.servers.album_artists" = "Nghệ sĩ album";
+"settings.servers.all_artists" = "Tất cả nghệ sĩ";
+"settings.servers.local_database" = "Cơ sở dữ liệu cục bộ";
+"settings.servers.downloaded_songs" = "Bài hát đã tải xuống";
+"settings.servers.eta" = "Thời gian ước tính";
+"server_detail.section.info" = "Thông tin";
+"server_detail.domain" = "Tên miền";
+"server_detail.server_type" = "Loại máy chủ";
+"server_detail.server_version" = "Phiên bản máy chủ";
+"server_detail.connection" = "Kết nối";
+"server_detail.online" = "Trực tuyến";
+"server_detail.offline" = "Ngoại tuyến";
+"server_detail.section.actions" = "Quét thư viện máy chủ";
+"server_detail.section.actions_footer" = "Yêu cầu máy chủ quét lại các tệp nhạc trên đĩa để tìm bài hát mới, đã thay đổi hoặc đã bị xóa. Việc này khác với đồng bộ của ứng dụng, vốn chỉ cập nhật những gì VeloSonic đã lưu cục bộ — chỉ khả dụng với tài khoản có quyền quản trị trên máy chủ này.";
+"server_detail.action.quick_scan" = "Quét nhanh";
+"server_detail.action.full_scan" = "Quét toàn bộ";
+"server_detail.scan.remote_folders" = "Thư mục trên máy chủ";
+"server_detail.scan.remote_songs" = "Bài hát trên máy chủ";
+"server_detail.scan.last_scan" = "Lần quét gần nhất";
+"server_detail.scan.scanning" = "Đang quét thư viện máy chủ…";
+"server_detail.scan.scanning_count %lld" = "Đang quét thư viện máy chủ… đã tìm thấy %lld bài hát";
+"server_detail.section.now_playing" = "Đang phát";
+"server_detail.section.now_playing_footer" = "Xem trực tiếp những gì tất cả người dùng trên máy chủ này đang nghe — chỉ dành cho tài khoản có quyền quản trị trên máy chủ này.";
+"server_detail.now_playing.empty" = "Hiện chưa có ai đang nghe.";
+"server_detail.now_playing.offline" = "Đang bật chế độ ngoại tuyến – hiện không khả dụng";
+"server_detail.delete_connection" = "Xóa kết nối";
+
+/* ManageShares */
+"settings.shares.empty_title" = "Chưa có liên kết chia sẻ";
+"settings.shares.empty_description" = "Các liên kết chia sẻ bạn tạo sẽ xuất hiện tại đây.";
+"settings.shares.my_shares" = "Chia sẻ của tôi";
+"settings.shares.delete" = "Xóa liên kết chia sẻ";
+"settings.shares.delete_confirm" = "Bạn có chắc muốn xóa liên kết chia sẻ này không? Liên kết sẽ không còn hoạt động.";
+"settings.shares.copy_link" = "Sao chép liên kết";
+"settings.shares.no_expiry" = "Không hết hạn";
+"settings.shares.expires %@" = "Hết hạn vào %@";
+
+/* PlaybackSettings */
+"settings.playback.scrobble" = "Scrobble";
+"settings.playback.scrobble_after" = "Scrobble sau";
+"settings.playback.percent_10" = "Hoàn thành 10%";
+"settings.playback.percent_20" = "Hoàn thành 20%";
+"settings.playback.percent_25" = "Hoàn thành 25%";
+"settings.playback.percent_50" = "Hoàn thành 50%";
+"settings.playback.percent_75" = "Hoàn thành 75%";
+"settings.playback.percent_90" = "Hoàn thành 90%";
+"settings.playback.queued_offline" = "Đã thêm vào hàng đợi ngoại tuyến";
+"settings.playback.replaygain_footer" = "Chuẩn hóa âm lượng dựa trên siêu dữ liệu";
+"settings.playback.replaygain" = "ReplayGain";
+"settings.playback.gapless_footer" = "Loại bỏ khoảng dừng giữa các bài hát liên tiếp khi cả hai đã được tải xuống hoặc lưu vào bộ nhớ đệm. Không ảnh hưởng đến các bài hát cần phát trực tuyến từ máy chủ.";
+"settings.playback.gapless" = "Phát không ngắt quãng";
+"settings.playback.crossfade_footer" = "Chồng đoạn cuối của một bài hát với đoạn đầu của bài tiếp theo trong khoảng thời gian bên dưới. Chỉ áp dụng khi cả hai bài đã được tải xuống hoặc lưu vào bộ nhớ đệm, và được ưu tiên hơn Phát không ngắt quãng nếu cả hai đều được bật.";
+"settings.playback.crossfade" = "Chuyển bài mượt";
+"settings.playback.crossfade_duration" = "Thời gian chuyển bài mượt";
+"settings.playback.continuous_playback" = "Phát liên tục";
+"settings.playback.sync_queue_footer" = "Tính năng thử nghiệm! Khi bật, ứng dụng sẽ đồng bộ hàng đợi phát và vị trí phát trên mọi thiết bị hỗ trợ tính năng này. Để tiếp tục hàng đợi phát, hãy nhấn nút cạnh tiêu đề \"Tiếp theo\" trên màn hình chính.";
+"settings.playback.sync_queue" = "Đồng bộ hàng đợi phát giữa các thiết bị";
+"settings.playback.transcoding" = "Chuyển mã";
+"settings.playback.transcoding_footer" = "Theo mặc định, ứng dụng phát định dạng tệp gốc trên máy chủ.";
+"settings.playback.cellular" = "Dữ liệu di động";
+"settings.playback.wifi" = "Wi-Fi";
+"settings.playback.cellular_settings" = "Cài đặt dữ liệu di động";
+"settings.playback.wifi_settings" = "Cài đặt Wi-Fi";
+"settings.playback.streaming_mode" = "Chế độ phát trực tuyến";
+"settings.playback.streaming_mode_footer" = "Phát trực tiếp từ máy chủ các bài hát chưa được lưu vào bộ nhớ đệm hoặc tải xuống, mà không lưu vào bộ nhớ đệm cục bộ. Các bài hát đã lưu vào bộ nhớ đệm hoặc đã tải xuống vẫn phát từ ổ đĩa như bình thường.";
+"settings.playback.prefer_lossless" = "Ưu tiên chất lượng không nén khi dùng Wi-Fi";
+"settings.playback.prefer_lossless_footer" = "Khi bật, ứng dụng sẽ cố dùng định dạng không nén gốc khi kết nối Wi-Fi nếu tệp đã lưu bộ nhớ đệm hoặc đã tải xuống bị chuyển sang định dạng nén mất dữ liệu.";
+"settings.playback.lyrics_source_footer" = "\"Tự động\" – Lấy từ máy chủ của bạn trước, nếu không có thì lấy từ Lrclib\n\"Máy chủ\" – Chỉ lấy từ máy chủ của bạn\n\"Lrclib\" – Chỉ lấy từ Lrclib";
+"settings.playback.lyrics_source" = "Nguồn lời bài hát";
+"settings.playback.lyrics_source_auto" = "Tự động";
+"settings.playback.lyrics_source_server" = "Máy chủ";
+"settings.appearance.player" = "Trình phát";
+"settings.appearance.show_player_rating" = "Hiện xếp hạng sao trong trình phát";
+"settings.appearance.romaji" = "Romaji";
+"settings.appearance.romaji_footer" = "Hiển thị tên bài hát, album và nghệ sĩ tiếng Nhật bằng Romaji khi máy chủ cung cấp. Cần đồng bộ để lấy dữ liệu sau khi bật.";
+"settings.appearance.show_romaji_titles" = "Hiện tiêu đề Romaji";
+"settings.appearance.romaji_learn_more" = "Tìm hiểu thêm";
+"settings.playback.screen_awake_footer" = "Không cho màn hình tự khóa trong khi phát nhạc.";
+"settings.playback.keep_screen_awake" = "Giữ màn hình luôn sáng";
+"settings.playback.mix_limit" = "Số bài hát mỗi đợt";
+"settings.playback.mode_similar_mix" = "Mix tương tự";
+"settings.playback.mode_artist_mix" = "Mix theo nghệ sĩ";
+"settings.playback.mode_genre_mix" = "Mix theo thể loại";
+"settings.playback.mode_global_mix" = "Mix toàn thư viện";
+"settings.playback.sonic_similar_songs" = "Bài hát có âm thanh tương tự";
+"settings.playback.sonic_similar_songs_footer" = "Tải các bài hát có âm thanh tương tự bài đang phát bằng cách phân tích âm thanh phía máy chủ (ví dụ AudioMuse-AI). Yêu cầu Navidrome 0.62 trở lên với plugin phân tích tương thích được cài đặt.";
+"settings.playback.sfw_mode" = "Chế độ nội dung phù hợp";
+"settings.playback.sfw_mode_footer" = "Các bài hát có nội dung nhạy cảm sẽ bị làm mờ và không thể phát hoặc thêm vào hàng đợi — bao gồm cả album, danh sách phát, mix theo nghệ sĩ và chế độ phát liên tục.";
+
+/* EQ Settings */
+"settings.eq" = "Cân bằng âm thanh";
+"settings.eq.enabled" = "Cân bằng âm thanh";
+"settings.eq.footer" = "Không thể dùng cân bằng âm thanh cho luồng radio do giới hạn của hệ thống.";
+"settings.eq.presets" = "Cài đặt sẵn";
+"settings.eq.bands" = "Dải tần";
+"settings.eq.reset" = "Đặt lại về mức bằng phẳng";
+"settings.eq.preset" = "Cài đặt sẵn";
+"settings.eq.preset_none" = "Tùy chỉnh";
+"settings.eq.save_as_preset" = "Lưu thành cài đặt sẵn";
+"settings.eq.save_preset_title" = "Lưu thành cài đặt sẵn";
+"settings.eq.preset_name_placeholder" = "Tên";
+"settings.eq.manage_presets" = "Quản lý cài đặt sẵn";
+"settings.eq.edit_preset" = "Chỉnh sửa cài đặt sẵn";
+"settings.eq.reset_to_default" = "Đặt lại về mặc định";
+
+/* StorageSettings */
+"settings.storage.information" = "Thông tin bộ nhớ";
+"settings.storage.temp_cache" = "Bộ nhớ đệm tạm thời";
+"settings.storage.permanent_downloads" = "Nội dung tải xuống vĩnh viễn";
+"settings.storage.artwork_cache" = "Bộ nhớ đệm ảnh bìa";
+"settings.storage.confirm_clear_cache" = "Bạn có chắc muốn xóa bộ nhớ đệm tạm thời không?";
+"settings.storage.clear_temp_cache" = "Xóa bộ nhớ đệm tạm thời";
+"settings.storage.confirm_clear_downloads" = "Bạn có chắc muốn xóa toàn bộ nội dung tải xuống vĩnh viễn không?";
+"settings.storage.clear_downloads" = "Xóa nội dung tải xuống vĩnh viễn";
+"settings.storage.confirm_clear_artworks" = "Bạn có chắc muốn xóa bộ nhớ đệm ảnh bìa không?";
+"settings.storage.clear_artworks" = "Xóa bộ nhớ đệm ảnh bìa";
+"settings.storage.confirm_clear_all" = "Bạn có chắc muốn xóa toàn bộ bộ nhớ đệm của ứng dụng không?";
+"settings.storage.clear_all" = "Xóa toàn bộ bộ nhớ đệm của ứng dụng";
+"settings.storage.pre_caching" = "Đệm trước";
+"settings.storage.pre_caching_footer" = "Bài hát hiện tại luôn được lưu vào bộ nhớ đệm trước khi phát. Bật đệm trước để tự động tải các bài hát tiếp theo trong hàng đợi.";
+"settings.storage.cache_limit" = "Giới hạn bộ nhớ đệm";
+"settings.storage.cache_limit_label" = "Giới hạn bộ nhớ đệm tạm thời";
+"settings.storage.cache_limit_footer" = "Bộ nhớ đệm tạm thời sẽ tự động được dọn dẹp khi vượt quá giới hạn này, chỉ giữ lại bài hát hiện tại và các bài hát sắp phát đã đệm trước.";
+"settings.storage.pre_cache_next" = "Đệm trước các bài hát tiếp theo";
+"settings.storage.download_quality" = "Chất lượng tải xuống";
+"settings.storage.download_quality_footer" = "Đặt định dạng và bitrate cho nội dung tải xuống ngoại tuyến vĩnh viễn.";
+"settings.storage.download_via" = "Tải xuống qua";
+"settings.storage.network_wifi_only" = "Chỉ Wi-Fi";
+"settings.storage.network_wifi_cellular" = "Wi-Fi + Dữ liệu di động";
+"settings.storage.clear_cache" = "Xóa bộ nhớ đệm";
+"settings.storage.maintenance" = "Bảo trì";
+"settings.storage.maintenance_footer" = "Việc dọn dẹp sẽ xóa các bản sao cũ còn sót lại do thay đổi cài đặt chất lượng, cùng với các tệp không còn liên kết với danh sách phát, album hoặc bài hát đã tải xuống nào. Nhạc bạn đã tải xuống sẽ không bao giờ bị xóa.";
+"settings.storage.cleanup_orphans" = "Dọn dẹp tệp không dùng đến";
+"settings.storage.cleanup_orphans_none" = "Không tìm thấy tệp không dùng đến nào.";
+"settings.storage.cleanup_orphans_result" = "Đã xóa %d tệp không dùng đến.";
+"settings.storage.verify_playlists" = "Kiểm tra danh sách phát đã tải xuống";
+"settings.storage.verify_playlists_offline" = "Không có kết nối internet — hãy thử lại khi bạn có mạng.";
+"settings.storage.verify_playlists_ok" = "Tất cả bài hát trong các danh sách phát đã tải xuống đầy đủ đều có sẵn cục bộ.";
+"settings.storage.verify_playlists_result" = "Đã thêm %d bài hát còn thiếu vào hàng đợi tải xuống, thuộc %d danh sách phát.";
+
+/* AppearanceSettings */
+"settings.appearance.animated_artwork" = "Ảnh bìa động";
+"settings.appearance.animated_artwork_footer" = "Ảnh bìa động dùng định dạng WebP, tiết kiệm tài nguyên hơn tệp video, nhưng vẫn có thể làm tăng mức tiêu thụ pin. Hãy tắt tính năng này để giảm hao pin hoặc khắc phục sự cố hiệu năng.";
+"settings.appearance.animated_artworks" = "Ảnh bìa động";
+"settings.appearance.animated_album_grid" = "Hoạt ảnh cho lưới album";
+"settings.appearance.disable_animated_lockscreen" = "Tắt ảnh bìa động trên màn hình khóa";
+"settings.appearance.apply_missing_artworks" = "Tự tải ảnh bìa động còn thiếu";
+"settings.appearance.api_enabled" = "Bật API";
+"settings.appearance.artwork_source" = "Nguồn ảnh bìa động";
+"settings.appearance.artwork_api" = "API ảnh bìa";
+"settings.appearance.api_url" = "URL API";
+"settings.appearance.api_url_footer" = "API này trả về tệp video và có thể làm tăng mức tiêu thụ pin. Mẫu URL: dùng {artistName}, {albumName}, {songName} và {isrc} làm chỗ giữ chỗ. API phải trả về đối tượng JSON có các trường url (1:1) và url_tall (3:4).";
+"settings.appearance.reset_to_default" = "Đặt lại về mặc định";
+"settings.appearance.reset_confirm" = "Đặt lại URL API về mặc định?";
+
+/* TranscodingDetail */
+"settings.transcoding.format" = "Định dạng chuyển mã";
+"settings.transcoding.unlimited" = "Không giới hạn";
+"settings.transcoding.maximum" = "Tối đa";
+"settings.transcoding.only_lossless" = "Chỉ chuyển mã tệp không nén";
+"settings.transcoding.custom" = "Tùy chỉnh";
+"settings.transcoding.custom_placeholder" = "Định dạng (ví dụ: ogg)";
+"settings.transcoding.custom_bitrate_placeholder" = "Bitrate tính bằng kbps (ví dụ: 480)";
+
+/* DebugSettings */
+"settings.debug" = "Gỡ lỗi";
+"settings.debug.enable_logs" = "Bật ghi nhật ký";
+"settings.debug.enable_logs_footer" = "Khi bật, mọi hoạt động của ứng dụng sẽ được ghi vào tệp nhật ký trong thư mục Documents/logs. Nhật ký được lưu theo từng phiên và có thể chia sẻ để hỗ trợ gỡ lỗi từ xa.";
+"settings.debug.privacy" = "Quyền riêng tư của nhật ký";
+"settings.debug.privacy_footer" = "Các giá trị nhạy cảm sẽ được thay bằng [REDACTED] hoặc [REDACTED_HOST] trong mọi tệp nhật ký. Chỉ tắt tùy chọn này khi cần gỡ lỗi, vì khi đó nhật ký có thể chứa thông tin đăng nhập.";
+"settings.debug.redact_host" = "Ẩn địa chỉ máy chủ";
+"settings.debug.redact_user_details" = "Ẩn thông tin đăng nhập người dùng";
+"settings.debug.memory_diagnostics" = "Chẩn đoán bộ nhớ";
+"settings.debug.memory_diagnostics_footer" = "Ghi lại mức sử dụng bộ nhớ của ứng dụng mỗi 5 giây để giúp chẩn đoán tình trạng dùng RAM quá mức. Mặc định tắt vì sẽ tạo ra rất nhiều mục nhật ký.";
+"settings.debug.radiant_lyrics_logging" = "Ghi nhật ký Radiant Lyrics";
+"settings.debug.radiant_lyrics_logging_footer" = "Ghi lại các yêu cầu API Radiant Lyrics — URL yêu cầu, thời gian phản hồi và kết quả phân tích — mỗi dòng cho một lượt tra cứu. Tắt theo mặc định.";
+"settings.debug.radiant_lyrics_timing_logging" = "Ghi nhật ký thời gian Radiant Lyrics";
+"settings.debug.radiant_lyrics_timing_logging_footer" = "Ghi lại từ nào đang được hiển thị khi phát nhạc tiến triển, tối đa khoảng 10 lần mỗi giây khi một dòng đồng bộ theo từ đang hiển thị. Tách biệt với ghi nhật ký yêu cầu ở trên vì mục này ồn ào hơn nhiều — tắt theo mặc định.";
+"settings.debug.current_session" = "Phiên hiện tại";
+"settings.debug.no_entries" = "Chưa có mục nhật ký nào.";
+"settings.debug.filter_placeholder" = "Lọc theo từ khóa…";
+"settings.debug.refresh" = "Làm mới";
+"settings.debug.copy_log" = "Sao chép vào bộ nhớ tạm";
+"settings.debug.view_full_log" = "Xem toàn bộ nhật ký";
+"settings.debug.copied" = "Đã sao chép!";
+"settings.debug.share" = "Chia sẻ & quản lý";
+"settings.debug.share_log" = "Chia sẻ nhật ký hiện tại";
+"settings.debug.share_all_logs" = "Chia sẻ tất cả nhật ký";
+"settings.debug.log_file" = "Tệp nhật ký";
+"settings.debug.all_logs" = "Tất cả tệp nhật ký";
+"settings.debug.clear_logs" = "Xóa tất cả nhật ký";
+"settings.debug.clear_logs_confirm" = "Xóa tất cả các tệp nhật ký? Hành động này không thể hoàn tác.";
+
+/* Backup & Restore */
+"settings.backup" = "Sao lưu & khôi phục";
+"settings.backup.db_size" = "Dung lượng cơ sở dữ liệu";
+"settings.backup.export" = "Xuất cơ sở dữ liệu";
+"settings.backup.export_footer" = "Tạo bản sao lưu thư viện cục bộ mà bạn có thể lưu vào Tệp hoặc chia sẻ.";
+"settings.backup.export_success" = "Đã tạo bản sao lưu";
+"settings.backup.export_done_title" = "Xuất hoàn tất";
+"settings.backup.share" = "Chia sẻ bản sao lưu";
+"settings.backup.import" = "Nhập cơ sở dữ liệu";
+"settings.backup.import_footer" = "Thay thế thư viện cục bộ của bạn bằng bản sao lưu đã chọn. Toàn bộ dữ liệu cục bộ hiện tại sẽ bị xóa. Thông tin đăng nhập máy chủ sẽ không bị ảnh hưởng.";
+"settings.backup.import_confirm_title" = "Thay thế cơ sở dữ liệu?";
+"settings.backup.import_confirm_message" = "Thao tác này sẽ xóa thư viện cục bộ hiện tại và thay bằng bản sao lưu đã chọn. Thông tin đăng nhập máy chủ vẫn được giữ nguyên.";
+"settings.backup.import_confirm_action" = "Nhập và thay thế";
+"settings.backup.error.store_missing" = "Không tìm thấy cơ sở dữ liệu cục bộ để xuất.";
+"settings.backup.error.invalid_file" = "Tệp đã chọn không phải là bản sao lưu VeloSonic hợp lệ.";
+"settings.database" = "Cơ sở dữ liệu";
+"settings.backup.cleanup_history" = "Xóa lịch sử thay đổi";
+"settings.backup.icloud_sync" = "Đồng bộ lên iCloud";
+"settings.backup.icloud_import" = "Nhập từ iCloud";
+"settings.backup.error.icloud_unavailable" = "iCloud không khả dụng. Vui lòng đăng nhập iCloud trong Cài đặt.";
+"settings.backup.error.icloud_no_backup" = "Không tìm thấy bản sao lưu trên iCloud. Hãy đồng bộ cơ sở dữ liệu lên iCloud trước.";
+
+/* SharingSettings */
+"settings.sharing.default_link_type" = "Loại liên kết mặc định";
+"settings.sharing.link_type" = "Loại liên kết";
+"settings.sharing.public_link_footer" = "Chia sẻ URL web của máy chủ Navidrome. Bất kỳ ai có liên kết đều có thể phát nhạc mà không cần ứng dụng.";
+"settings.sharing.app_link_footer" = "Chia sẻ liên kết sâu velosonic://. Người nhận cần cài đặt VeloSonic để mở liên kết.";
+"settings.sharing.type_public_link" = "Liên kết công khai";
+"settings.sharing.type_app_link" = "Liên kết ứng dụng";
+
+/* ShareSheet */
+"share.seven_days" = "7 ngày";
+"share.thirty_days" = "30 ngày";
+"share.options" = "Tùy chọn chia sẻ";
+"share.description_optional" = "Mô tả (không bắt buộc)";
+"share.expires" = "Hết hạn";
+"share.allow_downloads" = "Cho phép tải xuống";
+"share.share_type %@" = "Chia sẻ %@";
+"share.create_failed" = "Không thể tạo liên kết chia sẻ trên máy chủ. Vui lòng kiểm tra kết nối.";
+"share.invalid_url" = "Máy chủ trả về URL không hợp lệ.";
+
+/* SyncView */
+"sync.title" = "Đồng bộ thư viện";
+"sync.resync.deleting" = "Đang xóa dữ liệu cục bộ...";
+"sync.resync.artists" = "Đang tải nghệ sĩ...";
+"sync.resync.albums_progress" = "Đang tải album %d / %d";
+"sync.resync.tracks_progress" = "Đang tải bài hát %d / %d";
+"sync.resync.playlists" = "Đang đồng bộ danh sách phát...";
+"sync.resync.playlists_progress" = "Danh sách phát %d / %d";
+"sync.resync.starred" = "Đang đồng bộ mục yêu thích...";
+"sync.resync.radio" = "Đang đồng bộ đài radio...";
+"sync.resync.finalizing" = "Đang hoàn tất...";
+"sync.resync.done" = "Thư viện đã được cập nhật";
+"sync.server_progress" = "Máy chủ %d / %d: %@";
+"sync.description" = "Lần đầu có thể mất một chút thời gian. Bước này giúp đảm bảo ứng dụng hoạt động được khi ngoại tuyến.";
+"sync.preparing" = "Đang chuẩn bị...";
+"sync.live_activity.title" = "Đang đồng bộ thư viện";
+
+/* TrackRow */
+"track.unlike" = "Bỏ thích";
+"track.like" = "Thích";
+"track.play_next" = "Phát tiếp theo";
+"track.instant_mix" = "Mix tức thì";
+"track.add_to_playlist" = "Thêm vào danh sách phát";
+"track.share_song" = "Chia sẻ bài hát";
+"track.show_info" = "Xem thông tin";
+"track.create_playlist_first" = "Hãy tạo danh sách phát trên Navidrome trước.";
+
+/* UpNext */
+"up_next.empty" = "Hàng đợi trống";
+"up_next.delete_queue" = "Xóa hàng đợi";
+"up_next.delete_confirm" = "Tất cả bài hát sẽ bị xóa khỏi hàng đợi và trình phát sẽ được đặt lại.";
+"up_next.refetch" = "Tải lại hàng đợi đã đồng bộ";
+"up_next.fetch_failed" = "Không thể tải hàng đợi từ máy chủ";
+
+/* Queue History */
+"queue_history.title" = "Lịch sử hàng đợi";
+"queue_history.empty" = "Chưa có hàng đợi trước đó";
+"queue_history.untitled" = "Bài hát";
+"queue_history.songs_count %lld" = "%lld bài hát";
+
+/* Lyrics */
+"lyrics.loading" = "Đang tải lời bài hát…";
+"lyrics.not_available" = "Không có lời bài hát";
+
+/* Login */
+"login.server_connection" = "Kết nối máy chủ";
+"login.server_url" = "URL máy chủ";
+"login.username" = "Tên đăng nhập";
+"login.password" = "Mật khẩu";
+"login.connect" = "Kết nối";
+"login.failed" = "Kết nối thất bại. Vui lòng kiểm tra thông tin đăng nhập hoặc địa chỉ máy chủ.";
+
+/* Servers */
+"login.show_logs" = "Hiện nhật ký gỡ lỗi";
+"login.hide_logs" = "Ẩn nhật ký gỡ lỗi";
+"login.or" = "hoặc";
+"login.restore_from_backup" = "Khôi phục từ bản sao lưu";
+"login.restore_from_icloud" = "Khôi phục từ iCloud";
+"login.restore_from_backup_footer" = "Nhập bản sao lưu VeloSonic để khôi phục thư viện mà không cần đăng nhập trước.";
+
+"servers.add_server" = "Thêm máy chủ";
+"servers.edit_server" = "Chỉnh sửa máy chủ";
+"servers.name_optional" = "Tên (không bắt buộc)";
+"servers.delete_title" = "Gỡ bỏ máy chủ";
+"servers.delete_confirm %@" = "Gỡ bỏ \"%@\" cùng toàn bộ dữ liệu thư viện cục bộ của nó?";
+"servers.migrate_title" = "Địa chỉ máy chủ đã thay đổi";
+"servers.migrate_message" = "Các tệp trong bộ nhớ đệm và mục cơ sở dữ liệu vẫn đang tham chiếu đến địa chỉ cũ. Chuyển chúng sang địa chỉ mới ngay bây giờ?";
+"servers.migrate_confirm" = "Chuyển đổi";
+"servers.migrating" = "Đang chuyển dữ liệu…";
+"player.menu.add_to_playlist" = "Thêm vào danh sách phát";
+"player.menu.show_info" = "Xem thông tin";
+"player.menu.go_to_artist" = "Đến trang nghệ sĩ";
+"player.about.similar_songs" = "Bài hát tương tự";
+"player.about.no_similar_songs" = "Không tìm thấy bài hát tương tự";
+"player.about.similar_artists" = "Nghệ sĩ tương tự";
+"player.about.no_similar_artists" = "Không tìm thấy nghệ sĩ tương tự";
+"player.about.song_info" = "Thông tin bài hát";
+"player.about.album" = "Album";
+"player.about.album_artist" = "Nghệ sĩ album";
+"player.about.artist" = "Nghệ sĩ";
+"player.about.year" = "Năm";
+"player.about.genre" = "Thể loại";
+"player.about.format" = "Định dạng";
+"player.about.play_count" = "Số lượt phát";
+"player.about.comment" = "Ghi chú";
+"player.about.about_artist" = "Giới thiệu nghệ sĩ";
+"player.about.unknown_artist" = "Nghệ sĩ không xác định";
+"player.about.no_biography" = "Chưa có tiểu sử.";
+"player.about.nothing_playing" = "Không có gì đang phát";
+"player.about.bio_show_more" = "Xem thêm";
+"player.about.bio_show_less" = "Thu gọn";
+"player.about.file_details" = "Chi tiết tệp";
+"player.menu.go_to_album" = "Đến trang album";
+"player.lyrics.badge.radiant" = "Radiant Lyrics";
+"player.lyrics.badge.word_by_word" = "Từng từ";
+"player.lyrics.badge.line_by_line" = "Từng dòng";
+"player.lyrics.badge.plain" = "Văn bản thường";
+"player.lyrics.badge.source_server" = "Máy chủ";
+"player.lyrics.badge.source_lrclib" = "LRCLIB";
+"player.lyrics.badge.source_local" = "Cục bộ";
+"player.lyrics.badge.source_embedded" = "Nhúng";
+"player.lyrics.badge.source_caption" = "Nguồn";
+"player.lyrics.badge.mode_caption" = "Chế độ";
+
+"song_info.title" = "Thông tin bài hát";
+"song_info.section.basic" = "Cơ bản";
+"song_info.section.audio" = "Âm thanh";
+"song_info.section.extended" = "Mở rộng";
+"song_info.field.id" = "ID";
+"song_info.field.title" = "Tiêu đề";
+"song_info.field.parent" = "Thư mục cha";
+"song_info.field.album" = "Album";
+"song_info.field.artist" = "Nghệ sĩ";
+"song_info.field.album_id" = "ID album";
+"song_info.field.artist_id" = "ID nghệ sĩ";
+"song_info.field.genre" = "Thể loại";
+"song_info.field.genres" = "Thể loại";
+"song_info.field.track" = "Số thứ tự";
+"song_info.field.year" = "Năm";
+"song_info.field.content_type" = "Loại nội dung";
+"song_info.field.suffix" = "Đuôi tệp";
+"song_info.field.bitrate" = "Bitrate";
+"song_info.field.bit_depth" = "Độ sâu bit";
+"song_info.field.size" = "Dung lượng";
+"song_info.field.duration" = "Thời lượng";
+"song_info.field.path" = "Đường dẫn";
+"song_info.field.created" = "Ngày tạo";
+"song_info.field.played" = "Ngày phát";
+"song_info.field.starred" = "Đã đánh dấu sao";
+"song_info.field.play_count" = "Số lượt phát";
+"song_info.field.user_rating" = "Đánh giá người dùng";
+"song_info.field.sampling_rate" = "Tần số lấy mẫu";
+"song_info.field.channel_count" = "Số kênh";
+"song_info.field.comment" = "Ghi chú";
+"song_info.field.sort_name" = "Tên sắp xếp";
+"song_info.field.musicbrainz_id" = "ID MusicBrainz";
+"song_info.field.bpm" = "BPM";
+"song_info.field.display_artist" = "Nghệ sĩ hiển thị";
+"song_info.field.display_album_artist" = "Nghệ sĩ album hiển thị";
+"song_info.field.display_composer" = "Nhà soạn nhạc hiển thị";
+"song_info.field.explicit_status" = "Nội dung nhạy cảm";
+"song_info.field.isrc" = "ISRC";
+"song_info.section.local_file" = "Tệp cục bộ";
+"song_info.field.local_storage" = "Nơi lưu trữ";
+"song_info.field.local_format" = "Định dạng";
+"song_info.field.local_bitrate" = "Bitrate";
+"song_info.field.local_size" = "Dung lượng tệp";
+"song_info.value.downloaded" = "Đã tải xuống";
+"song_info.value.cached" = "Bộ nhớ đệm tạm thời";
+
+/* AlbumInfoSheet */
+"album_info.title" = "Thông tin album";
+"album_info.section.basic" = "Cơ bản";
+"album_info.section.playback" = "Phát nhạc";
+"album_info.section.extended" = "Mở rộng";
+"album_info.field.id" = "ID";
+"album_info.field.name" = "Tên";
+"album_info.field.artist" = "Nghệ sĩ";
+"album_info.field.year" = "Năm";
+"album_info.field.genre" = "Thể loại";
+"album_info.field.display_artist" = "Nghệ sĩ hiển thị";
+"album_info.field.sort_name" = "Tên sắp xếp";
+"album_info.field.musicbrainz_id" = "ID MusicBrainz";
+"album_info.field.artist_id" = "ID nghệ sĩ";
+"album_info.field.played" = "Ngày phát";
+"album_info.field.play_count" = "Số lượt phát";
+"album_info.field.created" = "Ngày tạo";
+"album_info.field.user_rating" = "Đánh giá người dùng";
+"album_info.field.starred" = "Đã đánh dấu sao";
+"album_info.field.song_count" = "Số bài hát";
+"album_info.field.duration" = "Thời lượng";
+"album_info.field.compilation" = "Tuyển tập";
+"album_info.field.artists" = "Nghệ sĩ";
+"album_info.field.genres" = "Thể loại";
+"album_info.field.moods" = "Tâm trạng";
+"album_info.field.release_types" = "Loại phát hành";
+"album_info.field.explicit_status" = "Nội dung nhạy cảm";
+
+"album.like" = "Thích";
+"album.unlike" = "Bỏ thích";
+"album.play_next" = "Phát tiếp theo";
+"album.add_to_playlist" = "Thêm vào danh sách phát";
+
+/* Audio Analysis */
+"settings.audio_analysis" = "Phân tích âm thanh";
+"analysis.section.status" = "Trạng thái phân tích";
+"analysis.section.options" = "Tùy chọn";
+"analysis.section.features" = "Đặc trưng được phân tích";
+"analysis.section.features_footer" = "Mọi phân tích đều được thực hiện trên thiết bị. Cần có kết nối máy chủ với các bài hát chưa tải xuống.";
+"analysis.label.analyzed" = "Số bài hát đã phân tích";
+"analysis.action.analyze" = "Phân tích thư viện";
+"analysis.action.reanalyze" = "Phân tích lại thư viện";
+"analysis.action.stop" = "Dừng phân tích";
+"analysis.action.delete_data" = "Xóa dữ liệu phân tích";
+"analysis.delete_confirm_message" = "Toàn bộ dữ liệu phân tích lưu cục bộ sẽ bị xóa. Bạn có thể chạy lại phân tích bất cứ lúc nào.";
+"analysis.status.preparing" = "Đang chuẩn bị…";
+"analysis.status.analyzing" = "Đang phân tích…";
+"analysis.status.up_to_date" = "Đã phân tích toàn bộ bài hát";
+"analysis.option.non_downloaded" = "Phân tích cả bài hát chưa tải xuống";
+"analysis.option.non_downloaded_desc" = "Phát trực tuyến một đoạn ngắn từ máy chủ. Cần có kết nối máy chủ.";
+"analysis.option.concurrent_songs %lld" = "Số bài phân tích song song: %lld";
+"analysis.option.concurrent_songs_desc" = "Số bài hát được phân tích cùng lúc. Giá trị càng cao thì tốc độ càng nhanh nhưng tốn nhiều CPU hơn.";
+"analysis.feature.energy" = "Năng lượng";
+"analysis.feature.loudness" = "Độ to";
+"analysis.feature.danceability" = "Độ phù hợp để nhảy";
+"analysis.feature.acousticness" = "Tính acoustic";
+"analysis.feature.key_mode" = "Cung và điệu thức";
+"analysis.feature.genre_style" = "Thể loại & phong cách";
+"analysis.feature.instruments" = "Nhạc cụ";
+"analysis.feature.vocal" = "Giọng hát / Nhạc không lời";
+"analysis.feature.language" = "Ngôn ngữ";
+"analysis.feature.server_note" = "Việc phát trực tuyến để phân tích các bài hát chưa tải xuống cần có kết nối máy chủ (không chỉ là kết nối internet).";
+"analysis.live_activity.title" = "Phân tích âm thanh";
+"analysis.live_activity.count" = "%d / %d bài hát";
+"analysis.label.skipped %lld %lld" = "Đã bỏ qua %lld (thất bại %lld lần)";
+"analysis.action.scan_skipped %lld" = "Thử lại các mục đã bỏ qua (%lld)";
+"analysis.action.clear_skipped" = "Xóa hàng đợi bỏ qua";
+"analysis.action.clear_skipped %lld" = "Xóa hàng đợi bỏ qua (%lld)";
+"analysis.clear_skipped_confirm_message %lld" = "%lld lỗi đã lưu sẽ bị xóa. Các bài hát này sẽ được thử lại trong lần quét tiếp theo.";
+
+// MARK: - Lyrics Sync
+
+"lyrics_sync.section.status_footer" = "Lấy lời bài hát từ máy chủ của bạn, từng bài một, chạy ngầm trong nền — có thể mất một lúc với thư viện lớn. Các bài hát đã kiểm tra sẽ được bỏ qua ở lần đồng bộ sau, vì vậy quá trình luôn tiếp tục từ chỗ dừng lại, kể cả sau khi khởi động lại ứng dụng. Khi đồng bộ tự động tắt, bạn vẫn có thể đồng bộ thủ công bằng các nút bên dưới.";
+"settings.lyrics_sync.auto_enabled" = "Tự động đồng bộ lời bài hát";
+"lyrics_sync.status.preparing" = "Đang chuẩn bị…";
+"lyrics_sync.status.syncing" = "Đang đồng bộ…";
+"lyrics_sync.action.stop" = "Dừng đồng bộ";
+"lyrics_sync.label.checked" = "Số bài hát đã kiểm tra";
+"lyrics_sync.action.sync" = "Đồng bộ lời bài hát";
+"lyrics_sync.action.resync" = "Đồng bộ lại lời bài hát";
+"lyrics_sync.action.full_resync" = "Đồng bộ lại toàn bộ";
+"lyrics_sync.full_resync_confirm_message" = "Toàn bộ bài hát sẽ được kiểm tra lại lời từ đầu, kể cả những bài đã kiểm tra rồi. Hãy dùng tùy chọn này nếu lời bài hát mới được thêm vào máy chủ kể từ lần đồng bộ trước.";
+
+// MARK: - Database Viewer
+"settings.db_viewer" = "Trình xem cơ sở dữ liệu";
+"settings.db_viewer.tables" = "Bảng dữ liệu";
+"settings.db_viewer.search_tables" = "Tìm bảng dữ liệu…";
+"settings.db_viewer.danger_zone" = "Khu vực nguy hiểm";
+"settings.db_viewer.danger_warning" = "Chỉnh sửa trực tiếp sẽ bỏ qua logic của ứng dụng và có thể làm hỏng dữ liệu hoặc gây ra hành vi không mong muốn.";
+"settings.db_viewer.load_more" = "Tải thêm";
+"settings.db_viewer.enable_editing" = "Bật chỉnh sửa";
+"settings.db_viewer.enable_editing_title" = "Bật chỉnh sửa trực tiếp?";
+"settings.db_viewer.enable_editing_message" = "Chỉnh sửa trực tiếp giá trị SQLite sẽ bỏ qua toàn bộ logic của ứng dụng và có thể làm hỏng dữ liệu hoặc gây ra hành vi không mong muốn. Chỉ tiếp tục nếu bạn hiểu rõ mình đang làm gì.";
+"settings.db_viewer.enable_editing_confirm" = "Bật chỉnh sửa";
+"settings.db_viewer.disable_editing" = "Tắt chỉnh sửa";
+"settings.db_viewer.save_changes" = "Lưu thay đổi";
+"settings.db_viewer.save_confirm_title" = "Lưu vào cơ sở dữ liệu?";
+"settings.db_viewer.save_confirm_message" = "Các thay đổi sẽ được ghi trực tiếp vào tệp SQLite. Sau đó, lớp dữ liệu của ứng dụng sẽ được khởi tạo lại.";
+"settings.db_viewer.save_confirm_action" = "Lưu";
+"settings.db_viewer.null_value" = "NULL";
+
+// MARK: - Smart Playlists
+"playlists.smart.type_toggle" = "Danh sách phát thông minh";
+"playlists.smart.match_prefix" = "Khớp với";
+"playlists.smart.match_all" = "tất cả";
+"playlists.smart.match_any" = "bất kỳ";
+"playlists.smart.match_suffix" = "quy tắc sau";
+"playlists.smart.rules" = "Quy tắc";
+"playlists.smart.add_rule" = "Thêm quy tắc";
+"playlists.smart.sort" = "Sắp xếp";
+"playlists.smart.sort_by" = "Sắp xếp theo";
+"playlists.smart.sort_random" = "Ngẫu nhiên";
+"playlists.smart.sort_order" = "Thứ tự";
+"playlists.smart.ascending" = "Tăng dần";
+"playlists.smart.descending" = "Giảm dần";
+"playlists.smart.limit_results" = "Giới hạn kết quả";
+"playlists.smart.limit_count" = "%lld bài hát";
+"playlists.smart.loading_rules" = "Đang tải quy tắc…";
+"playlists.smart.value_true" = "Đúng";
+"playlists.smart.value_false" = "Sai";
+"playlists.smart.value_placeholder" = "Giá trị";
+"playlists.smart.value_number" = "Số";
+"playlists.smart.range_min" = "Tối thiểu";
+"playlists.smart.range_max" = "Tối đa";
+"playlists.smart.days" = "ngày";
+"playlists.smart.rules_load_failed" = "Không thể tải quy tắc. Vui lòng kiểm tra kết nối.";
+
+/* Workout Settings */
+"settings.watch" = "Apple Watch";
+"settings.workout.zone_crossfade" = "Chuyển bài mượt theo vùng nhịp tim";
+"settings.workout.crossfade_footer" = "Khi bật, ứng dụng sẽ chuyển mượt sang bài hát có nhịp độ (BPM) phù hợp ngay giữa bài nếu vùng nhịp tim của bạn thay đổi. Mặc định tắt.";
+
+/* API Settings */
+"settings.api" = "API";
+"api.spotify" = "Spotify";
+"api.spotify.footer" = "Nhập thông tin nhà phát triển Spotify của bạn để bật tính năng nhập danh sách phát. Tạo một ứng dụng tại developer.spotify.com và dùng Client ID cùng Client Secret.";
+"api.spotify.client_id" = "Client ID";
+"api.spotify.client_secret" = "Client Secret";
+"common.status.saved" = "Đã lưu";
+
+/* Playlist Import */
+"playlists.import_playlist" = "Nhập danh sách phát";
+"import.title" = "Nhập danh sách phát";
+"import.url_section" = "URL danh sách phát";
+"import.url_placeholder" = "URL Spotify hoặc URL khác";
+"import.load_button" = "Tải danh sách phát";
+"import.loading" = "Đang tải…";
+"import.matching" = "Đang khớp bài hát…";
+"import.source_section" = "Danh sách phát nguồn";
+"import.existing_section" = "Danh sách phát hiện có trên máy chủ";
+"import.existing_will_update" = "Sẽ được cập nhật (giữ nguyên ID)";
+"import.existing_empty" = "Chưa có bài hát nào";
+"import.target_server" = "Máy chủ đích";
+"import.import_section" = "Nhập";
+"import.start_button" = "Bắt đầu nhập";
+"import.importing" = "Đang nhập…";
+"import.done" = "Nhập hoàn tất";
+"import.tracks" = "Bài hát";
+"import.not_found" = "không tìm thấy";
+"import.matched" = "đã khớp";
+"import.skipped" = "đã bỏ qua (không tìm thấy)";
+
+/* Import Errors */
+"import.error.missing_credentials" = "Chưa thiết lập thông tin Spotify. Vào Cài đặt → API để thêm.";
+"import.error.invalid_url" = "Không thể đọc được ID danh sách phát từ URL này.";
+"import.error.auth_failed" = "Xác thực Spotify thất bại. Vui lòng kiểm tra Client ID và Client Secret.";
+"import.error.fetch_failed %@" = "Không thể tải danh sách phát: %@";
+"import.error.import_failed" = "Nhập thất bại. Vui lòng thử lại.";
+"import.error.playlist_not_accessible" = "Không thể nhập danh sách phát này. Các danh sách phát do Spotify tự tạo (Daily Mix, Discover Weekly, danh sách biên tập, v.v.) không thể truy cập nếu không đăng nhập tài khoản người dùng.";
+"import.close" = "Đóng";
+"import.paste" = "Dán";
+"import.clear_field" = "Xóa";
+"import.csv_source" = "CSV từ Exportify";
+"import.csv_import" = "Nhập tệp CSV (Exportify)";
+"import.csv_pick_other" = "Chọn tệp CSV khác…";
+"romaji_info.title" = "Giới thiệu về tiêu đề Romaji";
+"romaji_info.navidrome_only_title" = "Chỉ dành cho Navidrome";
+"romaji_info.navidrome_only_body" = "Tính năng này chỉ hoạt động với máy chủ Navidrome. Máy chủ Subsonic và OpenSubsonic tiêu chuẩn hoàn toàn không cung cấp các thẻ này, nên tiêu đề Romaji sẽ không bao giờ xuất hiện ở đó, kể cả khi bản thân tệp đã được gắn thẻ.";
+"romaji_info.setup_title" = "Cần cấu hình máy chủ";
+"romaji_info.setup_body" = "Navidrome phải được cấu hình các thẻ tùy chỉnh ROMAJI_TITLE, ROMAJI_ARTIST và ROMAJI_ALBUM (qua thiết lập Tags trong navidrome.toml) thì mới đọc và cung cấp được chúng.";
+"romaji_info.tagging_title" = "Cần gắn thẻ tệp";
+"romaji_info.tagging_body" = "Các tệp nhạc của bạn cũng cần thực sự chứa các thẻ ROMAJI_TITLE, ROMAJI_ARTIST và ROMAJI_ALBUM. Chỉ cấu hình thẻ tùy chỉnh trên máy chủ thôi là chưa đủ — mỗi bài hát cần hiển thị tiêu đề, nghệ sĩ hoặc album bằng Romaji đều cần có thẻ tương ứng được ghi trực tiếp vào tệp.";
+"romaji_info.fallback_note" = "Nếu thiếu cấu hình máy chủ hoặc thẻ tệp, tên gốc sẽ được hiển thị thay thế — không có gì bị lỗi, nhưng bài hát đó sẽ không có tiêu đề Romaji.";
+
+/* Windows only */
+"windows.add_to_queue" = "Thêm vào hàng đợi";
+"windows.shuffle" = "Trộn bài";
+"windows.repeat" = "Lặp lại";
+"windows.back" = "Quay lại";
+"windows.previous" = "Trước";
+"windows.next" = "Tiếp theo";
+"windows.play_pause" = "Phát/Tạm dừng";
+"windows.volume" = "Âm lượng";
+"windows.play_all" = "Phát tất cả";
+"windows.more" = "Thêm";
+"windows.now_playing" = "Đang phát";
+"windows.cached" = "Đã lưu đệm";

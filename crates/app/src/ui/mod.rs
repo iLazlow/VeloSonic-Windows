@@ -1,0 +1,262 @@
+//! Views. They read the state and emit [`Message`]s; they never change anything themselves.
+mod now_playing;
+mod pages;
+mod player;
+mod settings;
+mod status_icon;
+
+pub mod backdrop;
+pub mod cover;
+mod marquee;
+pub mod widgets;
+
+use windows_reactor::*;
+
+use crate::app::{Message, VeloSonic};
+use crate::state::*;
+use velosonic_core::l10n::t;
+use velosonic_core::models::Track;
+
+pub type Emit = Callback<Message>;
+
+/// A click handler that sends a fixed message.
+pub fn send(emit: &Emit, message: Message) -> impl Fn() + 'static {
+    let emit = emit.clone();
+    move || emit.call(message.clone())
+}
+
+fn nav_item(app: &VeloSonic, page: Page, label: &str) -> NavigationViewItem {
+    NavigationViewItem::new()
+        .tag(page.nav_tag().unwrap_or_default())
+        .content(label.to_string())
+        .is_selected(*app.base_page() == page)
+}
+
+/// The title bar with the search box, above everything else.
+fn title_bar(app: &VeloSonic, emit: &Emit) -> View {
+    let back = emit.clone();
+    let mut bar = TitleBar::new()
+        .title("VeloSonic")
+        .is_back_button_visible(*app.page() != Page::Login)
+        .is_back_button_enabled(app.pages.len() > 1)
+        .on_back_requested(move || back.call(Message::Back));
+    if *app.page() != Page::Login {
+        let changed = emit.clone();
+        bar = bar.content(
+            AutoSuggestBox::new()
+                .width(380.0)
+                .vertical_alignment(VerticalAlignment::Center)
+                .placeholder_text(t("tab.search"))
+                .query_icon(Symbol::Find)
+                .text(app.search.clone())
+                .on_text_changed(move |v: std::rc::Rc<str>| {
+                    changed.call(Message::Search(v.to_string()))
+                }),
+        );
+    }
+    bar.into()
+}
+
+pub fn root(app: &VeloSonic, emit: Emit) -> View {
+    let body = if *app.page() == Page::Login {
+        settings::login(app, &emit)
+    } else {
+        let main = Grid::new()
+            .rows([GridLength::STAR, GridLength::Auto])
+            .children((
+                navigation(app, &emit),
+                Border::new().grid_row(1).content(player::bar(app, &emit)),
+            ));
+        // Now playing lies on top, so the page below keeps its scroll position.
+        let overlay: View = if *app.page() == Page::NowPlaying {
+            now_playing::view(app, &emit)
+        } else {
+            StackPanel::new().into()
+        };
+        let cover_all = *app.page() == Page::NowPlaying;
+        let layers: Vec<View> = if cover_all {
+            vec![main.into(), overlay]
+        } else {
+            vec![main.into()]
+        };
+        Grid::new()
+            .keyed_children(widgets::keyed_list(layers))
+            .content_dialog(dialog(app, &emit))
+    };
+    Grid::new()
+        .rows([GridLength::Auto, GridLength::STAR])
+        .children((
+            title_bar(app, &emit),
+            Border::new().grid_row(1).content(body),
+        ))
+        .into()
+}
+
+fn navigation(app: &VeloSonic, emit: &Emit) -> View {
+    let library = NavigationViewItem::new()
+        .content(t("tab.library").to_string())
+        .icon(Symbol::Audio)
+        .selects_on_invoked(false)
+        .is_expanded(true)
+        .menu_items((
+            nav_item(app, Page::Artists, t("library.artists")),
+            nav_item(app, Page::Albums, t("library.albums")),
+            nav_item(app, Page::Songs, t("library.songs")),
+            nav_item(app, Page::Genres, t("library.genres")),
+            nav_item(app, Page::Radio, t("library.radio")),
+            nav_item(app, Page::Favorites, t("library.favorites")),
+            nav_item(app, Page::Downloads, t("library.downloads")),
+        ));
+    let selected = emit.clone();
+    NavigationView::new()
+        .is_settings_visible(false)
+        .is_back_button_visible(NavigationViewBackButtonVisible::Collapsed)
+        .open_pane_length(320.0)
+        .menu_items((
+            nav_item(app, Page::Home, t("tab.home")).icon(Symbol::Home),
+            library,
+            nav_item(app, Page::Playlists, t("tab.playlists")).icon(Symbol::List),
+            nav_item(app, Page::Search, t("tab.search")).icon(Symbol::Find),
+        ))
+        .footer_menu_items(
+            (nav_item(app, Page::Settings, t("tab.settings")).icon(Symbol::Setting),),
+        )
+        .on_selected_tag_changed(move |tag: Option<std::rc::Rc<str>>| {
+            selected.call(Message::NavSelected(tag.map(|t| t.to_string())))
+        })
+        .content(content(app, emit))
+        .into()
+}
+
+fn content(app: &VeloSonic, emit: &Emit) -> View {
+    let page = match app.base_page() {
+        Page::Login | Page::NowPlaying => StackPanel::new().into(),
+        Page::Home => pages::home(app, emit),
+        Page::Section(kind) => pages::section(app, emit, kind),
+        Page::Artists => pages::artists(app, emit),
+        Page::Albums => pages::albums(app, emit),
+        Page::Songs => pages::songs(app, emit),
+        Page::Genres => pages::genres(app, emit),
+        Page::Genre(name) => pages::genre(app, emit, name),
+        Page::Radio => pages::radio(app, emit),
+        Page::Favorites => pages::favorites(app, emit),
+        Page::Downloads => pages::downloads(app, emit),
+        Page::Playlists => pages::playlists(app, emit),
+        Page::Playlist(server, id) => pages::playlist(app, emit, *server, id),
+        Page::Album(server, id) => pages::album(app, emit, *server, id),
+        Page::Artist(server, id) => pages::artist(app, emit, *server, id),
+        Page::Search => pages::search(app, emit),
+        Page::Queue => player::queue(app, emit),
+        Page::Settings => settings::page(app, emit),
+        Page::SettingsServers => settings::servers_page(app, emit),
+        Page::SettingsPlayback => settings::playback_page(app, emit),
+        Page::SettingsLyrics => settings::lyrics_page(app, emit),
+        Page::SettingsStorage => settings::storage_page(app, emit),
+    };
+    let status: View = if app.syncing {
+        let (done, total) = app.sync_progress;
+        let info = InfoBar::new()
+            .is_open(true)
+            .is_closable(false)
+            .title(t("sync.live_activity.title"))
+            .message(if total > 0 {
+                format!("{done} / {total}")
+            } else {
+                String::new()
+            });
+        let bar = ProgressBar::new()
+            .width(240.0)
+            .horizontal_alignment(HorizontalAlignment::Left)
+            .maximum(total.max(1) as f64)
+            .value(done.min(total) as f64)
+            .is_indeterminate(total == 0 || done >= total);
+        widgets::column(4.0, vec![info.into(), bar.into()])
+    } else if app.downloading > 0 {
+        InfoBar::new()
+            .is_open(true)
+            .is_closable(false)
+            .message(format!("{} · {}", t("home.downloading"), app.downloading))
+            .into()
+    } else {
+        StackPanel::new().into()
+    };
+    let notice = InfoBar::new()
+        .is_open(app.notice.is_some())
+        .severity(InfoBarSeverity::Error)
+        .message(app.notice.as_deref().unwrap_or_default())
+        .on_closed(send(emit, Message::Dismiss));
+
+    Grid::new()
+        .rows([GridLength::Auto, GridLength::Auto, GridLength::STAR])
+        .children((
+            Border::new()
+                .padding(Thickness::new(24.0, 0.0, 24.0, 0.0))
+                .content(status),
+            Border::new().grid_row(1).content(notice),
+            Border::new()
+                .grid_row(2)
+                .padding(Thickness::new(24.0, 20.0, 0.0, 0.0))
+                .content(page),
+        ))
+        .into()
+}
+
+fn dialog(app: &VeloSonic, emit: &Emit) -> ContentDialog {
+    let closed = emit.clone();
+    let base = ContentDialog::new()
+        .is_open(app.dialog.is_some())
+        .close_button_text(t("common.action.cancel"))
+        .default_button(ContentDialogButton::Primary)
+        .on_closed(move |result| closed.call(Message::DialogClosed(result)));
+    match &app.dialog {
+        None => base,
+        Some(Dialog::NewPlaylist { name, server }) => {
+            let changed = emit.clone();
+            let chosen = emit.clone();
+            let picker: View = if app.servers.len() > 1 {
+                ComboBox::new()
+                    .items_source(app.servers.iter().map(|s| s.display_name().to_string()))
+                    .selected_index(app.servers.iter().position(|s| s.id == *server))
+                    .on_selection_changed(move |i: Option<usize>| {
+                        if let Some(i) = i {
+                            chosen.call(Message::DialogServer(i))
+                        }
+                    })
+                    .into()
+            } else {
+                StackPanel::new().into()
+            };
+            base.title(t("tab.playlists"))
+                .primary_button_text(t("common.action.create"))
+                .content(
+                    StackPanel::new().spacing(12.0).children((
+                        TextBox::new()
+                            .placeholder_text(t("common.label.name"))
+                            .text(name.clone())
+                            .on_text_changed(move |v: std::rc::Rc<str>| {
+                                changed.call(Message::DialogName(v.to_string()))
+                            }),
+                        picker,
+                    )),
+                )
+        }
+        Some(Dialog::ClearStorage(_, title, question)) => base
+            .title(title.as_str())
+            .primary_button_text(t("common.action.clear"))
+            .default_button(ContentDialogButton::Close)
+            .content(question.clone()),
+        Some(Dialog::DeletePlaylist(_, _, name) | Dialog::DeleteServer(_, name)) => base
+            .title(t("common.action.delete"))
+            .primary_button_text(t("common.action.delete"))
+            .content(name.clone()),
+        Some(Dialog::Info(title, text)) => base
+            .title(title.as_str())
+            .close_button_text(t("common.action.done"))
+            .content(text.clone()),
+    }
+}
+
+/// Tracks of one album in disc and track order.
+pub fn sort_album(tracks: &mut [Track]) {
+    tracks.sort_by_key(|t| (t.disc_number.unwrap_or(1), t.track.unwrap_or(0)));
+}

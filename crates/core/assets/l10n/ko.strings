@@ -1,0 +1,843 @@
+/* Tabs */
+"tab.home" = "홈";
+"tab.library" = "라이브러리";
+"tab.playlists" = "재생목록";
+"tab.settings" = "설정";
+"tab.search" = "검색";
+
+/* Library sections */
+"library.artists" = "아티스트";
+"library.albums" = "앨범";
+"library.songs" = "노래";
+"library.genres" = "장르";
+"library.downloads" = "다운로드";
+"library.favorites" = "즐겨찾기";
+"library.radio" = "라디오";
+"library.artists.empty_title" = "아직 아티스트가 없습니다";
+"library.artists.empty_description" = "동기화가 완료되면 아티스트가 여기에 표시됩니다.";
+"library.albums.empty_title" = "아직 앨범이 없습니다";
+"library.albums.empty_description" = "동기화가 완료되면 앨범이 여기에 표시됩니다.";
+"library.radio.empty" = "라디오 방송국이 없습니다. Navidrome에서 방송국을 추가하세요.";
+"library.radio.live_stream" = "라이브 스트림";
+"common.label.unknown" = "알 수 없음";
+"status.offline_mode" = "오프라인 모드";
+"status.no_network" = "네트워크 없음";
+
+/* Common actions */
+"common.action.play" = "재생";
+"common.action.done" = "완료";
+"common.action.cancel" = "취소";
+"common.action.delete" = "삭제";
+"common.action.clear" = "지우기";
+"common.action.remove" = "제거";
+"common.action.share" = "공유";
+"common.action.download" = "다운로드";
+"common.action.remove_download" = "다운로드 제거";
+"common.action.create" = "만들기";
+"common.action.ok" = "확인";
+"common.action.resync" = "다시 동기화";
+"common.action.full_resync" = "전체 다시 동기화";
+"sync.partial.checking" = "라이브러리 확인 중...";
+"sync.partial.removing_deleted" = "삭제된 항목 제거 중...";
+"sync.partial.scanning" = "아티스트 검색 중...";
+"common.action.reset" = "재설정";
+"common.action.edit" = "편집";
+"common.action.save" = "저장";
+"common.action.retry" = "다시 시도";
+"artwork.load_failed" = "사용할 수 없음";
+"common.label.name" = "이름";
+
+/* Common status */
+"common.status.loading" = "로딩 중...";
+"common.status.paused" = "일시정지됨";
+"common.status.lossless" = "무손실";
+"common.status.streaming" = "스트리밍";
+"common.status.cached" = "캐시됨";
+"common.status.original" = "원본";
+"common.status.synchronized" = "동기화됨";
+"common.status.local" = "로컬";
+"common.status.unlimited" = "무제한";
+"common.status.public" = "공개";
+"common.status.never" = "없음";
+"common.status.error" = "오류";
+"common.status.not_found" = "찾을 수 없음";
+"common.label.system" = "시스템";
+"common.label.status" = "상태";
+"common.label.mode" = "모드";
+"common.label.quality" = "음질";
+"common.label.server" = "서버";
+"common.label.user" = "사용자";
+"common.label.artist" = "아티스트";
+"common.label.song" = "노래";
+"common.label.album" = "앨범";
+"common.label.playlist" = "재생목록";
+"common.status.off" = "꺼짐";
+"common.label.bitrate" = "비트레이트";
+"common.label.custom" = "사용자 지정";
+
+/* Player */
+"player.unknown_artist" = "알 수 없는 아티스트";
+
+/* Home */
+"home.recent_playlists" = "최근 재생목록";
+"home.recently_played" = "최근 재생";
+"home.recently_added" = "최근 추가됨";
+"home.frequently_played" = "자주 재생됨";
+"home.surprise_me" = "깜짝 추천";
+"home.up_next" = "다음 곡";
+"home.queue_loaded" = "대기열을 불러왔습니다";
+"home.downloading" = "다운로드 중";
+"home.server_filter.combined" = "전체 서버";
+"home.server_filter.count %lld" = "서버 %lld개";
+
+/* Not found alert */
+"common.alert.item_not_found" = "이 항목을 서버에서 찾을 수 없습니다. 다른 서버에 속해 있거나 삭제되었을 수 있습니다.";
+
+/* AlbumDetail */
+"album_detail.track_count" = "%d곡";
+"album.more_from %@" = "%@의 다른 앨범";
+"album.you_may_also_like" = "이런 앨범도 좋아하실 수 있어요";
+"album.download" = "앨범 다운로드";
+"album.share" = "앨범 공유";
+"album.show_info" = "정보 보기";
+
+/* ArtistDetail */
+"artist.download" = "아티스트 다운로드";
+"artist.remove_downloads" = "다운로드 제거";
+"artist.share" = "아티스트 공유";
+"artist.view_on_lastfm" = "Last.fm에서 보기";
+"artist.view_on_spotify" = "Spotify에서 보기";
+"artist.about %@" = "%@ 정보";
+"artist.top_tracks" = "인기 곡";
+"artist.similar" = "비슷한 아티스트";
+"artist.appears_also_in" = "참여한 다른 앨범";
+"artist.albums_filter.all" = "전체";
+"artist.albums_filter.albums" = "앨범";
+"artist.albums_filter.singles" = "싱글";
+
+/* DownloadQueue */
+"downloads.empty_title" = "다운로드 없음";
+"downloads.empty_description" = "재생목록, 앨범, 노래를 다운로드하면 여기에 표시됩니다.";
+"downloads.in_progress" = "진행 중";
+"downloads.failed" = "실패";
+"downloads.completed" = "완료됨";
+"downloads.queue_title" = "다운로드 대기열";
+"downloads.cancel_queue" = "대기열 취소";
+"downloads.cancel_queue_confirm" = "대기 중이거나 진행 중인 모든 다운로드를 취소하시겠어요?";
+"downloads.retry" = "다시 시도";
+"downloads.retry_all" = "모두 다시 시도";
+
+/* Playlists */
+"playlists.syncing" = "재생목록 동기화 중...";
+"playlists.empty_title" = "재생목록 없음";
+"playlists.empty_description" = "아직 재생목록이 없습니다. 아래로 당겨서 동기화하세요.";
+"playlists.my_playlists" = "내 재생목록";
+"playlists.shared_playlists" = "공유된 재생목록";
+"playlists.new_playlist" = "새 재생목록";
+"playlists.create_failed" = "재생목록을 만들 수 없습니다.";
+"playlists.search_prompt" = "재생목록에서 검색";
+"playlists.delete" = "재생목록 삭제";
+"playlists.share" = "재생목록 공유";
+"playlists.delete_confirm %@" = "\"%@\"을(를) 삭제하시겠어요? 이 작업은 되돌릴 수 없습니다.";
+"playlists.not_found" = "이 재생목록을 서버에서 찾을 수 없습니다. 다른 서버에 속해 있거나 삭제되었을 수 있습니다.";
+"playlists.server_picker" = "서버";
+"playlists.pin" = "고정";
+"playlists.unpin" = "고정 해제";
+"playlists.edit_playlist" = "재생목록 편집";
+"playlists.edit_failed" = "재생목록을 업데이트할 수 없습니다.";
+"playlists.artwork" = "커버 이미지";
+"share.offline_public_link_unavailable" = "공개 링크를 사용하려면 서버 연결이 필요합니다. 오프라인에서 공유하려면 앱 링크로 전환하세요.";
+"share.offline_private_playlist_unavailable" = "비공개 재생목록은 오프라인 상태에서 앱 링크로 공유할 수 없습니다. 먼저 재생목록을 공개로 전환하거나 서버에 연결하세요.";
+
+/* Playlists sort / view / filter */
+"playlists.sort.name" = "이름";
+"playlists.sort.date_created" = "생성일";
+"playlists.sort.last_modified" = "최근 수정일";
+"playlists.sort.duration" = "재생 시간";
+"playlists.sort.song_count" = "곡 수";
+"playlists.view.list" = "목록";
+"playlists.view.grid" = "격자";
+"playlists.filter.all" = "모든 재생목록";
+"playlists.filter.downloaded" = "다운로드됨";
+"playlists.filter.owner" = "소유자로 필터링";
+"playlists.filter.all_owners" = "모든 소유자";
+
+/* Liked Songs pseudo-playlist */
+"playlists.liked_songs" = "좋아하는 노래";
+"playlists.liked_songs.empty_title" = "좋아하는 노래 없음";
+"playlists.liked_songs.empty_description" = "노래를 좋아요 하면 여기에 표시됩니다.";
+"playlists.liked_songs.copy_link" = "앱 링크 복사";
+"liked_songs.sort.date_added" = "추가일";
+"liked_songs.sort.artist" = "아티스트";
+
+/* PlaylistDetail */
+"playlist_detail.no_tracks" = "곡 없음";
+"playlist_detail.empty_description" = "이 재생목록이 비어 있거나 아직 동기화되지 않았습니다.";
+"playlist_detail.search_in %@" = "%@에서 검색";
+"playlist_detail.sort" = "정렬";
+"playlist_detail.sort.custom" = "기본";
+"playlist_detail.sort.title" = "제목";
+"playlist_detail.sort.duration" = "재생 시간";
+"playlist_detail.sort.reversed" = "역순";
+"playlist_detail.remove_downloads" = "다운로드 제거";
+"playlist_detail.remove_downloads_confirm %@" = "\"%@\"의 다운로드된 모든 곡과 아트워크를 제거하시겠어요? 다른 다운로드된 재생목록과 공유된 곡은 유지됩니다.";
+
+/* Duration formats */
+"common.duration.hours_minutes" = "%d시간 %d분";
+"common.duration.minutes" = "%d분";
+
+/* LibraryDownloads */
+"library.downloads.no_playlists" = "다운로드된 재생목록 없음";
+"library.downloads.no_playlists_desc" = "재생목록을 다운로드하면 오프라인에서 이용할 수 있습니다.";
+"library.downloads.no_albums" = "다운로드된 앨범 없음";
+"library.downloads.no_albums_desc" = "앨범을 다운로드하면 오프라인에서 이용할 수 있습니다.";
+"library.downloads.no_songs" = "다운로드된 노래 없음";
+"library.downloads.no_songs_desc" = "영구적으로 다운로드한 노래가 여기에 표시됩니다.";
+"library.downloads.no_artists" = "다운로드된 아티스트 없음";
+"library.downloads.no_artists_desc" = "노래를 다운로드한 아티스트가 여기에 표시됩니다.";
+"library.downloads.no_singles" = "다운로드된 싱글 없음";
+"library.downloads.no_singles_desc" = "다운로드한 싱글과 EP가 여기에 표시됩니다.";
+"library.downloads.filter.albums" = "앨범";
+"library.downloads.filter.singles" = "싱글";
+
+/* LibraryFavorites */
+"library.favorites.empty_title" = "즐겨찾기 없음";
+"library.favorites.empty_description" = "Navidrome에서 노래, 앨범, 아티스트에 별표를 표시하면 여기에 표시됩니다.";
+"library.favorites.artists" = "즐겨찾는 아티스트";
+"library.favorites.albums" = "즐겨찾는 앨범";
+"library.favorites.songs" = "즐겨찾는 노래";
+
+/* Search */
+"search.top_hits" = "인기 검색 결과";
+"search.prompt" = "아티스트, 앨범, 노래";
+"search.find_prompt" = "아티스트, 앨범, 노래 찾기";
+"search.recent_searches" = "최근 검색어";
+
+/* Settings */
+"settings.offline_mode" = "오프라인 모드";
+"settings.offline_mode_footer" = "이 옵션을 켜면 앱이 서버와 통신하지 않고 로컬 데이터만 사용합니다. 스크로블은 저장되며 오프라인 모드를 끄면 자동으로 전송됩니다.";
+"settings.manage_servers" = "서버 관리";
+"settings.playback" = "재생";
+"settings.storage" = "저장 공간";
+"settings.appearance" = "화면 모양";
+"settings.lyrics" = "가사";
+"settings.lyrics.radiant_lyrics" = "Radiant Lyrics";
+"settings.lyrics.radiant_lyrics_footer" = "Radiant Lyrics는 곡에 ISRC가 태그되어 있을 때 가장 잘 작동합니다.";
+"settings.lyrics.radiant_lyrics_enabled" = "Radiant Lyrics 사용";
+"settings.lyrics.radiant_lyrics_romanization" = "로마자 표기";
+"settings.lyrics.radiant_lyrics_sparkles" = "반짝임 효과";
+"settings.lyrics.ai_synthesize" = "AI 합성";
+"settings.lyrics.ai_synthesize_footer" = "활성화하면 Radiant Lyrics는 서버 측 AI 모델을 사용하여 줄 단위 가사만 있는 곡의 단어별 타이밍을 생성합니다. 기본적으로 꺼져 있습니다. 이 기능을 켜면 요청이 해당 AI 모델로 전송됩니다.";
+"settings.lyrics.radiant_lyrics_credit" = "VeloSonic을 후원해 주신 meowarex에게 감사드립니다";
+"settings.lyrics.radiant_lyrics_clear_cache" = "캐시된 가사 삭제";
+"settings.lyrics.radiant_lyrics_clear_cache_confirm" = "캐시된 모든 Radiant Lyrics 가사를 삭제합니다. 각 곡을 다음에 재생할 때 다시 다운로드됩니다.";
+"settings.lyrics.cache_list.title" = "캐시된 가사";
+"settings.lyrics.cache_list.count %lld" = "%lld개 캐시됨";
+"settings.lyrics.cache_list.empty" = "아직 캐시된 가사가 없습니다";
+"settings.lyrics.cache_detail.lines" = "줄 수";
+"settings.lyrics.cache_detail.cached_at" = "캐시 시점";
+"settings.lyrics.cache_detail.content" = "가사";
+"settings.lyrics.cache_detail.raw_content" = "원본 콘텐츠";
+"settings.lyrics.cache_detail.delete_confirm_title" = "캐시된 가사를 삭제할까요?";
+"settings.lyrics.cache_detail.delete_confirm_message" = "이 곡의 캐시된 가사를 삭제합니다. 다음 재생 시 다시 다운로드됩니다.";
+"settings.lyrics_sync" = "가사 동기화";
+"settings.sharing" = "공유";
+"settings.language" = "언어";
+"settings.language.change" = "앱 언어 변경";
+"settings.support" = "지원";
+"settings.support.github" = "GitHub";
+"settings.support.discord" = "Discord";
+"settings.account" = "계정";
+"settings.logout" = "로그아웃";
+"settings.log_out" = "로그아웃";
+"settings.logout_confirm" = "로그아웃하시겠어요? 데이터베이스, 캐시, 영구 다운로드를 포함한 모든 로컬 데이터가 안전하게 삭제됩니다.";
+
+/* ManageServers */
+"settings.servers.offline_mode_active" = "오프라인 모드 활성화됨 – 동기화 비활성화됨";
+"settings.servers.manage_addresses" = "주소 관리";
+"settings.servers.manage_shares" = "공유 관리";
+"settings.servers.sync_status" = "동기화 상태";
+"settings.servers.sync_footer" = "서버와 데이터가 일치하지 않는 것 같다면 다시 동기화하여 로컬 앱 데이터베이스를 새로고침해 보세요.";
+"settings.servers.last_sync" = "마지막 동기화";
+"settings.servers.ago" = "전";
+"settings.servers.album_artists" = "앨범 아티스트";
+"settings.servers.all_artists" = "모든 아티스트";
+"settings.servers.local_database" = "로컬 데이터베이스";
+"settings.servers.downloaded_songs" = "다운로드된 노래";
+"settings.servers.eta" = "예상 소요 시간";
+"server_detail.section.info" = "정보";
+"server_detail.domain" = "도메인";
+"server_detail.server_type" = "서버 유형";
+"server_detail.server_version" = "서버 버전";
+"server_detail.connection" = "연결 상태";
+"server_detail.online" = "온라인";
+"server_detail.offline" = "오프라인";
+"server_detail.section.actions" = "서버 라이브러리 스캔";
+"server_detail.section.actions_footer" = "서버에 디스크의 음악 파일을 다시 스캔하여 새로 추가되거나 변경되거나 삭제된 곡을 확인하도록 요청합니다. 이는 VeloSonic이 로컬에 캐시한 내용만 업데이트하는 앱 자체의 동기화와는 별개이며, 이 서버에서 관리자 권한이 있는 계정만 사용할 수 있습니다.";
+"server_detail.action.quick_scan" = "빠른 스캔";
+"server_detail.action.full_scan" = "전체 스캔";
+"server_detail.scan.remote_folders" = "서버 폴더 수";
+"server_detail.scan.remote_songs" = "서버 곡 수";
+"server_detail.scan.last_scan" = "마지막 스캔";
+"server_detail.scan.scanning" = "서버 라이브러리 스캔 중…";
+"server_detail.scan.scanning_count %lld" = "서버 라이브러리 스캔 중… %lld곡 발견됨";
+"server_detail.section.now_playing" = "재생 중인 곡";
+"server_detail.section.now_playing_footer" = "이 서버의 모든 사용자가 지금 무엇을 듣고 있는지 실시간으로 확인할 수 있습니다 — 이 서버에서 관리자 권한이 있는 계정만 사용할 수 있습니다.";
+"server_detail.now_playing.empty" = "지금 듣고 있는 사람이 없습니다.";
+"server_detail.now_playing.offline" = "오프라인 모드 활성화됨 — 현재 사용할 수 없음";
+"server_detail.delete_connection" = "연결 삭제";
+
+/* ManageShares */
+"settings.shares.empty_title" = "공유 항목 없음";
+"settings.shares.empty_description" = "생성한 공유 항목이 여기에 표시됩니다.";
+"settings.shares.my_shares" = "내 공유 항목";
+"settings.shares.delete" = "공유 삭제";
+"settings.shares.delete_confirm" = "이 공유를 삭제하시겠어요? 링크가 더 이상 작동하지 않습니다.";
+"settings.shares.copy_link" = "링크 복사";
+"settings.shares.no_expiry" = "만료 없음";
+"settings.shares.expires %@" = "%@에 만료";
+
+/* PlaybackSettings */
+"settings.playback.scrobble" = "스크로블";
+"settings.playback.scrobble_after" = "스크로블 시점";
+"settings.playback.percent_10" = "10% 재생 시";
+"settings.playback.percent_20" = "20% 재생 시";
+"settings.playback.percent_25" = "25% 재생 시";
+"settings.playback.percent_50" = "50% 재생 시";
+"settings.playback.percent_75" = "75% 재생 시";
+"settings.playback.percent_90" = "90% 재생 시";
+"settings.playback.queued_offline" = "오프라인 대기열에 저장됨";
+"settings.playback.replaygain_footer" = "메타데이터 값을 기반으로 한 오디오 음량 정규화";
+"settings.playback.replaygain" = "ReplayGain";
+"settings.playback.gapless_footer" = "두 곡이 모두 이미 다운로드되었거나 캐시된 경우 연속된 곡 사이의 일시 정지를 제거합니다. 서버에서 스트리밍해야 하는 곡에는 영향을 주지 않습니다.";
+"settings.playback.gapless" = "끊김 없는 재생";
+"settings.playback.crossfade_footer" = "아래에서 설정한 시간 동안 한 곡의 끝과 다음 곡의 시작을 겹쳐서 재생합니다. 두 곡이 모두 이미 다운로드되었거나 캐시된 경우에만 적용되며, 끊김 없는 재생과 동시에 켜져 있으면 이 기능이 우선합니다.";
+"settings.playback.crossfade" = "크로스페이드";
+"settings.playback.crossfade_duration" = "크로스페이드 시간";
+"settings.playback.continuous_playback" = "연속 재생";
+"settings.playback.sync_queue_footer" = "실험적 기능입니다! 이 옵션을 켜면 이 기능을 지원하는 클라이언트를 사용하는 모든 기기에서 재생 대기열과 위치가 동기화됩니다. 재생 대기열을 이어서 들으려면 홈 화면의 '다음 곡' 제목 옆 버튼을 탭하세요.";
+"settings.playback.sync_queue" = "기기 간 재생 대기열 동기화";
+"settings.playback.transcoding" = "트랜스코딩";
+"settings.playback.transcoding_footer" = "기본적으로 앱은 서버에 있는 원본 파일 형식을 스트리밍합니다.";
+"settings.playback.cellular" = "셀룰러";
+"settings.playback.wifi" = "Wi-Fi";
+"settings.playback.cellular_settings" = "셀룰러 설정";
+"settings.playback.wifi_settings" = "Wi-Fi 설정";
+"settings.playback.streaming_mode" = "스트리밍 모드";
+"settings.playback.streaming_mode_footer" = "아직 캐시되거나 다운로드되지 않은 곡을 로컬 캐시에 저장하지 않고 서버에서 직접 스트리밍하여 재생합니다. 이미 캐시되거나 다운로드된 곡은 평소처럼 디스크에서 재생됩니다.";
+"settings.playback.prefer_lossless" = "Wi-Fi에서 무손실 우선";
+"settings.playback.prefer_lossless_footer" = "이 옵션을 켜면 캐시되거나 다운로드된 파일이 손실 형식으로 트랜스코딩된 경우, Wi-Fi 연결에서 원본 무손실 파일 형식을 사용하려고 시도합니다.";
+"settings.playback.lyrics_source_footer" = "'자동' - 서버에서 먼저 가져오고, 없으면 Lrclib에서 가져옵니다\n'서버' - 서버에서만 가져옵니다\n'Lrclib' - Lrclib에서만 가져옵니다";
+"settings.playback.lyrics_source" = "가사 소스";
+"settings.playback.lyrics_source_auto" = "자동";
+"settings.playback.lyrics_source_server" = "서버";
+"settings.appearance.player" = "플레이어";
+"settings.appearance.show_player_rating" = "플레이어에 별점 표시";
+"settings.appearance.romaji" = "로마자";
+"settings.appearance.romaji_footer" = "서버에서 제공하는 경우 일본어 트랙, 앨범, 아티스트 이름을 로마자로 표시합니다. 활성화하면 데이터를 가져오기 위해 동기화가 필요합니다.";
+"settings.appearance.show_romaji_titles" = "로마자 제목 표시";
+"settings.appearance.romaji_learn_more" = "자세히 알아보기";
+"settings.playback.screen_awake_footer" = "재생 중 화면이 꺼지지 않도록 합니다.";
+"settings.playback.keep_screen_awake" = "화면 켜짐 유지";
+"settings.playback.mix_limit" = "배치당 곡 수";
+"settings.playback.mode_similar_mix" = "비슷한 곡 믹스";
+"settings.playback.mode_artist_mix" = "아티스트 믹스";
+"settings.playback.mode_genre_mix" = "장르 믹스";
+"settings.playback.mode_global_mix" = "전체 믹스";
+"settings.playback.sonic_similar_songs" = "음향 기반 비슷한 곡";
+"settings.playback.sonic_similar_songs_footer" = "서버 측 오디오 분석(예: AudioMuse-AI)을 사용하여 현재 곡과 음향적으로 비슷한 곡을 불러옵니다. 호환되는 분석 플러그인이 설치된 Navidrome 0.62 이상이 필요합니다.";
+"settings.playback.sfw_mode" = "SFW 모드";
+"settings.playback.sfw_mode_footer" = "노골적인 가사가 포함된 곡은 흐리게 표시되며 앨범, 재생목록, 아티스트 믹스, 연속 재생을 포함해 재생하거나 대기열에 추가할 수 없습니다.";
+
+/* EQ Settings */
+"settings.eq" = "이퀄라이저";
+"settings.eq.enabled" = "이퀄라이저";
+"settings.eq.footer" = "시스템 제한으로 인해 라디오 스트림에는 이퀄라이저를 사용할 수 없습니다.";
+"settings.eq.presets" = "프리셋";
+"settings.eq.bands" = "밴드";
+"settings.eq.reset" = "평탄하게 재설정";
+"settings.eq.preset" = "프리셋";
+"settings.eq.preset_none" = "사용자 지정";
+"settings.eq.save_as_preset" = "프리셋으로 저장";
+"settings.eq.save_preset_title" = "프리셋으로 저장";
+"settings.eq.preset_name_placeholder" = "이름";
+"settings.eq.manage_presets" = "프리셋 관리";
+"settings.eq.edit_preset" = "프리셋 편집";
+"settings.eq.reset_to_default" = "기본값으로 재설정";
+
+/* StorageSettings */
+"settings.storage.information" = "저장 공간 정보";
+"settings.storage.temp_cache" = "임시 캐시";
+"settings.storage.permanent_downloads" = "영구 다운로드";
+"settings.storage.artwork_cache" = "아트워크 캐시";
+"settings.storage.confirm_clear_cache" = "임시 캐시를 삭제하시겠어요?";
+"settings.storage.clear_temp_cache" = "임시 캐시 지우기";
+"settings.storage.confirm_clear_downloads" = "모든 영구 다운로드를 삭제하시겠어요?";
+"settings.storage.clear_downloads" = "영구 다운로드 지우기";
+"settings.storage.confirm_clear_artworks" = "아트워크 캐시를 삭제하시겠어요?";
+"settings.storage.clear_artworks" = "아트워크 캐시 지우기";
+"settings.storage.confirm_clear_all" = "모든 앱 캐시를 삭제하시겠어요?";
+"settings.storage.clear_all" = "모든 앱 캐시 지우기";
+"settings.storage.pre_caching" = "선행 캐싱";
+"settings.storage.pre_caching_footer" = "현재 곡은 재생 전에 항상 캐시됩니다. 선행 캐싱을 켜면 대기열에 있는 다음 곡도 미리 다운로드합니다.";
+"settings.storage.cache_limit" = "캐시 한도";
+"settings.storage.cache_limit_label" = "임시 캐시 한도";
+"settings.storage.cache_limit_footer" = "임시 캐시가 이 한도를 초과하면 자동으로 지워지며, 현재 곡과 미리 캐시된 다음 곡만 유지됩니다.";
+"settings.storage.pre_cache_next" = "다음 곡 미리 캐싱";
+"settings.storage.download_quality" = "다운로드 음질";
+"settings.storage.download_quality_footer" = "영구 오프라인 다운로드의 형식과 비트레이트를 설정합니다.";
+"settings.storage.download_via" = "다운로드 경로";
+"settings.storage.network_wifi_only" = "Wi-Fi에서만";
+"settings.storage.network_wifi_cellular" = "Wi-Fi + 셀룰러";
+"settings.storage.clear_cache" = "캐시 지우기";
+"settings.storage.maintenance" = "유지 관리";
+"settings.storage.maintenance_footer" = "정리 작업은 음질 설정 변경으로 남은 오래된 중복 파일과 더 이상 재생목록, 앨범, 곡 다운로드에 연결되지 않은 파일을 제거합니다. 다운로드한 음악은 절대 삭제되지 않습니다.";
+"settings.storage.cleanup_orphans" = "고아 파일 정리";
+"settings.storage.cleanup_orphans_none" = "고아 파일이 없습니다.";
+"settings.storage.cleanup_orphans_result" = "고아 파일 %d개를 제거했습니다.";
+"settings.storage.verify_playlists" = "다운로드된 재생목록 확인";
+"settings.storage.verify_playlists_offline" = "인터넷에 연결되어 있지 않습니다 — 온라인 상태가 되면 다시 시도하세요.";
+"settings.storage.verify_playlists_ok" = "완전히 다운로드된 재생목록의 모든 곡을 로컬에서 이용할 수 있습니다.";
+"settings.storage.verify_playlists_result" = "누락된 곡 %d개를 재생목록 %d개에서 다운로드 대기열에 추가했습니다.";
+
+/* AppearanceSettings */
+"settings.appearance.animated_artwork" = "애니메이션 아트워크";
+"settings.appearance.animated_artwork_footer" = "애니메이션 아트워크는 WebP 형식을 사용하며 동영상 파일보다 리소스 효율이 높습니다. 그래도 배터리 사용량이 늘어날 수 있습니다. 배터리 소모를 줄이거나 성능 문제를 해결하려면 이 기능을 꺼두세요.";
+"settings.appearance.animated_artworks" = "애니메이션 아트워크";
+"settings.appearance.animated_album_grid" = "앨범 그리드 애니메이션";
+"settings.appearance.disable_animated_lockscreen" = "잠금 화면 애니메이션 아트워크 끄기";
+"settings.appearance.apply_missing_artworks" = "누락된 애니메이션 아트워크 적용";
+"settings.appearance.api_enabled" = "API 사용";
+"settings.appearance.artwork_source" = "애니메이션 아트워크 소스";
+"settings.appearance.artwork_api" = "아트워크 API";
+"settings.appearance.api_url" = "API URL";
+"settings.appearance.api_url_footer" = "이 API는 동영상 파일을 제공하며 배터리 사용량이 늘어날 수 있습니다. URL 템플릿: {artistName}, {albumName}, {songName}, {isrc}를 자리표시자로 사용하세요. API는 url(1:1)과 url_tall(3:4) 필드가 포함된 JSON 객체를 반환해야 합니다.";
+"settings.appearance.reset_to_default" = "기본값으로 재설정";
+"settings.appearance.reset_confirm" = "API URL을 기본값으로 재설정하시겠어요?";
+
+/* TranscodingDetail */
+"settings.transcoding.format" = "트랜스코딩 형식";
+"settings.transcoding.unlimited" = "무제한";
+"settings.transcoding.maximum" = "최대";
+"settings.transcoding.only_lossless" = "무손실 파일만 트랜스코딩";
+"settings.transcoding.custom" = "사용자 지정";
+"settings.transcoding.custom_placeholder" = "형식 문자열 (예: ogg)";
+"settings.transcoding.custom_bitrate_placeholder" = "비트레이트 (kbps, 예: 480)";
+
+/* DebugSettings */
+"settings.debug" = "디버그";
+"settings.debug.enable_logs" = "로그 기록 사용";
+"settings.debug.enable_logs_footer" = "이 옵션을 켜면 모든 앱 출력이 앱의 Documents/logs 폴더에 있는 로그 파일에 기록됩니다. 로그는 세션 단위로 생성되며 원격 디버깅을 위해 공유할 수 있습니다.";
+"settings.debug.privacy" = "로그 개인정보 보호";
+"settings.debug.privacy_footer" = "모든 로그 파일에서 민감한 값은 [REDACTED] 또는 [REDACTED_HOST]로 대체됩니다. 디버깅에 필요한 경우에만 끄세요. 끄면 로그에 인증 정보가 포함될 수 있습니다.";
+"settings.debug.redact_host" = "서버 호스트 가리기";
+"settings.debug.redact_user_details" = "사용자 인증 정보 가리기";
+"settings.debug.memory_diagnostics" = "메모리 진단";
+"settings.debug.memory_diagnostics_footer" = "과도한 RAM 사용을 진단하는 데 도움이 되도록 5초마다 앱의 메모리 사용량을 기록합니다. 로그 항목이 많이 늘어나므로 기본적으로 꺼져 있습니다.";
+"settings.debug.radiant_lyrics_logging" = "Radiant Lyrics 로깅";
+"settings.debug.radiant_lyrics_logging_footer" = "Radiant Lyrics API 요청을 기록합니다 — 요청 URL, 응답 시간, 파싱 결과를 조회당 한 줄씩 기록합니다. 기본적으로 꺼져 있습니다.";
+"settings.debug.radiant_lyrics_timing_logging" = "Radiant Lyrics 타이밍 로그";
+"settings.debug.radiant_lyrics_timing_logging_footer" = "단어 동기화된 줄이 화면에 표시되는 동안 재생이 진행됨에 따라 어떤 단어가 렌더링되는지 초당 약 10회까지 기록합니다. 위의 요청 로그와는 별개이며 훨씬 더 많은 로그가 발생합니다 — 기본적으로 꺼져 있습니다.";
+"settings.debug.current_session" = "현재 세션";
+"settings.debug.no_entries" = "아직 로그 항목이 없습니다.";
+"settings.debug.filter_placeholder" = "키워드로 필터링…";
+"settings.debug.refresh" = "새로고침";
+"settings.debug.copy_log" = "클립보드에 복사";
+"settings.debug.view_full_log" = "전체 로그 보기";
+"settings.debug.copied" = "복사됨!";
+"settings.debug.share" = "공유 및 관리";
+"settings.debug.share_log" = "현재 로그 공유";
+"settings.debug.share_all_logs" = "모든 로그 공유";
+"settings.debug.log_file" = "로그 파일";
+"settings.debug.all_logs" = "모든 로그 파일";
+"settings.debug.clear_logs" = "모든 로그 지우기";
+"settings.debug.clear_logs_confirm" = "모든 로그 파일을 삭제하시겠어요? 이 작업은 되돌릴 수 없습니다.";
+
+/* Backup & Restore */
+"settings.backup" = "백업 및 복원";
+"settings.backup.db_size" = "데이터베이스 크기";
+"settings.backup.export" = "데이터베이스 내보내기";
+"settings.backup.export_footer" = "파일 앱에 저장하거나 공유할 수 있는 로컬 라이브러리 데이터베이스 백업을 만듭니다.";
+"settings.backup.export_success" = "백업 생성됨";
+"settings.backup.export_done_title" = "내보내기 완료";
+"settings.backup.share" = "백업 공유";
+"settings.backup.import" = "데이터베이스 가져오기";
+"settings.backup.import_footer" = "선택한 백업으로 로컬 라이브러리를 대체합니다. 현재 로컬 데이터는 모두 삭제됩니다. 서버 인증 정보는 영향을 받지 않습니다.";
+"settings.backup.import_confirm_title" = "데이터베이스를 대체하시겠어요?";
+"settings.backup.import_confirm_message" = "현재 로컬 라이브러리를 삭제하고 선택한 백업으로 대체합니다. 서버 인증 정보는 변경되지 않습니다.";
+"settings.backup.import_confirm_action" = "가져와서 대체";
+"settings.backup.error.store_missing" = "내보낼 로컬 데이터베이스를 찾을 수 없습니다.";
+"settings.backup.error.invalid_file" = "선택한 파일이 유효한 VeloSonic 백업이 아닙니다.";
+"settings.database" = "데이터베이스";
+"settings.backup.cleanup_history" = "변경 기록 정리";
+"settings.backup.icloud_sync" = "iCloud에 동기화";
+"settings.backup.icloud_import" = "iCloud에서 가져오기";
+"settings.backup.error.icloud_unavailable" = "iCloud를 사용할 수 없습니다. 설정에서 iCloud에 로그인하세요.";
+"settings.backup.error.icloud_no_backup" = "iCloud 백업을 찾을 수 없습니다. 먼저 데이터베이스를 iCloud에 동기화하세요.";
+
+/* SharingSettings */
+"settings.sharing.default_link_type" = "기본 링크 유형";
+"settings.sharing.link_type" = "링크 유형";
+"settings.sharing.public_link_footer" = "Navidrome 서버의 웹 URL을 공유합니다. 링크가 있는 사람은 누구나 앱 없이도 음악을 스트리밍할 수 있습니다.";
+"settings.sharing.app_link_footer" = "velosonic:// 딥링크를 공유합니다. 이 링크를 열려면 상대방이 VeloSonic을 설치해야 합니다.";
+"settings.sharing.type_public_link" = "공개 링크";
+"settings.sharing.type_app_link" = "앱 링크";
+
+/* ShareSheet */
+"share.seven_days" = "7일";
+"share.thirty_days" = "30일";
+"share.options" = "공유 옵션";
+"share.description_optional" = "설명 (선택 사항)";
+"share.expires" = "만료";
+"share.allow_downloads" = "다운로드 허용";
+"share.share_type %@" = "%@ 공유";
+"share.create_failed" = "서버에 공유를 생성할 수 없습니다. 연결 상태를 확인하세요.";
+"share.invalid_url" = "서버가 잘못된 URL을 반환했습니다.";
+
+/* SyncView */
+"sync.title" = "라이브러리 동기화";
+"sync.resync.deleting" = "로컬 데이터 제거 중...";
+"sync.resync.artists" = "아티스트 불러오는 중...";
+"sync.resync.albums_progress" = "앨범 불러오는 중 %d / %d";
+"sync.resync.tracks_progress" = "곡 불러오는 중 %d / %d";
+"sync.resync.playlists" = "재생목록 동기화 중...";
+"sync.resync.playlists_progress" = "재생목록 %d / %d";
+"sync.resync.starred" = "즐겨찾기 동기화 중...";
+"sync.resync.radio" = "라디오 방송국 동기화 중...";
+"sync.resync.finalizing" = "마무리 중...";
+"sync.resync.done" = "라이브러리가 최신 상태입니다";
+"sync.server_progress" = "서버 %d/%d: %@";
+"sync.description" = "처음에는 시간이 걸릴 수 있습니다. 이 단계는 오프라인 기능을 위해 필요합니다.";
+"sync.preparing" = "준비 중...";
+"sync.live_activity.title" = "라이브러리 동기화 중";
+
+/* TrackRow */
+"track.unlike" = "좋아요 취소";
+"track.like" = "좋아요";
+"track.play_next" = "다음에 재생";
+"track.instant_mix" = "즉석 믹스";
+"track.add_to_playlist" = "재생목록에 추가";
+"track.share_song" = "노래 공유";
+"track.show_info" = "정보 보기";
+"track.create_playlist_first" = "먼저 Navidrome에서 재생목록을 만드세요.";
+
+/* UpNext */
+"up_next.empty" = "대기열이 비어 있습니다";
+"up_next.delete_queue" = "대기열 삭제";
+"up_next.delete_confirm" = "모든 곡이 대기열에서 제거되고 플레이어가 초기화됩니다.";
+"up_next.refetch" = "동기화된 대기열 다시 불러오기";
+"up_next.fetch_failed" = "서버에서 대기열을 불러올 수 없습니다";
+
+/* Queue History */
+"queue_history.title" = "재생 대기열 기록";
+"queue_history.empty" = "이전 대기열이 아직 없습니다";
+"queue_history.untitled" = "곡";
+"queue_history.songs_count %lld" = "%lld곡";
+
+/* Lyrics */
+"lyrics.loading" = "가사 불러오는 중\u{2026}";
+"lyrics.not_available" = "가사를 사용할 수 없습니다";
+
+/* Login */
+"login.server_connection" = "서버 연결";
+"login.server_url" = "서버 URL";
+"login.username" = "사용자 이름";
+"login.password" = "비밀번호";
+"login.connect" = "연결";
+"login.failed" = "연결에 실패했습니다. 인증 정보 또는 서버 주소를 확인하세요.";
+
+/* Servers */
+"login.show_logs" = "디버그 로그 표시";
+"login.hide_logs" = "디버그 로그 숨기기";
+"login.or" = "또는";
+"login.restore_from_backup" = "백업에서 복원";
+"login.restore_from_icloud" = "iCloud에서 복원";
+"login.restore_from_backup_footer" = "먼저 로그인하지 않고도 VeloSonic 백업을 가져와 라이브러리를 복원할 수 있습니다.";
+
+"servers.add_server" = "서버 추가";
+"servers.edit_server" = "서버 편집";
+"servers.name_optional" = "이름 (선택 사항)";
+"servers.delete_title" = "서버 제거";
+"servers.delete_confirm %@" = "\"%@\"와(과) 관련된 모든 로컬 라이브러리 데이터를 제거하시겠어요?";
+"servers.migrate_title" = "서버 주소가 변경됨";
+"servers.migrate_message" = "캐시된 파일과 데이터베이스 항목이 여전히 이전 주소를 참조하고 있습니다. 지금 새 주소로 이전하시겠어요?";
+"servers.migrate_confirm" = "이전";
+"servers.migrating" = "데이터 이전 중…";
+"player.menu.add_to_playlist" = "재생목록에 추가";
+"player.menu.show_info" = "정보 보기";
+"player.menu.go_to_artist" = "아티스트로 이동";
+"player.about.similar_songs" = "비슷한 곡";
+"player.about.no_similar_songs" = "비슷한 곡을 찾을 수 없습니다";
+"player.about.similar_artists" = "비슷한 아티스트";
+"player.about.no_similar_artists" = "비슷한 아티스트를 찾을 수 없습니다";
+"player.about.song_info" = "노래 정보";
+"player.about.album" = "앨범";
+"player.about.album_artist" = "앨범 아티스트";
+"player.about.artist" = "아티스트";
+"player.about.year" = "연도";
+"player.about.genre" = "장르";
+"player.about.format" = "형식";
+"player.about.play_count" = "재생 횟수";
+"player.about.comment" = "코멘트";
+"player.about.about_artist" = "아티스트 소개";
+"player.about.unknown_artist" = "알 수 없는 아티스트";
+"player.about.no_biography" = "소개 정보가 없습니다.";
+"player.about.nothing_playing" = "재생 중인 곡 없음";
+"player.about.bio_show_more" = "더 보기";
+"player.about.bio_show_less" = "간단히 보기";
+"player.about.file_details" = "파일 세부 정보";
+"player.menu.go_to_album" = "앨범으로 이동";
+"player.lyrics.badge.radiant" = "Radiant Lyrics";
+"player.lyrics.badge.word_by_word" = "단어별";
+"player.lyrics.badge.line_by_line" = "줄별";
+"player.lyrics.badge.plain" = "일반 텍스트";
+"player.lyrics.badge.source_server" = "서버";
+"player.lyrics.badge.source_lrclib" = "LRCLIB";
+"player.lyrics.badge.source_local" = "로컬";
+"player.lyrics.badge.source_embedded" = "내장됨";
+"player.lyrics.badge.source_caption" = "출처";
+"player.lyrics.badge.mode_caption" = "모드";
+
+"song_info.title" = "노래 정보";
+"song_info.section.basic" = "기본";
+"song_info.section.audio" = "오디오";
+"song_info.section.extended" = "확장";
+"song_info.field.id" = "ID";
+"song_info.field.title" = "제목";
+"song_info.field.parent" = "상위 항목";
+"song_info.field.album" = "앨범";
+"song_info.field.artist" = "아티스트";
+"song_info.field.album_id" = "앨범 ID";
+"song_info.field.artist_id" = "아티스트 ID";
+"song_info.field.genre" = "장르";
+"song_info.field.genres" = "장르";
+"song_info.field.track" = "트랙";
+"song_info.field.year" = "연도";
+"song_info.field.content_type" = "콘텐츠 유형";
+"song_info.field.suffix" = "확장자";
+"song_info.field.bitrate" = "비트레이트";
+"song_info.field.bit_depth" = "비트 심도";
+"song_info.field.size" = "크기";
+"song_info.field.duration" = "재생 시간";
+"song_info.field.path" = "경로";
+"song_info.field.created" = "생성일";
+"song_info.field.played" = "재생일";
+"song_info.field.starred" = "즐겨찾기됨";
+"song_info.field.play_count" = "재생 횟수";
+"song_info.field.user_rating" = "사용자 평점";
+"song_info.field.sampling_rate" = "샘플링 레이트";
+"song_info.field.channel_count" = "채널 수";
+"song_info.field.comment" = "코멘트";
+"song_info.field.sort_name" = "정렬용 이름";
+"song_info.field.musicbrainz_id" = "MusicBrainz ID";
+"song_info.field.bpm" = "BPM";
+"song_info.field.display_artist" = "표시 아티스트";
+"song_info.field.display_album_artist" = "표시 앨범 아티스트";
+"song_info.field.display_composer" = "표시 작곡가";
+"song_info.field.explicit_status" = "노골적 콘텐츠 여부";
+"song_info.field.isrc" = "ISRC";
+"song_info.section.local_file" = "로컬 파일";
+"song_info.field.local_storage" = "저장 위치";
+"song_info.field.local_format" = "형식";
+"song_info.field.local_bitrate" = "비트레이트";
+"song_info.field.local_size" = "파일 크기";
+"song_info.value.downloaded" = "다운로드됨";
+"song_info.value.cached" = "임시 캐시";
+
+/* AlbumInfoSheet */
+"album_info.title" = "앨범 정보";
+"album_info.section.basic" = "기본";
+"album_info.section.playback" = "재생";
+"album_info.section.extended" = "확장";
+"album_info.field.id" = "ID";
+"album_info.field.name" = "이름";
+"album_info.field.artist" = "아티스트";
+"album_info.field.year" = "연도";
+"album_info.field.genre" = "장르";
+"album_info.field.display_artist" = "표시 아티스트";
+"album_info.field.sort_name" = "정렬용 이름";
+"album_info.field.musicbrainz_id" = "MusicBrainz ID";
+"album_info.field.artist_id" = "아티스트 ID";
+"album_info.field.played" = "재생일";
+"album_info.field.play_count" = "재생 횟수";
+"album_info.field.created" = "생성일";
+"album_info.field.user_rating" = "사용자 평점";
+"album_info.field.starred" = "즐겨찾기됨";
+"album_info.field.song_count" = "곡 수";
+"album_info.field.duration" = "재생 시간";
+"album_info.field.compilation" = "컴필레이션";
+"album_info.field.artists" = "아티스트";
+"album_info.field.genres" = "장르";
+"album_info.field.moods" = "분위기";
+"album_info.field.release_types" = "발매 유형";
+"album_info.field.explicit_status" = "노골적 콘텐츠 여부";
+
+"album.like" = "좋아요";
+"album.unlike" = "좋아요 취소";
+"album.play_next" = "다음에 재생";
+"album.add_to_playlist" = "재생목록에 추가";
+
+/* Audio Analysis */
+"settings.audio_analysis" = "오디오 분석";
+"analysis.section.status" = "분석 상태";
+"analysis.section.options" = "옵션";
+"analysis.section.features" = "분석된 특성";
+"analysis.section.features_footer" = "모든 특성은 기기에서 계산됩니다. 다운로드되지 않은 곡은 서버 연결이 필요합니다.";
+"analysis.label.analyzed" = "분석된 곡";
+"analysis.action.analyze" = "라이브러리 분석";
+"analysis.action.reanalyze" = "라이브러리 다시 분석";
+"analysis.action.stop" = "분석 중지";
+"analysis.action.delete_data" = "분석 데이터 삭제";
+"analysis.delete_confirm_message" = "로컬에 저장된 모든 분석 데이터가 삭제됩니다. 언제든지 분석을 다시 실행할 수 있습니다.";
+"analysis.status.preparing" = "준비 중…";
+"analysis.status.analyzing" = "분석 중…";
+"analysis.status.up_to_date" = "모든 곡이 분석되었습니다";
+"analysis.option.non_downloaded" = "다운로드되지 않은 곡 분석";
+"analysis.option.non_downloaded_desc" = "서버에서 짧은 구간을 스트리밍합니다. 서버 연결이 필요합니다.";
+"analysis.option.concurrent_songs %lld" = "동시 분석 곡 수: %lld";
+"analysis.option.concurrent_songs_desc" = "동시에 분석되는 곡 수입니다. 값이 높을수록 빠르지만 CPU 사용량이 늘어납니다.";
+"analysis.feature.energy" = "에너지";
+"analysis.feature.loudness" = "음량";
+"analysis.feature.danceability" = "댄스 지수";
+"analysis.feature.acousticness" = "어쿠스틱 지수";
+"analysis.feature.key_mode" = "조성 및 모드";
+"analysis.feature.genre_style" = "장르 및 스타일";
+"analysis.feature.instruments" = "악기";
+"analysis.feature.vocal" = "보컬 / 연주곡";
+"analysis.feature.language" = "언어";
+"analysis.feature.server_note" = "다운로드되지 않은 곡은 오디오 스트리밍을 위해 (인터넷이 아닌) 서버 연결이 필요합니다.";
+"analysis.live_activity.title" = "오디오 분석";
+"analysis.live_activity.count" = "%d / %d곡";
+"analysis.label.skipped %lld %lld" = "%lld개 건너뜀 (%lld회 실패)";
+"analysis.action.scan_skipped %lld" = "건너뛴 항목 다시 시도 (%lld)";
+"analysis.action.clear_skipped" = "건너뛰기 대기열 지우기";
+"analysis.action.clear_skipped %lld" = "건너뛰기 대기열 지우기 (%lld)";
+"analysis.clear_skipped_confirm_message %lld" = "저장된 오류 %lld개가 삭제됩니다. 이 곡들은 다음 스캔에서 다시 시도됩니다.";
+
+// MARK: - Lyrics Sync
+
+"lyrics_sync.section.status_footer" = "서버에서 한 번에 한 곡씩 가사를 가져오므로 백그라운드에서 조용히 실행됩니다 — 라이브러리가 큰 경우 시간이 걸릴 수 있습니다. 이미 확인한 곡은 다음 동기화에서 건너뛰므로 앱을 재시작해도 항상 중단된 지점부터 이어서 진행됩니다. 자동 동기화가 꺼져 있어도 아래 버튼으로 언제든 수동으로 동기화할 수 있습니다.";
+"settings.lyrics_sync.auto_enabled" = "가사 자동 동기화";
+"lyrics_sync.status.preparing" = "준비 중…";
+"lyrics_sync.status.syncing" = "동기화 중…";
+"lyrics_sync.action.stop" = "동기화 중지";
+"lyrics_sync.label.checked" = "확인된 곡";
+"lyrics_sync.action.sync" = "가사 동기화";
+"lyrics_sync.action.resync" = "가사 다시 동기화";
+"lyrics_sync.action.full_resync" = "전체 다시 동기화";
+"lyrics_sync.full_resync_confirm_message" = "이미 확인한 곡을 포함해 모든 곡의 가사를 처음부터 다시 확인합니다. 마지막 동기화 이후 서버에 가사가 추가된 경우 사용하세요.";
+
+// MARK: - Database Viewer
+"settings.db_viewer" = "데이터베이스 뷰어";
+"settings.db_viewer.tables" = "테이블";
+"settings.db_viewer.search_tables" = "테이블 검색…";
+"settings.db_viewer.danger_zone" = "위험 구역";
+"settings.db_viewer.danger_warning" = "직접 편집은 앱 로직을 우회하며 데이터가 손상되거나 예기치 않은 동작이 발생할 수 있습니다.";
+"settings.db_viewer.load_more" = "더 불러오기";
+"settings.db_viewer.enable_editing" = "편집 사용";
+"settings.db_viewer.enable_editing_title" = "직접 편집을 사용하시겠어요?";
+"settings.db_viewer.enable_editing_message" = "SQLite 원시 값을 편집하면 모든 앱 로직을 우회하며 데이터가 손상되거나 예기치 않은 동작이 발생할 수 있습니다. 이 작업의 의미를 정확히 알고 있는 경우에만 진행하세요.";
+"settings.db_viewer.enable_editing_confirm" = "편집 사용";
+"settings.db_viewer.disable_editing" = "편집 사용 안 함";
+"settings.db_viewer.save_changes" = "변경 사항 저장";
+"settings.db_viewer.save_confirm_title" = "데이터베이스에 저장하시겠어요?";
+"settings.db_viewer.save_confirm_message" = "변경 사항이 SQLite 파일에 직접 기록됩니다. 이후 앱 데이터 레이어가 다시 초기화됩니다.";
+"settings.db_viewer.save_confirm_action" = "저장";
+"settings.db_viewer.null_value" = "NULL";
+
+// MARK: - Smart Playlists
+"playlists.smart.type_toggle" = "스마트 재생목록";
+"playlists.smart.match_prefix" = "일치 조건:";
+"playlists.smart.match_all" = "모두";
+"playlists.smart.match_any" = "하나";
+"playlists.smart.match_suffix" = "다음 규칙";
+"playlists.smart.rules" = "규칙";
+"playlists.smart.add_rule" = "규칙 추가";
+"playlists.smart.sort" = "정렬";
+"playlists.smart.sort_by" = "정렬 기준";
+"playlists.smart.sort_random" = "무작위";
+"playlists.smart.sort_order" = "순서";
+"playlists.smart.ascending" = "오름차순";
+"playlists.smart.descending" = "내림차순";
+"playlists.smart.limit_results" = "결과 제한";
+"playlists.smart.limit_count" = "%lld곡";
+"playlists.smart.loading_rules" = "규칙 불러오는 중…";
+"playlists.smart.value_true" = "참";
+"playlists.smart.value_false" = "거짓";
+"playlists.smart.value_placeholder" = "값";
+"playlists.smart.value_number" = "숫자";
+"playlists.smart.range_min" = "최소";
+"playlists.smart.range_max" = "최대";
+"playlists.smart.days" = "일";
+"playlists.smart.rules_load_failed" = "규칙을 불러올 수 없습니다. 연결 상태를 확인하세요.";
+
+/* Workout Settings */
+"settings.watch" = "Watch";
+"settings.workout.zone_crossfade" = "구간 크로스페이드";
+"settings.workout.crossfade_footer" = "이 옵션을 켜면 심박수 구간이 바뀔 때 곡 중간에 BPM이 일치하는 곡으로 자연스럽게 전환됩니다. 기본적으로 꺼져 있습니다.";
+
+/* API Settings */
+"settings.api" = "API";
+"api.spotify" = "Spotify";
+"api.spotify.footer" = "재생목록 가져오기를 사용하려면 Spotify 개발자 인증 정보를 입력하세요. developer.spotify.com에서 앱을 생성한 후 클라이언트 ID와 클라이언트 시크릿을 사용하세요.";
+"api.spotify.client_id" = "클라이언트 ID";
+"api.spotify.client_secret" = "클라이언트 시크릿";
+"common.status.saved" = "저장됨";
+
+/* Playlist Import */
+"playlists.import_playlist" = "재생목록 가져오기";
+"import.title" = "재생목록 가져오기";
+"import.url_section" = "재생목록 URL";
+"import.url_placeholder" = "Spotify 또는 다른 URL";
+"import.load_button" = "재생목록 불러오기";
+"import.loading" = "불러오는 중…";
+"import.matching" = "곡 매칭 중…";
+"import.source_section" = "원본 재생목록";
+"import.existing_section" = "서버의 기존 재생목록";
+"import.existing_will_update" = "업데이트됨 (ID 유지)";
+"import.existing_empty" = "아직 곡 없음";
+"import.target_server" = "대상 서버";
+"import.import_section" = "가져오기";
+"import.start_button" = "가져오기 시작";
+"import.importing" = "가져오는 중…";
+"import.done" = "가져오기 완료";
+"import.tracks" = "곡";
+"import.not_found" = "찾을 수 없음";
+"import.matched" = "일치함";
+"import.skipped" = "건너뜀 (찾을 수 없음)";
+
+/* Import Errors */
+"import.error.missing_credentials" = "Spotify 인증 정보가 설정되지 않았습니다. 설정 → API에서 추가하세요.";
+"import.error.invalid_url" = "이 URL에서 재생목록 ID를 읽을 수 없습니다.";
+"import.error.auth_failed" = "Spotify 인증에 실패했습니다. 클라이언트 ID와 시크릿을 확인하세요.";
+"import.error.fetch_failed %@" = "재생목록을 가져오지 못했습니다: %@";
+"import.error.import_failed" = "가져오기에 실패했습니다. 다시 시도해 주세요.";
+"import.error.playlist_not_accessible" = "이 재생목록은 가져올 수 없습니다. Spotify가 자동 생성한 재생목록(데일리 믹스, Discover Weekly, 에디토리얼 재생목록 등)은 사용자 로그인 없이는 접근할 수 없습니다.";
+"import.close" = "닫기";
+"import.paste" = "붙여넣기";
+"import.clear_field" = "지우기";
+"import.csv_source" = "Exportify CSV";
+"import.csv_import" = "CSV 파일 가져오기 (Exportify)";
+"import.csv_pick_other" = "다른 CSV 파일…";
+"romaji_info.title" = "로마자 제목 안내";
+"romaji_info.navidrome_only_title" = "Navidrome 전용";
+"romaji_info.navidrome_only_body" = "이 기능은 Navidrome 서버에서만 작동합니다. 표준 Subsonic 및 OpenSubsonic 서버는 이러한 태그를 전혀 제공하지 않으므로, 파일 자체에 태그가 있어도 그곳에서는 로마자 제목이 나타날 수 없습니다.";
+"romaji_info.setup_title" = "서버 설정 필요";
+"romaji_info.setup_body" = "Navidrome이 ROMAJI_TITLE, ROMAJI_ARTIST, ROMAJI_ALBUM 사용자 지정 태그를 읽고 제공하려면 먼저 navidrome.toml의 Tags 설정을 통해 이를 구성해야 합니다.";
+"romaji_info.tagging_title" = "파일 태그 필요";
+"romaji_info.tagging_body" = "음악 파일에도 ROMAJI_TITLE, ROMAJI_ARTIST, ROMAJI_ALBUM 태그가 실제로 있어야 합니다. 서버에서 사용자 지정 태그만 설정하는 것으로는 충분하지 않습니다 — 로마자 제목, 아티스트 또는 앨범을 표시해야 하는 각 트랙에는 파일에 직접 기록된 해당 태그가 필요합니다.";
+"romaji_info.fallback_note" = "서버 설정이나 파일 태그 중 하나라도 없으면 대신 원래 이름이 표시됩니다 — 오류는 발생하지 않지만 해당 트랙에는 로마자 제목이 나타나지 않습니다.";
+
+/* Windows only */
+"windows.add_to_queue" = "대기열에 추가";
+"windows.shuffle" = "셔플";
+"windows.repeat" = "반복";
+"windows.back" = "뒤로";
+"windows.previous" = "이전";
+"windows.next" = "다음";
+"windows.play_pause" = "재생/일시정지";
+"windows.volume" = "음량";
+"windows.play_all" = "모두 재생";
+"windows.more" = "더 보기";
+"windows.now_playing" = "지금 재생 중";
+"windows.cached" = "캐시됨";

@@ -1,0 +1,843 @@
+/* Tabs */
+"tab.home" = "Start";
+"tab.library" = "Bibliotheek";
+"tab.playlists" = "Afspeellijsten";
+"tab.settings" = "Instellingen";
+"tab.search" = "Zoeken";
+
+/* Library sections */
+"library.artists" = "Artiesten";
+"library.albums" = "Albums";
+"library.songs" = "Nummers";
+"library.genres" = "Genres";
+"library.downloads" = "Downloads";
+"library.favorites" = "Favorieten";
+"library.radio" = "Radio";
+"library.artists.empty_title" = "Nog geen artiesten";
+"library.artists.empty_description" = "Je artiesten verschijnen hier zodra ze zijn gesynchroniseerd.";
+"library.albums.empty_title" = "Nog geen albums";
+"library.albums.empty_description" = "Je albums verschijnen hier zodra ze zijn gesynchroniseerd.";
+"library.radio.empty" = "Geen radiozenders. Voeg zenders toe in Navidrome.";
+"library.radio.live_stream" = "Live-uitzending";
+"common.label.unknown" = "Onbekend";
+"status.offline_mode" = "Offlinemodus";
+"status.no_network" = "Geen netwerk";
+
+/* Common actions */
+"common.action.play" = "Afspelen";
+"common.action.done" = "Klaar";
+"common.action.cancel" = "Annuleren";
+"common.action.delete" = "Verwijderen";
+"common.action.clear" = "Wissen";
+"common.action.remove" = "Verwijderen";
+"common.action.share" = "Delen";
+"common.action.download" = "Downloaden";
+"common.action.remove_download" = "Download verwijderen";
+"common.action.create" = "Aanmaken";
+"common.action.ok" = "OK";
+"common.action.resync" = "Opnieuw synchroniseren";
+"common.action.full_resync" = "Volledig opnieuw synchroniseren";
+"sync.partial.checking" = "Bibliotheek controleren...";
+"sync.partial.removing_deleted" = "Verwijderde items opruimen...";
+"sync.partial.scanning" = "Artiesten scannen...";
+"common.action.reset" = "Resetten";
+"common.action.edit" = "Bewerken";
+"common.action.save" = "Opslaan";
+"common.action.retry" = "Opnieuw proberen";
+"artwork.load_failed" = "Niet beschikbaar";
+"common.label.name" = "Naam";
+
+/* Common status */
+"common.status.loading" = "Laden...";
+"common.status.paused" = "Gepauzeerd";
+"common.status.lossless" = "Lossless";
+"common.status.streaming" = "Streamen";
+"common.status.cached" = "In cache";
+"common.status.original" = "Origineel";
+"common.status.synchronized" = "Gesynchroniseerd";
+"common.status.local" = "Lokaal";
+"common.status.unlimited" = "Onbeperkt";
+"common.status.public" = "Openbaar";
+"common.status.never" = "Nooit";
+"common.status.error" = "Fout";
+"common.status.not_found" = "Niet gevonden";
+"common.label.system" = "Systeem";
+"common.label.status" = "Status";
+"common.label.mode" = "Modus";
+"common.label.quality" = "Kwaliteit";
+"common.label.server" = "Server";
+"common.label.user" = "Gebruiker";
+"common.label.artist" = "Artiest";
+"common.label.song" = "Nummer";
+"common.label.album" = "Album";
+"common.label.playlist" = "Afspeellijst";
+"common.status.off" = "Uit";
+"common.label.bitrate" = "Bitrate";
+"common.label.custom" = "Aangepast";
+
+/* Player */
+"player.unknown_artist" = "Onbekende artiest";
+
+/* Home */
+"home.recent_playlists" = "Recente afspeellijsten";
+"home.recently_played" = "Onlangs afgespeeld";
+"home.recently_added" = "Onlangs toegevoegd";
+"home.frequently_played" = "Vaak afgespeeld";
+"home.surprise_me" = "Verras me";
+"home.up_next" = "Volgende";
+"home.queue_loaded" = "Wachtrij geladen";
+"home.downloading" = "Downloaden";
+"home.server_filter.combined" = "Alle servers";
+"home.server_filter.count %lld" = "%lld servers";
+
+/* Not found alert */
+"common.alert.item_not_found" = "Dit item is niet gevonden op je server. Het hoort mogelijk bij een andere server of is verwijderd.";
+
+/* AlbumDetail */
+"album_detail.track_count" = "%d nummers";
+"album.more_from %@" = "Meer van %@";
+"album.you_may_also_like" = "Dit vind je misschien ook leuk";
+"album.download" = "Album downloaden";
+"album.share" = "Album delen";
+"album.show_info" = "Info weergeven";
+
+/* ArtistDetail */
+"artist.download" = "Artiest downloaden";
+"artist.remove_downloads" = "Downloads verwijderen";
+"artist.share" = "Artiest delen";
+"artist.view_on_lastfm" = "Bekijken op Last.fm";
+"artist.view_on_spotify" = "Bekijken op Spotify";
+"artist.about %@" = "Over %@";
+"artist.top_tracks" = "Populairste nummers";
+"artist.similar" = "Vergelijkbare artiesten";
+"artist.appears_also_in" = "Komt ook voor op";
+"artist.albums_filter.all" = "Alles";
+"artist.albums_filter.albums" = "Albums";
+"artist.albums_filter.singles" = "Singles";
+
+/* DownloadQueue */
+"downloads.empty_title" = "Geen downloads";
+"downloads.empty_description" = "Download afspeellijsten, albums of nummers om ze hier te zien.";
+"downloads.in_progress" = "Bezig";
+"downloads.failed" = "Mislukt";
+"downloads.completed" = "Voltooid";
+"downloads.queue_title" = "Downloadwachtrij";
+"downloads.cancel_queue" = "Wachtrij annuleren";
+"downloads.cancel_queue_confirm" = "Alle wachtende en actieve downloads annuleren?";
+"downloads.retry" = "Opnieuw proberen";
+"downloads.retry_all" = "Alles opnieuw proberen";
+
+/* Playlists */
+"playlists.syncing" = "Afspeellijsten synchroniseren...";
+"playlists.empty_title" = "Geen afspeellijsten";
+"playlists.empty_description" = "Je hebt nog geen afspeellijsten. Trek naar beneden om te synchroniseren.";
+"playlists.my_playlists" = "Mijn afspeellijsten";
+"playlists.shared_playlists" = "Gedeelde afspeellijsten";
+"playlists.new_playlist" = "Nieuwe afspeellijst";
+"playlists.create_failed" = "De afspeellijst kon niet worden aangemaakt.";
+"playlists.search_prompt" = "Zoeken in afspeellijsten";
+"playlists.delete" = "Afspeellijst verwijderen";
+"playlists.share" = "Afspeellijst delen";
+"playlists.delete_confirm %@" = "Weet je zeker dat je \"%@\" wilt verwijderen? Dit kan niet ongedaan worden gemaakt.";
+"playlists.not_found" = "Deze afspeellijst is niet gevonden op je server. Hij hoort mogelijk bij een andere server of is verwijderd.";
+"playlists.server_picker" = "Server";
+"playlists.pin" = "Vastzetten";
+"playlists.unpin" = "Losmaken";
+"playlists.edit_playlist" = "Afspeellijst bewerken";
+"playlists.edit_failed" = "De afspeellijst kon niet worden bijgewerkt.";
+"playlists.artwork" = "Hoesafbeelding";
+"share.offline_public_link_unavailable" = "Openbare links vereisen een serververbinding. Gebruik een app-link om offline te delen.";
+"share.offline_private_playlist_unavailable" = "Privé-afspeellijsten kunnen offline niet via een app-link worden gedeeld. Maak de afspeellijst eerst openbaar of verbind met je server.";
+
+/* Playlists sort / view / filter */
+"playlists.sort.name" = "Naam";
+"playlists.sort.date_created" = "Aanmaakdatum";
+"playlists.sort.last_modified" = "Laatst gewijzigd";
+"playlists.sort.duration" = "Duur";
+"playlists.sort.song_count" = "Aantal nummers";
+"playlists.view.list" = "Lijst";
+"playlists.view.grid" = "Raster";
+"playlists.filter.all" = "Alle afspeellijsten";
+"playlists.filter.downloaded" = "Gedownload";
+"playlists.filter.owner" = "Filteren op eigenaar";
+"playlists.filter.all_owners" = "Alle eigenaren";
+
+/* Liked Songs pseudo-playlist */
+"playlists.liked_songs" = "Leukgevonden nummers";
+"playlists.liked_songs.empty_title" = "Geen leukgevonden nummers";
+"playlists.liked_songs.empty_description" = "Geef nummers een like om ze hier te zien.";
+"playlists.liked_songs.copy_link" = "App-link kopiëren";
+"liked_songs.sort.date_added" = "Datum toegevoegd";
+"liked_songs.sort.artist" = "Artiest";
+
+/* PlaylistDetail */
+"playlist_detail.no_tracks" = "Geen nummers";
+"playlist_detail.empty_description" = "Deze afspeellijst is leeg of nog niet gesynchroniseerd.";
+"playlist_detail.search_in %@" = "Zoeken in %@";
+"playlist_detail.sort" = "Sorteren";
+"playlist_detail.sort.custom" = "Standaard";
+"playlist_detail.sort.title" = "Titel";
+"playlist_detail.sort.duration" = "Duur";
+"playlist_detail.sort.reversed" = "Omgekeerde volgorde";
+"playlist_detail.remove_downloads" = "Downloads verwijderen";
+"playlist_detail.remove_downloads_confirm %@" = "Alle gedownloade nummers en hoesafbeeldingen voor \"%@\" verwijderen? Nummers die ook in andere gedownloade afspeellijsten staan, blijven behouden.";
+
+/* Duration formats */
+"common.duration.hours_minutes" = "%d u %d min";
+"common.duration.minutes" = "%d min";
+
+/* LibraryDownloads */
+"library.downloads.no_playlists" = "Geen gedownloade afspeellijsten";
+"library.downloads.no_playlists_desc" = "Download een afspeellijst om deze offline te gebruiken.";
+"library.downloads.no_albums" = "Geen gedownloade albums";
+"library.downloads.no_albums_desc" = "Download een album om het offline te gebruiken.";
+"library.downloads.no_songs" = "Geen gedownloade nummers";
+"library.downloads.no_songs_desc" = "Nummers die je permanent downloadt, verschijnen hier.";
+"library.downloads.no_artists" = "Geen gedownloade artiesten";
+"library.downloads.no_artists_desc" = "Artiesten van wie je nummers downloadt, verschijnen hier.";
+"library.downloads.no_singles" = "Geen gedownloade singles";
+"library.downloads.no_singles_desc" = "Singles en ep's die je downloadt, verschijnen hier.";
+"library.downloads.filter.albums" = "Albums";
+"library.downloads.filter.singles" = "Singles";
+
+/* LibraryFavorites */
+"library.favorites.empty_title" = "Geen favorieten";
+"library.favorites.empty_description" = "Geef nummers, albums en artiesten een ster in Navidrome om ze hier te zien.";
+"library.favorites.artists" = "Favoriete artiesten";
+"library.favorites.albums" = "Favoriete albums";
+"library.favorites.songs" = "Favoriete nummers";
+
+/* Search */
+"search.top_hits" = "Beste resultaten";
+"search.prompt" = "Artiesten, albums, nummers";
+"search.find_prompt" = "Zoek artiesten, albums en nummers";
+"search.recent_searches" = "Recente zoekopdrachten";
+
+/* Settings */
+"settings.offline_mode" = "Offlinemodus";
+"settings.offline_mode_footer" = "Als dit is ingeschakeld, communiceert de app niet met de server en gebruikt alleen lokale gegevens. Scrobbles worden opgeslagen en automatisch verzonden zodra de offlinemodus wordt uitgeschakeld.";
+"settings.manage_servers" = "Servers beheren";
+"settings.playback" = "Afspelen";
+"settings.storage" = "Opslag";
+"settings.appearance" = "Uiterlijk";
+"settings.lyrics" = "Songteksten";
+"settings.lyrics.radiant_lyrics" = "Radiant Lyrics";
+"settings.lyrics.radiant_lyrics_footer" = "Radiant Lyrics werkt het best wanneer je nummers zijn voorzien van een ISRC-tag.";
+"settings.lyrics.radiant_lyrics_enabled" = "Radiant Lyrics inschakelen";
+"settings.lyrics.radiant_lyrics_romanization" = "Romanisering";
+"settings.lyrics.radiant_lyrics_sparkles" = "Sprankeleffect";
+"settings.lyrics.ai_synthesize" = "AI-synthese";
+"settings.lyrics.ai_synthesize_footer" = "Indien ingeschakeld, gebruikt Radiant Lyrics een AI-model op de server om woord-voor-woord timing te genereren voor nummers die alleen regel-voor-regel songteksten hebben. Standaard uitgeschakeld — inschakelen stuurt je verzoek naar dat AI-model.";
+"settings.lyrics.radiant_lyrics_credit" = "Dank aan meowarex voor het ondersteunen van VeloSonic";
+"settings.lyrics.radiant_lyrics_clear_cache" = "Gecachte songteksten wissen";
+"settings.lyrics.radiant_lyrics_clear_cache_confirm" = "Hiermee worden alle gecachte Radiant Lyrics verwijderd. Ze worden opnieuw gedownload de volgende keer dat elk nummer wordt afgespeeld.";
+"settings.lyrics.cache_list.title" = "Gecachte songteksten";
+"settings.lyrics.cache_list.count %lld" = "%lld gecacht";
+"settings.lyrics.cache_list.empty" = "Nog geen gecachte songteksten";
+"settings.lyrics.cache_detail.lines" = "Regels";
+"settings.lyrics.cache_detail.cached_at" = "Gecacht";
+"settings.lyrics.cache_detail.content" = "Songtekst";
+"settings.lyrics.cache_detail.raw_content" = "Ruwe inhoud";
+"settings.lyrics.cache_detail.delete_confirm_title" = "Gecachte songtekst verwijderen?";
+"settings.lyrics.cache_detail.delete_confirm_message" = "Hiermee wordt de gecachte songtekst voor dit nummer verwijderd. Deze wordt opnieuw gedownload de volgende keer dat het wordt afgespeeld.";
+"settings.lyrics_sync" = "Songteksten synchroniseren";
+"settings.sharing" = "Delen";
+"settings.language" = "Taal";
+"settings.language.change" = "App-taal wijzigen";
+"settings.support" = "Ondersteuning";
+"settings.support.github" = "GitHub";
+"settings.support.discord" = "Discord";
+"settings.account" = "Account";
+"settings.logout" = "Uitloggen";
+"settings.log_out" = "Uitloggen";
+"settings.logout_confirm" = "Weet je zeker dat je wilt uitloggen? Alle lokale gegevens, inclusief databases, cache en permanente downloads, worden definitief verwijderd.";
+
+/* ManageServers */
+"settings.servers.offline_mode_active" = "Offlinemodus actief – synchronisatie uitgeschakeld";
+"settings.servers.manage_addresses" = "Adressen beheren";
+"settings.servers.manage_shares" = "Deellinks beheren";
+"settings.servers.sync_status" = "Synchronisatiestatus";
+"settings.servers.sync_footer" = "Merk je afwijkingen op met je server, probeer dan opnieuw te synchroniseren om de lokale database van de app te vernieuwen.";
+"settings.servers.last_sync" = "Laatste synchronisatie";
+"settings.servers.ago" = "geleden";
+"settings.servers.album_artists" = "Albumartiesten";
+"settings.servers.all_artists" = "Alle artiesten";
+"settings.servers.local_database" = "Lokale database";
+"settings.servers.downloaded_songs" = "Gedownloade nummers";
+"settings.servers.eta" = "Geschatte tijd";
+"server_detail.section.info" = "Informatie";
+"server_detail.domain" = "Domein";
+"server_detail.server_type" = "Servertype";
+"server_detail.server_version" = "Serverversie";
+"server_detail.connection" = "Verbinding";
+"server_detail.online" = "Online";
+"server_detail.offline" = "Offline";
+"server_detail.section.actions" = "Serverbibliotheek scannen";
+"server_detail.section.actions_footer" = "Vraagt de server om zijn muziekbestanden op schijf opnieuw te scannen op nieuwe, gewijzigde of verwijderde nummers. Dit staat los van de eigen synchronisatie van de app, die alleen bijwerkt wat VeloSonic lokaal heeft opgeslagen — alleen beschikbaar voor accounts met beheerdersrechten op deze server.";
+"server_detail.action.quick_scan" = "Snelle scan";
+"server_detail.action.full_scan" = "Volledige scan";
+"server_detail.scan.remote_folders" = "Mappen op server";
+"server_detail.scan.remote_songs" = "Nummers op server";
+"server_detail.scan.last_scan" = "Laatste scan";
+"server_detail.scan.scanning" = "Serverbibliotheek scannen…";
+"server_detail.scan.scanning_count %lld" = "Serverbibliotheek scannen… %lld nummers gevonden";
+"server_detail.section.now_playing" = "Nu aan het spelen";
+"server_detail.section.now_playing_footer" = "Bekijk live wat alle gebruikers op deze server op dit moment beluisteren — alleen beschikbaar voor accounts met beheerdersrechten op deze server.";
+"server_detail.now_playing.empty" = "Er luistert nu niemand.";
+"server_detail.now_playing.offline" = "Offlinemodus actief – momenteel niet beschikbaar";
+"server_detail.delete_connection" = "Verbinding verwijderen";
+
+/* ManageShares */
+"settings.shares.empty_title" = "Geen deellinks";
+"settings.shares.empty_description" = "Deellinks die je maakt, verschijnen hier.";
+"settings.shares.my_shares" = "Mijn deellinks";
+"settings.shares.delete" = "Deellink verwijderen";
+"settings.shares.delete_confirm" = "Weet je zeker dat je deze deellink wilt verwijderen? De link werkt daarna niet meer.";
+"settings.shares.copy_link" = "Link kopiëren";
+"settings.shares.no_expiry" = "Geen vervaldatum";
+"settings.shares.expires %@" = "Vervalt op %@";
+
+/* PlaybackSettings */
+"settings.playback.scrobble" = "Scrobbelen";
+"settings.playback.scrobble_after" = "Scrobbelen na";
+"settings.playback.percent_10" = "10% afgespeeld";
+"settings.playback.percent_20" = "20% afgespeeld";
+"settings.playback.percent_25" = "25% afgespeeld";
+"settings.playback.percent_50" = "50% afgespeeld";
+"settings.playback.percent_75" = "75% afgespeeld";
+"settings.playback.percent_90" = "90% afgespeeld";
+"settings.playback.queued_offline" = "Offline in wachtrij gezet";
+"settings.playback.replaygain_footer" = "Volumenormalisatie op basis van metagegevens";
+"settings.playback.replaygain" = "ReplayGain";
+"settings.playback.gapless_footer" = "Verwijdert de pauze tussen opeenvolgende nummers wanneer beide al zijn gedownload of gecachet. Heeft geen effect op nummers die vanaf de server gestreamd moeten worden.";
+"settings.playback.gapless" = "Naadloos afspelen";
+"settings.playback.crossfade_footer" = "Laat het einde van het ene nummer overlappen met het begin van het volgende, gedurende de hieronder ingestelde tijd. Werkt alleen als beide nummers al zijn gedownload of gecachet, en heeft voorrang op Naadloos afspelen als beide zijn ingeschakeld.";
+"settings.playback.crossfade" = "Crossfade";
+"settings.playback.crossfade_duration" = "Crossfade-duur";
+"settings.playback.continuous_playback" = "Doorlopend afspelen";
+"settings.playback.sync_queue_footer" = "Experimenteel! Indien ingeschakeld, synchroniseert de app de afspeelwachtrij en positie op alle apparaten die deze functie ondersteunen. Tik op de knop naast de titel \"Volgende\" op het startscherm om een afspeelwachtrij te hervatten.";
+"settings.playback.sync_queue" = "Afspeelwachtrij synchroniseren tussen apparaten";
+"settings.playback.transcoding" = "Transcoderen";
+"settings.playback.transcoding_footer" = "Standaard streamt de app het originele bestandsformaat van de server.";
+"settings.playback.cellular" = "Mobiele data";
+"settings.playback.wifi" = "Wifi";
+"settings.playback.cellular_settings" = "Instellingen voor mobiele data";
+"settings.playback.wifi_settings" = "Wifi-instellingen";
+"settings.playback.streaming_mode" = "Streamingmodus";
+"settings.playback.streaming_mode_footer" = "Speelt nummers die nog niet in de cache staan of gedownload zijn, rechtstreeks vanaf de server af, zonder ze lokaal op te slaan. Nummers die al in de cache staan of gedownload zijn, worden nog altijd vanaf de schijf afgespeeld zoals gebruikelijk.";
+"settings.playback.prefer_lossless" = "Lossless voorkeur bij wifi";
+"settings.playback.prefer_lossless_footer" = "Deze optie probeert bij een wifiverbinding het originele lossless-bestandsformaat te gebruiken als het gecachte of gedownloade bestand is getranscodeerd naar een lossy formaat.";
+"settings.playback.lyrics_source_footer" = "\"Automatisch\" – haalt eerst op bij je server en anders bij Lrclib\n\"Server\" – alleen ophalen bij je server\n\"Lrclib\" – alleen ophalen bij Lrclib";
+"settings.playback.lyrics_source" = "Bron songteksten";
+"settings.playback.lyrics_source_auto" = "Automatisch";
+"settings.playback.lyrics_source_server" = "Server";
+"settings.appearance.player" = "Speler";
+"settings.appearance.show_player_rating" = "Sterbeoordeling tonen in speler";
+"settings.appearance.romaji" = "Romaji";
+"settings.appearance.romaji_footer" = "Toon Japanse nummer-, album- en artiestennamen in Romaji wanneer de server deze levert. Inschakelen vereist een synchronisatie om de gegevens op te halen.";
+"settings.appearance.show_romaji_titles" = "Romaji-titels tonen";
+"settings.appearance.romaji_learn_more" = "Meer informatie";
+"settings.playback.screen_awake_footer" = "Voorkomt dat het scherm vergrendelt tijdens het afspelen.";
+"settings.playback.keep_screen_awake" = "Scherm actief houden";
+"settings.playback.mix_limit" = "Nummers per batch";
+"settings.playback.mode_similar_mix" = "Vergelijkbare mix";
+"settings.playback.mode_artist_mix" = "Artiestenmix";
+"settings.playback.mode_genre_mix" = "Genremix";
+"settings.playback.mode_global_mix" = "Algehele mix";
+"settings.playback.sonic_similar_songs" = "Klinkend vergelijkbare nummers";
+"settings.playback.sonic_similar_songs_footer" = "Laadt nummers die qua klank lijken op het huidige nummer via audioanalyse aan serverzijde (bijv. AudioMuse-AI). Vereist Navidrome 0.62 of nieuwer met een compatibele analyseplugin.";
+"settings.playback.sfw_mode" = "Modus voor gepaste inhoud";
+"settings.playback.sfw_mode_footer" = "Nummers met expliciete inhoud worden grijs weergegeven en kunnen niet worden afgespeeld of aan de wachtrij toegevoegd — ook niet via albums, afspeellijsten, artiestenmixen en doorlopend afspelen.";
+
+/* EQ Settings */
+"settings.eq" = "Equalizer";
+"settings.eq.enabled" = "Equalizer";
+"settings.eq.footer" = "De equalizer is door een systeembeperking niet beschikbaar voor radiostreams.";
+"settings.eq.presets" = "Voorinstellingen";
+"settings.eq.bands" = "Banden";
+"settings.eq.reset" = "Terugzetten naar vlak";
+"settings.eq.preset" = "Voorinstelling";
+"settings.eq.preset_none" = "Aangepast";
+"settings.eq.save_as_preset" = "Opslaan als voorinstelling";
+"settings.eq.save_preset_title" = "Opslaan als voorinstelling";
+"settings.eq.preset_name_placeholder" = "Naam";
+"settings.eq.manage_presets" = "Voorinstellingen beheren";
+"settings.eq.edit_preset" = "Voorinstelling bewerken";
+"settings.eq.reset_to_default" = "Terugzetten naar standaard";
+
+/* StorageSettings */
+"settings.storage.information" = "Opslaginformatie";
+"settings.storage.temp_cache" = "Tijdelijke cache";
+"settings.storage.permanent_downloads" = "Permanente downloads";
+"settings.storage.artwork_cache" = "Hoescache";
+"settings.storage.confirm_clear_cache" = "Weet je zeker dat je de tijdelijke cache wilt wissen?";
+"settings.storage.clear_temp_cache" = "Tijdelijke cache wissen";
+"settings.storage.confirm_clear_downloads" = "Weet je zeker dat je alle permanente downloads wilt verwijderen?";
+"settings.storage.clear_downloads" = "Permanente downloads verwijderen";
+"settings.storage.confirm_clear_artworks" = "Weet je zeker dat je de hoescache wilt wissen?";
+"settings.storage.clear_artworks" = "Hoescache wissen";
+"settings.storage.confirm_clear_all" = "Weet je zeker dat je alle app-cache wilt wissen?";
+"settings.storage.clear_all" = "Alle app-cache wissen";
+"settings.storage.pre_caching" = "Vooraf cachen";
+"settings.storage.pre_caching_footer" = "Het huidige nummer wordt altijd gecacht voordat het wordt afgespeeld. Schakel vooraf cachen in om ook aankomende nummers in de wachtrij te downloaden.";
+"settings.storage.cache_limit" = "Cachelimiet";
+"settings.storage.cache_limit_label" = "Limiet tijdelijke cache";
+"settings.storage.cache_limit_footer" = "De tijdelijke cache wordt automatisch gewist zodra deze limiet wordt overschreden, waarbij alleen het huidige en de vooraf gecachte aankomende nummers behouden blijven.";
+"settings.storage.pre_cache_next" = "Volgende nummers vooraf cachen";
+"settings.storage.download_quality" = "Downloadkwaliteit";
+"settings.storage.download_quality_footer" = "Stel het formaat en de bitrate in voor permanente offline downloads.";
+"settings.storage.download_via" = "Downloaden via";
+"settings.storage.network_wifi_only" = "Alleen wifi";
+"settings.storage.network_wifi_cellular" = "Wifi + mobiele data";
+"settings.storage.clear_cache" = "Cache wissen";
+"settings.storage.maintenance" = "Onderhoud";
+"settings.storage.maintenance_footer" = "Opruimen verwijdert verouderde duplicaten die zijn achtergebleven na een wijziging van de kwaliteitsinstelling, plus bestanden die niet meer aan een afspeellijst, album of nummer-download gekoppeld zijn. Je gedownloade muziek wordt nooit verwijderd.";
+"settings.storage.cleanup_orphans" = "Ongebruikte bestanden opruimen";
+"settings.storage.cleanup_orphans_none" = "Geen ongebruikte bestanden gevonden.";
+"settings.storage.cleanup_orphans_result" = "%d ongebruikt(e) bestand(en) verwijderd.";
+"settings.storage.verify_playlists" = "Gedownloade afspeellijsten controleren";
+"settings.storage.verify_playlists_offline" = "Geen internetverbinding — probeer het opnieuw zodra je online bent.";
+"settings.storage.verify_playlists_ok" = "Alle nummers uit volledig gedownloade afspeellijsten zijn lokaal beschikbaar.";
+"settings.storage.verify_playlists_result" = "%d ontbrekend(e) nummer(s) toegevoegd aan de downloadwachtrij, verdeeld over %d afspeellijst(en).";
+
+/* AppearanceSettings */
+"settings.appearance.animated_artwork" = "Geanimeerde hoesafbeeldingen";
+"settings.appearance.animated_artwork_footer" = "Geanimeerde hoesafbeeldingen gebruiken het WebP-formaat en zijn zuiniger dan videobestanden. Ze kunnen het batterijverbruik nog steeds verhogen. Schakel ze uit om batterijverbruik te verminderen of prestatieproblemen te verhelpen.";
+"settings.appearance.animated_artworks" = "Geanimeerde hoesafbeeldingen";
+"settings.appearance.animated_album_grid" = "Albumraster animeren";
+"settings.appearance.disable_animated_lockscreen" = "Geanimeerde hoesafbeelding op vergrendelscherm uitschakelen";
+"settings.appearance.apply_missing_artworks" = "Ontbrekende geanimeerde hoesafbeeldingen ophalen";
+"settings.appearance.api_enabled" = "API inschakelen";
+"settings.appearance.artwork_source" = "Bron geanimeerde hoesafbeeldingen";
+"settings.appearance.artwork_api" = "Hoesafbeelding-API";
+"settings.appearance.api_url" = "API-URL";
+"settings.appearance.api_url_footer" = "De API levert videobestanden en kan het batterijverbruik verhogen. URL-sjabloon: gebruik {artistName}, {albumName}, {songName} en {isrc} als plaatshouders. De API moet een JSON-object retourneren met de velden url (1:1) en url_tall (3:4).";
+"settings.appearance.reset_to_default" = "Terugzetten naar standaard";
+"settings.appearance.reset_confirm" = "API-URL terugzetten naar standaard?";
+
+/* TranscodingDetail */
+"settings.transcoding.format" = "Transcodeerformaat";
+"settings.transcoding.unlimited" = "Onbeperkt";
+"settings.transcoding.maximum" = "Maximaal";
+"settings.transcoding.only_lossless" = "Alleen lossless-bestanden transcoderen";
+"settings.transcoding.custom" = "Aangepast";
+"settings.transcoding.custom_placeholder" = "Formaat (bijv. ogg)";
+"settings.transcoding.custom_bitrate_placeholder" = "Bitrate in kbps (bijv. 480)";
+
+/* DebugSettings */
+"settings.debug" = "Foutopsporing";
+"settings.debug.enable_logs" = "Loggen inschakelen";
+"settings.debug.enable_logs_footer" = "Als dit is ingeschakeld, wordt alle uitvoer van de app weggeschreven naar een logbestand in de map Documents/logs. Logs zijn per sessie en kunnen worden gedeeld voor foutopsporing op afstand.";
+"settings.debug.privacy" = "Privacy van logs";
+"settings.debug.privacy_footer" = "Gevoelige waarden worden in alle logbestanden vervangen door [REDACTED] of [REDACTED_HOST]. Schakel dit alleen uit indien nodig voor foutopsporing, want logs kunnen dan inloggegevens bevatten.";
+"settings.debug.redact_host" = "Serveradres verbergen";
+"settings.debug.redact_user_details" = "Gebruikersgegevens verbergen";
+"settings.debug.memory_diagnostics" = "Geheugendiagnose";
+"settings.debug.memory_diagnostics_footer" = "Registreert elke 5 seconden het geheugengebruik van de app om overmatig RAM-gebruik te helpen diagnosticeren. Standaard uitgeschakeld omdat dit veel logregels toevoegt.";
+"settings.debug.radiant_lyrics_logging" = "Radiant Lyrics-logging";
+"settings.debug.radiant_lyrics_logging_footer" = "Registreert Radiant Lyrics API-verzoeken — de aanvraag-URL, reactietijd en parseresultaat — één regel per opzoeking. Standaard uitgeschakeld.";
+"settings.debug.radiant_lyrics_timing_logging" = "Radiant Lyrics-timinglogboek";
+"settings.debug.radiant_lyrics_timing_logging_footer" = "Registreert welk woord wordt weergegeven terwijl het afspelen vordert, tot ongeveer 10 keer per seconde terwijl een woord-gesynchroniseerde regel wordt getoond. Los van de bovenstaande verzoeklogging, omdat dit veel spraakzamer is — standaard uitgeschakeld.";
+"settings.debug.current_session" = "Huidige sessie";
+"settings.debug.no_entries" = "Nog geen items.";
+"settings.debug.filter_placeholder" = "Filteren op trefwoord…";
+"settings.debug.refresh" = "Vernieuwen";
+"settings.debug.copy_log" = "Naar klembord kopiëren";
+"settings.debug.view_full_log" = "Volledige log weergeven";
+"settings.debug.copied" = "Gekopieerd!";
+"settings.debug.share" = "Delen en beheren";
+"settings.debug.share_log" = "Huidige log delen";
+"settings.debug.share_all_logs" = "Alle logs delen";
+"settings.debug.log_file" = "Logbestand";
+"settings.debug.all_logs" = "Alle logbestanden";
+"settings.debug.clear_logs" = "Alle logs verwijderen";
+"settings.debug.clear_logs_confirm" = "Alle logbestanden verwijderen? Dit kan niet ongedaan worden gemaakt.";
+
+/* Backup & Restore */
+"settings.backup" = "Back-up & herstel";
+"settings.backup.db_size" = "Databasegrootte";
+"settings.backup.export" = "Database exporteren";
+"settings.backup.export_footer" = "Maakt een back-up van je lokale bibliotheekdatabase die je kunt opslaan in Bestanden of delen.";
+"settings.backup.export_success" = "Back-up gemaakt";
+"settings.backup.export_done_title" = "Export voltooid";
+"settings.backup.share" = "Back-up delen";
+"settings.backup.import" = "Database importeren";
+"settings.backup.import_footer" = "Vervangt je lokale bibliotheek door de geselecteerde back-up. Alle huidige lokale gegevens worden verwijderd. Servergegevens blijven ongewijzigd.";
+"settings.backup.import_confirm_title" = "Database vervangen?";
+"settings.backup.import_confirm_message" = "Hiermee wordt je huidige lokale bibliotheek verwijderd en vervangen door de geselecteerde back-up. Servergegevens blijven ongewijzigd.";
+"settings.backup.import_confirm_action" = "Importeren en vervangen";
+"settings.backup.error.store_missing" = "Geen lokale database gevonden om te exporteren.";
+"settings.backup.error.invalid_file" = "Het geselecteerde bestand is geen geldige VeloSonic-back-up.";
+"settings.database" = "Database";
+"settings.backup.cleanup_history" = "Wijzigingsgeschiedenis wissen";
+"settings.backup.icloud_sync" = "Synchroniseren met iCloud";
+"settings.backup.icloud_import" = "Importeren vanuit iCloud";
+"settings.backup.error.icloud_unavailable" = "iCloud is niet beschikbaar. Log in bij iCloud via Instellingen.";
+"settings.backup.error.icloud_no_backup" = "Geen iCloud-back-up gevonden. Synchroniseer je database eerst met iCloud.";
+
+/* SharingSettings */
+"settings.sharing.default_link_type" = "Standaard linktype";
+"settings.sharing.link_type" = "Linktype";
+"settings.sharing.public_link_footer" = "Deelt de webadres-URL van de Navidrome-server. Iedereen met de link kan muziek streamen zonder de app.";
+"settings.sharing.app_link_footer" = "Deelt een velosonic://-deeplink. De ontvanger moet VeloSonic geïnstalleerd hebben om de link te kunnen openen.";
+"settings.sharing.type_public_link" = "Openbare link";
+"settings.sharing.type_app_link" = "App-link";
+
+/* ShareSheet */
+"share.seven_days" = "7 dagen";
+"share.thirty_days" = "30 dagen";
+"share.options" = "Deelopties";
+"share.description_optional" = "Beschrijving (optioneel)";
+"share.expires" = "Vervalt";
+"share.allow_downloads" = "Downloads toestaan";
+"share.share_type %@" = "%@ delen";
+"share.create_failed" = "De deellink kon niet worden aangemaakt op de server. Controleer je verbinding.";
+"share.invalid_url" = "De server heeft een ongeldige URL geretourneerd.";
+
+/* SyncView */
+"sync.title" = "Bibliotheek synchroniseren";
+"sync.resync.deleting" = "Lokale gegevens verwijderen...";
+"sync.resync.artists" = "Artiesten laden...";
+"sync.resync.albums_progress" = "Albums laden %d / %d";
+"sync.resync.tracks_progress" = "Nummers laden %d / %d";
+"sync.resync.playlists" = "Afspeellijsten synchroniseren...";
+"sync.resync.playlists_progress" = "Afspeellijst %d / %d";
+"sync.resync.starred" = "Favorieten synchroniseren...";
+"sync.resync.radio" = "Radiozenders synchroniseren...";
+"sync.resync.finalizing" = "Afronden...";
+"sync.resync.done" = "Bibliotheek is bijgewerkt";
+"sync.server_progress" = "Server %d van %d: %@";
+"sync.description" = "Dit kan de eerste keer even duren. Deze stap zorgt ervoor dat offline gebruik werkt.";
+"sync.preparing" = "Voorbereiden...";
+"sync.live_activity.title" = "Bibliotheek synchroniseren";
+
+/* TrackRow */
+"track.unlike" = "Like ongedaan maken";
+"track.like" = "Liken";
+"track.play_next" = "Als volgende afspelen";
+"track.instant_mix" = "Directe mix";
+"track.add_to_playlist" = "Toevoegen aan afspeellijst";
+"track.share_song" = "Nummer delen";
+"track.show_info" = "Info weergeven";
+"track.create_playlist_first" = "Maak eerst een afspeellijst aan op Navidrome.";
+
+/* UpNext */
+"up_next.empty" = "Wachtrij is leeg";
+"up_next.delete_queue" = "Wachtrij verwijderen";
+"up_next.delete_confirm" = "Alle nummers worden uit de wachtrij verwijderd en de speler wordt gereset.";
+"up_next.refetch" = "Gesynchroniseerde wachtrij opnieuw ophalen";
+"up_next.fetch_failed" = "De wachtrij kon niet van de server worden geladen";
+
+/* Queue History */
+"queue_history.title" = "Wachtrijgeschiedenis";
+"queue_history.empty" = "Nog geen eerdere wachtrijen";
+"queue_history.untitled" = "Nummers";
+"queue_history.songs_count %lld" = "%lld nummers";
+
+/* Lyrics */
+"lyrics.loading" = "Songtekst laden…";
+"lyrics.not_available" = "Geen songtekst beschikbaar";
+
+/* Login */
+"login.server_connection" = "Serververbinding";
+"login.server_url" = "Server-URL";
+"login.username" = "Gebruikersnaam";
+"login.password" = "Wachtwoord";
+"login.connect" = "Verbinden";
+"login.failed" = "Verbinden mislukt. Controleer je inloggegevens of het serveradres.";
+
+/* Servers */
+"login.show_logs" = "Foutopsporingslogs weergeven";
+"login.hide_logs" = "Foutopsporingslogs verbergen";
+"login.or" = "of";
+"login.restore_from_backup" = "Herstellen vanuit back-up";
+"login.restore_from_icloud" = "Herstellen vanuit iCloud";
+"login.restore_from_backup_footer" = "Importeer een VeloSonic-back-up om je bibliotheek te herstellen zonder eerst in te loggen.";
+
+"servers.add_server" = "Server toevoegen";
+"servers.edit_server" = "Server bewerken";
+"servers.name_optional" = "Naam (optioneel)";
+"servers.delete_title" = "Server verwijderen";
+"servers.delete_confirm %@" = "\"%@\" en alle bijbehorende lokale bibliotheekgegevens verwijderen?";
+"servers.migrate_title" = "Serveradres gewijzigd";
+"servers.migrate_message" = "Gecachte bestanden en databasegegevens verwijzen nog naar het oude adres. Nu migreren naar het nieuwe adres?";
+"servers.migrate_confirm" = "Migreren";
+"servers.migrating" = "Gegevens migreren…";
+"player.menu.add_to_playlist" = "Toevoegen aan afspeellijst";
+"player.menu.show_info" = "Info weergeven";
+"player.menu.go_to_artist" = "Naar artiest";
+"player.about.similar_songs" = "Vergelijkbare nummers";
+"player.about.no_similar_songs" = "Geen vergelijkbare nummers gevonden";
+"player.about.similar_artists" = "Vergelijkbare artiesten";
+"player.about.no_similar_artists" = "Geen vergelijkbare artiesten gevonden";
+"player.about.song_info" = "Info over nummer";
+"player.about.album" = "Album";
+"player.about.album_artist" = "Albumartiest";
+"player.about.artist" = "Artiest";
+"player.about.year" = "Jaar";
+"player.about.genre" = "Genre";
+"player.about.format" = "Formaat";
+"player.about.play_count" = "Aantal keer afgespeeld";
+"player.about.comment" = "Opmerking";
+"player.about.about_artist" = "Over de artiest";
+"player.about.unknown_artist" = "Onbekende artiest";
+"player.about.no_biography" = "Geen biografie beschikbaar.";
+"player.about.nothing_playing" = "Er wordt niets afgespeeld";
+"player.about.bio_show_more" = "Meer weergeven";
+"player.about.bio_show_less" = "Minder weergeven";
+"player.about.file_details" = "Bestandsdetails";
+"player.menu.go_to_album" = "Naar album";
+"player.lyrics.badge.radiant" = "Radiant Lyrics";
+"player.lyrics.badge.word_by_word" = "Woord voor woord";
+"player.lyrics.badge.line_by_line" = "Regel voor regel";
+"player.lyrics.badge.plain" = "Platte tekst";
+"player.lyrics.badge.source_server" = "Server";
+"player.lyrics.badge.source_lrclib" = "LRCLIB";
+"player.lyrics.badge.source_local" = "Lokaal";
+"player.lyrics.badge.source_embedded" = "Ingesloten";
+"player.lyrics.badge.source_caption" = "Bron";
+"player.lyrics.badge.mode_caption" = "Modus";
+
+"song_info.title" = "Info over nummer";
+"song_info.section.basic" = "Algemeen";
+"song_info.section.audio" = "Audio";
+"song_info.section.extended" = "Uitgebreid";
+"song_info.field.id" = "ID";
+"song_info.field.title" = "Titel";
+"song_info.field.parent" = "Bovenliggende map";
+"song_info.field.album" = "Album";
+"song_info.field.artist" = "Artiest";
+"song_info.field.album_id" = "Album-ID";
+"song_info.field.artist_id" = "Artiest-ID";
+"song_info.field.genre" = "Genre";
+"song_info.field.genres" = "Genres";
+"song_info.field.track" = "Nummer";
+"song_info.field.year" = "Jaar";
+"song_info.field.content_type" = "Inhoudstype";
+"song_info.field.suffix" = "Extensie";
+"song_info.field.bitrate" = "Bitrate";
+"song_info.field.bit_depth" = "Bitdiepte";
+"song_info.field.size" = "Grootte";
+"song_info.field.duration" = "Duur";
+"song_info.field.path" = "Pad";
+"song_info.field.created" = "Aangemaakt";
+"song_info.field.played" = "Afgespeeld";
+"song_info.field.starred" = "Met ster";
+"song_info.field.play_count" = "Aantal keer afgespeeld";
+"song_info.field.user_rating" = "Gebruikersbeoordeling";
+"song_info.field.sampling_rate" = "Samplefrequentie";
+"song_info.field.channel_count" = "Aantal kanalen";
+"song_info.field.comment" = "Opmerking";
+"song_info.field.sort_name" = "Sorteernaam";
+"song_info.field.musicbrainz_id" = "MusicBrainz-ID";
+"song_info.field.bpm" = "BPM";
+"song_info.field.display_artist" = "Weergegeven artiest";
+"song_info.field.display_album_artist" = "Weergegeven albumartiest";
+"song_info.field.display_composer" = "Weergegeven componist";
+"song_info.field.explicit_status" = "Explicietstatus";
+"song_info.field.isrc" = "ISRC";
+"song_info.section.local_file" = "Lokaal bestand";
+"song_info.field.local_storage" = "Opslag";
+"song_info.field.local_format" = "Formaat";
+"song_info.field.local_bitrate" = "Bitrate";
+"song_info.field.local_size" = "Bestandsgrootte";
+"song_info.value.downloaded" = "Gedownload";
+"song_info.value.cached" = "Tijdelijke cache";
+
+/* AlbumInfoSheet */
+"album_info.title" = "Info over album";
+"album_info.section.basic" = "Algemeen";
+"album_info.section.playback" = "Afspelen";
+"album_info.section.extended" = "Uitgebreid";
+"album_info.field.id" = "ID";
+"album_info.field.name" = "Naam";
+"album_info.field.artist" = "Artiest";
+"album_info.field.year" = "Jaar";
+"album_info.field.genre" = "Genre";
+"album_info.field.display_artist" = "Weergegeven artiest";
+"album_info.field.sort_name" = "Sorteernaam";
+"album_info.field.musicbrainz_id" = "MusicBrainz-ID";
+"album_info.field.artist_id" = "Artiest-ID";
+"album_info.field.played" = "Afgespeeld";
+"album_info.field.play_count" = "Aantal keer afgespeeld";
+"album_info.field.created" = "Aangemaakt";
+"album_info.field.user_rating" = "Gebruikersbeoordeling";
+"album_info.field.starred" = "Met ster";
+"album_info.field.song_count" = "Aantal nummers";
+"album_info.field.duration" = "Duur";
+"album_info.field.compilation" = "Verzamelalbum";
+"album_info.field.artists" = "Artiesten";
+"album_info.field.genres" = "Genres";
+"album_info.field.moods" = "Sfeer";
+"album_info.field.release_types" = "Uitgavetypes";
+"album_info.field.explicit_status" = "Explicietstatus";
+
+"album.like" = "Liken";
+"album.unlike" = "Like ongedaan maken";
+"album.play_next" = "Als volgende afspelen";
+"album.add_to_playlist" = "Toevoegen aan afspeellijst";
+
+/* Audio Analysis */
+"settings.audio_analysis" = "Audioanalyse";
+"analysis.section.status" = "Analysestatus";
+"analysis.section.options" = "Opties";
+"analysis.section.features" = "Geanalyseerde kenmerken";
+"analysis.section.features_footer" = "Alle kenmerken worden op het apparaat zelf berekend. Voor niet-gedownloade nummers is een serververbinding vereist.";
+"analysis.label.analyzed" = "Geanalyseerde nummers";
+"analysis.action.analyze" = "Bibliotheek analyseren";
+"analysis.action.reanalyze" = "Bibliotheek opnieuw analyseren";
+"analysis.action.stop" = "Analyse stoppen";
+"analysis.action.delete_data" = "Analysegegevens verwijderen";
+"analysis.delete_confirm_message" = "Alle lokaal opgeslagen analysegegevens worden verwijderd. Je kunt de analyse op elk moment opnieuw uitvoeren.";
+"analysis.status.preparing" = "Voorbereiden…";
+"analysis.status.analyzing" = "Analyseren…";
+"analysis.status.up_to_date" = "Alle nummers geanalyseerd";
+"analysis.option.non_downloaded" = "Ook niet-gedownloade nummers analyseren";
+"analysis.option.non_downloaded_desc" = "Streamt een kort fragment vanaf je server. Vereist een serververbinding.";
+"analysis.option.concurrent_songs %lld" = "Nummers tegelijk: %lld";
+"analysis.option.concurrent_songs_desc" = "Aantal nummers dat tegelijk wordt geanalyseerd. Hogere waarden zijn sneller maar gebruiken meer CPU.";
+"analysis.feature.energy" = "Energie";
+"analysis.feature.loudness" = "Volume";
+"analysis.feature.danceability" = "Dansbaarheid";
+"analysis.feature.acousticness" = "Akoestisch karakter";
+"analysis.feature.key_mode" = "Toonsoort en modus";
+"analysis.feature.genre_style" = "Genre en stijl";
+"analysis.feature.instruments" = "Instrumenten";
+"analysis.feature.vocal" = "Zang / instrumentaal";
+"analysis.feature.language" = "Taal";
+"analysis.feature.server_note" = "Voor het streamen ter analyse van niet-gedownloade nummers is een serververbinding nodig (niet alleen internet).";
+"analysis.live_activity.title" = "Audioanalyse";
+"analysis.live_activity.count" = "%d / %d nummers";
+"analysis.label.skipped %lld %lld" = "%lld overgeslagen (%lld× mislukt)";
+"analysis.action.scan_skipped %lld" = "Overgeslagen nummers opnieuw proberen (%lld)";
+"analysis.action.clear_skipped" = "Overslaanwachtrij wissen";
+"analysis.action.clear_skipped %lld" = "Overslaanwachtrij wissen (%lld)";
+"analysis.clear_skipped_confirm_message %lld" = "De %lld opgeslagen fouten worden verwijderd. Deze nummers worden bij de volgende scan opnieuw geprobeerd.";
+
+// MARK: - Lyrics Sync
+
+"lyrics_sync.section.status_footer" = "Haalt songteksten één nummer tegelijk op van je server, op de achtergrond — dit kan even duren bij grote bibliotheken. Al gecontroleerde nummers worden bij volgende synchronisaties overgeslagen, dus het proces gaat altijd verder waar het gebleven was, ook na een herstart van de app. Als automatisch synchroniseren is uitgeschakeld, kun je nog steeds handmatig synchroniseren met de knoppen hieronder.";
+"settings.lyrics_sync.auto_enabled" = "Songteksten automatisch synchroniseren";
+"lyrics_sync.status.preparing" = "Voorbereiden…";
+"lyrics_sync.status.syncing" = "Synchroniseren…";
+"lyrics_sync.action.stop" = "Synchronisatie stoppen";
+"lyrics_sync.label.checked" = "Gecontroleerde nummers";
+"lyrics_sync.action.sync" = "Songteksten synchroniseren";
+"lyrics_sync.action.resync" = "Songteksten opnieuw synchroniseren";
+"lyrics_sync.action.full_resync" = "Volledig opnieuw synchroniseren";
+"lyrics_sync.full_resync_confirm_message" = "Alle nummers worden vanaf nul opnieuw op songteksten gecontroleerd, ook de nummers die al gecontroleerd zijn. Gebruik dit als er sinds de laatste synchronisatie songteksten aan je server zijn toegevoegd.";
+
+// MARK: - Database Viewer
+"settings.db_viewer" = "Database-viewer";
+"settings.db_viewer.tables" = "Tabellen";
+"settings.db_viewer.search_tables" = "Tabellen zoeken…";
+"settings.db_viewer.danger_zone" = "Gevarenzone";
+"settings.db_viewer.danger_warning" = "Directe wijzigingen omzeilen de logica van de app en kunnen gegevens beschadigen of onverwacht gedrag veroorzaken.";
+"settings.db_viewer.load_more" = "Meer laden";
+"settings.db_viewer.enable_editing" = "Bewerken inschakelen";
+"settings.db_viewer.enable_editing_title" = "Direct bewerken inschakelen?";
+"settings.db_viewer.enable_editing_message" = "Het rechtstreeks bewerken van SQLite-waarden omzeilt alle logica van de app en kan gegevens beschadigen of onverwacht gedrag veroorzaken. Ga alleen door als je weet wat je doet.";
+"settings.db_viewer.enable_editing_confirm" = "Bewerken inschakelen";
+"settings.db_viewer.disable_editing" = "Bewerken uitschakelen";
+"settings.db_viewer.save_changes" = "Wijzigingen opslaan";
+"settings.db_viewer.save_confirm_title" = "Opslaan in database?";
+"settings.db_viewer.save_confirm_message" = "Wijzigingen worden rechtstreeks naar het SQLite-bestand geschreven. Daarna wordt de datalaag van de app opnieuw geïnitialiseerd.";
+"settings.db_viewer.save_confirm_action" = "Opslaan";
+"settings.db_viewer.null_value" = "NULL";
+
+// MARK: - Smart Playlists
+"playlists.smart.type_toggle" = "Slimme afspeellijst";
+"playlists.smart.match_prefix" = "Voldoet aan";
+"playlists.smart.match_all" = "alle";
+"playlists.smart.match_any" = "een van";
+"playlists.smart.match_suffix" = "de volgende regels";
+"playlists.smart.rules" = "Regels";
+"playlists.smart.add_rule" = "Regel toevoegen";
+"playlists.smart.sort" = "Sorteren";
+"playlists.smart.sort_by" = "Sorteren op";
+"playlists.smart.sort_random" = "Willekeurig";
+"playlists.smart.sort_order" = "Volgorde";
+"playlists.smart.ascending" = "Oplopend";
+"playlists.smart.descending" = "Aflopend";
+"playlists.smart.limit_results" = "Resultaten beperken";
+"playlists.smart.limit_count" = "%lld nummers";
+"playlists.smart.loading_rules" = "Regels laden…";
+"playlists.smart.value_true" = "Waar";
+"playlists.smart.value_false" = "Onwaar";
+"playlists.smart.value_placeholder" = "Waarde";
+"playlists.smart.value_number" = "Getal";
+"playlists.smart.range_min" = "Min.";
+"playlists.smart.range_max" = "Max.";
+"playlists.smart.days" = "dagen";
+"playlists.smart.rules_load_failed" = "Regels konden niet worden geladen. Controleer je verbinding.";
+
+/* Workout Settings */
+"settings.watch" = "Watch";
+"settings.workout.zone_crossfade" = "Crossfade op basis van hartslagzone";
+"settings.workout.crossfade_footer" = "Als dit is ingeschakeld, vervaagt het afspelen midden in een nummer naar een nummer met een passend tempo (BPM) wanneer je hartslagzone verandert. Standaard uitgeschakeld.";
+
+/* API Settings */
+"settings.api" = "API";
+"api.spotify" = "Spotify";
+"api.spotify.footer" = "Voer je Spotify-ontwikkelaarsgegevens in om het importeren van afspeellijsten in te schakelen. Maak een app aan op developer.spotify.com en gebruik de Client ID en Client Secret.";
+"api.spotify.client_id" = "Client-ID";
+"api.spotify.client_secret" = "Client Secret";
+"common.status.saved" = "Opgeslagen";
+
+/* Playlist Import */
+"playlists.import_playlist" = "Afspeellijst importeren";
+"import.title" = "Afspeellijst importeren";
+"import.url_section" = "URL van afspeellijst";
+"import.url_placeholder" = "Spotify- of andere URL";
+"import.load_button" = "Afspeellijst laden";
+"import.loading" = "Laden…";
+"import.matching" = "Nummers matchen…";
+"import.source_section" = "Bronafspeellijst";
+"import.existing_section" = "Bestaande afspeellijst op server";
+"import.existing_will_update" = "Wordt bijgewerkt (ID behouden)";
+"import.existing_empty" = "Nog geen nummers";
+"import.target_server" = "Doelserver";
+"import.import_section" = "Importeren";
+"import.start_button" = "Import starten";
+"import.importing" = "Importeren…";
+"import.done" = "Import voltooid";
+"import.tracks" = "Nummers";
+"import.not_found" = "niet gevonden";
+"import.matched" = "gematcht";
+"import.skipped" = "overgeslagen (niet gevonden)";
+
+/* Import Errors */
+"import.error.missing_credentials" = "Geen Spotify-gegevens ingesteld. Ga naar Instellingen → API om ze toe te voegen.";
+"import.error.invalid_url" = "Kon geen afspeellijst-ID uit deze URL halen.";
+"import.error.auth_failed" = "Spotify-authenticatie mislukt. Controleer je Client-ID en Secret.";
+"import.error.fetch_failed %@" = "Ophalen van afspeellijst mislukt: %@";
+"import.error.import_failed" = "Importeren mislukt. Probeer het opnieuw.";
+"import.error.playlist_not_accessible" = "Deze afspeellijst kan niet worden geïmporteerd. Door Spotify gegenereerde afspeellijsten (Daily Mixes, Discover Weekly, redactionele afspeellijsten, enz.) zijn niet toegankelijk zonder gebruikersaanmelding.";
+"import.close" = "Sluiten";
+"import.paste" = "Plakken";
+"import.clear_field" = "Wissen";
+"import.csv_source" = "Exportify CSV";
+"import.csv_import" = "CSV-bestand importeren (Exportify)";
+"import.csv_pick_other" = "Ander CSV-bestand…";
+"romaji_info.title" = "Over Romaji-titels";
+"romaji_info.navidrome_only_title" = "Alleen Navidrome";
+"romaji_info.navidrome_only_body" = "Deze functie werkt alleen met Navidrome-servers. Standaard Subsonic- en OpenSubsonic-servers geven deze tags helemaal niet door, dus Romaji-titels kunnen daar nooit verschijnen, zelfs niet als de bestanden zelf getagd zijn.";
+"romaji_info.setup_title" = "Serverconfiguratie vereist";
+"romaji_info.setup_body" = "Navidrome moet de custom tags ROMAJI_TITLE, ROMAJI_ARTIST en ROMAJI_ALBUM geconfigureerd hebben (via de Tags-instelling in navidrome.toml) voordat het ze kan uitlezen en doorgeven.";
+"romaji_info.tagging_title" = "Bestandstags vereist";
+"romaji_info.tagging_body" = "Je muziekbestanden moeten ook daadwerkelijk de tags ROMAJI_TITLE, ROMAJI_ARTIST en ROMAJI_ALBUM bevatten. Alleen de custom tags op de server configureren is niet genoeg — elk nummer waarvoor een Romaji-titel, -artiest of -album getoond moet worden, heeft de bijbehorende tag rechtstreeks in het bestand nodig.";
+"romaji_info.fallback_note" = "Ontbreekt de serverconfiguratie of de bestandstags, dan wordt in plaats daarvan de oorspronkelijke naam getoond — er gaat niets stuk, maar er verschijnt geen Romaji-titel voor dat nummer.";
+
+/* Windows only */
+"windows.add_to_queue" = "Aan wachtrij toevoegen";
+"windows.shuffle" = "Willekeurig";
+"windows.repeat" = "Herhalen";
+"windows.back" = "Terug";
+"windows.previous" = "Vorige";
+"windows.next" = "Volgende";
+"windows.play_pause" = "Afspelen/pauzeren";
+"windows.volume" = "Volume";
+"windows.play_all" = "Alles afspelen";
+"windows.more" = "Meer";
+"windows.now_playing" = "Nu bezig";
+"windows.cached" = "In cache";

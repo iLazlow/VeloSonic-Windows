@@ -1,0 +1,19 @@
+#![windows_subsystem = "windows"]
+
+mod app;
+mod media;
+mod memo;
+mod shell;
+mod state;
+mod ui;
+
+use windows_reactor::{App, WindowPolicy};
+
+fn main() {
+    shell::register_app();
+    let policy = WindowPolicy::new()
+        .title("VeloSonic")
+        .client_size(1280.0, 820.0)
+        .minimum_client_size(820.0, 560.0);
+    App::run_component_with_policy::<app::VeloSonic>((), policy).unwrap();
+}

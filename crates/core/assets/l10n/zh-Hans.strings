@@ -1,0 +1,843 @@
+/* Tabs */
+"tab.home" = "主页";
+"tab.library" = "音乐库";
+"tab.playlists" = "播放列表";
+"tab.settings" = "设置";
+"tab.search" = "搜索";
+
+/* Library sections */
+"library.artists" = "艺人";
+"library.albums" = "专辑";
+"library.songs" = "歌曲";
+"library.genres" = "流派";
+"library.downloads" = "下载内容";
+"library.favorites" = "收藏";
+"library.radio" = "电台";
+"library.artists.empty_title" = "暂无艺人";
+"library.artists.empty_description" = "同步完成后，您的艺人将显示在这里。";
+"library.albums.empty_title" = "暂无专辑";
+"library.albums.empty_description" = "同步完成后，您的专辑将显示在这里。";
+"library.radio.empty" = "暂无电台。请在 Navidrome 中添加电台。";
+"library.radio.live_stream" = "实时直播";
+"common.label.unknown" = "未知";
+"status.offline_mode" = "离线模式";
+"status.no_network" = "无网络连接";
+
+/* Common actions */
+"common.action.play" = "播放";
+"common.action.done" = "完成";
+"common.action.cancel" = "取消";
+"common.action.delete" = "删除";
+"common.action.clear" = "清除";
+"common.action.remove" = "移除";
+"common.action.share" = "分享";
+"common.action.download" = "下载";
+"common.action.remove_download" = "移除下载";
+"common.action.create" = "创建";
+"common.action.ok" = "好";
+"common.action.resync" = "重新同步";
+"common.action.full_resync" = "完全重新同步";
+"sync.partial.checking" = "正在检查音乐库…";
+"sync.partial.removing_deleted" = "正在移除已删除的内容…";
+"sync.partial.scanning" = "正在扫描艺人…";
+"common.action.reset" = "重置";
+"common.action.edit" = "编辑";
+"common.action.save" = "保存";
+"common.action.retry" = "重试";
+"artwork.load_failed" = "不可用";
+"common.label.name" = "名称";
+
+/* Common status */
+"common.status.loading" = "加载中…";
+"common.status.paused" = "已暂停";
+"common.status.lossless" = "无损";
+"common.status.streaming" = "在线播放";
+"common.status.cached" = "已缓存";
+"common.status.original" = "原始格式";
+"common.status.synchronized" = "已同步";
+"common.status.local" = "本地";
+"common.status.unlimited" = "无限制";
+"common.status.public" = "公开";
+"common.status.never" = "从未";
+"common.status.error" = "错误";
+"common.status.not_found" = "未找到";
+"common.label.system" = "系统";
+"common.label.status" = "状态";
+"common.label.mode" = "模式";
+"common.label.quality" = "音质";
+"common.label.server" = "服务器";
+"common.label.user" = "用户";
+"common.label.artist" = "艺人";
+"common.label.song" = "歌曲";
+"common.label.album" = "专辑";
+"common.label.playlist" = "播放列表";
+"common.status.off" = "关闭";
+"common.label.bitrate" = "比特率";
+"common.label.custom" = "自定义";
+
+/* Player */
+"player.unknown_artist" = "未知艺人";
+
+/* Home */
+"home.recent_playlists" = "最近播放的歌单";
+"home.recently_played" = "最近播放";
+"home.recently_added" = "最近添加";
+"home.frequently_played" = "常听歌曲";
+"home.surprise_me" = "给我惊喜";
+"home.up_next" = "接下来播放";
+"home.queue_loaded" = "播放队列已加载";
+"home.downloading" = "下载中";
+"home.server_filter.combined" = "全部服务器";
+"home.server_filter.count %lld" = "%lld 台服务器";
+
+/* Not found alert */
+"common.alert.item_not_found" = "在您的服务器上未找到该项目，它可能属于其他服务器，或已被删除。";
+
+/* AlbumDetail */
+"album_detail.track_count" = "%d 首歌曲";
+"album.more_from %@" = "%@ 的更多作品";
+"album.you_may_also_like" = "你可能还喜欢";
+"album.download" = "下载专辑";
+"album.share" = "分享专辑";
+"album.show_info" = "显示信息";
+
+/* ArtistDetail */
+"artist.download" = "下载艺人作品";
+"artist.remove_downloads" = "移除下载内容";
+"artist.share" = "分享艺人";
+"artist.view_on_lastfm" = "在 Last.fm 上查看";
+"artist.view_on_spotify" = "在 Spotify 上查看";
+"artist.about %@" = "关于 %@";
+"artist.top_tracks" = "热门歌曲";
+"artist.similar" = "相似艺人";
+"artist.appears_also_in" = "同时出现在";
+"artist.albums_filter.all" = "全部";
+"artist.albums_filter.albums" = "专辑";
+"artist.albums_filter.singles" = "单曲";
+
+/* DownloadQueue */
+"downloads.empty_title" = "暂无下载内容";
+"downloads.empty_description" = "下载播放列表、专辑或歌曲后会显示在这里。";
+"downloads.in_progress" = "下载中";
+"downloads.failed" = "下载失败";
+"downloads.completed" = "已完成";
+"downloads.queue_title" = "下载队列";
+"downloads.cancel_queue" = "取消队列";
+"downloads.cancel_queue_confirm" = "确定要取消所有待处理和正在进行的下载吗？";
+"downloads.retry" = "重试";
+"downloads.retry_all" = "全部重试";
+
+/* Playlists */
+"playlists.syncing" = "正在同步播放列表…";
+"playlists.empty_title" = "暂无播放列表";
+"playlists.empty_description" = "你还没有任何播放列表，下拉即可同步。";
+"playlists.my_playlists" = "我的播放列表";
+"playlists.shared_playlists" = "共享播放列表";
+"playlists.new_playlist" = "新建播放列表";
+"playlists.create_failed" = "播放列表创建失败。";
+"playlists.search_prompt" = "搜索播放列表";
+"playlists.delete" = "删除播放列表";
+"playlists.share" = "分享播放列表";
+"playlists.delete_confirm %@" = "确定要删除「%@」吗？此操作无法撤销。";
+"playlists.not_found" = "在您的服务器上未找到该播放列表，它可能属于其他服务器，或已被删除。";
+"playlists.server_picker" = "服务器";
+"playlists.pin" = "置顶";
+"playlists.unpin" = "取消置顶";
+"playlists.edit_playlist" = "编辑播放列表";
+"playlists.edit_failed" = "播放列表更新失败。";
+"playlists.artwork" = "封面图片";
+"share.offline_public_link_unavailable" = "公开链接需要连接服务器。若要离线分享，请改用应用内链接。";
+"share.offline_private_playlist_unavailable" = "私密播放列表无法在离线状态下通过应用内链接分享，请先将其设为公开，或连接到服务器。";
+
+/* Playlists sort / view / filter */
+"playlists.sort.name" = "按名称";
+"playlists.sort.date_created" = "按创建时间";
+"playlists.sort.last_modified" = "按修改时间";
+"playlists.sort.duration" = "按时长";
+"playlists.sort.song_count" = "按歌曲数量";
+"playlists.view.list" = "列表";
+"playlists.view.grid" = "网格";
+"playlists.filter.all" = "所有播放列表";
+"playlists.filter.downloaded" = "已下载";
+"playlists.filter.owner" = "按创建者筛选";
+"playlists.filter.all_owners" = "所有创建者";
+
+/* Liked Songs pseudo-playlist */
+"playlists.liked_songs" = "喜欢的歌曲";
+"playlists.liked_songs.empty_title" = "暂无喜欢的歌曲";
+"playlists.liked_songs.empty_description" = "将歌曲标记为喜欢后会显示在这里。";
+"playlists.liked_songs.copy_link" = "复制应用内链接";
+"liked_songs.sort.date_added" = "按添加时间";
+"liked_songs.sort.artist" = "艺人";
+
+/* PlaylistDetail */
+"playlist_detail.no_tracks" = "没有曲目";
+"playlist_detail.empty_description" = "此播放列表为空，或尚未同步。";
+"playlist_detail.search_in %@" = "在「%@」中搜索";
+"playlist_detail.sort" = "排序";
+"playlist_detail.sort.custom" = "默认";
+"playlist_detail.sort.title" = "按标题";
+"playlist_detail.sort.duration" = "按时长";
+"playlist_detail.sort.reversed" = "倒序";
+"playlist_detail.remove_downloads" = "移除下载内容";
+"playlist_detail.remove_downloads_confirm %@" = "移除「%@」的所有已下载曲目和封面？与其他已下载播放列表共用的曲目会被保留。";
+
+/* Duration formats */
+"common.duration.hours_minutes" = "%d 小时 %d 分钟";
+"common.duration.minutes" = "%d 分钟";
+
+/* LibraryDownloads */
+"library.downloads.no_playlists" = "暂无已下载的播放列表";
+"library.downloads.no_playlists_desc" = "下载播放列表即可离线访问。";
+"library.downloads.no_albums" = "暂无已下载的专辑";
+"library.downloads.no_albums_desc" = "下载专辑即可离线访问。";
+"library.downloads.no_songs" = "暂无已下载的歌曲";
+"library.downloads.no_songs_desc" = "永久下载的歌曲会显示在这里。";
+"library.downloads.no_artists" = "暂无已下载的艺人";
+"library.downloads.no_artists_desc" = "你下载过歌曲的艺人会显示在这里。";
+"library.downloads.no_singles" = "暂无已下载的单曲";
+"library.downloads.no_singles_desc" = "你下载的单曲和 EP 会显示在这里。";
+"library.downloads.filter.albums" = "专辑";
+"library.downloads.filter.singles" = "单曲";
+
+/* LibraryFavorites */
+"library.favorites.empty_title" = "暂无收藏";
+"library.favorites.empty_description" = "在 Navidrome 中为歌曲、专辑和艺人加星标后会显示在这里。";
+"library.favorites.artists" = "收藏的艺人";
+"library.favorites.albums" = "收藏的专辑";
+"library.favorites.songs" = "收藏的歌曲";
+
+/* Search */
+"search.top_hits" = "最佳匹配";
+"search.prompt" = "艺人、专辑、歌曲";
+"search.find_prompt" = "查找艺人、专辑和歌曲";
+"search.recent_searches" = "最近搜索";
+
+/* Settings */
+"settings.offline_mode" = "离线模式";
+"settings.offline_mode_footer" = "启用后，应用将不再与服务器通信，仅使用本地数据。播放记录会先保存，待关闭离线模式后自动上传。";
+"settings.manage_servers" = "管理服务器";
+"settings.playback" = "播放";
+"settings.storage" = "存储空间";
+"settings.appearance" = "外观";
+"settings.lyrics" = "歌词";
+"settings.lyrics.radiant_lyrics" = "Radiant Lyrics";
+"settings.lyrics.radiant_lyrics_footer" = "如果你的歌曲标记了 ISRC，Radiant Lyrics 效果最佳。";
+"settings.lyrics.radiant_lyrics_enabled" = "启用 Radiant Lyrics";
+"settings.lyrics.radiant_lyrics_romanization" = "罗马化";
+"settings.lyrics.radiant_lyrics_sparkles" = "闪光效果";
+"settings.lyrics.ai_synthesize" = "AI 合成";
+"settings.lyrics.ai_synthesize_footer" = "启用后，Radiant Lyrics 会使用服务器端的 AI 模型，为只有逐行歌词的歌曲生成逐词时间轴。默认关闭——开启后，你的请求会被发送给该 AI 模型。";
+"settings.lyrics.radiant_lyrics_credit" = "感谢 meowarex 对 VeloSonic 的支持";
+"settings.lyrics.radiant_lyrics_clear_cache" = "清除歌词缓存";
+"settings.lyrics.radiant_lyrics_clear_cache_confirm" = "这将删除所有已缓存的 Radiant Lyrics。下次播放对应歌曲时会重新下载。";
+"settings.lyrics.cache_list.title" = "已缓存歌词";
+"settings.lyrics.cache_list.count %lld" = "已缓存 %lld 条";
+"settings.lyrics.cache_list.empty" = "暂无已缓存歌词";
+"settings.lyrics.cache_detail.lines" = "行数";
+"settings.lyrics.cache_detail.cached_at" = "缓存时间";
+"settings.lyrics.cache_detail.content" = "歌词";
+"settings.lyrics.cache_detail.raw_content" = "原始内容";
+"settings.lyrics.cache_detail.delete_confirm_title" = "删除已缓存歌词？";
+"settings.lyrics.cache_detail.delete_confirm_message" = "这将删除该曲目的缓存歌词。下次播放时会重新下载。";
+"settings.lyrics_sync" = "歌词同步";
+"settings.sharing" = "分享";
+"settings.language" = "语言";
+"settings.language.change" = "更改应用语言";
+"settings.support" = "支持与反馈";
+"settings.support.github" = "GitHub";
+"settings.support.discord" = "Discord";
+"settings.account" = "账户";
+"settings.logout" = "退出登录";
+"settings.log_out" = "退出登录";
+"settings.logout_confirm" = "确定要退出登录吗？包括数据库、缓存和永久下载内容在内的所有本地数据都将被彻底删除。";
+
+/* ManageServers */
+"settings.servers.offline_mode_active" = "离线模式已开启 — 同步功能已停用";
+"settings.servers.manage_addresses" = "管理服务器地址";
+"settings.servers.manage_shares" = "管理分享链接";
+"settings.servers.sync_status" = "同步状态";
+"settings.servers.sync_footer" = "如果发现数据与服务器不一致，请尝试重新同步以刷新本地应用数据库。";
+"settings.servers.last_sync" = "上次同步";
+"settings.servers.ago" = "前";
+"settings.servers.album_artists" = "专辑艺人";
+"settings.servers.all_artists" = "全部艺人";
+"settings.servers.local_database" = "本地数据库";
+"settings.servers.downloaded_songs" = "已下载歌曲";
+"settings.servers.eta" = "预计剩余时间";
+"server_detail.section.info" = "信息";
+"server_detail.domain" = "域名";
+"server_detail.server_type" = "服务器类型";
+"server_detail.server_version" = "服务器版本";
+"server_detail.connection" = "连接状态";
+"server_detail.online" = "在线";
+"server_detail.offline" = "离线";
+"server_detail.section.actions" = "服务器音乐库扫描";
+"server_detail.section.actions_footer" = "让服务器重新扫描磁盘上的音乐文件，以查找新增、修改或删除的歌曲。此操作与应用自身的同步无关，应用同步只会更新 VeloSonic 本地已缓存的内容——仅限该服务器的管理员账户使用。";
+"server_detail.action.quick_scan" = "快速扫描";
+"server_detail.action.full_scan" = "完全扫描";
+"server_detail.scan.remote_folders" = "服务器上的文件夹数";
+"server_detail.scan.remote_songs" = "服务器上的歌曲数";
+"server_detail.scan.last_scan" = "上次扫描";
+"server_detail.scan.scanning" = "正在扫描服务器音乐库…";
+"server_detail.scan.scanning_count %lld" = "正在扫描服务器音乐库…已找到 %lld 首歌曲";
+"server_detail.section.now_playing" = "正在播放";
+"server_detail.section.now_playing_footer" = "实时查看此服务器上所有用户当前正在收听的内容——仅限在此服务器上拥有管理员权限的账户使用。";
+"server_detail.now_playing.empty" = "目前没有人在收听。";
+"server_detail.now_playing.offline" = "离线模式已开启 — 当前不可用";
+"server_detail.delete_connection" = "删除连接";
+
+/* ManageShares */
+"settings.shares.empty_title" = "暂无分享";
+"settings.shares.empty_description" = "你创建的分享链接会显示在这里。";
+"settings.shares.my_shares" = "我的分享";
+"settings.shares.delete" = "删除分享";
+"settings.shares.delete_confirm" = "确定要删除此分享吗？该链接将失效。";
+"settings.shares.copy_link" = "复制链接";
+"settings.shares.no_expiry" = "永久有效";
+"settings.shares.expires %@" = "有效期至 %@";
+
+/* PlaybackSettings */
+"settings.playback.scrobble" = "播放记录上报";
+"settings.playback.scrobble_after" = "记录时机";
+"settings.playback.percent_10" = "播放完成 10%";
+"settings.playback.percent_20" = "播放完成 20%";
+"settings.playback.percent_25" = "播放完成 25%";
+"settings.playback.percent_50" = "播放完成 50%";
+"settings.playback.percent_75" = "播放完成 75%";
+"settings.playback.percent_90" = "播放完成 90%";
+"settings.playback.queued_offline" = "已加入离线队列";
+"settings.playback.replaygain_footer" = "根据元数据进行音量标准化";
+"settings.playback.replaygain" = "ReplayGain 音量均衡";
+"settings.playback.gapless_footer" = "当连续两首歌曲都已下载或缓存时，消除它们之间的停顿。对需要从服务器流式播放的歌曲没有影响。";
+"settings.playback.gapless" = "无缝播放";
+"settings.playback.crossfade_footer" = "在下方设定的时长内，将一首歌曲的结尾与下一首的开头重叠播放。仅当两首歌曲都已下载或缓存时才生效，若同时开启无缝播放，则以此为准。";
+"settings.playback.crossfade" = "渐变切歌";
+"settings.playback.crossfade_duration" = "渐变时长";
+"settings.playback.continuous_playback" = "自动接续播放";
+"settings.playback.sync_queue_footer" = "实验性功能！启用后，应用会在支持该功能的所有设备之间同步播放队列和播放进度。若要恢复播放队列，请点按主页「接下来播放」标题旁的按钮。";
+"settings.playback.sync_queue" = "跨设备同步播放队列";
+"settings.playback.transcoding" = "转码";
+"settings.playback.transcoding_footer" = "默认情况下，应用会播放服务器上的原始文件格式。";
+"settings.playback.cellular" = "蜂窝网络";
+"settings.playback.wifi" = "Wi-Fi";
+"settings.playback.cellular_settings" = "蜂窝网络设置";
+"settings.playback.wifi_settings" = "Wi-Fi 设置";
+"settings.playback.streaming_mode" = "流式播放模式";
+"settings.playback.streaming_mode_footer" = "对于尚未缓存或下载的歌曲，将直接从服务器在线播放，不会存入本地缓存。已缓存和已下载的歌曲仍会照常从本地播放。";
+"settings.playback.prefer_lossless" = "Wi-Fi 下优先使用无损音质";
+"settings.playback.prefer_lossless_footer" = "启用后，如果已缓存或已下载的文件被转码为有损格式，应用会在 Wi-Fi 连接下尝试改用原始无损文件格式。";
+"settings.playback.lyrics_source_footer" = "「自动」— 先从您的服务器获取，找不到再尝试 Lrclib\n「服务器」— 仅从您的服务器获取\n「Lrclib」— 仅从 Lrclib 获取";
+"settings.playback.lyrics_source" = "歌词来源";
+"settings.playback.lyrics_source_auto" = "自动";
+"settings.playback.lyrics_source_server" = "服务器";
+"settings.appearance.player" = "播放器";
+"settings.appearance.show_player_rating" = "在播放器中显示星级评分";
+"settings.appearance.romaji" = "罗马音";
+"settings.appearance.romaji_footer" = "当服务器提供罗马音时，以罗马音显示日语歌曲、专辑和艺人名称。启用后需要同步以获取数据。";
+"settings.appearance.show_romaji_titles" = "显示罗马音标题";
+"settings.appearance.romaji_learn_more" = "了解更多";
+"settings.playback.screen_awake_footer" = "播放期间防止屏幕自动熄灭。";
+"settings.playback.keep_screen_awake" = "保持屏幕常亮";
+"settings.playback.mix_limit" = "每批歌曲数";
+"settings.playback.mode_similar_mix" = "相似歌曲混合";
+"settings.playback.mode_artist_mix" = "艺人歌曲混合";
+"settings.playback.mode_genre_mix" = "流派歌曲混合";
+"settings.playback.mode_global_mix" = "全库随机混合";
+"settings.playback.sonic_similar_songs" = "音色相似歌曲";
+"settings.playback.sonic_similar_songs_footer" = "通过服务器端音频分析（例如 AudioMuse-AI）加载与当前歌曲音色相似的歌曲。需要 Navidrome 0.62 或更高版本，并安装兼容的分析插件。";
+"settings.playback.sfw_mode" = "净化模式";
+"settings.playback.sfw_mode_footer" = "标记为「explicit」的曲目会显示为灰色且无法播放或加入队列——包括专辑、播放列表、艺人歌曲混合和自动接续播放。";
+
+/* EQ Settings */
+"settings.eq" = "均衡器";
+"settings.eq.enabled" = "均衡器";
+"settings.eq.footer" = "由于系统限制，均衡器不支持电台流媒体。";
+"settings.eq.presets" = "预设";
+"settings.eq.bands" = "频段";
+"settings.eq.reset" = "重置为平直";
+"settings.eq.preset" = "预设";
+"settings.eq.preset_none" = "自定义";
+"settings.eq.save_as_preset" = "另存为预设";
+"settings.eq.save_preset_title" = "另存为预设";
+"settings.eq.preset_name_placeholder" = "名称";
+"settings.eq.manage_presets" = "管理预设";
+"settings.eq.edit_preset" = "编辑预设";
+"settings.eq.reset_to_default" = "恢复默认";
+
+/* StorageSettings */
+"settings.storage.information" = "存储信息";
+"settings.storage.temp_cache" = "临时缓存";
+"settings.storage.permanent_downloads" = "永久下载内容";
+"settings.storage.artwork_cache" = "封面缓存";
+"settings.storage.confirm_clear_cache" = "确定要删除临时缓存吗？";
+"settings.storage.clear_temp_cache" = "清除临时缓存";
+"settings.storage.confirm_clear_downloads" = "确定要删除所有永久下载内容吗？";
+"settings.storage.clear_downloads" = "删除永久下载内容";
+"settings.storage.confirm_clear_artworks" = "确定要删除封面缓存吗？";
+"settings.storage.clear_artworks" = "清除封面缓存";
+"settings.storage.confirm_clear_all" = "确定要删除所有应用缓存吗？";
+"settings.storage.clear_all" = "清除所有应用缓存";
+"settings.storage.pre_caching" = "预缓存";
+"settings.storage.pre_caching_footer" = "当前播放的歌曲会在播放前自动缓存。启用预缓存后，队列中接下来的歌曲也会提前下载。";
+"settings.storage.cache_limit" = "缓存上限";
+"settings.storage.cache_limit_label" = "临时缓存上限";
+"settings.storage.cache_limit_footer" = "临时缓存超出此上限时会自动清理，仅保留当前及即将播放的预缓存歌曲。";
+"settings.storage.pre_cache_next" = "预缓存后续歌曲";
+"settings.storage.download_quality" = "下载音质";
+"settings.storage.download_quality_footer" = "设置永久离线下载所使用的格式和比特率。";
+"settings.storage.download_via" = "下载所用网络";
+"settings.storage.network_wifi_only" = "仅 Wi-Fi";
+"settings.storage.network_wifi_cellular" = "Wi-Fi 和蜂窝网络";
+"settings.storage.clear_cache" = "清除缓存";
+"settings.storage.maintenance" = "维护";
+"settings.storage.maintenance_footer" = "清理会移除因更改音质设置而残留的过期重复文件，以及不再关联任何播放列表、专辑或歌曲下载的文件。你已下载的音乐永远不会被删除。";
+"settings.storage.cleanup_orphans" = "清理无用文件";
+"settings.storage.cleanup_orphans_none" = "未发现无用文件。";
+"settings.storage.cleanup_orphans_result" = "已清理 %d 个无用文件。";
+"settings.storage.verify_playlists" = "验证已下载的播放列表";
+"settings.storage.verify_playlists_offline" = "没有网络连接 — 请联网后重试。";
+"settings.storage.verify_playlists_ok" = "已完整下载的播放列表中的所有歌曲均可在本地使用。";
+"settings.storage.verify_playlists_result" = "已将 %d 首缺失歌曲加入下载队列，涉及 %d 个播放列表。";
+
+/* AppearanceSettings */
+"settings.appearance.animated_artwork" = "动态封面";
+"settings.appearance.animated_artwork_footer" = "动态封面使用 WebP 格式，比视频文件更省资源，但仍可能增加耗电量。如需降低耗电或解决性能问题，可将其关闭。";
+"settings.appearance.animated_artworks" = "动态封面";
+"settings.appearance.animated_album_grid" = "专辑网格显示动态封面";
+"settings.appearance.disable_animated_lockscreen" = "锁屏界面禁用动态封面";
+"settings.appearance.apply_missing_artworks" = "自动获取缺失的动态封面";
+"settings.appearance.api_enabled" = "启用 API";
+"settings.appearance.artwork_source" = "动态封面来源";
+"settings.appearance.artwork_api" = "封面 API";
+"settings.appearance.api_url" = "API 地址";
+"settings.appearance.api_url_footer" = "该 API 会返回视频文件，可能增加耗电量。URL 模板中可使用占位符 {artistName}、{albumName}、{songName} 和 {isrc}。API 需返回包含 url（1:1）和 url_tall（3:4）字段的 JSON 对象。";
+"settings.appearance.reset_to_default" = "恢复默认";
+"settings.appearance.reset_confirm" = "将 API 地址重置为默认值？";
+
+/* TranscodingDetail */
+"settings.transcoding.format" = "转码格式";
+"settings.transcoding.unlimited" = "无限制";
+"settings.transcoding.maximum" = "最大";
+"settings.transcoding.only_lossless" = "仅转码无损文件";
+"settings.transcoding.custom" = "自定义";
+"settings.transcoding.custom_placeholder" = "格式（例如 ogg）";
+"settings.transcoding.custom_bitrate_placeholder" = "比特率，单位 kbps（例如 480）";
+
+/* DebugSettings */
+"settings.debug" = "调试";
+"settings.debug.enable_logs" = "启用日志记录";
+"settings.debug.enable_logs_footer" = "启用后，应用的所有输出都会写入 Documents/logs 文件夹中的日志文件。日志按会话划分，可分享用于远程排查问题。";
+"settings.debug.privacy" = "日志隐私";
+"settings.debug.privacy_footer" = "所有日志文件中的敏感信息都会被替换为 [REDACTED] 或 [REDACTED_HOST]。仅在需要调试时关闭此选项，因为此时日志可能包含账户凭据。";
+"settings.debug.redact_host" = "隐藏服务器地址";
+"settings.debug.redact_user_details" = "隐藏用户凭据";
+"settings.debug.memory_diagnostics" = "内存诊断";
+"settings.debug.memory_diagnostics_footer" = "每 5 秒记录一次应用的内存使用情况，以帮助诊断内存占用过高的问题。默认关闭，因为会产生大量日志条目。";
+"settings.debug.radiant_lyrics_logging" = "Radiant Lyrics 日志记录";
+"settings.debug.radiant_lyrics_logging_footer" = "记录 Radiant Lyrics API 请求——请求网址、响应耗时和解析结果——每次查询一行。默认关闭。";
+"settings.debug.radiant_lyrics_timing_logging" = "Radiant Lyrics 计时日志";
+"settings.debug.radiant_lyrics_timing_logging_footer" = "记录播放过程中正在渲染的单词——在逐字同步的歌词行显示时，每秒最多记录约 10 次。与上面的请求日志分开，因为这个日志量大得多——默认关闭。";
+"settings.debug.current_session" = "当前会话";
+"settings.debug.no_entries" = "暂无日志记录。";
+"settings.debug.filter_placeholder" = "按关键词筛选…";
+"settings.debug.refresh" = "刷新";
+"settings.debug.copy_log" = "复制到剪贴板";
+"settings.debug.view_full_log" = "查看完整日志";
+"settings.debug.copied" = "已复制！";
+"settings.debug.share" = "分享与管理";
+"settings.debug.share_log" = "分享当前日志";
+"settings.debug.share_all_logs" = "分享所有日志";
+"settings.debug.log_file" = "日志文件";
+"settings.debug.all_logs" = "所有日志文件";
+"settings.debug.clear_logs" = "删除所有日志";
+"settings.debug.clear_logs_confirm" = "删除所有日志文件？此操作无法撤销。";
+
+/* Backup & Restore */
+"settings.backup" = "备份与还原";
+"settings.backup.db_size" = "数据库大小";
+"settings.backup.export" = "导出数据库";
+"settings.backup.export_footer" = "创建本地音乐库数据库的备份，可保存到「文件」应用或直接分享。";
+"settings.backup.export_success" = "备份已创建";
+"settings.backup.export_done_title" = "导出完成";
+"settings.backup.share" = "分享备份文件";
+"settings.backup.import" = "导入数据库";
+"settings.backup.import_footer" = "将用所选备份替换你的本地音乐库，当前所有本地数据都会被删除。服务器登录信息不受影响。";
+"settings.backup.import_confirm_title" = "替换数据库？";
+"settings.backup.import_confirm_message" = "此操作会删除当前本地音乐库，并替换为所选备份。服务器登录信息保持不变。";
+"settings.backup.import_confirm_action" = "导入并替换";
+"settings.backup.error.store_missing" = "未找到可导出的本地数据库。";
+"settings.backup.error.invalid_file" = "所选文件不是有效的 VeloSonic 备份文件。";
+"settings.database" = "数据库";
+"settings.backup.cleanup_history" = "清理更改历史记录";
+"settings.backup.icloud_sync" = "同步到 iCloud";
+"settings.backup.icloud_import" = "从 iCloud 导入";
+"settings.backup.error.icloud_unavailable" = "iCloud 不可用，请在设置中登录 iCloud。";
+"settings.backup.error.icloud_no_backup" = "未找到 iCloud 备份，请先将数据库同步到 iCloud。";
+
+/* SharingSettings */
+"settings.sharing.default_link_type" = "默认链接类型";
+"settings.sharing.link_type" = "链接类型";
+"settings.sharing.public_link_footer" = "分享 Navidrome 服务器的网页链接，任何拿到链接的人都可以在无需安装应用的情况下播放音乐。";
+"settings.sharing.app_link_footer" = "分享一个 velosonic:// 应用内链接，接收方需安装 VeloSonic 才能打开。";
+"settings.sharing.type_public_link" = "公开链接";
+"settings.sharing.type_app_link" = "应用内链接";
+
+/* ShareSheet */
+"share.seven_days" = "7 天";
+"share.thirty_days" = "30 天";
+"share.options" = "分享选项";
+"share.description_optional" = "描述（可选）";
+"share.expires" = "有效期";
+"share.allow_downloads" = "允许下载";
+"share.share_type %@" = "分享%@";
+"share.create_failed" = "无法在服务器上创建分享链接，请检查网络连接。";
+"share.invalid_url" = "服务器返回了无效的链接地址。";
+
+/* SyncView */
+"sync.title" = "同步音乐库";
+"sync.resync.deleting" = "正在移除本地数据…";
+"sync.resync.artists" = "正在加载艺人…";
+"sync.resync.albums_progress" = "正在加载专辑 %d / %d";
+"sync.resync.tracks_progress" = "正在加载曲目 %d / %d";
+"sync.resync.playlists" = "正在同步播放列表…";
+"sync.resync.playlists_progress" = "播放列表 %d / %d";
+"sync.resync.starred" = "正在同步收藏内容…";
+"sync.resync.radio" = "正在同步电台…";
+"sync.resync.finalizing" = "正在完成同步…";
+"sync.resync.done" = "音乐库已是最新";
+"sync.server_progress" = "服务器 %d / %d：%@";
+"sync.description" = "首次同步可能需要一些时间，这一步能确保离线功能可用。";
+"sync.preparing" = "正在准备…";
+"sync.live_activity.title" = "正在同步音乐库";
+
+/* TrackRow */
+"track.unlike" = "取消喜欢";
+"track.like" = "喜欢";
+"track.play_next" = "接下来播放";
+"track.instant_mix" = "即时歌曲混合";
+"track.add_to_playlist" = "添加到播放列表";
+"track.share_song" = "分享歌曲";
+"track.show_info" = "显示信息";
+"track.create_playlist_first" = "请先在 Navidrome 上创建一个播放列表。";
+
+/* UpNext */
+"up_next.empty" = "队列为空";
+"up_next.delete_queue" = "删除队列";
+"up_next.delete_confirm" = "队列中的所有曲目都将被移除，播放器也会重置。";
+"up_next.refetch" = "重新获取已同步的队列";
+"up_next.fetch_failed" = "无法从服务器加载播放队列";
+
+/* Queue History */
+"queue_history.title" = "队列历史";
+"queue_history.empty" = "暂无历史队列";
+"queue_history.untitled" = "歌曲";
+"queue_history.songs_count %lld" = "%lld 首歌曲";
+
+/* Lyrics */
+"lyrics.loading" = "正在加载歌词…";
+"lyrics.not_available" = "暂无歌词";
+
+/* Login */
+"login.server_connection" = "服务器连接";
+"login.server_url" = "服务器地址";
+"login.username" = "用户名";
+"login.password" = "密码";
+"login.connect" = "连接";
+"login.failed" = "连接失败，请检查你的登录信息或服务器地址。";
+
+/* Servers */
+"login.show_logs" = "显示调试日志";
+"login.hide_logs" = "隐藏调试日志";
+"login.or" = "或";
+"login.restore_from_backup" = "从备份还原";
+"login.restore_from_icloud" = "从 iCloud 还原";
+"login.restore_from_backup_footer" = "导入 VeloSonic 备份即可还原音乐库，无需先登录。";
+
+"servers.add_server" = "添加服务器";
+"servers.edit_server" = "编辑服务器";
+"servers.name_optional" = "名称（可选）";
+"servers.delete_title" = "移除服务器";
+"servers.delete_confirm %@" = "移除「%@」及其所有本地音乐库数据？";
+"servers.migrate_title" = "服务器地址已更改";
+"servers.migrate_message" = "缓存文件和数据库记录仍指向旧地址，是否立即将它们迁移到新地址？";
+"servers.migrate_confirm" = "迁移";
+"servers.migrating" = "正在迁移数据…";
+"player.menu.add_to_playlist" = "添加到播放列表";
+"player.menu.show_info" = "显示信息";
+"player.menu.go_to_artist" = "前往艺人页面";
+"player.about.similar_songs" = "相似歌曲";
+"player.about.no_similar_songs" = "未找到相似歌曲";
+"player.about.similar_artists" = "相似艺人";
+"player.about.no_similar_artists" = "未找到相似艺人";
+"player.about.song_info" = "歌曲信息";
+"player.about.album" = "专辑";
+"player.about.album_artist" = "专辑艺人";
+"player.about.artist" = "艺人";
+"player.about.year" = "年份";
+"player.about.genre" = "流派";
+"player.about.format" = "格式";
+"player.about.play_count" = "播放次数";
+"player.about.comment" = "备注";
+"player.about.about_artist" = "艺人简介";
+"player.about.unknown_artist" = "未知艺人";
+"player.about.no_biography" = "暂无艺人简介。";
+"player.about.nothing_playing" = "当前没有播放内容";
+"player.about.bio_show_more" = "显示更多";
+"player.about.bio_show_less" = "收起";
+"player.about.file_details" = "文件详情";
+"player.menu.go_to_album" = "前往专辑页面";
+"player.lyrics.badge.radiant" = "Radiant Lyrics";
+"player.lyrics.badge.word_by_word" = "逐词";
+"player.lyrics.badge.line_by_line" = "逐行";
+"player.lyrics.badge.plain" = "纯文本";
+"player.lyrics.badge.source_server" = "服务器";
+"player.lyrics.badge.source_lrclib" = "LRCLIB";
+"player.lyrics.badge.source_local" = "本地";
+"player.lyrics.badge.source_embedded" = "内嵌";
+"player.lyrics.badge.source_caption" = "来源";
+"player.lyrics.badge.mode_caption" = "模式";
+
+"song_info.title" = "歌曲信息";
+"song_info.section.basic" = "基本信息";
+"song_info.section.audio" = "音频信息";
+"song_info.section.extended" = "扩展信息";
+"song_info.field.id" = "ID";
+"song_info.field.title" = "标题";
+"song_info.field.parent" = "所属目录";
+"song_info.field.album" = "专辑";
+"song_info.field.artist" = "艺人";
+"song_info.field.album_id" = "专辑 ID";
+"song_info.field.artist_id" = "艺人 ID";
+"song_info.field.genre" = "流派";
+"song_info.field.genres" = "流派";
+"song_info.field.track" = "曲目编号";
+"song_info.field.year" = "年份";
+"song_info.field.content_type" = "内容类型";
+"song_info.field.suffix" = "文件后缀";
+"song_info.field.bitrate" = "比特率";
+"song_info.field.bit_depth" = "位深度";
+"song_info.field.size" = "文件大小";
+"song_info.field.duration" = "时长";
+"song_info.field.path" = "路径";
+"song_info.field.created" = "创建时间";
+"song_info.field.played" = "上次播放";
+"song_info.field.starred" = "已加星标";
+"song_info.field.play_count" = "播放次数";
+"song_info.field.user_rating" = "用户评分";
+"song_info.field.sampling_rate" = "采样率";
+"song_info.field.channel_count" = "声道数";
+"song_info.field.comment" = "备注";
+"song_info.field.sort_name" = "排序名称";
+"song_info.field.musicbrainz_id" = "MusicBrainz ID";
+"song_info.field.bpm" = "BPM";
+"song_info.field.display_artist" = "显示艺人";
+"song_info.field.display_album_artist" = "显示专辑艺人";
+"song_info.field.display_composer" = "显示作曲者";
+"song_info.field.explicit_status" = "explicit 标记";
+"song_info.field.isrc" = "ISRC";
+"song_info.section.local_file" = "本地文件";
+"song_info.field.local_storage" = "存储位置";
+"song_info.field.local_format" = "格式";
+"song_info.field.local_bitrate" = "比特率";
+"song_info.field.local_size" = "文件大小";
+"song_info.value.downloaded" = "已下载";
+"song_info.value.cached" = "临时缓存";
+
+/* AlbumInfoSheet */
+"album_info.title" = "专辑信息";
+"album_info.section.basic" = "基本信息";
+"album_info.section.playback" = "播放信息";
+"album_info.section.extended" = "扩展信息";
+"album_info.field.id" = "ID";
+"album_info.field.name" = "名称";
+"album_info.field.artist" = "艺人";
+"album_info.field.year" = "年份";
+"album_info.field.genre" = "流派";
+"album_info.field.display_artist" = "显示艺人";
+"album_info.field.sort_name" = "排序名称";
+"album_info.field.musicbrainz_id" = "MusicBrainz ID";
+"album_info.field.artist_id" = "艺人 ID";
+"album_info.field.played" = "上次播放";
+"album_info.field.play_count" = "播放次数";
+"album_info.field.created" = "创建时间";
+"album_info.field.user_rating" = "用户评分";
+"album_info.field.starred" = "已加星标";
+"album_info.field.song_count" = "歌曲数量";
+"album_info.field.duration" = "时长";
+"album_info.field.compilation" = "合辑";
+"album_info.field.artists" = "艺人";
+"album_info.field.genres" = "流派";
+"album_info.field.moods" = "情绪标签";
+"album_info.field.release_types" = "发行类型";
+"album_info.field.explicit_status" = "explicit 标记";
+
+"album.like" = "喜欢";
+"album.unlike" = "取消喜欢";
+"album.play_next" = "接下来播放";
+"album.add_to_playlist" = "添加到播放列表";
+
+/* Audio Analysis */
+"settings.audio_analysis" = "音频分析";
+"analysis.section.status" = "分析状态";
+"analysis.section.options" = "选项";
+"analysis.section.features" = "分析项目";
+"analysis.section.features_footer" = "所有分析均在本设备上完成。未下载的曲目需要连接服务器才能分析。";
+"analysis.label.analyzed" = "已分析歌曲数";
+"analysis.action.analyze" = "分析音乐库";
+"analysis.action.reanalyze" = "重新分析音乐库";
+"analysis.action.stop" = "停止分析";
+"analysis.action.delete_data" = "删除分析数据";
+"analysis.delete_confirm_message" = "所有本地存储的分析数据都将被删除，你可以随时重新运行分析。";
+"analysis.status.preparing" = "正在准备…";
+"analysis.status.analyzing" = "正在分析…";
+"analysis.status.up_to_date" = "所有歌曲均已分析";
+"analysis.option.non_downloaded" = "分析未下载的歌曲";
+"analysis.option.non_downloaded_desc" = "会从服务器串流一小段音频，需要连接服务器。";
+"analysis.option.concurrent_songs %lld" = "同时分析歌曲数：%lld";
+"analysis.option.concurrent_songs_desc" = "同时进行分析的歌曲数量。数值越大速度越快，但会占用更多 CPU 资源。";
+"analysis.feature.energy" = "能量感";
+"analysis.feature.loudness" = "响度";
+"analysis.feature.danceability" = "可舞性";
+"analysis.feature.acousticness" = "原声程度";
+"analysis.feature.key_mode" = "调式";
+"analysis.feature.genre_style" = "流派与风格";
+"analysis.feature.instruments" = "乐器";
+"analysis.feature.vocal" = "人声 / 纯音乐";
+"analysis.feature.language" = "语言";
+"analysis.feature.server_note" = "分析未下载歌曲的音频流需要连接服务器（而非仅联网）。";
+"analysis.live_activity.title" = "音频分析";
+"analysis.live_activity.count" = "%d / %d 首";
+"analysis.label.skipped %lld %lld" = "已跳过 %lld 首（失败 %lld 次）";
+"analysis.action.scan_skipped %lld" = "重试已跳过项（%lld）";
+"analysis.action.clear_skipped" = "清空跳过队列";
+"analysis.action.clear_skipped %lld" = "清空跳过队列（%lld）";
+"analysis.clear_skipped_confirm_message %lld" = "已保存的 %lld 条错误记录将被删除，这些歌曲会在下次扫描时重新尝试分析。";
+
+// MARK: - Lyrics Sync
+
+"lyrics_sync.section.status_footer" = "在后台逐首从服务器获取歌词，因此音乐库较大时可能需要一些时间。已检查过的歌曲会在后续同步中被跳过，因此即使重启应用，也能从上次的进度继续。 如果自动同步已关闭，您仍可以使用下方的按钮手动同步。";
+"settings.lyrics_sync.auto_enabled" = "自动同步歌词";
+"lyrics_sync.status.preparing" = "正在准备…";
+"lyrics_sync.status.syncing" = "正在同步…";
+"lyrics_sync.action.stop" = "停止同步";
+"lyrics_sync.label.checked" = "已检查歌曲数";
+"lyrics_sync.action.sync" = "同步歌词";
+"lyrics_sync.action.resync" = "重新同步歌词";
+"lyrics_sync.action.full_resync" = "完全重新同步";
+"lyrics_sync.full_resync_confirm_message" = "所有歌曲都会重新检查歌词，包括已检查过的。如果你在上次同步后向服务器添加了新歌词，可使用此选项。";
+
+// MARK: - Database Viewer
+"settings.db_viewer" = "数据库查看器";
+"settings.db_viewer.tables" = "数据表";
+"settings.db_viewer.search_tables" = "搜索数据表…";
+"settings.db_viewer.danger_zone" = "危险操作区";
+"settings.db_viewer.danger_warning" = "直接编辑会绕过应用逻辑，可能导致数据损坏或出现异常行为。";
+"settings.db_viewer.load_more" = "加载更多";
+"settings.db_viewer.enable_editing" = "启用编辑";
+"settings.db_viewer.enable_editing_title" = "启用直接编辑？";
+"settings.db_viewer.enable_editing_message" = "直接编辑 SQLite 中的值会绕过所有应用逻辑，可能导致数据损坏或出现异常行为。请仅在你清楚后果的情况下继续。";
+"settings.db_viewer.enable_editing_confirm" = "启用编辑";
+"settings.db_viewer.disable_editing" = "关闭编辑";
+"settings.db_viewer.save_changes" = "保存更改";
+"settings.db_viewer.save_confirm_title" = "保存到数据库？";
+"settings.db_viewer.save_confirm_message" = "更改将直接写入 SQLite 文件，之后应用的数据层会重新初始化。";
+"settings.db_viewer.save_confirm_action" = "保存";
+"settings.db_viewer.null_value" = "NULL";
+
+// MARK: - Smart Playlists
+"playlists.smart.type_toggle" = "智能播放列表";
+"playlists.smart.match_prefix" = "匹配";
+"playlists.smart.match_all" = "全部";
+"playlists.smart.match_any" = "任意一条";
+"playlists.smart.match_suffix" = "以下规则";
+"playlists.smart.rules" = "规则";
+"playlists.smart.add_rule" = "添加规则";
+"playlists.smart.sort" = "排序";
+"playlists.smart.sort_by" = "排序依据";
+"playlists.smart.sort_random" = "随机";
+"playlists.smart.sort_order" = "排序方式";
+"playlists.smart.ascending" = "升序";
+"playlists.smart.descending" = "降序";
+"playlists.smart.limit_results" = "限制结果数量";
+"playlists.smart.limit_count" = "%lld 首歌曲";
+"playlists.smart.loading_rules" = "正在加载规则…";
+"playlists.smart.value_true" = "是";
+"playlists.smart.value_false" = "否";
+"playlists.smart.value_placeholder" = "数值";
+"playlists.smart.value_number" = "数字";
+"playlists.smart.range_min" = "最小值";
+"playlists.smart.range_max" = "最大值";
+"playlists.smart.days" = "天";
+"playlists.smart.rules_load_failed" = "无法加载规则，请检查网络连接。";
+
+/* Workout Settings */
+"settings.watch" = "Apple Watch";
+"settings.workout.zone_crossfade" = "心率区间渐变切歌";
+"settings.workout.crossfade_footer" = "启用后，当心率区间发生变化时，会在歌曲播放途中渐变切换到节奏（BPM）匹配的曲目。默认关闭。";
+
+/* API Settings */
+"settings.api" = "API";
+"api.spotify" = "Spotify";
+"api.spotify.footer" = "输入你的 Spotify 开发者凭据以启用播放列表导入功能。请前往 developer.spotify.com 创建应用，并使用其 Client ID 和 Client Secret。";
+"api.spotify.client_id" = "Client ID";
+"api.spotify.client_secret" = "Client Secret";
+"common.status.saved" = "已保存";
+
+/* Playlist Import */
+"playlists.import_playlist" = "导入播放列表";
+"import.title" = "导入播放列表";
+"import.url_section" = "播放列表链接";
+"import.url_placeholder" = "Spotify 或其他链接";
+"import.load_button" = "加载播放列表";
+"import.loading" = "加载中…";
+"import.matching" = "正在匹配曲目…";
+"import.source_section" = "源播放列表";
+"import.existing_section" = "服务器上的现有播放列表";
+"import.existing_will_update" = "将被更新（保留原 ID）";
+"import.existing_empty" = "暂无曲目";
+"import.target_server" = "目标服务器";
+"import.import_section" = "导入";
+"import.start_button" = "开始导入";
+"import.importing" = "正在导入…";
+"import.done" = "导入完成";
+"import.tracks" = "曲目";
+"import.not_found" = "未找到";
+"import.matched" = "已匹配";
+"import.skipped" = "已跳过（未找到）";
+
+/* Import Errors */
+"import.error.missing_credentials" = "尚未设置 Spotify 凭据，请前往「设置 → API」添加。";
+"import.error.invalid_url" = "无法从该链接中解析出播放列表 ID。";
+"import.error.auth_failed" = "Spotify 身份验证失败，请检查 Client ID 和 Client Secret。";
+"import.error.fetch_failed %@" = "获取播放列表失败：%@";
+"import.error.import_failed" = "导入失败，请重试。";
+"import.error.playlist_not_accessible" = "该播放列表无法导入。Spotify 自动生成的播放列表（如每日推荐、发现周刊、编辑精选等）在未登录用户账号的情况下无法访问。";
+"import.close" = "关闭";
+"import.paste" = "粘贴";
+"import.clear_field" = "清除";
+"import.csv_source" = "Exportify CSV";
+"import.csv_import" = "导入 CSV 文件（Exportify）";
+"import.csv_pick_other" = "选择其他 CSV 文件…";
+"romaji_info.title" = "关于罗马音标题";
+"romaji_info.navidrome_only_title" = "仅适用于 Navidrome";
+"romaji_info.navidrome_only_body" = "此功能仅适用于 Navidrome 服务器。标准 Subsonic 和 OpenSubsonic 服务器完全不会提供这些标签，所以即使文件本身已打上标签，在那里也永远不会显示罗马音标题。";
+"romaji_info.setup_title" = "需要服务器配置";
+"romaji_info.setup_body" = "Navidrome 必须先配置好 ROMAJI_TITLE、ROMAJI_ARTIST 和 ROMAJI_ALBUM 自定义标签（通过 navidrome.toml 中的 Tags 设置），才能读取并提供这些标签。";
+"romaji_info.tagging_title" = "需要文件标签";
+"romaji_info.tagging_body" = "你的音乐文件也需要实际包含 ROMAJI_TITLE、ROMAJI_ARTIST 和 ROMAJI_ALBUM 标签。仅在服务器上配置自定义标签还不够——每个需要显示罗马音标题、艺人或专辑名称的曲目，都需要在文件中写入对应的标签。";
+"romaji_info.fallback_note" = "如果服务器配置或文件标签有一项缺失，将显示原始名称代替——不会出错，但该曲目不会显示罗马音标题。";
+
+/* Windows only */
+"windows.add_to_queue" = "添加到播放队列";
+"windows.shuffle" = "随机播放";
+"windows.repeat" = "循环播放";
+"windows.back" = "返回";
+"windows.previous" = "上一首";
+"windows.next" = "下一首";
+"windows.play_pause" = "播放/暂停";
+"windows.volume" = "音量";
+"windows.play_all" = "播放全部";
+"windows.more" = "更多";
+"windows.now_playing" = "正在播放";
+"windows.cached" = "已缓存";

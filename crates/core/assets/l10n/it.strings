@@ -1,0 +1,843 @@
+/* Tabs */
+"tab.home" = "Home";
+"tab.library" = "Libreria";
+"tab.playlists" = "Playlist";
+"tab.settings" = "Impostazioni";
+"tab.search" = "Cerca";
+
+/* Library sections */
+"library.artists" = "Artisti";
+"library.albums" = "Album";
+"library.songs" = "Brani";
+"library.genres" = "Generi";
+"library.downloads" = "Download";
+"library.favorites" = "Preferiti";
+"library.radio" = "Radio";
+"library.artists.empty_title" = "Ancora nessun artista";
+"library.artists.empty_description" = "I tuoi artisti appariranno qui una volta sincronizzati.";
+"library.albums.empty_title" = "Ancora nessun album";
+"library.albums.empty_description" = "I tuoi album appariranno qui una volta sincronizzati.";
+"library.radio.empty" = "Nessuna stazione radio. Aggiungi stazioni in Navidrome.";
+"library.radio.live_stream" = "Diretta";
+"common.label.unknown" = "Sconosciuto";
+"status.offline_mode" = "Modalità offline";
+"status.no_network" = "Nessuna rete";
+
+/* Common actions */
+"common.action.play" = "Riproduci";
+"common.action.done" = "Fine";
+"common.action.cancel" = "Annulla";
+"common.action.delete" = "Elimina";
+"common.action.clear" = "Svuota";
+"common.action.remove" = "Rimuovi";
+"common.action.share" = "Condividi";
+"common.action.download" = "Scarica";
+"common.action.remove_download" = "Rimuovi download";
+"common.action.create" = "Crea";
+"common.action.ok" = "OK";
+"common.action.resync" = "Risincronizza";
+"common.action.full_resync" = "Risincronizzazione completa";
+"sync.partial.checking" = "Verifica della libreria...";
+"sync.partial.removing_deleted" = "Rimozione degli elementi eliminati...";
+"sync.partial.scanning" = "Scansione degli artisti...";
+"common.action.reset" = "Ripristina";
+"common.action.edit" = "Modifica";
+"common.action.save" = "Salva";
+"common.action.retry" = "Riprova";
+"artwork.load_failed" = "Non disponibile";
+"common.label.name" = "Nome";
+
+/* Common status */
+"common.status.loading" = "Caricamento...";
+"common.status.paused" = "In pausa";
+"common.status.lossless" = "Lossless";
+"common.status.streaming" = "In streaming";
+"common.status.cached" = "In cache";
+"common.status.original" = "Originale";
+"common.status.synchronized" = "Sincronizzato";
+"common.status.local" = "Locale";
+"common.status.unlimited" = "Illimitato";
+"common.status.public" = "Pubblico";
+"common.status.never" = "Mai";
+"common.status.error" = "Errore";
+"common.status.not_found" = "Non trovato";
+"common.label.system" = "Sistema";
+"common.label.status" = "Stato";
+"common.label.mode" = "Modalità";
+"common.label.quality" = "Qualità";
+"common.label.server" = "Server";
+"common.label.user" = "Utente";
+"common.label.artist" = "Artista";
+"common.label.song" = "Brano";
+"common.label.album" = "Album";
+"common.label.playlist" = "Playlist";
+"common.status.off" = "Disattivato";
+"common.label.bitrate" = "Bitrate";
+"common.label.custom" = "Personalizzato";
+
+/* Player */
+"player.unknown_artist" = "Artista sconosciuto";
+
+/* Home */
+"home.recent_playlists" = "Playlist recenti";
+"home.recently_played" = "Riprodotti di recente";
+"home.recently_added" = "Aggiunti di recente";
+"home.frequently_played" = "Riprodotti spesso";
+"home.surprise_me" = "Sorprendimi";
+"home.up_next" = "A seguire";
+"home.queue_loaded" = "Coda caricata";
+"home.downloading" = "Scaricamento";
+"home.server_filter.combined" = "Tutti i server";
+"home.server_filter.count %lld" = "%lld server";
+
+/* Not found alert */
+"common.alert.item_not_found" = "Questo elemento non è stato trovato sul tuo server. Potrebbe appartenere a un altro server o essere stato eliminato.";
+
+/* AlbumDetail */
+"album_detail.track_count" = "%d brani";
+"album.more_from %@" = "Altro da %@";
+"album.you_may_also_like" = "Potrebbe piacerti anche";
+"album.download" = "Scarica album";
+"album.share" = "Condividi album";
+"album.show_info" = "Mostra informazioni";
+
+/* ArtistDetail */
+"artist.download" = "Scarica artista";
+"artist.remove_downloads" = "Rimuovi download";
+"artist.share" = "Condividi artista";
+"artist.view_on_lastfm" = "Vedi su Last.fm";
+"artist.view_on_spotify" = "Vedi su Spotify";
+"artist.about %@" = "Informazioni su %@";
+"artist.top_tracks" = "Brani più popolari";
+"artist.similar" = "Artisti simili";
+"artist.appears_also_in" = "Presente anche in";
+"artist.albums_filter.all" = "Tutti";
+"artist.albums_filter.albums" = "Album";
+"artist.albums_filter.singles" = "Singoli";
+
+/* DownloadQueue */
+"downloads.empty_title" = "Nessun download";
+"downloads.empty_description" = "Scarica playlist, album o brani per vederli qui.";
+"downloads.in_progress" = "In corso";
+"downloads.failed" = "Non riuscito";
+"downloads.completed" = "Completato";
+"downloads.queue_title" = "Coda di download";
+"downloads.cancel_queue" = "Annulla coda";
+"downloads.cancel_queue_confirm" = "Annullare tutti i download in attesa e attivi?";
+"downloads.retry" = "Riprova";
+"downloads.retry_all" = "Riprova tutto";
+
+/* Playlists */
+"playlists.syncing" = "Sincronizzazione playlist...";
+"playlists.empty_title" = "Nessuna playlist";
+"playlists.empty_description" = "Non hai ancora nessuna playlist. Trascina verso il basso per sincronizzare.";
+"playlists.my_playlists" = "Le mie playlist";
+"playlists.shared_playlists" = "Playlist condivise";
+"playlists.new_playlist" = "Nuova playlist";
+"playlists.create_failed" = "Impossibile creare la playlist.";
+"playlists.search_prompt" = "Cerca nelle playlist";
+"playlists.delete" = "Elimina playlist";
+"playlists.share" = "Condividi playlist";
+"playlists.delete_confirm %@" = "Vuoi davvero eliminare \"%@\"? Questa azione non può essere annullata.";
+"playlists.not_found" = "Questa playlist non è stata trovata sul tuo server. Potrebbe appartenere a un altro server o essere stata eliminata.";
+"playlists.server_picker" = "Server";
+"playlists.pin" = "Blocca in alto";
+"playlists.unpin" = "Sblocca";
+"playlists.edit_playlist" = "Modifica playlist";
+"playlists.edit_failed" = "Impossibile aggiornare la playlist.";
+"playlists.artwork" = "Immagine di copertina";
+"share.offline_public_link_unavailable" = "I link pubblici richiedono una connessione al server. Passa al link dell'app per condividere offline.";
+"share.offline_private_playlist_unavailable" = "Le playlist private non possono essere condivise offline tramite link dell'app. Rendi prima pubblica la playlist o connettiti al server.";
+
+/* Playlists sort / view / filter */
+"playlists.sort.name" = "Nome";
+"playlists.sort.date_created" = "Data di creazione";
+"playlists.sort.last_modified" = "Ultima modifica";
+"playlists.sort.duration" = "Durata";
+"playlists.sort.song_count" = "Numero di brani";
+"playlists.view.list" = "Elenco";
+"playlists.view.grid" = "Griglia";
+"playlists.filter.all" = "Tutte le playlist";
+"playlists.filter.downloaded" = "Scaricate";
+"playlists.filter.owner" = "Filtra per proprietario";
+"playlists.filter.all_owners" = "Tutti i proprietari";
+
+/* Liked Songs pseudo-playlist */
+"playlists.liked_songs" = "Brani preferiti";
+"playlists.liked_songs.empty_title" = "Nessun brano preferito";
+"playlists.liked_songs.empty_description" = "Metti \"Mi piace\" ai brani per vederli qui.";
+"playlists.liked_songs.copy_link" = "Copia link dell'app";
+"liked_songs.sort.date_added" = "Data di aggiunta";
+"liked_songs.sort.artist" = "Artista";
+
+/* PlaylistDetail */
+"playlist_detail.no_tracks" = "Nessun brano";
+"playlist_detail.empty_description" = "Questa playlist è vuota o non è ancora stata sincronizzata.";
+"playlist_detail.search_in %@" = "Cerca in %@";
+"playlist_detail.sort" = "Ordina";
+"playlist_detail.sort.custom" = "Predefinito";
+"playlist_detail.sort.title" = "Titolo";
+"playlist_detail.sort.duration" = "Durata";
+"playlist_detail.sort.reversed" = "Ordine inverso";
+"playlist_detail.remove_downloads" = "Rimuovi download";
+"playlist_detail.remove_downloads_confirm %@" = "Rimuovere tutti i brani e le copertine scaricati per \"%@\"? I brani condivisi con altre playlist scaricate verranno mantenuti.";
+
+/* Duration formats */
+"common.duration.hours_minutes" = "%d h %d min";
+"common.duration.minutes" = "%d min";
+
+/* LibraryDownloads */
+"library.downloads.no_playlists" = "Nessuna playlist scaricata";
+"library.downloads.no_playlists_desc" = "Scarica una playlist per accedervi offline.";
+"library.downloads.no_albums" = "Nessun album scaricato";
+"library.downloads.no_albums_desc" = "Scarica un album per accedervi offline.";
+"library.downloads.no_songs" = "Nessun brano scaricato";
+"library.downloads.no_songs_desc" = "I brani scaricati in modo permanente appariranno qui.";
+"library.downloads.no_artists" = "Nessun artista scaricato";
+"library.downloads.no_artists_desc" = "Gli artisti di cui scarichi i brani appariranno qui.";
+"library.downloads.no_singles" = "Nessun singolo scaricato";
+"library.downloads.no_singles_desc" = "I singoli e gli EP scaricati appariranno qui.";
+"library.downloads.filter.albums" = "Album";
+"library.downloads.filter.singles" = "Singoli";
+
+/* LibraryFavorites */
+"library.favorites.empty_title" = "Nessun preferito";
+"library.favorites.empty_description" = "Assegna una stella a brani, album e artisti in Navidrome per vederli qui.";
+"library.favorites.artists" = "Artisti preferiti";
+"library.favorites.albums" = "Album preferiti";
+"library.favorites.songs" = "Brani preferiti";
+
+/* Search */
+"search.top_hits" = "Risultati migliori";
+"search.prompt" = "Artisti, album, brani";
+"search.find_prompt" = "Cerca artisti, album e brani";
+"search.recent_searches" = "Ricerche recenti";
+
+/* Settings */
+"settings.offline_mode" = "Modalità offline";
+"settings.offline_mode_footer" = "Se attivata, l'app non comunicherà con il server e userà solo dati locali. Gli scrobble vengono salvati e inviati automaticamente alla disattivazione della modalità offline.";
+"settings.manage_servers" = "Gestisci server";
+"settings.playback" = "Riproduzione";
+"settings.storage" = "Archiviazione";
+"settings.appearance" = "Aspetto";
+"settings.lyrics" = "Testi";
+"settings.lyrics.radiant_lyrics" = "Radiant Lyrics";
+"settings.lyrics.radiant_lyrics_footer" = "Radiant Lyrics funziona al meglio quando i brani sono contrassegnati con un ISRC.";
+"settings.lyrics.radiant_lyrics_enabled" = "Attiva Radiant Lyrics";
+"settings.lyrics.radiant_lyrics_romanization" = "Romanizzazione";
+"settings.lyrics.radiant_lyrics_sparkles" = "Effetto scintillio";
+"settings.lyrics.ai_synthesize" = "Sintesi IA";
+"settings.lyrics.ai_synthesize_footer" = "Se attivata, Radiant Lyrics utilizza un modello IA lato server per generare la sincronizzazione parola per parola per i brani che hanno solo testi riga per riga. Disattivata per impostazione predefinita: attivandola, la tua richiesta viene inviata a quel modello IA.";
+"settings.lyrics.radiant_lyrics_credit" = "Grazie a meowarex per il supporto a VeloSonic";
+"settings.lyrics.radiant_lyrics_clear_cache" = "Cancella testi in cache";
+"settings.lyrics.radiant_lyrics_clear_cache_confirm" = "Questo rimuove tutti i testi di Radiant Lyrics memorizzati nella cache. Verranno scaricati di nuovo la prossima volta che ogni brano verrà riprodotto.";
+"settings.lyrics.cache_list.title" = "Testi in cache";
+"settings.lyrics.cache_list.count %lld" = "%lld in cache";
+"settings.lyrics.cache_list.empty" = "Ancora nessun testo in cache";
+"settings.lyrics.cache_detail.lines" = "Righe";
+"settings.lyrics.cache_detail.cached_at" = "Memorizzato";
+"settings.lyrics.cache_detail.content" = "Testo";
+"settings.lyrics.cache_detail.raw_content" = "Contenuto grezzo";
+"settings.lyrics.cache_detail.delete_confirm_title" = "Eliminare il testo in cache?";
+"settings.lyrics.cache_detail.delete_confirm_message" = "Questo rimuove il testo in cache per questo brano. Verrà scaricato di nuovo alla prossima riproduzione.";
+"settings.lyrics_sync" = "Sincronizzazione testi";
+"settings.sharing" = "Condivisione";
+"settings.language" = "Lingua";
+"settings.language.change" = "Cambia lingua dell'app";
+"settings.support" = "Assistenza";
+"settings.support.github" = "GitHub";
+"settings.support.discord" = "Discord";
+"settings.account" = "Account";
+"settings.logout" = "Disconnetti";
+"settings.log_out" = "Disconnetti";
+"settings.logout_confirm" = "Vuoi davvero disconnetterti? Tutti i dati locali, compresi database, cache e download permanenti, verranno eliminati definitivamente.";
+
+/* ManageServers */
+"settings.servers.offline_mode_active" = "Modalità offline attiva — sincronizzazione disattivata";
+"settings.servers.manage_addresses" = "Gestisci indirizzi";
+"settings.servers.manage_shares" = "Gestisci condivisioni";
+"settings.servers.sync_status" = "Stato sincronizzazione";
+"settings.servers.sync_footer" = "Se noti incongruenze con i dati del server, prova a risincronizzare per aggiornare il database locale dell'app.";
+"settings.servers.last_sync" = "Ultima sincronizzazione";
+"settings.servers.ago" = "fa";
+"settings.servers.album_artists" = "Artisti degli album";
+"settings.servers.all_artists" = "Tutti gli artisti";
+"settings.servers.local_database" = "Database locale";
+"settings.servers.downloaded_songs" = "Brani scaricati";
+"settings.servers.eta" = "Tempo stimato";
+"server_detail.section.info" = "Informazioni";
+"server_detail.domain" = "Dominio";
+"server_detail.server_type" = "Tipo di server";
+"server_detail.server_version" = "Versione del server";
+"server_detail.connection" = "Connessione";
+"server_detail.online" = "Online";
+"server_detail.offline" = "Offline";
+"server_detail.section.actions" = "Scansione libreria server";
+"server_detail.section.actions_footer" = "Chiede al server di eseguire nuovamente la scansione dei file musicali sul disco per individuare brani nuovi, modificati o rimossi. È indipendente dalla sincronizzazione dell'app stessa, che aggiorna solo ciò che VeloSonic ha memorizzato localmente — disponibile solo per account con diritti di amministratore su questo server.";
+"server_detail.action.quick_scan" = "Scansione rapida";
+"server_detail.action.full_scan" = "Scansione completa";
+"server_detail.scan.remote_folders" = "Cartelle sul server";
+"server_detail.scan.remote_songs" = "Brani sul server";
+"server_detail.scan.last_scan" = "Ultima scansione";
+"server_detail.scan.scanning" = "Scansione della libreria del server…";
+"server_detail.scan.scanning_count %lld" = "Scansione della libreria del server… %lld brani trovati";
+"server_detail.section.now_playing" = "In riproduzione";
+"server_detail.section.now_playing_footer" = "Guarda in tempo reale cosa stanno ascoltando tutti gli utenti di questo server — disponibile solo per gli account con diritti di amministratore su questo server.";
+"server_detail.now_playing.empty" = "Al momento nessuno sta ascoltando.";
+"server_detail.now_playing.offline" = "Modalità offline attiva — al momento non disponibile";
+"server_detail.delete_connection" = "Elimina connessione";
+
+/* ManageShares */
+"settings.shares.empty_title" = "Nessuna condivisione";
+"settings.shares.empty_description" = "Le condivisioni che crei appariranno qui.";
+"settings.shares.my_shares" = "Le mie condivisioni";
+"settings.shares.delete" = "Elimina condivisione";
+"settings.shares.delete_confirm" = "Vuoi davvero eliminare questa condivisione? Il link non funzionerà più.";
+"settings.shares.copy_link" = "Copia link";
+"settings.shares.no_expiry" = "Nessuna scadenza";
+"settings.shares.expires %@" = "Scade il %@";
+
+/* PlaybackSettings */
+"settings.playback.scrobble" = "Scrobbling";
+"settings.playback.scrobble_after" = "Scrobble dopo";
+"settings.playback.percent_10" = "10% completato";
+"settings.playback.percent_20" = "20% completato";
+"settings.playback.percent_25" = "25% completato";
+"settings.playback.percent_50" = "50% completato";
+"settings.playback.percent_75" = "75% completato";
+"settings.playback.percent_90" = "90% completato";
+"settings.playback.queued_offline" = "Messo in coda offline";
+"settings.playback.replaygain_footer" = "Normalizzazione audio basata sui metadati";
+"settings.playback.replaygain" = "ReplayGain";
+"settings.playback.gapless_footer" = "Elimina la pausa tra brani consecutivi quando entrambi sono già scaricati o memorizzati nella cache. Non ha alcun effetto sui brani che devono essere trasmessi in streaming dal server.";
+"settings.playback.gapless" = "Riproduzione senza interruzioni";
+"settings.playback.crossfade_footer" = "Sovrappone la fine di un brano all'inizio del successivo per la durata impostata di seguito. Si applica solo quando entrambi i brani sono già scaricati o memorizzati nella cache, e ha la priorità sulla Riproduzione senza interruzioni quando entrambe sono attive.";
+"settings.playback.crossfade" = "Dissolvenza";
+"settings.playback.crossfade_duration" = "Durata della dissolvenza";
+"settings.playback.continuous_playback" = "Riproduzione continua";
+"settings.playback.sync_queue_footer" = "Sperimentale! Se attivata, l'app sincronizzerà la coda di riproduzione e la posizione su tutti i dispositivi che supportano questa funzione. Per riprendere una coda, tocca il pulsante accanto al titolo \"A seguire\" nella schermata Home.";
+"settings.playback.sync_queue" = "Sincronizza coda di riproduzione tra dispositivi";
+"settings.playback.transcoding" = "Transcodifica";
+"settings.playback.transcoding_footer" = "Per impostazione predefinita, l'app riproduce in streaming il formato file originale del server.";
+"settings.playback.cellular" = "Dati cellulare";
+"settings.playback.wifi" = "Wi-Fi";
+"settings.playback.cellular_settings" = "Impostazioni dati cellulare";
+"settings.playback.wifi_settings" = "Impostazioni Wi-Fi";
+"settings.playback.streaming_mode" = "Modalità streaming";
+"settings.playback.streaming_mode_footer" = "Riproduce direttamente dal server i brani non ancora memorizzati in cache o scaricati, senza salvarli nella cache locale. I brani già in cache o scaricati continuano a essere riprodotti dal disco come al solito.";
+"settings.playback.prefer_lossless" = "Preferisci lossless su Wi-Fi";
+"settings.playback.prefer_lossless_footer" = "Questa opzione proverà a usare il formato lossless originale su connessioni Wi-Fi se il file in cache o scaricato è stato transcodificato in un formato con perdita.";
+"settings.playback.lyrics_source_footer" = "\"Automatico\" — cerca prima sul tuo server, poi su Lrclib se non trovato\n\"Server\" — solo dal tuo server\n\"Lrclib\" — solo da Lrclib";
+"settings.playback.lyrics_source" = "Origine testi";
+"settings.playback.lyrics_source_auto" = "Automatico";
+"settings.playback.lyrics_source_server" = "Server";
+"settings.appearance.player" = "Player";
+"settings.appearance.show_player_rating" = "Mostra valutazione a stelle nel player";
+"settings.appearance.romaji" = "Rōmaji";
+"settings.appearance.romaji_footer" = "Mostra i nomi di brani, album e artisti giapponesi in rōmaji quando il server li fornisce. L’attivazione richiede una sincronizzazione per recuperare i dati.";
+"settings.appearance.show_romaji_titles" = "Mostra titoli in rōmaji";
+"settings.appearance.romaji_learn_more" = "Scopri di più";
+"settings.playback.screen_awake_footer" = "Impedisce lo spegnimento dello schermo durante la riproduzione.";
+"settings.playback.keep_screen_awake" = "Mantieni schermo attivo";
+"settings.playback.mix_limit" = "Brani per gruppo";
+"settings.playback.mode_similar_mix" = "Mix simile";
+"settings.playback.mode_artist_mix" = "Mix dell'artista";
+"settings.playback.mode_genre_mix" = "Mix di genere";
+"settings.playback.mode_global_mix" = "Mix generale";
+"settings.playback.sonic_similar_songs" = "Brani con sonorità simile";
+"settings.playback.sonic_similar_songs_footer" = "Carica brani con una sonorità simile a quella del brano attuale usando l'analisi audio lato server (ad es. AudioMuse-AI). Richiede Navidrome 0.62 o versioni successive con un plugin di analisi compatibile installato.";
+"settings.playback.sfw_mode" = "Modalità contenuti adatti";
+"settings.playback.sfw_mode_footer" = "I brani con contenuti espliciti vengono disattivati e non possono essere riprodotti o aggiunti alla coda — inclusi album, playlist, mix dell'artista e riproduzione continua.";
+
+/* EQ Settings */
+"settings.eq" = "Equalizzatore";
+"settings.eq.enabled" = "Equalizzatore";
+"settings.eq.footer" = "L'equalizzatore non è disponibile per gli stream radio a causa di una limitazione di sistema.";
+"settings.eq.presets" = "Preset";
+"settings.eq.bands" = "Bande";
+"settings.eq.reset" = "Ripristina piatto";
+"settings.eq.preset" = "Preset";
+"settings.eq.preset_none" = "Personalizzato";
+"settings.eq.save_as_preset" = "Salva come preset";
+"settings.eq.save_preset_title" = "Salva come preset";
+"settings.eq.preset_name_placeholder" = "Nome";
+"settings.eq.manage_presets" = "Gestisci preset";
+"settings.eq.edit_preset" = "Modifica preset";
+"settings.eq.reset_to_default" = "Ripristina predefiniti";
+
+/* StorageSettings */
+"settings.storage.information" = "Informazioni sull'archiviazione";
+"settings.storage.temp_cache" = "Cache temporanea";
+"settings.storage.permanent_downloads" = "Download permanenti";
+"settings.storage.artwork_cache" = "Cache copertine";
+"settings.storage.confirm_clear_cache" = "Vuoi davvero eliminare la cache temporanea?";
+"settings.storage.clear_temp_cache" = "Svuota cache temporanea";
+"settings.storage.confirm_clear_downloads" = "Vuoi davvero eliminare tutti i download permanenti?";
+"settings.storage.clear_downloads" = "Elimina download permanenti";
+"settings.storage.confirm_clear_artworks" = "Vuoi davvero eliminare la cache delle copertine?";
+"settings.storage.clear_artworks" = "Svuota cache copertine";
+"settings.storage.confirm_clear_all" = "Vuoi davvero eliminare tutta la cache dell'app?";
+"settings.storage.clear_all" = "Svuota tutta la cache dell'app";
+"settings.storage.pre_caching" = "Pre-caching";
+"settings.storage.pre_caching_footer" = "Il brano corrente viene sempre memorizzato in cache prima della riproduzione. Attiva il pre-caching per scaricare anche i brani successivi in coda.";
+"settings.storage.cache_limit" = "Limite cache";
+"settings.storage.cache_limit_label" = "Limite cache temporanea";
+"settings.storage.cache_limit_footer" = "La cache temporanea viene svuotata automaticamente quando supera questo limite, mantenendo solo il brano attuale e quelli successivi già pre-caricati.";
+"settings.storage.pre_cache_next" = "Pre-carica i brani successivi";
+"settings.storage.download_quality" = "Qualità di download";
+"settings.storage.download_quality_footer" = "Imposta il formato e il bitrate per i download offline permanenti.";
+"settings.storage.download_via" = "Scarica tramite";
+"settings.storage.network_wifi_only" = "Solo Wi-Fi";
+"settings.storage.network_wifi_cellular" = "Wi-Fi + dati cellulare";
+"settings.storage.clear_cache" = "Svuota cache";
+"settings.storage.maintenance" = "Manutenzione";
+"settings.storage.maintenance_footer" = "La pulizia rimuove i duplicati obsoleti rimasti dopo una modifica delle impostazioni di qualità, oltre ai file non più collegati a nessuna playlist, album o brano scaricato. La tua musica scaricata non viene mai rimossa.";
+"settings.storage.cleanup_orphans" = "Pulisci file orfani";
+"settings.storage.cleanup_orphans_none" = "Nessun file orfano trovato.";
+"settings.storage.cleanup_orphans_result" = "Rimossi %d file orfani.";
+"settings.storage.verify_playlists" = "Verifica playlist scaricate";
+"settings.storage.verify_playlists_offline" = "Nessuna connessione internet — riprova quando sei online.";
+"settings.storage.verify_playlists_ok" = "Tutti i brani delle playlist completamente scaricate sono disponibili localmente.";
+"settings.storage.verify_playlists_result" = "Aggiunti %d brani mancanti alla coda di download in %d playlist.";
+
+/* AppearanceSettings */
+"settings.appearance.animated_artwork" = "Copertine animate";
+"settings.appearance.animated_artwork_footer" = "Le copertine animate usano il formato WebP e sono più efficienti in termini di risorse rispetto ai file video. Possono comunque aumentare il consumo della batteria. Disattivale per ridurre il consumo o risolvere problemi di prestazioni.";
+"settings.appearance.animated_artworks" = "Copertine animate";
+"settings.appearance.animated_album_grid" = "Anima griglia album";
+"settings.appearance.disable_animated_lockscreen" = "Disattiva copertina animata sulla schermata di blocco";
+"settings.appearance.apply_missing_artworks" = "Recupera copertine animate mancanti";
+"settings.appearance.api_enabled" = "Attiva API";
+"settings.appearance.artwork_source" = "Origine copertine animate";
+"settings.appearance.artwork_api" = "API copertine";
+"settings.appearance.api_url" = "URL API";
+"settings.appearance.api_url_footer" = "L'API fornisce file video e può aumentare il consumo della batteria. Modello URL: usa {artistName}, {albumName}, {songName} e {isrc} come segnaposto. L'API deve restituire un oggetto JSON con i campi url (1:1) e url_tall (3:4).";
+"settings.appearance.reset_to_default" = "Ripristina predefiniti";
+"settings.appearance.reset_confirm" = "Ripristinare l'URL API predefinito?";
+
+/* TranscodingDetail */
+"settings.transcoding.format" = "Formato di transcodifica";
+"settings.transcoding.unlimited" = "Illimitato";
+"settings.transcoding.maximum" = "Massimo";
+"settings.transcoding.only_lossless" = "Transcodifica solo file lossless";
+"settings.transcoding.custom" = "Personalizzato";
+"settings.transcoding.custom_placeholder" = "Formato (es. ogg)";
+"settings.transcoding.custom_bitrate_placeholder" = "Bitrate in kbps (es. 480)";
+
+/* DebugSettings */
+"settings.debug" = "Debug";
+"settings.debug.enable_logs" = "Attiva registrazione log";
+"settings.debug.enable_logs_footer" = "Se attivata, tutto l'output dell'app viene scritto in un file di log nella cartella Documents/logs. I log sono organizzati per sessione e possono essere condivisi per il debug remoto.";
+"settings.debug.privacy" = "Privacy dei log";
+"settings.debug.privacy_footer" = "I valori sensibili vengono sostituiti con [REDACTED] o [REDACTED_HOST] in tutti i file di log. Disattiva solo quando necessario per il debug, poiché in tal caso i log potrebbero contenere credenziali.";
+"settings.debug.redact_host" = "Nascondi indirizzo del server";
+"settings.debug.redact_user_details" = "Nascondi credenziali utente";
+"settings.debug.memory_diagnostics" = "Diagnostica memoria";
+"settings.debug.memory_diagnostics_footer" = "Registra l'utilizzo di memoria dell'app ogni 5 secondi per aiutare a diagnosticare un consumo eccessivo di RAM. Disattivato per impostazione predefinita poiché aggiunge molte voci al registro.";
+"settings.debug.radiant_lyrics_logging" = "Log di Radiant Lyrics";
+"settings.debug.radiant_lyrics_logging_footer" = "Registra le richieste API di Radiant Lyrics — l'URL della richiesta, i tempi di risposta e il risultato dell'analisi — una riga per richiesta. Disattivato per impostazione predefinita.";
+"settings.debug.radiant_lyrics_timing_logging" = "Log dei tempi di Radiant Lyrics";
+"settings.debug.radiant_lyrics_timing_logging_footer" = "Registra quale parola viene visualizzata man mano che la riproduzione avanza, fino a circa 10 volte al secondo mentre è visibile una riga sincronizzata per parola. Separato dal log delle richieste sopra, poiché è molto più prolisso — disattivato per impostazione predefinita.";
+"settings.debug.current_session" = "Sessione corrente";
+"settings.debug.no_entries" = "Ancora nessuna voce.";
+"settings.debug.filter_placeholder" = "Filtra per parola chiave…";
+"settings.debug.refresh" = "Aggiorna";
+"settings.debug.copy_log" = "Copia negli appunti";
+"settings.debug.view_full_log" = "Visualizza log completo";
+"settings.debug.copied" = "Copiato!";
+"settings.debug.share" = "Condividi e gestisci";
+"settings.debug.share_log" = "Condividi log corrente";
+"settings.debug.share_all_logs" = "Condividi tutti i log";
+"settings.debug.log_file" = "File di log";
+"settings.debug.all_logs" = "Tutti i file di log";
+"settings.debug.clear_logs" = "Elimina tutti i log";
+"settings.debug.clear_logs_confirm" = "Eliminare tutti i file di log? Questa azione non può essere annullata.";
+
+/* Backup & Restore */
+"settings.backup" = "Backup e ripristino";
+"settings.backup.db_size" = "Dimensione database";
+"settings.backup.export" = "Esporta database";
+"settings.backup.export_footer" = "Crea un backup della tua libreria locale che puoi salvare in File o condividere.";
+"settings.backup.export_success" = "Backup creato";
+"settings.backup.export_done_title" = "Esportazione completata";
+"settings.backup.share" = "Condividi backup";
+"settings.backup.import" = "Importa database";
+"settings.backup.import_footer" = "Sostituisce la tua libreria locale con il backup selezionato. Tutti i dati locali attuali verranno eliminati. Le credenziali del server non vengono modificate.";
+"settings.backup.import_confirm_title" = "Sostituire il database?";
+"settings.backup.import_confirm_message" = "Questo eliminerà la tua libreria locale attuale e la sostituirà con il backup selezionato. Le credenziali del server rimarranno invariate.";
+"settings.backup.import_confirm_action" = "Importa e sostituisci";
+"settings.backup.error.store_missing" = "Nessun database locale trovato da esportare.";
+"settings.backup.error.invalid_file" = "Il file selezionato non è un backup VeloSonic valido.";
+"settings.database" = "Database";
+"settings.backup.cleanup_history" = "Cancella cronologia modifiche";
+"settings.backup.icloud_sync" = "Sincronizza con iCloud";
+"settings.backup.icloud_import" = "Importa da iCloud";
+"settings.backup.error.icloud_unavailable" = "iCloud non è disponibile. Accedi a iCloud dalle Impostazioni.";
+"settings.backup.error.icloud_no_backup" = "Nessun backup trovato su iCloud. Sincronizza prima il tuo database con iCloud.";
+
+/* SharingSettings */
+"settings.sharing.default_link_type" = "Tipo di link predefinito";
+"settings.sharing.link_type" = "Tipo di link";
+"settings.sharing.public_link_footer" = "Condivide l'URL web del server Navidrome. Chiunque abbia il link può ascoltare la musica in streaming senza l'app.";
+"settings.sharing.app_link_footer" = "Condivide un link diretto velosonic://. Il destinatario deve avere VeloSonic installato per aprirlo.";
+"settings.sharing.type_public_link" = "Link pubblico";
+"settings.sharing.type_app_link" = "Link dell'app";
+
+/* ShareSheet */
+"share.seven_days" = "7 giorni";
+"share.thirty_days" = "30 giorni";
+"share.options" = "Opzioni di condivisione";
+"share.description_optional" = "Descrizione (facoltativa)";
+"share.expires" = "Scade";
+"share.allow_downloads" = "Consenti download";
+"share.share_type %@" = "Condividi %@";
+"share.create_failed" = "Impossibile creare la condivisione sul server. Controlla la connessione.";
+"share.invalid_url" = "Il server ha restituito un URL non valido.";
+
+/* SyncView */
+"sync.title" = "Sincronizzazione libreria";
+"sync.resync.deleting" = "Rimozione dei dati locali...";
+"sync.resync.artists" = "Caricamento artisti...";
+"sync.resync.albums_progress" = "Caricamento album %d / %d";
+"sync.resync.tracks_progress" = "Caricamento brani %d / %d";
+"sync.resync.playlists" = "Sincronizzazione playlist...";
+"sync.resync.playlists_progress" = "Playlist %d / %d";
+"sync.resync.starred" = "Sincronizzazione preferiti...";
+"sync.resync.radio" = "Sincronizzazione stazioni radio...";
+"sync.resync.finalizing" = "Finalizzazione...";
+"sync.resync.done" = "Libreria aggiornata";
+"sync.server_progress" = "Server %d di %d: %@";
+"sync.description" = "La prima volta può richiedere qualche istante. Questo passaggio garantisce il funzionamento offline.";
+"sync.preparing" = "Preparazione...";
+"sync.live_activity.title" = "Sincronizzazione libreria";
+
+/* TrackRow */
+"track.unlike" = "Rimuovi \"Mi piace\"";
+"track.like" = "Mi piace";
+"track.play_next" = "Riproduci come successivo";
+"track.instant_mix" = "Mix istantaneo";
+"track.add_to_playlist" = "Aggiungi a playlist";
+"track.share_song" = "Condividi brano";
+"track.show_info" = "Mostra informazioni";
+"track.create_playlist_first" = "Crea prima una playlist su Navidrome.";
+
+/* UpNext */
+"up_next.empty" = "La coda è vuota";
+"up_next.delete_queue" = "Elimina coda";
+"up_next.delete_confirm" = "Tutti i brani verranno rimossi dalla coda e il player verrà reimpostato.";
+"up_next.refetch" = "Ricarica coda sincronizzata";
+"up_next.fetch_failed" = "Impossibile caricare la coda dal server";
+
+/* Queue History */
+"queue_history.title" = "Cronologia coda";
+"queue_history.empty" = "Nessuna coda precedente";
+"queue_history.untitled" = "Brani";
+"queue_history.songs_count %lld" = "%lld brani";
+
+/* Lyrics */
+"lyrics.loading" = "Caricamento testo…";
+"lyrics.not_available" = "Nessun testo disponibile";
+
+/* Login */
+"login.server_connection" = "Connessione al server";
+"login.server_url" = "URL del server";
+"login.username" = "Nome utente";
+"login.password" = "Password";
+"login.connect" = "Connetti";
+"login.failed" = "Connessione non riuscita. Controlla le credenziali o l'indirizzo del server.";
+
+/* Servers */
+"login.show_logs" = "Mostra log di debug";
+"login.hide_logs" = "Nascondi log di debug";
+"login.or" = "oppure";
+"login.restore_from_backup" = "Ripristina da backup";
+"login.restore_from_icloud" = "Ripristina da iCloud";
+"login.restore_from_backup_footer" = "Importa un backup VeloSonic per ripristinare la tua libreria senza dover prima accedere.";
+
+"servers.add_server" = "Aggiungi server";
+"servers.edit_server" = "Modifica server";
+"servers.name_optional" = "Nome (facoltativo)";
+"servers.delete_title" = "Rimuovi server";
+"servers.delete_confirm %@" = "Rimuovere \"%@\" e tutti i suoi dati locali di libreria?";
+"servers.migrate_title" = "Indirizzo del server cambiato";
+"servers.migrate_message" = "I file in cache e le voci del database fanno ancora riferimento al vecchio indirizzo. Migrarli ora al nuovo indirizzo?";
+"servers.migrate_confirm" = "Migra";
+"servers.migrating" = "Migrazione dei dati…";
+"player.menu.add_to_playlist" = "Aggiungi a playlist";
+"player.menu.show_info" = "Mostra informazioni";
+"player.menu.go_to_artist" = "Vai all'artista";
+"player.about.similar_songs" = "Brani simili";
+"player.about.no_similar_songs" = "Nessun brano simile trovato";
+"player.about.similar_artists" = "Artisti simili";
+"player.about.no_similar_artists" = "Nessun artista simile trovato";
+"player.about.song_info" = "Informazioni sul brano";
+"player.about.album" = "Album";
+"player.about.album_artist" = "Artista dell'album";
+"player.about.artist" = "Artista";
+"player.about.year" = "Anno";
+"player.about.genre" = "Genere";
+"player.about.format" = "Formato";
+"player.about.play_count" = "Numero di riproduzioni";
+"player.about.comment" = "Commento";
+"player.about.about_artist" = "Informazioni sull'artista";
+"player.about.unknown_artist" = "Artista sconosciuto";
+"player.about.no_biography" = "Nessuna biografia disponibile.";
+"player.about.nothing_playing" = "Nessuna riproduzione in corso";
+"player.about.bio_show_more" = "Mostra altro";
+"player.about.bio_show_less" = "Mostra meno";
+"player.about.file_details" = "Dettagli file";
+"player.menu.go_to_album" = "Vai all'album";
+"player.lyrics.badge.radiant" = "Radiant Lyrics";
+"player.lyrics.badge.word_by_word" = "Parola per parola";
+"player.lyrics.badge.line_by_line" = "Riga per riga";
+"player.lyrics.badge.plain" = "Testo semplice";
+"player.lyrics.badge.source_server" = "Server";
+"player.lyrics.badge.source_lrclib" = "LRCLIB";
+"player.lyrics.badge.source_local" = "Locale";
+"player.lyrics.badge.source_embedded" = "Incorporato";
+"player.lyrics.badge.source_caption" = "Origine";
+"player.lyrics.badge.mode_caption" = "Modalità";
+
+"song_info.title" = "Informazioni sul brano";
+"song_info.section.basic" = "Generale";
+"song_info.section.audio" = "Audio";
+"song_info.section.extended" = "Avanzate";
+"song_info.field.id" = "ID";
+"song_info.field.title" = "Titolo";
+"song_info.field.parent" = "Cartella principale";
+"song_info.field.album" = "Album";
+"song_info.field.artist" = "Artista";
+"song_info.field.album_id" = "ID album";
+"song_info.field.artist_id" = "ID artista";
+"song_info.field.genre" = "Genere";
+"song_info.field.genres" = "Generi";
+"song_info.field.track" = "Traccia";
+"song_info.field.year" = "Anno";
+"song_info.field.content_type" = "Tipo di contenuto";
+"song_info.field.suffix" = "Estensione";
+"song_info.field.bitrate" = "Bitrate";
+"song_info.field.bit_depth" = "Profondità di bit";
+"song_info.field.size" = "Dimensione";
+"song_info.field.duration" = "Durata";
+"song_info.field.path" = "Percorso";
+"song_info.field.created" = "Creato";
+"song_info.field.played" = "Riprodotto";
+"song_info.field.starred" = "Con stella";
+"song_info.field.play_count" = "Numero di riproduzioni";
+"song_info.field.user_rating" = "Valutazione utente";
+"song_info.field.sampling_rate" = "Frequenza di campionamento";
+"song_info.field.channel_count" = "Numero di canali";
+"song_info.field.comment" = "Commento";
+"song_info.field.sort_name" = "Nome per ordinamento";
+"song_info.field.musicbrainz_id" = "ID MusicBrainz";
+"song_info.field.bpm" = "BPM";
+"song_info.field.display_artist" = "Artista visualizzato";
+"song_info.field.display_album_artist" = "Artista dell'album visualizzato";
+"song_info.field.display_composer" = "Compositore visualizzato";
+"song_info.field.explicit_status" = "Stato contenuto esplicito";
+"song_info.field.isrc" = "ISRC";
+"song_info.section.local_file" = "File locale";
+"song_info.field.local_storage" = "Archiviazione";
+"song_info.field.local_format" = "Formato";
+"song_info.field.local_bitrate" = "Bitrate";
+"song_info.field.local_size" = "Dimensione file";
+"song_info.value.downloaded" = "Scaricato";
+"song_info.value.cached" = "Cache temporanea";
+
+/* AlbumInfoSheet */
+"album_info.title" = "Informazioni sull'album";
+"album_info.section.basic" = "Generale";
+"album_info.section.playback" = "Riproduzione";
+"album_info.section.extended" = "Avanzate";
+"album_info.field.id" = "ID";
+"album_info.field.name" = "Nome";
+"album_info.field.artist" = "Artista";
+"album_info.field.year" = "Anno";
+"album_info.field.genre" = "Genere";
+"album_info.field.display_artist" = "Artista visualizzato";
+"album_info.field.sort_name" = "Nome per ordinamento";
+"album_info.field.musicbrainz_id" = "ID MusicBrainz";
+"album_info.field.artist_id" = "ID artista";
+"album_info.field.played" = "Riprodotto";
+"album_info.field.play_count" = "Numero di riproduzioni";
+"album_info.field.created" = "Creato";
+"album_info.field.user_rating" = "Valutazione utente";
+"album_info.field.starred" = "Con stella";
+"album_info.field.song_count" = "Numero di brani";
+"album_info.field.duration" = "Durata";
+"album_info.field.compilation" = "Compilation";
+"album_info.field.artists" = "Artisti";
+"album_info.field.genres" = "Generi";
+"album_info.field.moods" = "Atmosfere";
+"album_info.field.release_types" = "Tipi di pubblicazione";
+"album_info.field.explicit_status" = "Stato contenuto esplicito";
+
+"album.like" = "Mi piace";
+"album.unlike" = "Rimuovi \"Mi piace\"";
+"album.play_next" = "Riproduci come successivo";
+"album.add_to_playlist" = "Aggiungi a playlist";
+
+/* Audio Analysis */
+"settings.audio_analysis" = "Analisi audio";
+"analysis.section.status" = "Stato dell'analisi";
+"analysis.section.options" = "Opzioni";
+"analysis.section.features" = "Caratteristiche analizzate";
+"analysis.section.features_footer" = "Tutte le caratteristiche vengono calcolate sul dispositivo. È richiesta una connessione al server per i brani non scaricati.";
+"analysis.label.analyzed" = "Brani analizzati";
+"analysis.action.analyze" = "Analizza libreria";
+"analysis.action.reanalyze" = "Analizza di nuovo libreria";
+"analysis.action.stop" = "Interrompi analisi";
+"analysis.action.delete_data" = "Elimina dati di analisi";
+"analysis.delete_confirm_message" = "Tutti i dati di analisi memorizzati localmente verranno eliminati. Puoi rieseguire l'analisi in qualsiasi momento.";
+"analysis.status.preparing" = "Preparazione…";
+"analysis.status.analyzing" = "Analisi in corso…";
+"analysis.status.up_to_date" = "Tutti i brani sono stati analizzati";
+"analysis.option.non_downloaded" = "Analizza anche i brani non scaricati";
+"analysis.option.non_downloaded_desc" = "Trasmette un breve frammento dal tuo server. Richiede una connessione al server.";
+"analysis.option.concurrent_songs %lld" = "Brani in parallelo: %lld";
+"analysis.option.concurrent_songs_desc" = "Numero di brani analizzati contemporaneamente. Valori più alti sono più veloci ma usano più CPU.";
+"analysis.feature.energy" = "Energia";
+"analysis.feature.loudness" = "Volume percepito";
+"analysis.feature.danceability" = "Ballabilità";
+"analysis.feature.acousticness" = "Acusticità";
+"analysis.feature.key_mode" = "Tonalità e modo";
+"analysis.feature.genre_style" = "Genere e stile";
+"analysis.feature.instruments" = "Strumenti";
+"analysis.feature.vocal" = "Vocale / strumentale";
+"analysis.feature.language" = "Lingua";
+"analysis.feature.server_note" = "Lo streaming per analizzare i brani non scaricati richiede una connessione al server (non solo a internet).";
+"analysis.live_activity.title" = "Analisi audio";
+"analysis.live_activity.count" = "%d / %d brani";
+"analysis.label.skipped %lld %lld" = "%lld saltati (falliti %lld volte)";
+"analysis.action.scan_skipped %lld" = "Riprova i brani saltati (%lld)";
+"analysis.action.clear_skipped" = "Svuota coda dei saltati";
+"analysis.action.clear_skipped %lld" = "Svuota coda dei saltati (%lld)";
+"analysis.clear_skipped_confirm_message %lld" = "I %lld errori memorizzati verranno eliminati. Questi brani verranno riprovati alla prossima scansione.";
+
+// MARK: - Lyrics Sync
+
+"lyrics_sync.section.status_footer" = "Recupera i testi dal tuo server, un brano alla volta, in background — su librerie di grandi dimensioni può richiedere del tempo. I brani già controllati vengono saltati nelle sincronizzazioni future, quindi il processo riprende sempre da dove si era interrotto, anche dopo il riavvio dell'app. Quando la sincronizzazione automatica è disattivata, puoi comunque sincronizzare manualmente usando i pulsanti qui sotto.";
+"settings.lyrics_sync.auto_enabled" = "Sincronizza automaticamente i testi";
+"lyrics_sync.status.preparing" = "Preparazione…";
+"lyrics_sync.status.syncing" = "Sincronizzazione…";
+"lyrics_sync.action.stop" = "Interrompi sincronizzazione";
+"lyrics_sync.label.checked" = "Brani verificati";
+"lyrics_sync.action.sync" = "Sincronizza testi";
+"lyrics_sync.action.resync" = "Aggiorna testi";
+"lyrics_sync.action.full_resync" = "Aggiorna tutto";
+"lyrics_sync.full_resync_confirm_message" = "Tutti i brani verranno ricontrollati da zero per i testi, compresi quelli già controllati. Usa questa opzione se sono stati aggiunti nuovi testi al server dall'ultima sincronizzazione.";
+
+// MARK: - Database Viewer
+"settings.db_viewer" = "Visualizzatore database";
+"settings.db_viewer.tables" = "Tabelle";
+"settings.db_viewer.search_tables" = "Cerca tabelle…";
+"settings.db_viewer.danger_zone" = "Zona pericolosa";
+"settings.db_viewer.danger_warning" = "Le modifiche dirette aggirano la logica dell'app e possono corrompere i dati o causare comportamenti imprevisti.";
+"settings.db_viewer.load_more" = "Carica altro";
+"settings.db_viewer.enable_editing" = "Attiva modifica";
+"settings.db_viewer.enable_editing_title" = "Attivare la modifica diretta?";
+"settings.db_viewer.enable_editing_message" = "Modificare direttamente i valori SQLite aggira tutta la logica dell'app e può corrompere i dati o causare comportamenti imprevisti. Procedi solo se sai cosa stai facendo.";
+"settings.db_viewer.enable_editing_confirm" = "Attiva modifica";
+"settings.db_viewer.disable_editing" = "Disattiva modifica";
+"settings.db_viewer.save_changes" = "Salva modifiche";
+"settings.db_viewer.save_confirm_title" = "Salvare nel database?";
+"settings.db_viewer.save_confirm_message" = "Le modifiche verranno scritte direttamente nel file SQLite. In seguito il livello dati dell'app verrà reinizializzato.";
+"settings.db_viewer.save_confirm_action" = "Salva";
+"settings.db_viewer.null_value" = "NULL";
+
+// MARK: - Smart Playlists
+"playlists.smart.type_toggle" = "Playlist intelligente";
+"playlists.smart.match_prefix" = "Corrisponde a";
+"playlists.smart.match_all" = "tutte";
+"playlists.smart.match_any" = "una qualsiasi";
+"playlists.smart.match_suffix" = "delle seguenti regole";
+"playlists.smart.rules" = "Regole";
+"playlists.smart.add_rule" = "Aggiungi regola";
+"playlists.smart.sort" = "Ordina";
+"playlists.smart.sort_by" = "Ordina per";
+"playlists.smart.sort_random" = "Casuale";
+"playlists.smart.sort_order" = "Ordine";
+"playlists.smart.ascending" = "Crescente";
+"playlists.smart.descending" = "Decrescente";
+"playlists.smart.limit_results" = "Limita risultati";
+"playlists.smart.limit_count" = "%lld brani";
+"playlists.smart.loading_rules" = "Caricamento regole…";
+"playlists.smart.value_true" = "Vero";
+"playlists.smart.value_false" = "Falso";
+"playlists.smart.value_placeholder" = "Valore";
+"playlists.smart.value_number" = "Numero";
+"playlists.smart.range_min" = "Min";
+"playlists.smart.range_max" = "Max";
+"playlists.smart.days" = "giorni";
+"playlists.smart.rules_load_failed" = "Impossibile caricare le regole. Controlla la connessione.";
+
+/* Workout Settings */
+"settings.watch" = "Watch";
+"settings.workout.zone_crossfade" = "Dissolvenza in base alla zona cardiaca";
+"settings.workout.crossfade_footer" = "Se attivata, esegue una dissolvenza verso un brano con un ritmo (BPM) adatto a metà brano se cambia la tua zona di frequenza cardiaca. Disattivata per impostazione predefinita.";
+
+/* API Settings */
+"settings.api" = "API";
+"api.spotify" = "Spotify";
+"api.spotify.footer" = "Inserisci le tue credenziali sviluppatore Spotify per attivare l'importazione delle playlist. Crea un'app su developer.spotify.com e usa il Client ID e il Client Secret.";
+"api.spotify.client_id" = "Client ID";
+"api.spotify.client_secret" = "Client Secret";
+"common.status.saved" = "Salvato";
+
+/* Playlist Import */
+"playlists.import_playlist" = "Importa playlist";
+"import.title" = "Importa playlist";
+"import.url_section" = "URL playlist";
+"import.url_placeholder" = "URL Spotify o altro";
+"import.load_button" = "Carica playlist";
+"import.loading" = "Caricamento…";
+"import.matching" = "Corrispondenza brani…";
+"import.source_section" = "Playlist di origine";
+"import.existing_section" = "Playlist esistente sul server";
+"import.existing_will_update" = "Verrà aggiornata (ID mantenuto)";
+"import.existing_empty" = "Ancora nessun brano";
+"import.target_server" = "Server di destinazione";
+"import.import_section" = "Importazione";
+"import.start_button" = "Avvia importazione";
+"import.importing" = "Importazione in corso…";
+"import.done" = "Importazione completata";
+"import.tracks" = "Brani";
+"import.not_found" = "non trovato";
+"import.matched" = "corrisponde";
+"import.skipped" = "saltato (non trovato)";
+
+/* Import Errors */
+"import.error.missing_credentials" = "Nessuna credenziale Spotify impostata. Vai su Impostazioni → API per aggiungerle.";
+"import.error.invalid_url" = "Impossibile leggere un ID playlist da questo URL.";
+"import.error.auth_failed" = "Autenticazione Spotify non riuscita. Controlla Client ID e Secret.";
+"import.error.fetch_failed %@" = "Recupero della playlist non riuscito: %@";
+"import.error.import_failed" = "Importazione non riuscita. Riprova.";
+"import.error.playlist_not_accessible" = "Questa playlist non può essere importata. Le playlist generate da Spotify (Daily Mix, Discover Weekly, playlist editoriali, ecc.) non sono accessibili senza l'accesso dell'utente.";
+"import.close" = "Chiudi";
+"import.paste" = "Incolla";
+"import.clear_field" = "Cancella";
+"import.csv_source" = "CSV Exportify";
+"import.csv_import" = "Importa file CSV (Exportify)";
+"import.csv_pick_other" = "Altro file CSV…";
+"romaji_info.title" = "Informazioni sui titoli in rōmaji";
+"romaji_info.navidrome_only_title" = "Solo Navidrome";
+"romaji_info.navidrome_only_body" = "Questa funzione funziona solo con i server Navidrome. I server Subsonic e OpenSubsonic standard non espongono affatto questi tag, quindi i titoli in rōmaji non potranno mai comparire lì, anche se i file stessi sono taggati.";
+"romaji_info.setup_title" = "Configurazione del server necessaria";
+"romaji_info.setup_body" = "Navidrome deve avere i tag personalizzati ROMAJI_TITLE, ROMAJI_ARTIST e ROMAJI_ALBUM configurati (tramite l’impostazione Tags in navidrome.toml) prima di poterli leggere ed esporre.";
+"romaji_info.tagging_title" = "Tag dei file necessari";
+"romaji_info.tagging_body" = "Anche i tuoi file musicali devono effettivamente contenere i tag ROMAJI_TITLE, ROMAJI_ARTIST e ROMAJI_ALBUM. Configurare i tag personalizzati solo sul server non basta: ogni brano che deve mostrare un titolo, artista o album in rōmaji necessita del tag corrispondente scritto direttamente nel file.";
+"romaji_info.fallback_note" = "Se manca la configurazione del server o i tag del file, viene mostrato invece il nome originale — non si rompe nulla, ma per quel brano non comparirà alcun titolo in rōmaji.";
+
+/* Windows only */
+"windows.add_to_queue" = "Aggiungi alla coda";
+"windows.shuffle" = "Casuale";
+"windows.repeat" = "Ripeti";
+"windows.back" = "Indietro";
+"windows.previous" = "Precedente";
+"windows.next" = "Successivo";
+"windows.play_pause" = "Riproduci/pausa";
+"windows.volume" = "Volume";
+"windows.play_all" = "Riproduci tutto";
+"windows.more" = "Altro";
+"windows.now_playing" = "In riproduzione";
+"windows.cached" = "Nella cache";

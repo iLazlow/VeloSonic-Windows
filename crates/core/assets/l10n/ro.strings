@@ -1,0 +1,843 @@
+/* Tabs */
+"tab.home" = "Acasă";
+"tab.library" = "Bibliotecă";
+"tab.playlists" = "Playlisturi";
+"tab.settings" = "Setări";
+"tab.search" = "Căutare";
+
+/* Library sections */
+"library.artists" = "Artiști";
+"library.albums" = "Albume";
+"library.songs" = "Melodii";
+"library.genres" = "Genuri";
+"library.downloads" = "Descărcări";
+"library.favorites" = "Favorite";
+"library.radio" = "Radio";
+"library.artists.empty_title" = "Niciun artist încă";
+"library.artists.empty_description" = "Artiștii tăi vor apărea aici după sincronizare.";
+"library.albums.empty_title" = "Niciun album încă";
+"library.albums.empty_description" = "Albumele tale vor apărea aici după sincronizare.";
+"library.radio.empty" = "Nu există posturi radio. Adaugă posturi în Navidrome.";
+"library.radio.live_stream" = "Transmisiune live";
+"common.label.unknown" = "Necunoscut";
+"status.offline_mode" = "Mod offline";
+"status.no_network" = "Fără rețea";
+
+/* Common actions */
+"common.action.play" = "Redă";
+"common.action.done" = "Gata";
+"common.action.cancel" = "Anulează";
+"common.action.delete" = "Șterge";
+"common.action.clear" = "Golește";
+"common.action.remove" = "Elimină";
+"common.action.share" = "Distribuie";
+"common.action.download" = "Descarcă";
+"common.action.remove_download" = "Elimină descărcarea";
+"common.action.create" = "Creează";
+"common.action.ok" = "OK";
+"common.action.resync" = "Resincronizează";
+"common.action.full_resync" = "Resincronizare completă";
+"sync.partial.checking" = "Se verifică biblioteca...";
+"sync.partial.removing_deleted" = "Se elimină elementele șterse...";
+"sync.partial.scanning" = "Se scanează artiștii...";
+"common.action.reset" = "Resetează";
+"common.action.edit" = "Editează";
+"common.action.save" = "Salvează";
+"common.action.retry" = "Reîncearcă";
+"artwork.load_failed" = "Indisponibil";
+"common.label.name" = "Nume";
+
+/* Common status */
+"common.status.loading" = "Se încarcă...";
+"common.status.paused" = "Pauzat";
+"common.status.lossless" = "Fără pierderi";
+"common.status.streaming" = "Redare în flux";
+"common.status.cached" = "În cache";
+"common.status.original" = "Original";
+"common.status.synchronized" = "Sincronizat";
+"common.status.local" = "Local";
+"common.status.unlimited" = "Nelimitat";
+"common.status.public" = "Public";
+"common.status.never" = "Niciodată";
+"common.status.error" = "Eroare";
+"common.status.not_found" = "Negăsit";
+"common.label.system" = "Sistem";
+"common.label.status" = "Stare";
+"common.label.mode" = "Mod";
+"common.label.quality" = "Calitate";
+"common.label.server" = "Server";
+"common.label.user" = "Utilizator";
+"common.label.artist" = "Artist";
+"common.label.song" = "Melodie";
+"common.label.album" = "Album";
+"common.label.playlist" = "Playlist";
+"common.status.off" = "Dezactivat";
+"common.label.bitrate" = "Bitrate";
+"common.label.custom" = "Personalizat";
+
+/* Player */
+"player.unknown_artist" = "Artist necunoscut";
+
+/* Home */
+"home.recent_playlists" = "Playlisturi recente";
+"home.recently_played" = "Redate recent";
+"home.recently_added" = "Adăugate recent";
+"home.frequently_played" = "Ascultate frecvent";
+"home.surprise_me" = "Surprinde-mă";
+"home.up_next" = "Următoarea";
+"home.queue_loaded" = "Coada a fost încărcată";
+"home.downloading" = "Se descarcă";
+"home.server_filter.combined" = "Toate serverele";
+"home.server_filter.count %lld" = "%lld servere";
+
+/* Not found alert */
+"common.alert.item_not_found" = "Acest element nu a fost găsit pe serverul tău. Este posibil să aparțină altui server sau să fi fost șters.";
+
+/* AlbumDetail */
+"album_detail.track_count" = "%d melodii";
+"album.more_from %@" = "Mai multe de la %@";
+"album.you_may_also_like" = "S-ar putea să-ți placă și";
+"album.download" = "Descarcă albumul";
+"album.share" = "Distribuie albumul";
+"album.show_info" = "Afișează informații";
+
+/* ArtistDetail */
+"artist.download" = "Descarcă artistul";
+"artist.remove_downloads" = "Elimină descărcările";
+"artist.share" = "Distribuie artistul";
+"artist.view_on_lastfm" = "Vezi pe Last.fm";
+"artist.view_on_spotify" = "Vezi pe Spotify";
+"artist.about %@" = "Despre %@";
+"artist.top_tracks" = "Cele mai ascultate melodii";
+"artist.similar" = "Artiști similari";
+"artist.appears_also_in" = "Apare și pe";
+"artist.albums_filter.all" = "Toate";
+"artist.albums_filter.albums" = "Albume";
+"artist.albums_filter.singles" = "Single-uri";
+
+/* DownloadQueue */
+"downloads.empty_title" = "Nicio descărcare";
+"downloads.empty_description" = "Descarcă playlisturi, albume sau melodii pentru a le vedea aici.";
+"downloads.in_progress" = "În curs";
+"downloads.failed" = "Eșuat";
+"downloads.completed" = "Finalizat";
+"downloads.queue_title" = "Coadă de descărcare";
+"downloads.cancel_queue" = "Anulează coada";
+"downloads.cancel_queue_confirm" = "Anulezi toate descărcările în așteptare și cele active?";
+"downloads.retry" = "Reîncearcă";
+"downloads.retry_all" = "Reîncearcă tot";
+
+/* Playlists */
+"playlists.syncing" = "Se sincronizează playlisturile...";
+"playlists.empty_title" = "Niciun playlist";
+"playlists.empty_description" = "Nu ai încă niciun playlist. Trage în jos pentru a sincroniza.";
+"playlists.my_playlists" = "Playlisturile mele";
+"playlists.shared_playlists" = "Playlisturi partajate";
+"playlists.new_playlist" = "Playlist nou";
+"playlists.create_failed" = "Playlistul nu a putut fi creat.";
+"playlists.search_prompt" = "Caută în playlisturi";
+"playlists.delete" = "Șterge playlistul";
+"playlists.share" = "Distribuie playlistul";
+"playlists.delete_confirm %@" = "Sigur vrei să ștergi „%@”? Această acțiune nu poate fi anulată.";
+"playlists.not_found" = "Acest playlist nu a fost găsit pe serverul tău. Este posibil să aparțină altui server sau să fi fost șters.";
+"playlists.server_picker" = "Server";
+"playlists.pin" = "Fixează";
+"playlists.unpin" = "Anulează fixarea";
+"playlists.edit_playlist" = "Editează playlistul";
+"playlists.edit_failed" = "Playlistul nu a putut fi actualizat.";
+"playlists.artwork" = "Imagine copertă";
+"share.offline_public_link_unavailable" = "Linkurile publice necesită o conexiune la server. Comută pe Link de aplicație pentru a distribui offline.";
+"share.offline_private_playlist_unavailable" = "Playlisturile private nu pot fi distribuite offline prin Link de aplicație. Fă mai întâi playlistul public sau conectează-te la server.";
+
+/* Playlists sort / view / filter */
+"playlists.sort.name" = "Nume";
+"playlists.sort.date_created" = "Data creării";
+"playlists.sort.last_modified" = "Ultima modificare";
+"playlists.sort.duration" = "Durată";
+"playlists.sort.song_count" = "Număr de melodii";
+"playlists.view.list" = "Listă";
+"playlists.view.grid" = "Grilă";
+"playlists.filter.all" = "Toate playlisturile";
+"playlists.filter.downloaded" = "Descărcate";
+"playlists.filter.owner" = "Filtrează după proprietar";
+"playlists.filter.all_owners" = "Toți proprietarii";
+
+/* Liked Songs pseudo-playlist */
+"playlists.liked_songs" = "Melodii apreciate";
+"playlists.liked_songs.empty_title" = "Nicio melodie apreciată";
+"playlists.liked_songs.empty_description" = "Apreciază melodii pentru a le vedea aici.";
+"playlists.liked_songs.copy_link" = "Copiază linkul de aplicație";
+"liked_songs.sort.date_added" = "Data adăugării";
+"liked_songs.sort.artist" = "Artist";
+
+/* PlaylistDetail */
+"playlist_detail.no_tracks" = "Nicio melodie";
+"playlist_detail.empty_description" = "Acest playlist este gol sau nu a fost încă sincronizat.";
+"playlist_detail.search_in %@" = "Caută în %@";
+"playlist_detail.sort" = "Sortează";
+"playlist_detail.sort.custom" = "Implicit";
+"playlist_detail.sort.title" = "Titlu";
+"playlist_detail.sort.duration" = "Durată";
+"playlist_detail.sort.reversed" = "Ordine inversă";
+"playlist_detail.remove_downloads" = "Elimină descărcările";
+"playlist_detail.remove_downloads_confirm %@" = "Elimini toate melodiile și coperțile descărcate pentru „%@”? Melodiile comune cu alte playlisturi descărcate vor fi păstrate.";
+
+/* Duration formats */
+"common.duration.hours_minutes" = "%d h %d min";
+"common.duration.minutes" = "%d min";
+
+/* LibraryDownloads */
+"library.downloads.no_playlists" = "Niciun playlist descărcat";
+"library.downloads.no_playlists_desc" = "Descarcă un playlist pentru a-l accesa offline.";
+"library.downloads.no_albums" = "Niciun album descărcat";
+"library.downloads.no_albums_desc" = "Descarcă un album pentru a-l accesa offline.";
+"library.downloads.no_songs" = "Nicio melodie descărcată";
+"library.downloads.no_songs_desc" = "Melodiile descărcate permanent vor apărea aici.";
+"library.downloads.no_artists" = "Niciun artist descărcat";
+"library.downloads.no_artists_desc" = "Artiștii ale căror melodii le descarci vor apărea aici.";
+"library.downloads.no_singles" = "Niciun single descărcat";
+"library.downloads.no_singles_desc" = "Single-urile și EP-urile descărcate vor apărea aici.";
+"library.downloads.filter.albums" = "Albume";
+"library.downloads.filter.singles" = "Single-uri";
+
+/* LibraryFavorites */
+"library.favorites.empty_title" = "Niciun favorit";
+"library.favorites.empty_description" = "Adaugă stele melodiilor, albumelor și artiștilor din Navidrome pentru a-i vedea aici.";
+"library.favorites.artists" = "Artiști favoriți";
+"library.favorites.albums" = "Albume favorite";
+"library.favorites.songs" = "Melodii favorite";
+
+/* Search */
+"search.top_hits" = "Cele mai relevante rezultate";
+"search.prompt" = "Artiști, albume, melodii";
+"search.find_prompt" = "Caută artiști, albume și melodii";
+"search.recent_searches" = "Căutări recente";
+
+/* Settings */
+"settings.offline_mode" = "Mod offline";
+"settings.offline_mode_footer" = "Când este activat, aplicația nu va comunica cu serverul și va folosi doar date locale. Scrobble-urile sunt salvate și trimise automat după dezactivarea modului offline.";
+"settings.manage_servers" = "Gestionează serverele";
+"settings.playback" = "Redare";
+"settings.storage" = "Stocare";
+"settings.appearance" = "Aspect";
+"settings.lyrics" = "Versuri";
+"settings.lyrics.radiant_lyrics" = "Radiant Lyrics";
+"settings.lyrics.radiant_lyrics_footer" = "Radiant Lyrics funcționează cel mai bine atunci când melodiile tale au un cod ISRC asociat.";
+"settings.lyrics.radiant_lyrics_enabled" = "Activează Radiant Lyrics";
+"settings.lyrics.radiant_lyrics_romanization" = "Romanizare";
+"settings.lyrics.radiant_lyrics_sparkles" = "Efect sclipitor";
+"settings.lyrics.ai_synthesize" = "Sinteză AI";
+"settings.lyrics.ai_synthesize_footer" = "Când este activată, Radiant Lyrics folosește un model AI pe server pentru a genera sincronizare cuvânt cu cuvânt pentru melodiile care au doar versuri linie cu linie. Dezactivat implicit — activarea acesteia trimite cererea ta către acel model AI.";
+"settings.lyrics.radiant_lyrics_credit" = "Mulțumim lui meowarex pentru susținerea VeloSonic";
+"settings.lyrics.radiant_lyrics_clear_cache" = "Șterge versurile din cache";
+"settings.lyrics.radiant_lyrics_clear_cache_confirm" = "Aceasta elimină toate versurile Radiant Lyrics stocate în cache. Vor fi descărcate din nou la următoarea redare a fiecărei melodii.";
+"settings.lyrics.cache_list.title" = "Versuri stocate";
+"settings.lyrics.cache_list.count %lld" = "%lld stocate";
+"settings.lyrics.cache_list.empty" = "Niciun vers stocat încă";
+"settings.lyrics.cache_detail.lines" = "Rânduri";
+"settings.lyrics.cache_detail.cached_at" = "Stocat";
+"settings.lyrics.cache_detail.content" = "Versuri";
+"settings.lyrics.cache_detail.raw_content" = "Conținut brut";
+"settings.lyrics.cache_detail.delete_confirm_title" = "Ștergi versurile stocate?";
+"settings.lyrics.cache_detail.delete_confirm_message" = "Aceasta elimină versurile stocate pentru această melodie. Vor fi descărcate din nou la următoarea redare.";
+"settings.lyrics_sync" = "Sincronizare versuri";
+"settings.sharing" = "Distribuire";
+"settings.language" = "Limbă";
+"settings.language.change" = "Schimbă limba aplicației";
+"settings.support" = "Asistență";
+"settings.support.github" = "GitHub";
+"settings.support.discord" = "Discord";
+"settings.account" = "Cont";
+"settings.logout" = "Deconectare";
+"settings.log_out" = "Deconectează-te";
+"settings.logout_confirm" = "Sigur vrei să te deconectezi? Toate datele locale, inclusiv bazele de date, cache-ul și descărcările permanente, vor fi șterse definitiv.";
+
+/* ManageServers */
+"settings.servers.offline_mode_active" = "Mod offline activ – sincronizarea este dezactivată";
+"settings.servers.manage_addresses" = "Gestionează adresele";
+"settings.servers.manage_shares" = "Gestionează distribuirile";
+"settings.servers.sync_status" = "Stare sincronizare";
+"settings.servers.sync_footer" = "Dacă observi inconsecvențe de date cu serverul, încearcă o resincronizare pentru a reîmprospăta baza de date locală a aplicației.";
+"settings.servers.last_sync" = "Ultima sincronizare";
+"settings.servers.ago" = "în urmă";
+"settings.servers.album_artists" = "Artiști de album";
+"settings.servers.all_artists" = "Toți artiștii";
+"settings.servers.local_database" = "Bază de date locală";
+"settings.servers.downloaded_songs" = "Melodii descărcate";
+"settings.servers.eta" = "Timp estimat";
+"server_detail.section.info" = "Informații";
+"server_detail.domain" = "Domeniu";
+"server_detail.server_type" = "Tip de server";
+"server_detail.server_version" = "Versiune server";
+"server_detail.connection" = "Conexiune";
+"server_detail.online" = "Online";
+"server_detail.offline" = "Offline";
+"server_detail.section.actions" = "Scanare bibliotecă server";
+"server_detail.section.actions_footer" = "Îi cere serverului să rescaneze fișierele muzicale de pe disc pentru a găsi melodii noi, modificate sau șterse. Este separat de sincronizarea proprie a aplicației, care actualizează doar ce a memorat local VeloSonic — disponibil doar conturilor cu drepturi de administrator pe acest server.";
+"server_detail.action.quick_scan" = "Scanare rapidă";
+"server_detail.action.full_scan" = "Scanare completă";
+"server_detail.scan.remote_folders" = "Foldere pe server";
+"server_detail.scan.remote_songs" = "Melodii pe server";
+"server_detail.scan.last_scan" = "Ultima scanare";
+"server_detail.scan.scanning" = "Se scanează biblioteca serverului…";
+"server_detail.scan.scanning_count %lld" = "Se scanează biblioteca serverului… %lld melodii găsite";
+"server_detail.section.now_playing" = "Se redă acum";
+"server_detail.section.now_playing_footer" = "Vezi în timp real ce ascultă toți utilizatorii de pe acest server — disponibil doar conturilor cu drepturi de administrator pe acest server.";
+"server_detail.now_playing.empty" = "Momentan nu ascultă nimeni nimic.";
+"server_detail.now_playing.offline" = "Mod offline activ – momentan indisponibil";
+"server_detail.delete_connection" = "Șterge conexiunea";
+
+/* ManageShares */
+"settings.shares.empty_title" = "Nicio distribuire";
+"settings.shares.empty_description" = "Distribuirile create de tine vor apărea aici.";
+"settings.shares.my_shares" = "Distribuirile mele";
+"settings.shares.delete" = "Șterge distribuirea";
+"settings.shares.delete_confirm" = "Sigur vrei să ștergi această distribuire? Linkul nu va mai funcționa.";
+"settings.shares.copy_link" = "Copiază linkul";
+"settings.shares.no_expiry" = "Fără expirare";
+"settings.shares.expires %@" = "Expiră la %@";
+
+/* PlaybackSettings */
+"settings.playback.scrobble" = "Scrobble";
+"settings.playback.scrobble_after" = "Scrobble după";
+"settings.playback.percent_10" = "10% redat";
+"settings.playback.percent_20" = "20% redat";
+"settings.playback.percent_25" = "25% redat";
+"settings.playback.percent_50" = "50% redat";
+"settings.playback.percent_75" = "75% redat";
+"settings.playback.percent_90" = "90% redat";
+"settings.playback.queued_offline" = "Pus în coadă offline";
+"settings.playback.replaygain_footer" = "Normalizare audio pe baza metadatelor";
+"settings.playback.replaygain" = "ReplayGain";
+"settings.playback.gapless_footer" = "Elimină pauza dintre melodiile consecutive atunci când ambele sunt deja descărcate sau stocate în cache. Nu are niciun efect asupra melodiilor care trebuie transmise în flux de pe server.";
+"settings.playback.gapless" = "Redare fără pauze";
+"settings.playback.crossfade_footer" = "Suprapune finalul unei melodii cu începutul următoarei pe durata setată mai jos. Se aplică doar când ambele melodii sunt deja descărcate sau stocate în cache și are prioritate față de Redare fără pauze atunci când ambele sunt activate.";
+"settings.playback.crossfade" = "Tranziție lină";
+"settings.playback.crossfade_duration" = "Durata tranziției";
+"settings.playback.continuous_playback" = "Redare continuă";
+"settings.playback.sync_queue_footer" = "Experimental! Dacă e activat, aplicația va sincroniza coada de redare și poziția pe toate dispozitivele care acceptă această funcție. Pentru a relua o coadă de redare, atinge butonul de lângă titlul „Următoarea” de pe ecranul principal.";
+"settings.playback.sync_queue" = "Sincronizează coada de redare între dispozitive";
+"settings.playback.transcoding" = "Transcodare";
+"settings.playback.transcoding_footer" = "Implicit, aplicația redă formatul original al fișierului de pe server.";
+"settings.playback.cellular" = "Date mobile";
+"settings.playback.wifi" = "Wi-Fi";
+"settings.playback.cellular_settings" = "Setări date mobile";
+"settings.playback.wifi_settings" = "Setări Wi-Fi";
+"settings.playback.streaming_mode" = "Mod de redare în flux";
+"settings.playback.streaming_mode_footer" = "Redă direct de pe server melodiile care nu sunt încă în cache sau descărcate, fără a le salva în cache-ul local. Melodiile deja în cache sau descărcate continuă să fie redate de pe disc ca de obicei.";
+"settings.playback.prefer_lossless" = "Preferă fără pierderi pe Wi-Fi";
+"settings.playback.prefer_lossless_footer" = "Această opțiune va încerca să folosească formatul original fără pierderi pe conexiuni Wi-Fi dacă fișierul din cache sau descărcat a fost transcodat într-un format cu pierderi.";
+"settings.playback.lyrics_source_footer" = "„Automat” – caută mai întâi pe serverul tău, apoi în Lrclib dacă nu găsește\n„Server” – caută doar pe serverul tău\n„Lrclib” – caută doar în Lrclib";
+"settings.playback.lyrics_source" = "Sursă versuri";
+"settings.playback.lyrics_source_auto" = "Automat";
+"settings.playback.lyrics_source_server" = "Server";
+"settings.appearance.player" = "Player";
+"settings.appearance.show_player_rating" = "Afișează evaluarea cu stele în player";
+"settings.appearance.romaji" = "Romaji";
+"settings.appearance.romaji_footer" = "Afișează titlurile melodiilor, albumelor și artiștilor japonezi în Romaji atunci când serverul le furnizează. Activarea necesită o sincronizare pentru a prelua datele.";
+"settings.appearance.show_romaji_titles" = "Afișează titlurile în Romaji";
+"settings.appearance.romaji_learn_more" = "Află mai multe";
+"settings.playback.screen_awake_footer" = "Împiedică ecranul să se blocheze în timpul redării.";
+"settings.playback.keep_screen_awake" = "Păstrează ecranul activ";
+"settings.playback.mix_limit" = "Melodii per lot";
+"settings.playback.mode_similar_mix" = "Mix similar";
+"settings.playback.mode_artist_mix" = "Mix de artist";
+"settings.playback.mode_genre_mix" = "Mix de gen";
+"settings.playback.mode_global_mix" = "Mix general";
+"settings.playback.sonic_similar_songs" = "Melodii asemănătoare sonor";
+"settings.playback.sonic_similar_songs_footer" = "Încarcă melodii asemănătoare sonor cu piesa curentă, folosind analiză audio pe server (ex. AudioMuse-AI). Necesită Navidrome 0.62 sau mai nou, cu un plugin de analiză compatibil instalat.";
+"settings.playback.sfw_mode" = "Mod conținut adecvat";
+"settings.playback.sfw_mode_footer" = "Melodiile cu conținut explicit sunt marcate gri și nu pot fi redate sau adăugate în coadă — inclusiv în albume, playlisturi, mixuri de artist și redare continuă.";
+
+/* EQ Settings */
+"settings.eq" = "Egalizator";
+"settings.eq.enabled" = "Egalizator";
+"settings.eq.footer" = "Egalizatorul nu este disponibil pentru fluxurile radio, din cauza unei limitări de sistem.";
+"settings.eq.presets" = "Presetări";
+"settings.eq.bands" = "Benzi";
+"settings.eq.reset" = "Resetează la plat";
+"settings.eq.preset" = "Presetare";
+"settings.eq.preset_none" = "Personalizat";
+"settings.eq.save_as_preset" = "Salvează ca presetare";
+"settings.eq.save_preset_title" = "Salvează ca presetare";
+"settings.eq.preset_name_placeholder" = "Nume";
+"settings.eq.manage_presets" = "Gestionează presetările";
+"settings.eq.edit_preset" = "Editează presetarea";
+"settings.eq.reset_to_default" = "Resetează la implicit";
+
+/* StorageSettings */
+"settings.storage.information" = "Informații despre stocare";
+"settings.storage.temp_cache" = "Cache temporar";
+"settings.storage.permanent_downloads" = "Descărcări permanente";
+"settings.storage.artwork_cache" = "Cache copertă";
+"settings.storage.confirm_clear_cache" = "Sigur vrei să ștergi cache-ul temporar?";
+"settings.storage.clear_temp_cache" = "Șterge cache-ul temporar";
+"settings.storage.confirm_clear_downloads" = "Sigur vrei să ștergi toate descărcările permanente?";
+"settings.storage.clear_downloads" = "Șterge descărcările permanente";
+"settings.storage.confirm_clear_artworks" = "Sigur vrei să ștergi cache-ul de coperți?";
+"settings.storage.clear_artworks" = "Șterge cache-ul de coperți";
+"settings.storage.confirm_clear_all" = "Sigur vrei să ștergi tot cache-ul aplicației?";
+"settings.storage.clear_all" = "Șterge tot cache-ul aplicației";
+"settings.storage.pre_caching" = "Pre-încărcare în cache";
+"settings.storage.pre_caching_footer" = "Melodia curentă este mereu salvată în cache înainte de redare. Activează pre-încărcarea pentru a descărca și melodiile următoare din coadă.";
+"settings.storage.cache_limit" = "Limită cache";
+"settings.storage.cache_limit_label" = "Limită cache temporar";
+"settings.storage.cache_limit_footer" = "Cache-ul temporar este golit automat când depășește această limită, păstrând doar melodia curentă și cele pre-încărcate care urmează.";
+"settings.storage.pre_cache_next" = "Pre-încarcă melodiile următoare";
+"settings.storage.download_quality" = "Calitate descărcare";
+"settings.storage.download_quality_footer" = "Setează formatul și bitrate-ul pentru descărcările offline permanente.";
+"settings.storage.download_via" = "Descarcă prin";
+"settings.storage.network_wifi_only" = "Doar Wi-Fi";
+"settings.storage.network_wifi_cellular" = "Wi-Fi + date mobile";
+"settings.storage.clear_cache" = "Șterge cache-ul";
+"settings.storage.maintenance" = "Întreținere";
+"settings.storage.maintenance_footer" = "Curățarea elimină duplicatele vechi rămase după schimbarea setărilor de calitate, plus fișierele care nu mai sunt asociate niciunui playlist, album sau melodii descărcate. Muzica ta descărcată nu este niciodată ștearsă.";
+"settings.storage.cleanup_orphans" = "Curăță fișierele orfane";
+"settings.storage.cleanup_orphans_none" = "Nu s-au găsit fișiere orfane.";
+"settings.storage.cleanup_orphans_result" = "S-au eliminat %d fișier(e) orfan(e).";
+"settings.storage.verify_playlists" = "Verifică playlisturile descărcate";
+"settings.storage.verify_playlists_offline" = "Fără conexiune la internet — încearcă din nou când ești online.";
+"settings.storage.verify_playlists_ok" = "Toate melodiile din playlisturile complet descărcate sunt disponibile local.";
+"settings.storage.verify_playlists_result" = "S-au pus în coada de descărcare %d melodii lipsă din %d playlisturi.";
+
+/* AppearanceSettings */
+"settings.appearance.animated_artwork" = "Copertă animată";
+"settings.appearance.animated_artwork_footer" = "Coperțile animate folosesc formatul WebP și consumă mai puține resurse decât fișierele video. Totuși, pot crește consumul de baterie. Dezactivează-le pentru a reduce consumul de baterie sau a rezolva probleme de performanță.";
+"settings.appearance.animated_artworks" = "Coperți animate";
+"settings.appearance.animated_album_grid" = "Animă grila de albume";
+"settings.appearance.disable_animated_lockscreen" = "Dezactivează coperta animată pe ecranul de blocare";
+"settings.appearance.apply_missing_artworks" = "Obține coperțile animate lipsă";
+"settings.appearance.api_enabled" = "Activează API";
+"settings.appearance.artwork_source" = "Sursă copertă animată";
+"settings.appearance.artwork_api" = "API copertă";
+"settings.appearance.api_url" = "URL API";
+"settings.appearance.api_url_footer" = "API-ul furnizează fișiere video și poate crește consumul de baterie. Șablon URL: folosește {artistName}, {albumName}, {songName} și {isrc} ca substituenți. API-ul trebuie să returneze un obiect JSON cu câmpurile url (1:1) și url_tall (3:4).";
+"settings.appearance.reset_to_default" = "Resetează la implicit";
+"settings.appearance.reset_confirm" = "Resetezi URL-ul API la valoarea implicită?";
+
+/* TranscodingDetail */
+"settings.transcoding.format" = "Format transcodare";
+"settings.transcoding.unlimited" = "Nelimitat";
+"settings.transcoding.maximum" = "Maxim";
+"settings.transcoding.only_lossless" = "Transcodează doar fișierele fără pierderi";
+"settings.transcoding.custom" = "Personalizat";
+"settings.transcoding.custom_placeholder" = "Format (ex. ogg)";
+"settings.transcoding.custom_bitrate_placeholder" = "Bitrate în kbps (ex. 480)";
+
+/* DebugSettings */
+"settings.debug" = "Depanare";
+"settings.debug.enable_logs" = "Activează jurnalizarea";
+"settings.debug.enable_logs_footer" = "Când este activată, toată activitatea aplicației este scrisă într-un fișier jurnal din folderul Documents/logs. Jurnalele sunt organizate pe sesiuni și pot fi distribuite pentru depanare la distanță.";
+"settings.debug.privacy" = "Confidențialitate jurnal";
+"settings.debug.privacy_footer" = "Valorile sensibile sunt înlocuite cu [REDACTED] sau [REDACTED_HOST] în toate fișierele jurnal. Dezactivează doar când este necesar pentru depanare, deoarece jurnalele pot conține atunci date de autentificare.";
+"settings.debug.redact_host" = "Ascunde adresa serverului";
+"settings.debug.redact_user_details" = "Ascunde datele de autentificare ale utilizatorului";
+"settings.debug.memory_diagnostics" = "Diagnosticare memorie";
+"settings.debug.memory_diagnostics_footer" = "Înregistrează utilizarea memoriei aplicației la fiecare 5 secunde pentru a diagnostica consumul excesiv de RAM. Dezactivat implicit, deoarece adaugă multe intrări în jurnal.";
+"settings.debug.radiant_lyrics_logging" = "Jurnalizare Radiant Lyrics";
+"settings.debug.radiant_lyrics_logging_footer" = "Înregistrează cererile API Radiant Lyrics — URL-ul cererii, timpul de răspuns și rezultatul analizei — câte o linie per solicitare. Dezactivat implicit.";
+"settings.debug.radiant_lyrics_timing_logging" = "Jurnalizare cronometrare Radiant Lyrics";
+"settings.debug.radiant_lyrics_timing_logging_footer" = "Înregistrează ce cuvânt este redat pe măsură ce redarea avansează, de până la aproximativ 10 ori pe secundă cât timp o linie sincronizată pe cuvinte este afișată. Separat de jurnalizarea cererilor de mai sus, deoarece aceasta este mult mai vorbăreață — dezactivat implicit.";
+"settings.debug.current_session" = "Sesiunea curentă";
+"settings.debug.no_entries" = "Nicio înregistrare încă.";
+"settings.debug.filter_placeholder" = "Filtrează după cuvânt cheie…";
+"settings.debug.refresh" = "Reîmprospătează";
+"settings.debug.copy_log" = "Copiază în clipboard";
+"settings.debug.view_full_log" = "Vezi jurnalul complet";
+"settings.debug.copied" = "Copiat!";
+"settings.debug.share" = "Distribuie și gestionează";
+"settings.debug.share_log" = "Distribuie jurnalul curent";
+"settings.debug.share_all_logs" = "Distribuie toate jurnalele";
+"settings.debug.log_file" = "Fișier jurnal";
+"settings.debug.all_logs" = "Toate fișierele jurnal";
+"settings.debug.clear_logs" = "Șterge toate jurnalele";
+"settings.debug.clear_logs_confirm" = "Ștergi toate fișierele jurnal? Această acțiune nu poate fi anulată.";
+
+/* Backup & Restore */
+"settings.backup" = "Backup și restaurare";
+"settings.backup.db_size" = "Dimensiune bază de date";
+"settings.backup.export" = "Exportă baza de date";
+"settings.backup.export_footer" = "Creează o copie de rezervă a bibliotecii tale locale, pe care o poți salva în Fișiere sau distribui.";
+"settings.backup.export_success" = "Backup creat";
+"settings.backup.export_done_title" = "Export finalizat";
+"settings.backup.share" = "Distribuie backup-ul";
+"settings.backup.import" = "Importă baza de date";
+"settings.backup.import_footer" = "Înlocuiește biblioteca ta locală cu backup-ul selectat. Toate datele locale actuale vor fi șterse. Datele de autentificare pentru server nu sunt afectate.";
+"settings.backup.import_confirm_title" = "Înlocuiești baza de date?";
+"settings.backup.import_confirm_message" = "Aceasta va șterge biblioteca ta locală curentă și o va înlocui cu backup-ul selectat. Datele de autentificare pentru server rămân neschimbate.";
+"settings.backup.import_confirm_action" = "Importă și înlocuiește";
+"settings.backup.error.store_missing" = "Nu s-a găsit nicio bază de date locală de exportat.";
+"settings.backup.error.invalid_file" = "Fișierul selectat nu este un backup VeloSonic valid.";
+"settings.database" = "Bază de date";
+"settings.backup.cleanup_history" = "Curăță istoricul modificărilor";
+"settings.backup.icloud_sync" = "Sincronizează cu iCloud";
+"settings.backup.icloud_import" = "Importă din iCloud";
+"settings.backup.error.icloud_unavailable" = "iCloud nu este disponibil. Te rugăm să te autentifici în iCloud din Setări.";
+"settings.backup.error.icloud_no_backup" = "Nu s-a găsit niciun backup pe iCloud. Sincronizează mai întâi baza de date cu iCloud.";
+
+/* SharingSettings */
+"settings.sharing.default_link_type" = "Tip de link implicit";
+"settings.sharing.link_type" = "Tip de link";
+"settings.sharing.public_link_footer" = "Distribuie URL-ul web al serverului Navidrome. Oricine are linkul poate asculta muzică fără aplicație.";
+"settings.sharing.app_link_footer" = "Distribuie un link direct velosonic://. Destinatarul trebuie să aibă VeloSonic instalat pentru a-l deschide.";
+"settings.sharing.type_public_link" = "Link public";
+"settings.sharing.type_app_link" = "Link de aplicație";
+
+/* ShareSheet */
+"share.seven_days" = "7 zile";
+"share.thirty_days" = "30 de zile";
+"share.options" = "Opțiuni de distribuire";
+"share.description_optional" = "Descriere (opțional)";
+"share.expires" = "Expiră";
+"share.allow_downloads" = "Permite descărcări";
+"share.share_type %@" = "Distribuie %@";
+"share.create_failed" = "Distribuirea nu a putut fi creată pe server. Verifică-ți conexiunea.";
+"share.invalid_url" = "Serverul a returnat un URL nevalid.";
+
+/* SyncView */
+"sync.title" = "Sincronizare bibliotecă";
+"sync.resync.deleting" = "Se elimină datele locale...";
+"sync.resync.artists" = "Se încarcă artiștii...";
+"sync.resync.albums_progress" = "Se încarcă albumele %d / %d";
+"sync.resync.tracks_progress" = "Se încarcă melodiile %d / %d";
+"sync.resync.playlists" = "Se sincronizează playlisturile...";
+"sync.resync.playlists_progress" = "Playlist %d / %d";
+"sync.resync.starred" = "Se sincronizează favoritele...";
+"sync.resync.radio" = "Se sincronizează posturile radio...";
+"sync.resync.finalizing" = "Se finalizează...";
+"sync.resync.done" = "Biblioteca este actualizată";
+"sync.server_progress" = "Server %d din %d: %@";
+"sync.description" = "Prima dată poate dura puțin. Acest pas asigură funcționarea offline.";
+"sync.preparing" = "Se pregătește...";
+"sync.live_activity.title" = "Se sincronizează biblioteca";
+
+/* TrackRow */
+"track.unlike" = "Elimină aprecierea";
+"track.like" = "Apreciază";
+"track.play_next" = "Redă în continuare";
+"track.instant_mix" = "Mix instant";
+"track.add_to_playlist" = "Adaugă la playlist";
+"track.share_song" = "Distribuie melodia";
+"track.show_info" = "Afișează informații";
+"track.create_playlist_first" = "Creează mai întâi un playlist pe Navidrome.";
+
+/* UpNext */
+"up_next.empty" = "Coada este goală";
+"up_next.delete_queue" = "Șterge coada";
+"up_next.delete_confirm" = "Toate melodiile vor fi eliminate din coadă, iar playerul va fi resetat.";
+"up_next.refetch" = "Reîncarcă coada sincronizată";
+"up_next.fetch_failed" = "Coada nu a putut fi încărcată de pe server";
+
+/* Queue History */
+"queue_history.title" = "Istoric coadă";
+"queue_history.empty" = "Nicio coadă anterioară încă";
+"queue_history.untitled" = "Melodii";
+"queue_history.songs_count %lld" = "%lld melodii";
+
+/* Lyrics */
+"lyrics.loading" = "Se încarcă versurile…";
+"lyrics.not_available" = "Nu există versuri disponibile";
+
+/* Login */
+"login.server_connection" = "Conexiune server";
+"login.server_url" = "URL server";
+"login.username" = "Nume utilizator";
+"login.password" = "Parolă";
+"login.connect" = "Conectează-te";
+"login.failed" = "Conexiunea a eșuat. Verifică datele de autentificare sau adresa serverului.";
+
+/* Servers */
+"login.show_logs" = "Afișează jurnalele de depanare";
+"login.hide_logs" = "Ascunde jurnalele de depanare";
+"login.or" = "sau";
+"login.restore_from_backup" = "Restaurează dintr-un backup";
+"login.restore_from_icloud" = "Restaurează din iCloud";
+"login.restore_from_backup_footer" = "Importă un backup VeloSonic pentru a restaura biblioteca fără a te autentifica mai întâi.";
+
+"servers.add_server" = "Adaugă server";
+"servers.edit_server" = "Editează serverul";
+"servers.name_optional" = "Nume (opțional)";
+"servers.delete_title" = "Elimină serverul";
+"servers.delete_confirm %@" = "Elimini „%@” și toate datele locale de bibliotecă?";
+"servers.migrate_title" = "Adresa serverului s-a schimbat";
+"servers.migrate_message" = "Fișierele din cache și înregistrările din baza de date încă fac referire la adresa veche. Le migrezi acum la noua adresă?";
+"servers.migrate_confirm" = "Migrează";
+"servers.migrating" = "Se migrează datele…";
+"player.menu.add_to_playlist" = "Adaugă la playlist";
+"player.menu.show_info" = "Afișează informații";
+"player.menu.go_to_artist" = "Mergi la artist";
+"player.about.similar_songs" = "Melodii similare";
+"player.about.no_similar_songs" = "Nu s-au găsit melodii similare";
+"player.about.similar_artists" = "Artiști similari";
+"player.about.no_similar_artists" = "Nu s-au găsit artiști similari";
+"player.about.song_info" = "Informații despre melodie";
+"player.about.album" = "Album";
+"player.about.album_artist" = "Artistul albumului";
+"player.about.artist" = "Artist";
+"player.about.year" = "An";
+"player.about.genre" = "Gen";
+"player.about.format" = "Format";
+"player.about.play_count" = "Număr de redări";
+"player.about.comment" = "Comentariu";
+"player.about.about_artist" = "Despre artist";
+"player.about.unknown_artist" = "Artist necunoscut";
+"player.about.no_biography" = "Nu există biografie disponibilă.";
+"player.about.nothing_playing" = "Nimic nu se redă";
+"player.about.bio_show_more" = "Arată mai mult";
+"player.about.bio_show_less" = "Arată mai puțin";
+"player.about.file_details" = "Detalii fișier";
+"player.menu.go_to_album" = "Mergi la album";
+"player.lyrics.badge.radiant" = "Radiant Lyrics";
+"player.lyrics.badge.word_by_word" = "Cuvânt cu cuvânt";
+"player.lyrics.badge.line_by_line" = "Linie cu linie";
+"player.lyrics.badge.plain" = "Text simplu";
+"player.lyrics.badge.source_server" = "Server";
+"player.lyrics.badge.source_lrclib" = "LRCLIB";
+"player.lyrics.badge.source_local" = "Local";
+"player.lyrics.badge.source_embedded" = "Încorporat";
+"player.lyrics.badge.source_caption" = "Sursă";
+"player.lyrics.badge.mode_caption" = "Mod";
+
+"song_info.title" = "Informații despre melodie";
+"song_info.section.basic" = "Bază";
+"song_info.section.audio" = "Audio";
+"song_info.section.extended" = "Extins";
+"song_info.field.id" = "ID";
+"song_info.field.title" = "Titlu";
+"song_info.field.parent" = "Părinte";
+"song_info.field.album" = "Album";
+"song_info.field.artist" = "Artist";
+"song_info.field.album_id" = "ID album";
+"song_info.field.artist_id" = "ID artist";
+"song_info.field.genre" = "Gen";
+"song_info.field.genres" = "Genuri";
+"song_info.field.track" = "Piesa";
+"song_info.field.year" = "An";
+"song_info.field.content_type" = "Tip de conținut";
+"song_info.field.suffix" = "Extensie";
+"song_info.field.bitrate" = "Bitrate";
+"song_info.field.bit_depth" = "Adâncime de biți";
+"song_info.field.size" = "Dimensiune";
+"song_info.field.duration" = "Durată";
+"song_info.field.path" = "Cale";
+"song_info.field.created" = "Creat";
+"song_info.field.played" = "Redat";
+"song_info.field.starred" = "Marcat cu stea";
+"song_info.field.play_count" = "Număr de redări";
+"song_info.field.user_rating" = "Evaluare utilizator";
+"song_info.field.sampling_rate" = "Rată de eșantionare";
+"song_info.field.channel_count" = "Număr de canale";
+"song_info.field.comment" = "Comentariu";
+"song_info.field.sort_name" = "Nume de sortare";
+"song_info.field.musicbrainz_id" = "ID MusicBrainz";
+"song_info.field.bpm" = "BPM";
+"song_info.field.display_artist" = "Artist afișat";
+"song_info.field.display_album_artist" = "Artist album afișat";
+"song_info.field.display_composer" = "Compozitor afișat";
+"song_info.field.explicit_status" = "Stare explicit";
+"song_info.field.isrc" = "ISRC";
+"song_info.section.local_file" = "Fișier local";
+"song_info.field.local_storage" = "Stocare";
+"song_info.field.local_format" = "Format";
+"song_info.field.local_bitrate" = "Bitrate";
+"song_info.field.local_size" = "Dimensiune fișier";
+"song_info.value.downloaded" = "Descărcat";
+"song_info.value.cached" = "Cache temporar";
+
+/* AlbumInfoSheet */
+"album_info.title" = "Informații despre album";
+"album_info.section.basic" = "Bază";
+"album_info.section.playback" = "Redare";
+"album_info.section.extended" = "Extins";
+"album_info.field.id" = "ID";
+"album_info.field.name" = "Nume";
+"album_info.field.artist" = "Artist";
+"album_info.field.year" = "An";
+"album_info.field.genre" = "Gen";
+"album_info.field.display_artist" = "Artist afișat";
+"album_info.field.sort_name" = "Nume de sortare";
+"album_info.field.musicbrainz_id" = "ID MusicBrainz";
+"album_info.field.artist_id" = "ID artist";
+"album_info.field.played" = "Redat";
+"album_info.field.play_count" = "Număr de redări";
+"album_info.field.created" = "Creat";
+"album_info.field.user_rating" = "Evaluare utilizator";
+"album_info.field.starred" = "Marcat cu stea";
+"album_info.field.song_count" = "Număr de melodii";
+"album_info.field.duration" = "Durată";
+"album_info.field.compilation" = "Compilație";
+"album_info.field.artists" = "Artiști";
+"album_info.field.genres" = "Genuri";
+"album_info.field.moods" = "Atmosfere";
+"album_info.field.release_types" = "Tipuri de lansare";
+"album_info.field.explicit_status" = "Stare explicit";
+
+"album.like" = "Apreciază";
+"album.unlike" = "Elimină aprecierea";
+"album.play_next" = "Redă în continuare";
+"album.add_to_playlist" = "Adaugă la playlist";
+
+/* Audio Analysis */
+"settings.audio_analysis" = "Analiză audio";
+"analysis.section.status" = "Stare analiză";
+"analysis.section.options" = "Opțiuni";
+"analysis.section.features" = "Caracteristici analizate";
+"analysis.section.features_footer" = "Toate caracteristicile sunt calculate pe dispozitiv. Este necesară o conexiune la server pentru melodiile care nu sunt descărcate.";
+"analysis.label.analyzed" = "Melodii analizate";
+"analysis.action.analyze" = "Analizează biblioteca";
+"analysis.action.reanalyze" = "Reanalizează biblioteca";
+"analysis.action.stop" = "Oprește analiza";
+"analysis.action.delete_data" = "Șterge datele de analiză";
+"analysis.delete_confirm_message" = "Toate datele de analiză stocate local vor fi șterse. Poți rula din nou analiza oricând.";
+"analysis.status.preparing" = "Se pregătește…";
+"analysis.status.analyzing" = "Se analizează…";
+"analysis.status.up_to_date" = "Toate melodiile sunt analizate";
+"analysis.option.non_downloaded" = "Analizează și melodiile nedescărcate";
+"analysis.option.non_downloaded_desc" = "Redă în flux un scurt fragment de pe server. Necesită o conexiune la server.";
+"analysis.option.concurrent_songs %lld" = "Melodii în paralel: %lld";
+"analysis.option.concurrent_songs_desc" = "Numărul de melodii analizate simultan. Valorile mai mari sunt mai rapide, dar folosesc mai mult CPU.";
+"analysis.feature.energy" = "Energie";
+"analysis.feature.loudness" = "Volum sonor";
+"analysis.feature.danceability" = "Dansabilitate";
+"analysis.feature.acousticness" = "Caracter acustic";
+"analysis.feature.key_mode" = "Tonalitate și mod";
+"analysis.feature.genre_style" = "Gen și stil";
+"analysis.feature.instruments" = "Instrumente";
+"analysis.feature.vocal" = "Vocal / Instrumental";
+"analysis.feature.language" = "Limbă";
+"analysis.feature.server_note" = "Redarea în flux pentru analiza melodiilor nedescărcate necesită o conexiune la server (nu doar la internet).";
+"analysis.live_activity.title" = "Analiză audio";
+"analysis.live_activity.count" = "%d / %d melodii";
+"analysis.label.skipped %lld %lld" = "%lld omise (eșuate de %lld ori)";
+"analysis.action.scan_skipped %lld" = "Reîncearcă cele omise (%lld)";
+"analysis.action.clear_skipped" = "Golește coada de omise";
+"analysis.action.clear_skipped %lld" = "Golește coada de omise (%lld)";
+"analysis.clear_skipped_confirm_message %lld" = "Cele %lld erori stocate vor fi șterse. Aceste melodii vor fi reîncercate la următoarea scanare.";
+
+// MARK: - Lyrics Sync
+
+"lyrics_sync.section.status_footer" = "Preia versurile de pe serverul tău, câte o melodie o dată, rulând discret în fundal — poate dura mai mult pe biblioteci mari. Melodiile deja verificate sunt omise la sincronizările viitoare, astfel încât procesul reia mereu de unde a rămas, chiar și după repornirea aplicației. Când sincronizarea automată este dezactivată, poți sincroniza în continuare manual folosind butoanele de mai jos.";
+"settings.lyrics_sync.auto_enabled" = "Sincronizează automat versurile";
+"lyrics_sync.status.preparing" = "Se pregătește…";
+"lyrics_sync.status.syncing" = "Se sincronizează…";
+"lyrics_sync.action.stop" = "Oprește sincronizarea";
+"lyrics_sync.label.checked" = "Melodii verificate";
+"lyrics_sync.action.sync" = "Sincronizează versurile";
+"lyrics_sync.action.resync" = "Resincronizează versurile";
+"lyrics_sync.action.full_resync" = "Resincronizare completă";
+"lyrics_sync.full_resync_confirm_message" = "Toate melodiile vor fi reverificate de la zero pentru versuri, chiar și cele deja verificate. Folosește această opțiune dacă au fost adăugate versuri noi pe server de la ultima sincronizare.";
+
+// MARK: - Database Viewer
+"settings.db_viewer" = "Vizualizator bază de date";
+"settings.db_viewer.tables" = "Tabele";
+"settings.db_viewer.search_tables" = "Caută tabele…";
+"settings.db_viewer.danger_zone" = "Zonă de risc";
+"settings.db_viewer.danger_warning" = "Editările directe ocolesc logica aplicației și pot corupe datele sau cauza un comportament neașteptat.";
+"settings.db_viewer.load_more" = "Încarcă mai multe";
+"settings.db_viewer.enable_editing" = "Activează editarea";
+"settings.db_viewer.enable_editing_title" = "Activezi editarea directă?";
+"settings.db_viewer.enable_editing_message" = "Editarea directă a valorilor SQLite ocolește toată logica aplicației și poate corupe datele sau cauza un comportament neașteptat. Continuă doar dacă știi ce faci.";
+"settings.db_viewer.enable_editing_confirm" = "Activează editarea";
+"settings.db_viewer.disable_editing" = "Dezactivează editarea";
+"settings.db_viewer.save_changes" = "Salvează modificările";
+"settings.db_viewer.save_confirm_title" = "Salvezi în baza de date?";
+"settings.db_viewer.save_confirm_message" = "Modificările vor fi scrise direct în fișierul SQLite. Ulterior, stratul de date al aplicației se va reinițializa.";
+"settings.db_viewer.save_confirm_action" = "Salvează";
+"settings.db_viewer.null_value" = "NULL";
+
+// MARK: - Smart Playlists
+"playlists.smart.type_toggle" = "Playlist inteligent";
+"playlists.smart.match_prefix" = "Se potrivește cu";
+"playlists.smart.match_all" = "toate";
+"playlists.smart.match_any" = "oricare";
+"playlists.smart.match_suffix" = "dintre regulile următoare";
+"playlists.smart.rules" = "Reguli";
+"playlists.smart.add_rule" = "Adaugă regulă";
+"playlists.smart.sort" = "Sortare";
+"playlists.smart.sort_by" = "Sortează după";
+"playlists.smart.sort_random" = "Aleatoriu";
+"playlists.smart.sort_order" = "Ordine";
+"playlists.smart.ascending" = "Crescătoare";
+"playlists.smart.descending" = "Descrescătoare";
+"playlists.smart.limit_results" = "Limitează rezultatele";
+"playlists.smart.limit_count" = "%lld melodii";
+"playlists.smart.loading_rules" = "Se încarcă regulile…";
+"playlists.smart.value_true" = "Adevărat";
+"playlists.smart.value_false" = "Fals";
+"playlists.smart.value_placeholder" = "Valoare";
+"playlists.smart.value_number" = "Număr";
+"playlists.smart.range_min" = "Min";
+"playlists.smart.range_max" = "Max";
+"playlists.smart.days" = "zile";
+"playlists.smart.rules_load_failed" = "Regulile nu au putut fi încărcate. Verifică conexiunea.";
+
+/* Workout Settings */
+"settings.watch" = "Watch";
+"settings.workout.zone_crossfade" = "Tranziție pe zone de intensitate";
+"settings.workout.crossfade_footer" = "Când este activat, face o tranziție lină spre o melodie cu ritm (BPM) potrivit în mijlocul piesei dacă zona ta de frecvență cardiacă se schimbă. Dezactivat implicit.";
+
+/* API Settings */
+"settings.api" = "API";
+"api.spotify" = "Spotify";
+"api.spotify.footer" = "Introdu datele tale de dezvoltator Spotify pentru a activa importul de playlisturi. Creează o aplicație pe developer.spotify.com și folosește Client ID și Client Secret.";
+"api.spotify.client_id" = "Client ID";
+"api.spotify.client_secret" = "Client Secret";
+"common.status.saved" = "Salvat";
+
+/* Playlist Import */
+"playlists.import_playlist" = "Import playlist";
+"import.title" = "Import playlist";
+"import.url_section" = "URL playlist";
+"import.url_placeholder" = "URL Spotify sau alt URL";
+"import.load_button" = "Încarcă playlistul";
+"import.loading" = "Se încarcă…";
+"import.matching" = "Se potrivesc melodiile…";
+"import.source_section" = "Playlist sursă";
+"import.existing_section" = "Playlist existent pe server";
+"import.existing_will_update" = "Va fi actualizat (ID păstrat)";
+"import.existing_empty" = "Încă nicio melodie";
+"import.target_server" = "Server destinație";
+"import.import_section" = "Import";
+"import.start_button" = "Începe importul";
+"import.importing" = "Se importă…";
+"import.done" = "Import finalizat";
+"import.tracks" = "Melodii";
+"import.not_found" = "negăsit";
+"import.matched" = "potrivit";
+"import.skipped" = "omis (negăsit)";
+
+/* Import Errors */
+"import.error.missing_credentials" = "Nu sunt setate date de autentificare Spotify. Mergi la Setări → API pentru a le adăuga.";
+"import.error.invalid_url" = "Nu s-a putut citi un ID de playlist din acest URL.";
+"import.error.auth_failed" = "Autentificarea Spotify a eșuat. Verifică Client ID și Client Secret.";
+"import.error.fetch_failed %@" = "Playlistul nu a putut fi preluat: %@";
+"import.error.import_failed" = "Importul a eșuat. Te rugăm să încerci din nou.";
+"import.error.playlist_not_accessible" = "Acest playlist nu poate fi importat. Playlisturile generate de Spotify (Daily Mixes, Discover Weekly, playlisturi editoriale etc.) nu sunt accesibile fără autentificarea utilizatorului.";
+"import.close" = "Închide";
+"import.paste" = "Lipește";
+"import.clear_field" = "Golește";
+"import.csv_source" = "CSV Exportify";
+"import.csv_import" = "Importă fișier CSV (Exportify)";
+"import.csv_pick_other" = "Alt fișier CSV…";
+"romaji_info.title" = "Despre titlurile în Romaji";
+"romaji_info.navidrome_only_title" = "Doar Navidrome";
+"romaji_info.navidrome_only_body" = "Această funcție funcționează doar cu serverele Navidrome. Serverele Subsonic și OpenSubsonic standard nu expun deloc aceste etichete, așa că titlurile în Romaji nu vor apărea niciodată acolo, chiar dacă fișierele în sine sunt etichetate.";
+"romaji_info.setup_title" = "Configurare server necesară";
+"romaji_info.setup_body" = "Navidrome trebuie să aibă etichetele personalizate ROMAJI_TITLE, ROMAJI_ARTIST și ROMAJI_ALBUM configurate (prin setarea Tags din navidrome.toml) înainte de a le putea citi și expune.";
+"romaji_info.tagging_title" = "Etichetarea fișierelor necesară";
+"romaji_info.tagging_body" = "Fișierele tale muzicale trebuie să conțină efectiv etichetele ROMAJI_TITLE, ROMAJI_ARTIST și ROMAJI_ALBUM. Configurarea etichetelor personalizate doar pe server nu este suficientă — fiecare piesă care ar trebui să afișeze un titlu, artist sau album în Romaji are nevoie de eticheta corespunzătoare scrisă direct în fișier.";
+"romaji_info.fallback_note" = "Dacă lipsește fie configurarea serverului, fie etichetele fișierului, se afișează în schimb numele original — nimic nu se strică, dar pentru acea piesă nu va apărea niciun titlu în Romaji.";
+
+/* Windows only */
+"windows.add_to_queue" = "Adaugă în coadă";
+"windows.shuffle" = "Aleatoriu";
+"windows.repeat" = "Repetare";
+"windows.back" = "Înapoi";
+"windows.previous" = "Anterior";
+"windows.next" = "Următorul";
+"windows.play_pause" = "Redare/pauză";
+"windows.volume" = "Volum";
+"windows.play_all" = "Redă tot";
+"windows.more" = "Mai multe";
+"windows.now_playing" = "Se redă acum";
+"windows.cached" = "În cache";

@@ -1,0 +1,843 @@
+/* Tabs */
+"tab.home" = "Αρχική";
+"tab.library" = "Βιβλιοθήκη";
+"tab.playlists" = "Λίστες Αναπαραγωγής";
+"tab.settings" = "Ρυθμίσεις";
+"tab.search" = "Αναζήτηση";
+
+/* Library sections */
+"library.artists" = "Καλλιτέχνες";
+"library.albums" = "Άλμπουμ";
+"library.songs" = "Τραγούδια";
+"library.genres" = "Είδη";
+"library.downloads" = "Λήψεις";
+"library.favorites" = "Αγαπημένα";
+"library.radio" = "Ραδιόφωνο";
+"library.artists.empty_title" = "Δεν υπάρχουν ακόμα καλλιτέχνες";
+"library.artists.empty_description" = "Οι καλλιτέχνες σας θα εμφανιστούν εδώ μόλις συγχρονιστούν.";
+"library.albums.empty_title" = "Δεν υπάρχουν ακόμα άλμπουμ";
+"library.albums.empty_description" = "Τα άλμπουμ σας θα εμφανιστούν εδώ μόλις συγχρονιστούν.";
+"library.radio.empty" = "Δεν υπάρχουν ραδιοφωνικοί σταθμοί. Προσθέστε σταθμούς στο Navidrome.";
+"library.radio.live_stream" = "Ζωντανή Ροή";
+"common.label.unknown" = "Άγνωστο";
+"status.offline_mode" = "Λειτουργία Εκτός Σύνδεσης";
+"status.no_network" = "Χωρίς Δίκτυο";
+
+/* Common actions */
+"common.action.play" = "Αναπαραγωγή";
+"common.action.done" = "Τέλος";
+"common.action.cancel" = "Ακύρωση";
+"common.action.delete" = "Διαγραφή";
+"common.action.clear" = "Εκκαθάριση";
+"common.action.remove" = "Αφαίρεση";
+"common.action.share" = "Κοινοποίηση";
+"common.action.download" = "Λήψη";
+"common.action.remove_download" = "Κατάργηση λήψης";
+"common.action.create" = "Δημιουργία";
+"common.action.ok" = "OK";
+"common.action.resync" = "Επανασυγχρονισμός";
+"common.action.full_resync" = "Πλήρης Επανασυγχρονισμός";
+"sync.partial.checking" = "Έλεγχος βιβλιοθήκης...";
+"sync.partial.removing_deleted" = "Αφαίρεση διαγραμμένων στοιχείων...";
+"sync.partial.scanning" = "Σάρωση καλλιτεχνών...";
+"common.action.reset" = "Επαναφορά";
+"common.action.edit" = "Επεξεργασία";
+"common.action.save" = "Αποθήκευση";
+"common.action.retry" = "Επανάληψη";
+"artwork.load_failed" = "Μη διαθέσιμο";
+"common.label.name" = "Όνομα";
+
+/* Common status */
+"common.status.loading" = "Φόρτωση...";
+"common.status.paused" = "Σε παύση";
+"common.status.lossless" = "Χωρίς Απώλειες";
+"common.status.streaming" = "Ροή";
+"common.status.cached" = "Στην Προσωρινή Μνήμη";
+"common.status.original" = "Πρωτότυπο";
+"common.status.synchronized" = "Συγχρονισμένο";
+"common.status.local" = "Τοπικό";
+"common.status.unlimited" = "Απεριόριστο";
+"common.status.public" = "Δημόσιο";
+"common.status.never" = "Ποτέ";
+"common.status.error" = "Σφάλμα";
+"common.status.not_found" = "Δεν Βρέθηκε";
+"common.label.system" = "Σύστημα";
+"common.label.status" = "Κατάσταση";
+"common.label.mode" = "Λειτουργία";
+"common.label.quality" = "Ποιότητα";
+"common.label.server" = "Διακομιστής";
+"common.label.user" = "Χρήστης";
+"common.label.artist" = "Καλλιτέχνης";
+"common.label.song" = "Τραγούδι";
+"common.label.album" = "Άλμπουμ";
+"common.label.playlist" = "Λίστα Αναπαραγωγής";
+"common.status.off" = "Ανενεργό";
+"common.label.bitrate" = "Ρυθμός Bit";
+"common.label.custom" = "Προσαρμοσμένο";
+
+/* Player */
+"player.unknown_artist" = "Άγνωστος καλλιτέχνης";
+
+/* Home */
+"home.recent_playlists" = "Πρόσφατες Λίστες Αναπαραγωγής";
+"home.recently_played" = "Πρόσφατη Αναπαραγωγή";
+"home.recently_added" = "Πρόσφατη Προσθήκη";
+"home.frequently_played" = "Συχνή Αναπαραγωγή";
+"home.surprise_me" = "Έκπληξέ Με";
+"home.up_next" = "Επόμενο";
+"home.queue_loaded" = "Η ουρά φορτώθηκε";
+"home.downloading" = "Λήψη σε εξέλιξη";
+"home.server_filter.combined" = "Συνδυασμένα";
+"home.server_filter.count %lld" = "%lld Διακομιστές";
+
+/* Not found alert */
+"common.alert.item_not_found" = "Αυτό το στοιχείο δεν βρέθηκε στον διακομιστή σας. Ίσως ανήκει σε άλλον διακομιστή ή έχει αφαιρεθεί.";
+
+/* AlbumDetail */
+"album_detail.track_count" = "%d Κομμάτια";
+"album.more_from %@" = "Περισσότερα από %@";
+"album.you_may_also_like" = "Ίσως Σας Αρέσουν Επίσης";
+"album.download" = "Λήψη Άλμπουμ";
+"album.share" = "Κοινοποίηση Άλμπουμ";
+"album.show_info" = "Εμφάνιση Πληροφοριών";
+
+/* ArtistDetail */
+"artist.download" = "Λήψη Καλλιτέχνη";
+"artist.remove_downloads" = "Αφαίρεση Λήψεων";
+"artist.share" = "Κοινοποίηση Καλλιτέχνη";
+"artist.view_on_lastfm" = "Προβολή στο Last.fm";
+"artist.view_on_spotify" = "Προβολή στο Spotify";
+"artist.about %@" = "Σχετικά με %@";
+"artist.top_tracks" = "Δημοφιλέστερα Κομμάτια";
+"artist.similar" = "Παρόμοιοι καλλιτέχνες";
+"artist.appears_also_in" = "Εμφανίζεται Επίσης Σε";
+"artist.albums_filter.all" = "Όλα";
+"artist.albums_filter.albums" = "Άλμπουμ";
+"artist.albums_filter.singles" = "Σινγκλ";
+
+/* DownloadQueue */
+"downloads.empty_title" = "Καμία Λήψη";
+"downloads.empty_description" = "Κατεβάστε λίστες αναπαραγωγής, άλμπουμ ή τραγούδια για να τα δείτε εδώ.";
+"downloads.in_progress" = "Σε Εξέλιξη";
+"downloads.failed" = "Απέτυχε";
+"downloads.completed" = "Ολοκληρώθηκε";
+"downloads.queue_title" = "Ουρά Λήψεων";
+"downloads.cancel_queue" = "Ακύρωση Ουράς";
+"downloads.cancel_queue_confirm" = "Ακύρωση όλων των εκκρεμών και ενεργών λήψεων;";
+"downloads.retry" = "Επανάληψη";
+"downloads.retry_all" = "Επανάληψη Όλων";
+
+/* Playlists */
+"playlists.syncing" = "Συγχρονισμός Λιστών Αναπαραγωγής...";
+"playlists.empty_title" = "Καμία Λίστα Αναπαραγωγής";
+"playlists.empty_description" = "Δεν έχετε ακόμη λίστες αναπαραγωγής. Τραβήξτε προς τα κάτω για συγχρονισμό.";
+"playlists.my_playlists" = "Οι Λίστες Μου";
+"playlists.shared_playlists" = "Κοινόχρηστες Λίστες";
+"playlists.new_playlist" = "Νέα Λίστα Αναπαραγωγής";
+"playlists.create_failed" = "Δεν ήταν δυνατή η δημιουργία της λίστας αναπαραγωγής.";
+"playlists.search_prompt" = "Αναζήτηση σε Λίστες Αναπαραγωγής";
+"playlists.delete" = "Διαγραφή Λίστας Αναπαραγωγής";
+"playlists.share" = "Κοινοποίηση Λίστας Αναπαραγωγής";
+"playlists.delete_confirm %@" = "Είστε βέβαιοι ότι θέλετε να διαγράψετε το \"%@\"; Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.";
+"playlists.not_found" = "Αυτή η λίστα αναπαραγωγής δεν βρέθηκε στον διακομιστή σας. Ίσως ανήκει σε άλλον διακομιστή ή έχει αφαιρεθεί.";
+"playlists.server_picker" = "Διακομιστής";
+"playlists.pin" = "Καρφίτσωμα";
+"playlists.unpin" = "Ξεκαρφίτσωμα";
+"playlists.edit_playlist" = "Επεξεργασία Λίστας Αναπαραγωγής";
+"playlists.edit_failed" = "Δεν ήταν δυνατή η ενημέρωση της λίστας αναπαραγωγής.";
+"playlists.artwork" = "Εικόνα Εξωφύλλου";
+"share.offline_public_link_unavailable" = "Οι δημόσιοι σύνδεσμοι απαιτούν σύνδεση με τον διακομιστή. Χρησιμοποιήστε τον Σύνδεσμο Εφαρμογής για κοινοποίηση εκτός σύνδεσης.";
+"share.offline_private_playlist_unavailable" = "Οι ιδιωτικές λίστες αναπαραγωγής δεν μπορούν να κοινοποιηθούν μέσω Συνδέσμου Εφαρμογής εκτός σύνδεσης. Κάντε πρώτα δημόσια τη λίστα ή συνδεθείτε με τον διακομιστή σας.";
+
+/* Playlists sort / view / filter */
+"playlists.sort.name" = "Όνομα";
+"playlists.sort.date_created" = "Ημερομηνία Δημιουργίας";
+"playlists.sort.last_modified" = "Τελευταία Τροποποίηση";
+"playlists.sort.duration" = "Διάρκεια";
+"playlists.sort.song_count" = "Αριθμός Τραγουδιών";
+"playlists.view.list" = "Λίστα";
+"playlists.view.grid" = "Πλέγμα";
+"playlists.filter.all" = "Όλες οι Λίστες Αναπαραγωγής";
+"playlists.filter.downloaded" = "Ληφθέντα";
+"playlists.filter.owner" = "Φιλτράρισμα κατά Ιδιοκτήτη";
+"playlists.filter.all_owners" = "Όλοι οι Ιδιοκτήτες";
+
+/* Liked Songs pseudo-playlist */
+"playlists.liked_songs" = "Αγαπημένα Τραγούδια";
+"playlists.liked_songs.empty_title" = "Κανένα Αγαπημένο Τραγούδι";
+"playlists.liked_songs.empty_description" = "Κάντε like σε τραγούδια για να τα δείτε εδώ.";
+"playlists.liked_songs.copy_link" = "Αντιγραφή Συνδέσμου Εφαρμογής";
+"liked_songs.sort.date_added" = "Ημερομηνία Προσθήκης";
+"liked_songs.sort.artist" = "Καλλιτέχνης";
+
+/* PlaylistDetail */
+"playlist_detail.no_tracks" = "Κανένα κομμάτι";
+"playlist_detail.empty_description" = "Αυτή η λίστα αναπαραγωγής είναι κενή ή δεν έχει συγχρονιστεί ακόμη.";
+"playlist_detail.search_in %@" = "Αναζήτηση σε %@";
+"playlist_detail.sort" = "Ταξινόμηση";
+"playlist_detail.sort.custom" = "Προεπιλογή";
+"playlist_detail.sort.title" = "Τίτλος";
+"playlist_detail.sort.duration" = "Διάρκεια";
+"playlist_detail.sort.reversed" = "Αντίστροφη";
+"playlist_detail.remove_downloads" = "Αφαίρεση Λήψεων";
+"playlist_detail.remove_downloads_confirm %@" = "Αφαίρεση όλων των ληφθέντων κομματιών και εξωφύλλων για το \"%@\"; Τα κομμάτια που είναι κοινά με άλλες ληφθείσες λίστες αναπαραγωγής διατηρούνται.";
+
+/* Duration formats */
+"common.duration.hours_minutes" = "%d ώρ., %d λ.";
+"common.duration.minutes" = "%d λ.";
+
+/* LibraryDownloads */
+"library.downloads.no_playlists" = "Καμία Ληφθείσα Λίστα Αναπαραγωγής";
+"library.downloads.no_playlists_desc" = "Κατεβάστε μια λίστα αναπαραγωγής για πρόσβαση εκτός σύνδεσης.";
+"library.downloads.no_albums" = "Κανένα Ληφθέν Άλμπουμ";
+"library.downloads.no_albums_desc" = "Κατεβάστε ένα άλμπουμ για πρόσβαση εκτός σύνδεσης.";
+"library.downloads.no_songs" = "Κανένα Ληφθέν Τραγούδι";
+"library.downloads.no_songs_desc" = "Τα τραγούδια που κατεβάζετε μόνιμα θα εμφανίζονται εδώ.";
+"library.downloads.no_artists" = "Κανένας Ληφθείς Καλλιτέχνης";
+"library.downloads.no_artists_desc" = "Οι καλλιτέχνες των οποίων τα τραγούδια κατεβάζετε θα εμφανίζονται εδώ.";
+"library.downloads.no_singles" = "Κανένα Ληφθέν Single";
+"library.downloads.no_singles_desc" = "Τα singles και EPs που κατεβάζετε θα εμφανίζονται εδώ.";
+"library.downloads.filter.albums" = "Άλμπουμ";
+"library.downloads.filter.singles" = "Singles";
+
+/* LibraryFavorites */
+"library.favorites.empty_title" = "Κανένα Αγαπημένο";
+"library.favorites.empty_description" = "Βάλτε αστέρι σε τραγούδια, άλμπουμ και καλλιτέχνες στο Navidrome για να τα δείτε εδώ.";
+"library.favorites.artists" = "Αγαπημένοι Καλλιτέχνες";
+"library.favorites.albums" = "Αγαπημένα Άλμπουμ";
+"library.favorites.songs" = "Αγαπημένα Τραγούδια";
+
+/* Search */
+"search.top_hits" = "Κορυφαία Αποτελέσματα";
+"search.prompt" = "Καλλιτέχνες, Άλμπουμ, Τραγούδια";
+"search.find_prompt" = "Βρείτε καλλιτέχνες, άλμπουμ και τραγούδια";
+"search.recent_searches" = "Πρόσφατες Αναζητήσεις";
+
+/* Settings */
+"settings.offline_mode" = "Λειτουργία Εκτός Σύνδεσης";
+"settings.offline_mode_footer" = "Όταν είναι ενεργοποιημένη, η εφαρμογή δεν επικοινωνεί με τον διακομιστή και χρησιμοποιεί μόνο τοπικά δεδομένα. Τα scrobbles αποθηκεύονται και αποστέλλονται αυτόματα όταν απενεργοποιηθεί η λειτουργία εκτός σύνδεσης.";
+"settings.manage_servers" = "Διαχείριση Διακομιστών";
+"settings.playback" = "Αναπαραγωγή";
+"settings.storage" = "Αποθηκευτικός Χώρος";
+"settings.appearance" = "Εμφάνιση";
+"settings.lyrics" = "Στίχοι";
+"settings.lyrics.radiant_lyrics" = "Radiant Lyrics";
+"settings.lyrics.radiant_lyrics_footer" = "Το Radiant Lyrics λειτουργεί καλύτερα όταν τα τραγούδια σας έχουν επισημανθεί με ISRC.";
+"settings.lyrics.radiant_lyrics_enabled" = "Ενεργοποίηση Radiant Lyrics";
+"settings.lyrics.radiant_lyrics_romanization" = "Λατινοποίηση";
+"settings.lyrics.radiant_lyrics_sparkles" = "Εφέ σπινθήρων";
+"settings.lyrics.ai_synthesize" = "Σύνθεση AI";
+"settings.lyrics.ai_synthesize_footer" = "Όταν είναι ενεργοποιημένο, το Radiant Lyrics χρησιμοποιεί ένα μοντέλο AI στον διακομιστή για να δημιουργήσει συγχρονισμό λέξη προς λέξη για τραγούδια που έχουν μόνο στίχους γραμμή προς γραμμή. Απενεργοποιημένο από προεπιλογή — η ενεργοποίησή του στέλνει το αίτημά σας σε αυτό το μοντέλο AI.";
+"settings.lyrics.radiant_lyrics_credit" = "Ευχαριστούμε τον meowarex για την υποστήριξη του VeloSonic";
+"settings.lyrics.radiant_lyrics_clear_cache" = "Εκκαθάριση αποθηκευμένων στίχων";
+"settings.lyrics.radiant_lyrics_clear_cache_confirm" = "Αυτό αφαιρεί όλους τους αποθηκευμένους στίχους Radiant Lyrics. Θα ληφθούν ξανά την επόμενη φορά που θα αναπαραχθεί κάθε τραγούδι.";
+"settings.lyrics.cache_list.title" = "Αποθηκευμένοι στίχοι";
+"settings.lyrics.cache_list.count %lld" = "%lld αποθηκευμένοι";
+"settings.lyrics.cache_list.empty" = "Δεν υπάρχουν ακόμη αποθηκευμένοι στίχοι";
+"settings.lyrics.cache_detail.lines" = "Γραμμές";
+"settings.lyrics.cache_detail.cached_at" = "Αποθηκεύτηκε";
+"settings.lyrics.cache_detail.content" = "Στίχοι";
+"settings.lyrics.cache_detail.raw_content" = "Ακατέργαστο περιεχόμενο";
+"settings.lyrics.cache_detail.delete_confirm_title" = "Διαγραφή αποθηκευμένων στίχων;";
+"settings.lyrics.cache_detail.delete_confirm_message" = "Αυτό αφαιρεί τους αποθηκευμένους στίχους για αυτό το κομμάτι. Θα ληφθούν ξανά την επόμενη φορά που θα αναπαραχθεί.";
+"settings.lyrics_sync" = "Συγχρονισμός Στίχων";
+"settings.sharing" = "Κοινοποίηση";
+"settings.language" = "Γλώσσα";
+"settings.language.change" = "Αλλαγή Γλώσσας Εφαρμογής";
+"settings.support" = "Υποστήριξη";
+"settings.support.github" = "GitHub";
+"settings.support.discord" = "Discord";
+"settings.account" = "Λογαριασμός";
+"settings.logout" = "Αποσύνδεση";
+"settings.log_out" = "Αποσύνδεση";
+"settings.logout_confirm" = "Είστε βέβαιοι ότι θέλετε να αποσυνδεθείτε; Όλα τα τοπικά δεδομένα, συμπεριλαμβανομένων βάσεων δεδομένων, προσωρινής μνήμης και μόνιμων λήψεων, θα διαγραφούν με ασφάλεια.";
+
+/* ManageServers */
+"settings.servers.offline_mode_active" = "Ενεργή λειτουργία εκτός σύνδεσης – ο συγχρονισμός είναι απενεργοποιημένος";
+"settings.servers.manage_addresses" = "Διαχείριση Διευθύνσεων";
+"settings.servers.manage_shares" = "Διαχείριση Κοινοποιήσεων";
+"settings.servers.sync_status" = "Κατάσταση Συγχρονισμού";
+"settings.servers.sync_footer" = "Εάν παρατηρήσετε ασυνέπειες δεδομένων με τον διακομιστή σας, δοκιμάστε επανασυγχρονισμό για να ανανεώσετε την τοπική βάση δεδομένων της εφαρμογής.";
+"settings.servers.last_sync" = "Τελευταίος Συγχρονισμός";
+"settings.servers.ago" = "πριν";
+"settings.servers.album_artists" = "Καλλιτέχνες Άλμπουμ";
+"settings.servers.all_artists" = "Όλοι οι Καλλιτέχνες";
+"settings.servers.local_database" = "Τοπική Βάση Δεδομένων";
+"settings.servers.downloaded_songs" = "Ληφθέντα Τραγούδια";
+"settings.servers.eta" = "Εκτιμώμενος χρόνος";
+"server_detail.section.info" = "Πληροφορίες";
+"server_detail.domain" = "Τομέας";
+"server_detail.server_type" = "Τύπος Διακομιστή";
+"server_detail.server_version" = "Έκδοση Διακομιστή";
+"server_detail.connection" = "Σύνδεση";
+"server_detail.online" = "Σε Σύνδεση";
+"server_detail.offline" = "Εκτός Σύνδεσης";
+"server_detail.section.actions" = "Σάρωση Βιβλιοθήκης Διακομιστή";
+"server_detail.section.actions_footer" = "Ζητά από τον διακομιστή να σαρώσει ξανά τα αρχεία μουσικής στον δίσκο για νέα, τροποποιημένα ή αφαιρεμένα τραγούδια. Αυτό διαφέρει από τον δικό της συγχρονισμό της εφαρμογής, ο οποίος ενημερώνει μόνο ό,τι έχει αποθηκεύσει τοπικά το VeloSonic — διαθέσιμο μόνο σε λογαριασμούς με δικαιώματα διαχειριστή σε αυτόν τον διακομιστή.";
+"server_detail.action.quick_scan" = "Γρήγορη Σάρωση";
+"server_detail.action.full_scan" = "Πλήρης Σάρωση";
+"server_detail.scan.remote_folders" = "Απομακρυσμένοι Φάκελοι";
+"server_detail.scan.remote_songs" = "Απομακρυσμένα Τραγούδια";
+"server_detail.scan.last_scan" = "Τελευταία Σάρωση";
+"server_detail.scan.scanning" = "Σάρωση βιβλιοθήκης διακομιστή…";
+"server_detail.scan.scanning_count %lld" = "Σάρωση βιβλιοθήκης διακομιστή… βρέθηκαν %lld τραγούδια";
+"server_detail.section.now_playing" = "Τώρα Παίζει";
+"server_detail.section.now_playing_footer" = "Δείτε τι ακούει αυτή τη στιγμή κάθε χρήστης σε αυτόν τον διακομιστή, με ενημέρωση σε πραγματικό χρόνο — διαθέσιμο μόνο σε λογαριασμούς με δικαιώματα διαχειριστή σε αυτόν τον διακομιστή.";
+"server_detail.now_playing.empty" = "Κανείς δεν ακούει μουσική αυτή τη στιγμή.";
+"server_detail.now_playing.offline" = "Ενεργή λειτουργία εκτός σύνδεσης — μη διαθέσιμο προς το παρόν";
+"server_detail.delete_connection" = "Διαγραφή Σύνδεσης";
+
+/* ManageShares */
+"settings.shares.empty_title" = "Καμία Κοινοποίηση";
+"settings.shares.empty_description" = "Οι κοινοποιήσεις που δημιουργείτε θα εμφανίζονται εδώ.";
+"settings.shares.my_shares" = "Οι Κοινοποιήσεις Μου";
+"settings.shares.delete" = "Διαγραφή Κοινοποίησης";
+"settings.shares.delete_confirm" = "Είστε βέβαιοι ότι θέλετε να διαγράψετε αυτή την κοινοποίηση; Ο σύνδεσμος δεν θα λειτουργεί πλέον.";
+"settings.shares.copy_link" = "Αντιγραφή Συνδέσμου";
+"settings.shares.no_expiry" = "Χωρίς λήξη";
+"settings.shares.expires %@" = "Λήγει %@";
+
+/* PlaybackSettings */
+"settings.playback.scrobble" = "Scrobble";
+"settings.playback.scrobble_after" = "Scrobble Μετά Από";
+"settings.playback.percent_10" = "10% Ολοκλήρωση";
+"settings.playback.percent_20" = "20% Ολοκλήρωση";
+"settings.playback.percent_25" = "25% Ολοκλήρωση";
+"settings.playback.percent_50" = "50% Ολοκλήρωση";
+"settings.playback.percent_75" = "75% Ολοκλήρωση";
+"settings.playback.percent_90" = "90% Ολοκλήρωση";
+"settings.playback.queued_offline" = "Σε αναμονή εκτός σύνδεσης";
+"settings.playback.replaygain_footer" = "Κανονικοποίηση ήχου βάσει τιμών μεταδεδομένων";
+"settings.playback.replaygain" = "ReplayGain";
+"settings.playback.gapless_footer" = "Καταργεί την παύση μεταξύ διαδοχικών τραγουδιών όταν και τα δύο έχουν ήδη ληφθεί ή αποθηκευτεί προσωρινά. Δεν επηρεάζει τραγούδια που πρέπει να μεταδοθούν από τον διακομιστή.";
+"settings.playback.gapless" = "Αναπαραγωγή χωρίς Κενά";
+"settings.playback.crossfade_footer" = "Επικαλύπτει το τέλος ενός τραγουδιού με την αρχή του επόμενου για τη διάρκεια που ορίζεται παρακάτω. Ισχύει μόνο όταν και τα δύο τραγούδια έχουν ήδη ληφθεί ή αποθηκευτεί προσωρινά, και έχει προτεραιότητα έναντι της Αναπαραγωγής χωρίς Κενά όταν είναι ενεργοποιημένα και τα δύο.";
+"settings.playback.crossfade" = "Crossfade";
+"settings.playback.crossfade_duration" = "Διάρκεια Crossfade";
+"settings.playback.continuous_playback" = "Συνεχής Αναπαραγωγή";
+"settings.playback.sync_queue_footer" = "Πειραματικό! Εάν ενεργοποιηθεί, η εφαρμογή θα συγχρονίζει την ουρά αναπαραγωγής και τη θέση σε όλες τις συσκευές που χρησιμοποιούν πρόγραμμα-πελάτη με υποστήριξη αυτής της λειτουργίας. Για να συνεχίσετε μια ουρά αναπαραγωγής, πατήστε το κουμπί δίπλα στον τίτλο \"Επόμενο\" στην αρχική οθόνη.";
+"settings.playback.sync_queue" = "Συγχρονισμός Ουράς Αναπαραγωγής Μεταξύ Συσκευών";
+"settings.playback.transcoding" = "Επανακωδικοποίηση";
+"settings.playback.transcoding_footer" = "Από προεπιλογή, η εφαρμογή μεταδίδει την αρχική μορφή αρχείου του διακομιστή.";
+"settings.playback.cellular" = "Δεδομένα Κινητής";
+"settings.playback.wifi" = "Wi-Fi";
+"settings.playback.cellular_settings" = "Ρυθμίσεις Δεδομένων Κινητής";
+"settings.playback.wifi_settings" = "Ρυθμίσεις Wi-Fi";
+"settings.playback.streaming_mode" = "Λειτουργία Ροής";
+"settings.playback.streaming_mode_footer" = "Αναπαράγει τραγούδια που δεν είναι ήδη στην προσωρινή μνήμη ή δεν έχουν ληφθεί, μεταδίδοντάς τα απευθείας από τον διακομιστή, χωρίς αποθήκευση στην τοπική προσωρινή μνήμη. Τα τραγούδια που είναι ήδη στην προσωρινή μνήμη ή έχουν ληφθεί συνεχίζουν να αναπαράγονται κανονικά από τον δίσκο.";
+"settings.playback.prefer_lossless" = "Προτίμηση Χωρίς Απώλειες σε Wi-Fi";
+"settings.playback.prefer_lossless_footer" = "Ενεργοποιώντας αυτή την επιλογή, η εφαρμογή θα προσπαθεί να χρησιμοποιήσει την αρχική μορφή χωρίς απώλειες σε συνδέσεις Wi-Fi, εάν το αρχείο στην προσωρινή μνήμη ή το ληφθέν αρχείο έχει επανακωδικοποιηθεί σε μορφή με απώλειες.";
+"settings.playback.lyrics_source_footer" = "«Αυτόματα» - Αναζητά πρώτα στον διακομιστή σας και μετά στο Lrclib αν δεν βρεθεί\n«Διακομιστής» - Αναζητά μόνο στον διακομιστή σας\n«Lrclib» - Αναζητά μόνο στο Lrclib";
+"settings.playback.lyrics_source" = "Πηγή Στίχων";
+"settings.playback.lyrics_source_auto" = "Αυτόματα";
+"settings.playback.lyrics_source_server" = "Διακομιστής";
+"settings.appearance.player" = "Player";
+"settings.appearance.show_player_rating" = "Εμφάνιση Αξιολόγησης με Αστέρια στον Player";
+"settings.appearance.romaji" = "Ρομάτζι";
+"settings.appearance.romaji_footer" = "Εμφανίζει ιαπωνικούς τίτλους τραγουδιών, άλμπουμ και καλλιτεχνών σε ρομάτζι όταν τους παρέχει ο διακομιστής. Η ενεργοποίηση απαιτεί συγχρονισμό για τη λήψη των δεδομένων.";
+"settings.appearance.show_romaji_titles" = "Εμφάνιση τίτλων σε ρομάτζι";
+"settings.appearance.romaji_learn_more" = "Μάθετε Περισσότερα";
+"settings.playback.screen_awake_footer" = "Εμποδίζει την οθόνη να κλειδώνει κατά την αναπαραγωγή.";
+"settings.playback.keep_screen_awake" = "Διατήρηση Οθόνης Ενεργής";
+"settings.playback.mix_limit" = "Τραγούδια ανά Παρτίδα";
+"settings.playback.mode_similar_mix" = "Μείγμα Παρόμοιων";
+"settings.playback.mode_artist_mix" = "Μείγμα Καλλιτέχνη";
+"settings.playback.mode_genre_mix" = "Μείγμα Είδους";
+"settings.playback.mode_global_mix" = "Γενικό Μείγμα";
+"settings.playback.sonic_similar_songs" = "Ηχητικά Παρόμοια Τραγούδια";
+"settings.playback.sonic_similar_songs_footer" = "Φορτώνει τραγούδια που ακούγονται παρόμοια με το τρέχον κομμάτι, χρησιμοποιώντας ανάλυση ήχου στον διακομιστή (π.χ. AudioMuse-AI). Απαιτεί Navidrome 0.62 ή νεότερο με εγκατεστημένο συμβατό plugin ανάλυσης.";
+"settings.playback.sfw_mode" = "Λειτουργία SFW";
+"settings.playback.sfw_mode_footer" = "Τα κομμάτια με ακατάλληλο περιεχόμενο εμφανίζονται γκριζαρισμένα και δεν μπορούν να αναπαραχθούν ή να προστεθούν στην ουρά — συμπεριλαμβανομένων άλμπουμ, λιστών αναπαραγωγής, μειγμάτων καλλιτέχνη και συνεχούς αναπαραγωγής.";
+
+/* EQ Settings */
+"settings.eq" = "Ισοσταθμιστής";
+"settings.eq.enabled" = "Ισοσταθμιστής";
+"settings.eq.footer" = "Ο ισοσταθμιστής δεν είναι διαθέσιμος για ραδιοφωνικές ροές λόγω περιορισμού του συστήματος.";
+"settings.eq.presets" = "Προεπιλογές";
+"settings.eq.bands" = "Ζώνες";
+"settings.eq.reset" = "Επαναφορά σε Επίπεδο";
+"settings.eq.preset" = "Προεπιλογή";
+"settings.eq.preset_none" = "Προσαρμοσμένο";
+"settings.eq.save_as_preset" = "Αποθήκευση ως Προεπιλογή";
+"settings.eq.save_preset_title" = "Αποθήκευση ως Προεπιλογή";
+"settings.eq.preset_name_placeholder" = "Όνομα";
+"settings.eq.manage_presets" = "Διαχείριση Προεπιλογών";
+"settings.eq.edit_preset" = "Επεξεργασία Προεπιλογής";
+"settings.eq.reset_to_default" = "Επαναφορά στην Προεπιλογή";
+
+/* StorageSettings */
+"settings.storage.information" = "Πληροφορίες Αποθηκευτικού Χώρου";
+"settings.storage.temp_cache" = "Προσωρινή Μνήμη";
+"settings.storage.permanent_downloads" = "Μόνιμες Λήψεις";
+"settings.storage.artwork_cache" = "Προσωρινή Μνήμη Εξωφύλλων";
+"settings.storage.confirm_clear_cache" = "Είστε βέβαιοι ότι θέλετε να διαγράψετε την προσωρινή μνήμη;";
+"settings.storage.clear_temp_cache" = "Εκκαθάριση Προσωρινής Μνήμης";
+"settings.storage.confirm_clear_downloads" = "Είστε βέβαιοι ότι θέλετε να διαγράψετε όλες τις μόνιμες λήψεις;";
+"settings.storage.clear_downloads" = "Εκκαθάριση Μόνιμων Λήψεων";
+"settings.storage.confirm_clear_artworks" = "Είστε βέβαιοι ότι θέλετε να διαγράψετε την προσωρινή μνήμη εξωφύλλων;";
+"settings.storage.clear_artworks" = "Εκκαθάριση Προσωρινής Μνήμης Εξωφύλλων";
+"settings.storage.confirm_clear_all" = "Είστε βέβαιοι ότι θέλετε να διαγράψετε όλες τις προσωρινές μνήμες της εφαρμογής;";
+"settings.storage.clear_all" = "Εκκαθάριση Όλων των Προσωρινών Μνημών";
+"settings.storage.pre_caching" = "Προ-Αποθήκευση";
+"settings.storage.pre_caching_footer" = "Το τρέχον τραγούδι αποθηκεύεται πάντα στην προσωρινή μνήμη πριν την αναπαραγωγή. Ενεργοποιήστε την προ-αποθήκευση για να κατεβάζονται και τα επόμενα τραγούδια της ουράς.";
+"settings.storage.cache_limit" = "Όριο Προσωρινής Μνήμης";
+"settings.storage.cache_limit_label" = "Όριο Προσωρινής Μνήμης";
+"settings.storage.cache_limit_footer" = "Η προσωρινή μνήμη εκκαθαρίζεται αυτόματα όταν υπερβεί αυτό το όριο, διατηρώντας μόνο το τρέχον και τα επόμενα προ-αποθηκευμένα τραγούδια.";
+"settings.storage.pre_cache_next" = "Προ-Αποθήκευση Επόμενων Τραγουδιών";
+"settings.storage.download_quality" = "Ποιότητα Λήψης";
+"settings.storage.download_quality_footer" = "Ορίζει τη μορφή και τον ρυθμό bit για τις μόνιμες λήψεις εκτός σύνδεσης.";
+"settings.storage.download_via" = "Λήψη μέσω";
+"settings.storage.network_wifi_only" = "Μόνο Wi-Fi";
+"settings.storage.network_wifi_cellular" = "Wi-Fi + Δεδομένα Κινητής";
+"settings.storage.clear_cache" = "Εκκαθάριση Προσωρινής Μνήμης";
+"settings.storage.maintenance" = "Συντήρηση";
+"settings.storage.maintenance_footer" = "Η εκκαθάριση αφαιρεί παλιά διπλότυπα που προέκυψαν από αλλαγές ποιότητας, καθώς και κάθε αρχείο που δεν συνδέεται πλέον με λίστα αναπαραγωγής, άλμπουμ ή λήψη τραγουδιού. Η μουσική που έχετε κατεβάσει δεν αφαιρείται ποτέ.";
+"settings.storage.cleanup_orphans" = "Εκκαθάριση Ορφανών Αρχείων";
+"settings.storage.cleanup_orphans_none" = "Δεν βρέθηκαν ορφανά αρχεία.";
+"settings.storage.cleanup_orphans_result" = "Αφαιρέθηκαν %d ορφανό(-ά) αρχείο(-α).";
+"settings.storage.verify_playlists" = "Επαλήθευση Ληφθεισών Λιστών Αναπαραγωγής";
+"settings.storage.verify_playlists_offline" = "Δεν υπάρχει σύνδεση στο διαδίκτυο — δοκιμάστε ξανά όταν είστε σε σύνδεση.";
+"settings.storage.verify_playlists_ok" = "Όλα τα τραγούδια από πλήρως ληφθείσες λίστες αναπαραγωγής είναι διαθέσιμα τοπικά.";
+"settings.storage.verify_playlists_result" = "Προστέθηκαν %d τραγούδι(-α) που έλειπαν στην ουρά λήψης, σε %d λίστα(-ες) αναπαραγωγής.";
+
+/* AppearanceSettings */
+"settings.appearance.animated_artwork" = "Κινούμενο Εξώφυλλο";
+"settings.appearance.animated_artwork_footer" = "Τα κινούμενα εξώφυλλα χρησιμοποιούν τη μορφή WebP και είναι πιο αποδοτικά σε πόρους από τα αρχεία βίντεο. Παρόλα αυτά, μπορεί να αυξήσουν την κατανάλωση μπαταρίας. Απενεργοποιήστε τα για μείωση της κατανάλωσης μπαταρίας ή επίλυση προβλημάτων απόδοσης.";
+"settings.appearance.animated_artworks" = "Κινούμενα Εξώφυλλα";
+"settings.appearance.animated_album_grid" = "Κίνηση στο Πλέγμα Άλμπουμ";
+"settings.appearance.disable_animated_lockscreen" = "Απενεργοποίηση Κινούμενου Εξωφύλλου στην Οθόνη Κλειδώματος";
+"settings.appearance.apply_missing_artworks" = "Εφαρμογή Ελλειπόντων Κινούμενων Εξωφύλλων";
+"settings.appearance.api_enabled" = "Ενεργοποίηση API";
+"settings.appearance.artwork_source" = "Πηγή Κινούμενου Εξωφύλλου";
+"settings.appearance.artwork_api" = "API Εξωφύλλων";
+"settings.appearance.api_url" = "URL API";
+"settings.appearance.api_url_footer" = "Το API παρέχει αρχεία βίντεο και μπορεί να αυξήσει την κατανάλωση μπαταρίας. Πρότυπο URL: χρησιμοποιήστε {artistName}, {albumName}, {songName} και {isrc} ως δεσμευτικά θέσης. Το API πρέπει να επιστρέφει αντικείμενο JSON με τα πεδία url (1:1) και url_tall (3:4).";
+"settings.appearance.reset_to_default" = "Επαναφορά στην Προεπιλογή";
+"settings.appearance.reset_confirm" = "Επαναφορά του URL API στην προεπιλογή;";
+
+/* TranscodingDetail */
+"settings.transcoding.format" = "Μορφή Επανακωδικοποίησης";
+"settings.transcoding.unlimited" = "Απεριόριστο";
+"settings.transcoding.maximum" = "Μέγιστο";
+"settings.transcoding.only_lossless" = "Επανακωδικοποίηση Μόνο Αρχείων Χωρίς Απώλειες";
+"settings.transcoding.custom" = "Προσαρμοσμένο";
+"settings.transcoding.custom_placeholder" = "Μορφή (π.χ. ogg)";
+"settings.transcoding.custom_bitrate_placeholder" = "Ρυθμός bit σε kbps (π.χ. 480)";
+
+/* DebugSettings */
+"settings.debug" = "Αποσφαλμάτωση";
+"settings.debug.enable_logs" = "Ενεργοποίηση Καταγραφής";
+"settings.debug.enable_logs_footer" = "Όταν είναι ενεργοποιημένο, όλη η έξοδος της εφαρμογής καταγράφεται σε αρχείο καταγραφής στον φάκελο Documents/logs της εφαρμογής. Τα αρχεία καταγραφής είναι ανά περίοδο λειτουργίας και μπορούν να κοινοποιηθούν για απομακρυσμένη αποσφαλμάτωση.";
+"settings.debug.privacy" = "Απόρρητο Αρχείων Καταγραφής";
+"settings.debug.privacy_footer" = "Ευαίσθητες τιμές αντικαθίστανται με [REDACTED] ή [REDACTED_HOST] σε όλα τα αρχεία καταγραφής. Απενεργοποιήστε το μόνο όταν χρειάζεται για αποσφαλμάτωση, καθώς τα αρχεία καταγραφής μπορεί τότε να περιέχουν διαπιστευτήρια.";
+"settings.debug.redact_host" = "Απόκρυψη Διακομιστή Οικοδεσπότη";
+"settings.debug.redact_user_details" = "Απόκρυψη Διαπιστευτηρίων Χρήστη";
+"settings.debug.memory_diagnostics" = "Διαγνωστικά μνήμης";
+"settings.debug.memory_diagnostics_footer" = "Καταγράφει τη χρήση μνήμης της εφαρμογής κάθε 5 δευτερόλεπτα για να βοηθήσει στη διάγνωση υπερβολικής χρήσης RAM. Απενεργοποιημένο από προεπιλογή, καθώς προσθέτει πολλές καταχωρίσεις στο αρχείο καταγραφής.";
+"settings.debug.radiant_lyrics_logging" = "Καταγραφή Radiant Lyrics";
+"settings.debug.radiant_lyrics_logging_footer" = "Καταγράφει τα αιτήματα του API Radiant Lyrics — τη διεύθυνση URL του αιτήματος, τον χρόνο απόκρισης και το αποτέλεσμα ανάλυσης — μία γραμμή ανά αναζήτηση. Απενεργοποιημένο από προεπιλογή.";
+"settings.debug.radiant_lyrics_timing_logging" = "Καταγραφή Χρονισμού Radiant Lyrics";
+"settings.debug.radiant_lyrics_timing_logging_footer" = "Καταγράφει ποια λέξη αποδίδεται καθώς προχωρά η αναπαραγωγή, έως και περίπου 10 φορές το δευτερόλεπτο ενώ εμφανίζεται μια γραμμή συγχρονισμένη ανά λέξη. Ξεχωριστό από την καταγραφή αιτημάτων παραπάνω, καθώς αυτό είναι πολύ πιο φλύαρο — απενεργοποιημένο από προεπιλογή.";
+"settings.debug.current_session" = "Τρέχουσα Περίοδος Λειτουργίας";
+"settings.debug.no_entries" = "Δεν υπάρχουν ακόμη καταχωρίσεις καταγραφής.";
+"settings.debug.filter_placeholder" = "Φιλτράρισμα κατά λέξη-κλειδί…";
+"settings.debug.refresh" = "Ανανέωση";
+"settings.debug.copy_log" = "Αντιγραφή στο Πρόχειρο";
+"settings.debug.view_full_log" = "Προβολή Πλήρους Καταγραφής";
+"settings.debug.copied" = "Αντιγράφηκε!";
+"settings.debug.share" = "Κοινοποίηση & Διαχείριση";
+"settings.debug.share_log" = "Κοινοποίηση Τρέχουσας Καταγραφής";
+"settings.debug.share_all_logs" = "Κοινοποίηση Όλων των Καταγραφών";
+"settings.debug.log_file" = "Αρχείο Καταγραφής";
+"settings.debug.all_logs" = "Όλα τα Αρχεία Καταγραφής";
+"settings.debug.clear_logs" = "Εκκαθάριση Όλων των Καταγραφών";
+"settings.debug.clear_logs_confirm" = "Διαγραφή όλων των αρχείων καταγραφής; Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.";
+
+/* Backup & Restore */
+"settings.backup" = "Αντίγραφο Ασφαλείας & Επαναφορά";
+"settings.backup.db_size" = "Μέγεθος Βάσης Δεδομένων";
+"settings.backup.export" = "Εξαγωγή Βάσης Δεδομένων";
+"settings.backup.export_footer" = "Δημιουργεί αντίγραφο ασφαλείας της τοπικής βάσης δεδομένων της βιβλιοθήκης σας, το οποίο μπορείτε να αποθηκεύσετε στα Αρχεία ή να κοινοποιήσετε.";
+"settings.backup.export_success" = "Το Αντίγραφο Ασφαλείας Δημιουργήθηκε";
+"settings.backup.export_done_title" = "Η Εξαγωγή Ολοκληρώθηκε";
+"settings.backup.share" = "Κοινοποίηση Αντιγράφου Ασφαλείας";
+"settings.backup.import" = "Εισαγωγή Βάσης Δεδομένων";
+"settings.backup.import_footer" = "Αντικαθιστά την τοπική σας βιβλιοθήκη με το επιλεγμένο αντίγραφο ασφαλείας. Όλα τα τρέχοντα τοπικά δεδομένα θα διαγραφούν. Τα διαπιστευτήρια διακομιστή δεν επηρεάζονται.";
+"settings.backup.import_confirm_title" = "Αντικατάσταση Βάσης Δεδομένων;";
+"settings.backup.import_confirm_message" = "Αυτό θα διαγράψει την τρέχουσα τοπική βιβλιοθήκη σας και θα την αντικαταστήσει με το επιλεγμένο αντίγραφο ασφαλείας. Τα διαπιστευτήρια διακομιστή παραμένουν αμετάβλητα.";
+"settings.backup.import_confirm_action" = "Εισαγωγή και Αντικατάσταση";
+"settings.backup.error.store_missing" = "Δεν βρέθηκε τοπική βάση δεδομένων για εξαγωγή.";
+"settings.backup.error.invalid_file" = "Το επιλεγμένο αρχείο δεν είναι έγκυρο αντίγραφο ασφαλείας του VeloSonic.";
+"settings.database" = "Βάση Δεδομένων";
+"settings.backup.cleanup_history" = "Εκκαθάριση Ιστορικού Αλλαγών";
+"settings.backup.icloud_sync" = "Συγχρονισμός με iCloud";
+"settings.backup.icloud_import" = "Εισαγωγή από iCloud";
+"settings.backup.error.icloud_unavailable" = "Το iCloud δεν είναι διαθέσιμο. Συνδεθείτε στο iCloud από τις Ρυθμίσεις.";
+"settings.backup.error.icloud_no_backup" = "Δεν βρέθηκε αντίγραφο ασφαλείας στο iCloud. Συγχρονίστε πρώτα τη βάση δεδομένων σας με το iCloud.";
+
+/* SharingSettings */
+"settings.sharing.default_link_type" = "Προεπιλεγμένος Τύπος Συνδέσμου";
+"settings.sharing.link_type" = "Τύπος Συνδέσμου";
+"settings.sharing.public_link_footer" = "Κοινοποιεί τη διεύθυνση URL του διακομιστή Navidrome. Οποιοσδήποτε έχει τον σύνδεσμο μπορεί να ακούσει μουσική χωρίς την εφαρμογή.";
+"settings.sharing.app_link_footer" = "Κοινοποιεί έναν απευθείας σύνδεσμο velosonic://. Ο παραλήπτης πρέπει να έχει εγκατεστημένο το VeloSonic για να τον ανοίξει.";
+"settings.sharing.type_public_link" = "Δημόσιος Σύνδεσμος";
+"settings.sharing.type_app_link" = "Σύνδεσμος Εφαρμογής";
+
+/* ShareSheet */
+"share.seven_days" = "7 Ημέρες";
+"share.thirty_days" = "30 Ημέρες";
+"share.options" = "Επιλογές Κοινοποίησης";
+"share.description_optional" = "Περιγραφή (προαιρετικό)";
+"share.expires" = "Λήγει";
+"share.allow_downloads" = "Επιτρέπονται Λήψεις";
+"share.share_type %@" = "Κοινοποίηση %@";
+"share.create_failed" = "Δεν ήταν δυνατή η δημιουργία κοινοποίησης στον διακομιστή. Ελέγξτε τη σύνδεσή σας.";
+"share.invalid_url" = "Ο διακομιστής επέστρεψε μη έγκυρη διεύθυνση URL.";
+
+/* SyncView */
+"sync.title" = "Συγχρονισμός βιβλιοθήκης";
+"sync.resync.deleting" = "Αφαίρεση τοπικών δεδομένων...";
+"sync.resync.artists" = "Φόρτωση καλλιτεχνών...";
+"sync.resync.albums_progress" = "Φόρτωση άλμπουμ %d / %d";
+"sync.resync.tracks_progress" = "Φόρτωση κομματιών %d / %d";
+"sync.resync.playlists" = "Συγχρονισμός λιστών αναπαραγωγής...";
+"sync.resync.playlists_progress" = "Λίστα αναπαραγωγής %d / %d";
+"sync.resync.starred" = "Συγχρονισμός αγαπημένων...";
+"sync.resync.radio" = "Συγχρονισμός ραδιοφωνικών σταθμών...";
+"sync.resync.finalizing" = "Ολοκλήρωση...";
+"sync.resync.done" = "Η βιβλιοθήκη είναι ενημερωμένη";
+"sync.server_progress" = "Διακομιστής %d από %d: %@";
+"sync.description" = "Αυτό μπορεί να διαρκέσει λίγο την πρώτη φορά. Αυτό το βήμα διασφαλίζει τη λειτουργία εκτός σύνδεσης.";
+"sync.preparing" = "Προετοιμασία...";
+"sync.live_activity.title" = "Συγχρονισμός Βιβλιοθήκης";
+
+/* TrackRow */
+"track.unlike" = "Αφαίρεση Like";
+"track.like" = "Like";
+"track.play_next" = "Αναπαραγωγή Επόμενο";
+"track.instant_mix" = "Στιγμιαίο Μείγμα";
+"track.add_to_playlist" = "Προσθήκη σε Λίστα Αναπαραγωγής";
+"track.share_song" = "Κοινοποίηση Τραγουδιού";
+"track.show_info" = "Εμφάνιση Πληροφοριών";
+"track.create_playlist_first" = "Δημιουργήστε πρώτα μια λίστα αναπαραγωγής στο Navidrome.";
+
+/* UpNext */
+"up_next.empty" = "Η ουρά είναι άδεια";
+"up_next.delete_queue" = "Διαγραφή Ουράς";
+"up_next.delete_confirm" = "Όλα τα κομμάτια θα αφαιρεθούν από την ουρά και ο player θα επαναφερθεί.";
+"up_next.refetch" = "Ανάκτηση Συγχρονισμένης Ουράς Ξανά";
+"up_next.fetch_failed" = "Δεν ήταν δυνατή η φόρτωση της ουράς από τον διακομιστή";
+
+/* Queue History */
+"queue_history.title" = "Ιστορικό Ουράς";
+"queue_history.empty" = "Δεν υπάρχουν προηγούμενες ουρές ακόμα";
+"queue_history.untitled" = "Τραγούδια";
+"queue_history.songs_count %lld" = "%lld τραγούδια";
+
+/* Lyrics */
+"lyrics.loading" = "Φόρτωση στίχων\u{2026}";
+"lyrics.not_available" = "Δεν υπάρχουν διαθέσιμοι στίχοι";
+
+/* Login */
+"login.server_connection" = "Σύνδεση με Διακομιστή";
+"login.server_url" = "URL Διακομιστή";
+"login.username" = "Όνομα Χρήστη";
+"login.password" = "Κωδικός Πρόσβασης";
+"login.connect" = "Σύνδεση";
+"login.failed" = "Η σύνδεση απέτυχε. Ελέγξτε τα διαπιστευτήριά σας ή τη διεύθυνση του διακομιστή.";
+
+/* Servers */
+"login.show_logs" = "Εμφάνιση Καταγραφών Αποσφαλμάτωσης";
+"login.hide_logs" = "Απόκρυψη Καταγραφών Αποσφαλμάτωσης";
+"login.or" = "ή";
+"login.restore_from_backup" = "Επαναφορά από Αντίγραφο Ασφαλείας";
+"login.restore_from_icloud" = "Επαναφορά από iCloud";
+"login.restore_from_backup_footer" = "Εισαγάγετε ένα αντίγραφο ασφαλείας του VeloSonic για να επαναφέρετε τη βιβλιοθήκη σας χωρίς να συνδεθείτε πρώτα.";
+
+"servers.add_server" = "Προσθήκη Διακομιστή";
+"servers.edit_server" = "Επεξεργασία Διακομιστή";
+"servers.name_optional" = "Όνομα (προαιρετικό)";
+"servers.delete_title" = "Αφαίρεση Διακομιστή";
+"servers.delete_confirm %@" = "Αφαίρεση του \"%@\" και όλων των τοπικών δεδομένων βιβλιοθήκης του;";
+"servers.migrate_title" = "Η Διεύθυνση Διακομιστή Άλλαξε";
+"servers.migrate_message" = "Τα αρχεία στην προσωρινή μνήμη και οι εγγραφές της βάσης δεδομένων εξακολουθούν να αναφέρονται στην παλιά διεύθυνση. Μετεγκατάσταση στη νέα διεύθυνση τώρα;";
+"servers.migrate_confirm" = "Μετεγκατάσταση";
+"servers.migrating" = "Μετεγκατάσταση δεδομένων…";
+"player.menu.add_to_playlist" = "Προσθήκη σε Λίστα Αναπαραγωγής";
+"player.menu.show_info" = "Εμφάνιση Πληροφοριών";
+"player.menu.go_to_artist" = "Μετάβαση στον Καλλιτέχνη";
+"player.about.similar_songs" = "Παρόμοια Τραγούδια";
+"player.about.no_similar_songs" = "Δεν βρέθηκαν παρόμοια τραγούδια";
+"player.about.similar_artists" = "Παρόμοιοι Καλλιτέχνες";
+"player.about.no_similar_artists" = "Δεν βρέθηκαν παρόμοιοι καλλιτέχνες";
+"player.about.song_info" = "Πληροφορίες Τραγουδιού";
+"player.about.album" = "Άλμπουμ";
+"player.about.album_artist" = "Καλλιτέχνης Άλμπουμ";
+"player.about.artist" = "Καλλιτέχνης";
+"player.about.year" = "Έτος";
+"player.about.genre" = "Είδος";
+"player.about.format" = "Μορφή";
+"player.about.play_count" = "Αναπαραγωγές";
+"player.about.comment" = "Σχόλιο";
+"player.about.about_artist" = "Σχετικά με τον Καλλιτέχνη";
+"player.about.unknown_artist" = "Άγνωστος Καλλιτέχνης";
+"player.about.no_biography" = "Δεν υπάρχει διαθέσιμη βιογραφία.";
+"player.about.nothing_playing" = "Καμία αναπαραγωγή";
+"player.about.bio_show_more" = "Εμφάνιση περισσότερων";
+"player.about.bio_show_less" = "Εμφάνιση λιγότερων";
+"player.about.file_details" = "Λεπτομέρειες Αρχείου";
+"player.menu.go_to_album" = "Μετάβαση στο Άλμπουμ";
+"player.lyrics.badge.radiant" = "Radiant Lyrics";
+"player.lyrics.badge.word_by_word" = "Λέξη προς λέξη";
+"player.lyrics.badge.line_by_line" = "Γραμμή προς γραμμή";
+"player.lyrics.badge.plain" = "Απλό κείμενο";
+"player.lyrics.badge.source_server" = "Διακομιστής";
+"player.lyrics.badge.source_lrclib" = "LRCLIB";
+"player.lyrics.badge.source_local" = "Τοπικό";
+"player.lyrics.badge.source_embedded" = "Ενσωματωμένο";
+"player.lyrics.badge.source_caption" = "Πηγή";
+"player.lyrics.badge.mode_caption" = "Λειτουργία";
+
+"song_info.title" = "Πληροφορίες Τραγουδιού";
+"song_info.section.basic" = "Βασικά";
+"song_info.section.audio" = "Ήχος";
+"song_info.section.extended" = "Πρόσθετα";
+"song_info.field.id" = "ID";
+"song_info.field.title" = "Τίτλος";
+"song_info.field.parent" = "Γονικό";
+"song_info.field.album" = "Άλμπουμ";
+"song_info.field.artist" = "Καλλιτέχνης";
+"song_info.field.album_id" = "ID Άλμπουμ";
+"song_info.field.artist_id" = "ID Καλλιτέχνη";
+"song_info.field.genre" = "Είδος";
+"song_info.field.genres" = "Είδη";
+"song_info.field.track" = "Κομμάτι";
+"song_info.field.year" = "Έτος";
+"song_info.field.content_type" = "Τύπος Περιεχομένου";
+"song_info.field.suffix" = "Επέκταση";
+"song_info.field.bitrate" = "Ρυθμός Bit";
+"song_info.field.bit_depth" = "Βάθος Bit";
+"song_info.field.size" = "Μέγεθος";
+"song_info.field.duration" = "Διάρκεια";
+"song_info.field.path" = "Διαδρομή";
+"song_info.field.created" = "Δημιουργήθηκε";
+"song_info.field.played" = "Αναπαράχθηκε";
+"song_info.field.starred" = "Με Αστέρι";
+"song_info.field.play_count" = "Αναπαραγωγές";
+"song_info.field.user_rating" = "Αξιολόγηση Χρήστη";
+"song_info.field.sampling_rate" = "Ρυθμός Δειγματοληψίας";
+"song_info.field.channel_count" = "Αριθμός Καναλιών";
+"song_info.field.comment" = "Σχόλιο";
+"song_info.field.sort_name" = "Όνομα Ταξινόμησης";
+"song_info.field.musicbrainz_id" = "ID MusicBrainz";
+"song_info.field.bpm" = "BPM";
+"song_info.field.display_artist" = "Εμφανιζόμενος Καλλιτέχνης";
+"song_info.field.display_album_artist" = "Εμφανιζόμενος Καλλιτέχνης Άλμπουμ";
+"song_info.field.display_composer" = "Εμφανιζόμενος Συνθέτης";
+"song_info.field.explicit_status" = "Ακατάλληλο Περιεχόμενο";
+"song_info.field.isrc" = "ISRC";
+"song_info.section.local_file" = "Τοπικό Αρχείο";
+"song_info.field.local_storage" = "Αποθήκευση";
+"song_info.field.local_format" = "Μορφή";
+"song_info.field.local_bitrate" = "Ρυθμός Bit";
+"song_info.field.local_size" = "Μέγεθος Αρχείου";
+"song_info.value.downloaded" = "Ληφθέν";
+"song_info.value.cached" = "Προσωρινή Μνήμη";
+
+/* AlbumInfoSheet */
+"album_info.title" = "Πληροφορίες Άλμπουμ";
+"album_info.section.basic" = "Βασικά";
+"album_info.section.playback" = "Αναπαραγωγή";
+"album_info.section.extended" = "Πρόσθετα";
+"album_info.field.id" = "ID";
+"album_info.field.name" = "Όνομα";
+"album_info.field.artist" = "Καλλιτέχνης";
+"album_info.field.year" = "Έτος";
+"album_info.field.genre" = "Είδος";
+"album_info.field.display_artist" = "Εμφανιζόμενος Καλλιτέχνης";
+"album_info.field.sort_name" = "Όνομα Ταξινόμησης";
+"album_info.field.musicbrainz_id" = "ID MusicBrainz";
+"album_info.field.artist_id" = "ID Καλλιτέχνη";
+"album_info.field.played" = "Αναπαράχθηκε";
+"album_info.field.play_count" = "Αναπαραγωγές";
+"album_info.field.created" = "Δημιουργήθηκε";
+"album_info.field.user_rating" = "Αξιολόγηση Χρήστη";
+"album_info.field.starred" = "Με Αστέρι";
+"album_info.field.song_count" = "Αριθμός Τραγουδιών";
+"album_info.field.duration" = "Διάρκεια";
+"album_info.field.compilation" = "Συλλογή";
+"album_info.field.artists" = "Καλλιτέχνες";
+"album_info.field.genres" = "Είδη";
+"album_info.field.moods" = "Διαθέσεις";
+"album_info.field.release_types" = "Τύποι Κυκλοφορίας";
+"album_info.field.explicit_status" = "Ακατάλληλο Περιεχόμενο";
+
+"album.like" = "Like";
+"album.unlike" = "Αφαίρεση Like";
+"album.play_next" = "Αναπαραγωγή Επόμενο";
+"album.add_to_playlist" = "Προσθήκη σε Λίστα Αναπαραγωγής";
+
+/* Audio Analysis */
+"settings.audio_analysis" = "Ανάλυση Ήχου";
+"analysis.section.status" = "Κατάσταση Ανάλυσης";
+"analysis.section.options" = "Επιλογές";
+"analysis.section.features" = "Αναλυμένα Χαρακτηριστικά";
+"analysis.section.features_footer" = "Όλα τα χαρακτηριστικά υπολογίζονται τοπικά στη συσκευή. Απαιτείται σύνδεση με τον διακομιστή για κομμάτια που δεν έχουν ληφθεί.";
+"analysis.label.analyzed" = "Αναλυμένα Τραγούδια";
+"analysis.action.analyze" = "Ανάλυση Βιβλιοθήκης";
+"analysis.action.reanalyze" = "Επανανάλυση Βιβλιοθήκης";
+"analysis.action.stop" = "Διακοπή Ανάλυσης";
+"analysis.action.delete_data" = "Διαγραφή Δεδομένων Ανάλυσης";
+"analysis.delete_confirm_message" = "Όλα τα τοπικά αποθηκευμένα δεδομένα ανάλυσης θα διαγραφούν. Μπορείτε να εκτελέσετε ξανά την ανάλυση οποιαδήποτε στιγμή.";
+"analysis.status.preparing" = "Προετοιμασία…";
+"analysis.status.analyzing" = "Ανάλυση…";
+"analysis.status.up_to_date" = "Όλα τα τραγούδια αναλύθηκαν";
+"analysis.option.non_downloaded" = "Ανάλυση μη ληφθέντων τραγουδιών";
+"analysis.option.non_downloaded_desc" = "Μεταδίδει ένα σύντομο απόσπασμα από τον διακομιστή σας. Απαιτεί σύνδεση με τον διακομιστή.";
+"analysis.option.concurrent_songs %lld" = "Παράλληλα Τραγούδια: %lld";
+"analysis.option.concurrent_songs_desc" = "Αριθμός τραγουδιών που αναλύονται ταυτόχρονα. Υψηλότερες τιμές είναι ταχύτερες αλλά χρησιμοποιούν περισσότερη CPU.";
+"analysis.feature.energy" = "Ενέργεια";
+"analysis.feature.loudness" = "Ένταση";
+"analysis.feature.danceability" = "Χορευτικότητα";
+"analysis.feature.acousticness" = "Ακουστικότητα";
+"analysis.feature.key_mode" = "Τονικότητα & Κλίμακα";
+"analysis.feature.genre_style" = "Είδος & Στυλ";
+"analysis.feature.instruments" = "Όργανα";
+"analysis.feature.vocal" = "Φωνητικά / Ενόργανο";
+"analysis.feature.language" = "Γλώσσα";
+"analysis.feature.server_note" = "Τα μη ληφθέντα τραγούδια απαιτούν σύνδεση με τον διακομιστή (όχι με το διαδίκτυο) για μετάδοση ήχου.";
+"analysis.live_activity.title" = "Ανάλυση Ήχου";
+"analysis.live_activity.count" = "%d / %d τραγούδια";
+"analysis.label.skipped %lld %lld" = "%lld παραλείφθηκαν (απέτυχαν %lld×)";
+"analysis.action.scan_skipped %lld" = "Επανάληψη Παραλειφθέντων (%lld)";
+"analysis.action.clear_skipped" = "Εκκαθάριση Ουράς Παράλειψης";
+"analysis.action.clear_skipped %lld" = "Εκκαθάριση Ουράς Παράλειψης (%lld)";
+"analysis.clear_skipped_confirm_message %lld" = "Τα %lld αποθηκευμένα σφάλματα θα διαγραφούν. Αυτά τα τραγούδια θα δοκιμαστούν ξανά στην επόμενη σάρωση.";
+
+// MARK: - Lyrics Sync
+
+"lyrics_sync.section.status_footer" = "Λαμβάνει στίχους από τον διακομιστή σας, ένα τραγούδι τη φορά, ώστε να εκτελείται διακριτικά στο παρασκήνιο — αυτό μπορεί να διαρκέσει αρκετά σε μεγάλες βιβλιοθήκες. Τα ήδη ελεγμένα τραγούδια παραλείπονται σε μελλοντικούς συγχρονισμούς, οπότε η διαδικασία συνεχίζεται πάντα από εκεί που σταμάτησε, ακόμη και μετά από επανεκκίνηση της εφαρμογής. Όταν ο αυτόματος συγχρονισμός είναι απενεργοποιημένος, μπορείτε ακόμα να συγχρονίσετε χειροκίνητα με τα κουμπιά παρακάτω.";
+"settings.lyrics_sync.auto_enabled" = "Αυτόματος Συγχρονισμός Στίχων";
+"lyrics_sync.status.preparing" = "Προετοιμασία…";
+"lyrics_sync.status.syncing" = "Συγχρονισμός…";
+"lyrics_sync.action.stop" = "Διακοπή Συγχρονισμού";
+"lyrics_sync.label.checked" = "Ελεγμένα Τραγούδια";
+"lyrics_sync.action.sync" = "Συγχρονισμός Στίχων";
+"lyrics_sync.action.resync" = "Επανασυγχρονισμός Στίχων";
+"lyrics_sync.action.full_resync" = "Πλήρης Επανασυγχρονισμός";
+"lyrics_sync.full_resync_confirm_message" = "Όλα τα τραγούδια θα ελεγχθούν ξανά για στίχους από την αρχή, ακόμη και όσα έχουν ήδη ελεγχθεί. Χρησιμοποιήστε το αν προστέθηκαν στίχοι στον διακομιστή σας από τον τελευταίο συγχρονισμό.";
+
+// MARK: - Database Viewer
+"settings.db_viewer" = "Πρόγραμμα Προβολής Βάσης Δεδομένων";
+"settings.db_viewer.tables" = "Πίνακες";
+"settings.db_viewer.search_tables" = "Αναζήτηση πινάκων…";
+"settings.db_viewer.danger_zone" = "Ζώνη Κινδύνου";
+"settings.db_viewer.danger_warning" = "Οι απευθείας επεξεργασίες παρακάμπτουν τη λογική της εφαρμογής και μπορεί να καταστρέψουν δεδομένα ή να προκαλέσουν απρόβλεπτη συμπεριφορά.";
+"settings.db_viewer.load_more" = "Φόρτωση Περισσότερων";
+"settings.db_viewer.enable_editing" = "Ενεργοποίηση Επεξεργασίας";
+"settings.db_viewer.enable_editing_title" = "Ενεργοποίηση Απευθείας Επεξεργασίας;";
+"settings.db_viewer.enable_editing_message" = "Η επεξεργασία ακατέργαστων τιμών SQLite παρακάμπτει όλη τη λογική της εφαρμογής και μπορεί να καταστρέψει δεδομένα ή να προκαλέσει απρόβλεπτη συμπεριφορά. Προχωρήστε μόνο αν γνωρίζετε τι κάνετε.";
+"settings.db_viewer.enable_editing_confirm" = "Ενεργοποίηση Επεξεργασίας";
+"settings.db_viewer.disable_editing" = "Απενεργοποίηση Επεξεργασίας";
+"settings.db_viewer.save_changes" = "Αποθήκευση Αλλαγών";
+"settings.db_viewer.save_confirm_title" = "Αποθήκευση στη Βάση Δεδομένων;";
+"settings.db_viewer.save_confirm_message" = "Οι αλλαγές θα εγγραφούν απευθείας στο αρχείο SQLite. Το επίπεδο δεδομένων της εφαρμογής θα αρχικοποιηθεί ξανά στη συνέχεια.";
+"settings.db_viewer.save_confirm_action" = "Αποθήκευση";
+"settings.db_viewer.null_value" = "NULL";
+
+// MARK: - Smart Playlists
+"playlists.smart.type_toggle" = "Έξυπνη Λίστα Αναπαραγωγής";
+"playlists.smart.match_prefix" = "Ταίριασμα με";
+"playlists.smart.match_all" = "όλους";
+"playlists.smart.match_any" = "οποιονδήποτε";
+"playlists.smart.match_suffix" = "από τους παρακάτω κανόνες";
+"playlists.smart.rules" = "Κανόνες";
+"playlists.smart.add_rule" = "Προσθήκη Κανόνα";
+"playlists.smart.sort" = "Ταξινόμηση";
+"playlists.smart.sort_by" = "Ταξινόμηση κατά";
+"playlists.smart.sort_random" = "Τυχαία";
+"playlists.smart.sort_order" = "Σειρά";
+"playlists.smart.ascending" = "Αύξουσα";
+"playlists.smart.descending" = "Φθίνουσα";
+"playlists.smart.limit_results" = "Περιορισμός αποτελεσμάτων";
+"playlists.smart.limit_count" = "%lld τραγούδια";
+"playlists.smart.loading_rules" = "Φόρτωση κανόνων…";
+"playlists.smart.value_true" = "Αληθές";
+"playlists.smart.value_false" = "Ψευδές";
+"playlists.smart.value_placeholder" = "Τιμή";
+"playlists.smart.value_number" = "Αριθμός";
+"playlists.smart.range_min" = "Ελάχ.";
+"playlists.smart.range_max" = "Μέγ.";
+"playlists.smart.days" = "ημέρες";
+"playlists.smart.rules_load_failed" = "Δεν ήταν δυνατή η φόρτωση των κανόνων. Ελέγξτε τη σύνδεση.";
+
+/* Workout Settings */
+"settings.watch" = "Watch";
+"settings.workout.zone_crossfade" = "Crossfade Ζώνης";
+"settings.workout.crossfade_footer" = "Όταν είναι ενεργοποιημένο, γίνεται μετάβαση σε κομμάτι με αντίστοιχο BPM στη μέση του τραγουδιού αν αλλάξει η ζώνη καρδιακού ρυθμού σας. Απενεργοποιημένο από προεπιλογή.";
+
+/* API Settings */
+"settings.api" = "API";
+"api.spotify" = "Spotify";
+"api.spotify.footer" = "Εισαγάγετε τα διαπιστευτήρια προγραμματιστή Spotify για να ενεργοποιήσετε την εισαγωγή λιστών αναπαραγωγής. Δημιουργήστε μια εφαρμογή στο developer.spotify.com και χρησιμοποιήστε το Client ID και το Client Secret.";
+"api.spotify.client_id" = "Client ID";
+"api.spotify.client_secret" = "Client Secret";
+"common.status.saved" = "Αποθηκεύτηκε";
+
+/* Playlist Import */
+"playlists.import_playlist" = "Εισαγωγή Λίστας Αναπαραγωγής";
+"import.title" = "Εισαγωγή Λίστας Αναπαραγωγής";
+"import.url_section" = "URL Λίστας Αναπαραγωγής";
+"import.url_placeholder" = "Spotify ή άλλο URL";
+"import.load_button" = "Φόρτωση Λίστας Αναπαραγωγής";
+"import.loading" = "Φόρτωση…";
+"import.matching" = "Αντιστοίχιση κομματιών…";
+"import.source_section" = "Λίστα Αναπαραγωγής Προέλευσης";
+"import.existing_section" = "Υπάρχουσα Λίστα Αναπαραγωγής στον Διακομιστή";
+"import.existing_will_update" = "Θα ενημερωθεί (το ID διατηρείται)";
+"import.existing_empty" = "Χωρίς κομμάτια ακόμη";
+"import.target_server" = "Διακομιστής Προορισμού";
+"import.import_section" = "Εισαγωγή";
+"import.start_button" = "Έναρξη Εισαγωγής";
+"import.importing" = "Εισαγωγή…";
+"import.done" = "Η Εισαγωγή Ολοκληρώθηκε";
+"import.tracks" = "Κομμάτια";
+"import.not_found" = "δεν βρέθηκε";
+"import.matched" = "αντιστοιχίστηκε";
+"import.skipped" = "παραλείφθηκε (δεν βρέθηκε)";
+
+/* Import Errors */
+"import.error.missing_credentials" = "Δεν έχουν οριστεί διαπιστευτήρια Spotify. Μεταβείτε στις Ρυθμίσεις → API για να τα προσθέσετε.";
+"import.error.invalid_url" = "Δεν ήταν δυνατή η ανάγνωση ID λίστας αναπαραγωγής από αυτό το URL.";
+"import.error.auth_failed" = "Η πιστοποίηση στο Spotify απέτυχε. Ελέγξτε το Client ID και το Secret.";
+"import.error.fetch_failed %@" = "Αποτυχία ανάκτησης λίστας αναπαραγωγής: %@";
+"import.error.import_failed" = "Η εισαγωγή απέτυχε. Δοκιμάστε ξανά.";
+"import.error.playlist_not_accessible" = "Αυτή η λίστα αναπαραγωγής δεν μπορεί να εισαχθεί. Οι λίστες που δημιουργούνται από το Spotify (Daily Mixes, Discover Weekly, συντακτικές λίστες κ.λπ.) δεν είναι προσβάσιμες χωρίς σύνδεση χρήστη.";
+"import.close" = "Κλείσιμο";
+"import.paste" = "Επικόλληση";
+"import.clear_field" = "Εκκαθάριση";
+"import.csv_source" = "CSV Exportify";
+"import.csv_import" = "Εισαγωγή Αρχείου CSV (Exportify)";
+"import.csv_pick_other" = "Άλλο Αρχείο CSV…";
+"romaji_info.title" = "Σχετικά με τους Τίτλους σε Ρομάτζι";
+"romaji_info.navidrome_only_title" = "Μόνο Navidrome";
+"romaji_info.navidrome_only_body" = "Αυτή η λειτουργία λειτουργεί μόνο με διακομιστές Navidrome. Οι τυπικοί διακομιστές Subsonic και OpenSubsonic δεν εκθέτουν καθόλου αυτές τις ετικέτες, οπότε οι τίτλοι σε ρομάτζι δεν θα εμφανιστούν ποτέ εκεί, ακόμη κι αν τα ίδια τα αρχεία έχουν ετικέτες.";
+"romaji_info.setup_title" = "Απαιτείται Διαμόρφωση Διακομιστή";
+"romaji_info.setup_body" = "Το Navidrome πρέπει να έχει διαμορφωμένες τις προσαρμοσμένες ετικέτες ROMAJI_TITLE, ROMAJI_ARTIST και ROMAJI_ALBUM (μέσω της ρύθμισης Tags στο navidrome.toml) πριν μπορέσει να τις διαβάσει και να τις εκθέσει.";
+"romaji_info.tagging_title" = "Απαιτείται Επισήμανση Αρχείων";
+"romaji_info.tagging_body" = "Τα αρχεία μουσικής σας πρέπει επίσης να φέρουν πράγματι τις ετικέτες ROMAJI_TITLE, ROMAJI_ARTIST και ROMAJI_ALBUM. Η διαμόρφωση των προσαρμοσμένων ετικετών μόνο στον διακομιστή δεν αρκεί — κάθε κομμάτι που πρέπει να εμφανίζει τίτλο, καλλιτέχνη ή άλμπουμ σε ρομάτζι χρειάζεται την αντίστοιχη ετικέτα γραμμένη μέσα στο αρχείο.";
+"romaji_info.fallback_note" = "Αν λείπει είτε η διαμόρφωση του διακομιστή είτε οι ετικέτες του αρχείου, εμφανίζεται το αρχικό όνομα αντ’ αυτού — τίποτα δεν χαλάει, αλλά δεν θα εμφανιστεί τίτλος σε ρομάτζι για αυτό το κομμάτι.";
+
+/* Windows only */
+"windows.add_to_queue" = "Προσθήκη στην ουρά";
+"windows.shuffle" = "Τυχαία σειρά";
+"windows.repeat" = "Επανάληψη";
+"windows.back" = "Πίσω";
+"windows.previous" = "Προηγούμενο";
+"windows.next" = "Επόμενο";
+"windows.play_pause" = "Αναπαραγωγή/παύση";
+"windows.volume" = "Ένταση";
+"windows.play_all" = "Αναπαραγωγή όλων";
+"windows.more" = "Περισσότερα";
+"windows.now_playing" = "Παίζει τώρα";
+"windows.cached" = "Στην προσωρινή μνήμη";
