@@ -1,5 +1,5 @@
 //! Lists, grids and headers shared by the pages, styled like the C# version.
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 use std::path::PathBuf;
 use std::rc::Rc;
 use std::sync::Arc;
@@ -572,6 +572,7 @@ pub struct RowContext {
     downloading: Rc<HashSet<ItemKey>>,
     cached: Rc<HashSet<String>>,
     playlists: Rc<Vec<Playlist>>,
+    ratings: Rc<HashMap<ItemKey, u8>>,
 }
 
 pub fn row_context(app: &VeloSonic, emit: &Emit) -> RowContext {
@@ -609,6 +610,7 @@ fn build_row_context(app: &VeloSonic, emit: &Emit) -> RowContext {
                 .collect(),
         ),
         cached: Rc::new(app.cached.clone()),
+        ratings: Rc::new(app.ratings.clone()),
         playlists: Rc::new(
             app.remote
                 .playlists
@@ -668,6 +670,20 @@ pub fn track_menu(cx: &RowContext, track: &Track, index: usize, removable: bool)
             MenuItem::item("dl", t("common.action.download"))
         },
     ];
+    let stars = cx.ratings.get(&key).copied().unwrap_or(0);
+    let stars_text = |n: u8| "\u{2605}".repeat(n.into()) + &"\u{2606}".repeat(5 - usize::from(n));
+    let mut name = t("song_info.field.user_rating").to_string();
+    if (1..=5).contains(&stars) {
+        name = format!("{name}  {}", stars_text(stars));
+    }
+    items.push(MenuItem::submenu(
+        "rate",
+        name.as_str(),
+        (0..=5)
+            .rev()
+            .map(|n| MenuItem::item(format!("rate:{n}").as_str(), stars_text(n).as_str()))
+            .collect::<Vec<_>>(),
+    ));
     let lists: Vec<MenuItem> = cx
         .playlists
         .iter()
@@ -695,6 +711,12 @@ pub fn track_menu(cx: &RowContext, track: &Track, index: usize, removable: bool)
         ("artist".into(), TrackAction::GoToArtist),
         ("remove".into(), TrackAction::RemoveFromPlaylist(index)),
     ];
+    actions.extend((0..=5).map(|n| {
+        (
+            Key::from(format!("rate:{n}").as_str()),
+            TrackAction::Rate(n),
+        )
+    }));
     actions.extend(cx.playlists.iter().map(|p| {
         (
             Key::from(format!("pl:{}", p.id).as_str()),

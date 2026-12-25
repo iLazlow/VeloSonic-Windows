@@ -150,6 +150,7 @@ fn content(app: &VeloSonic, emit: &Emit) -> View {
         Page::Artist(server, id) => pages::artist(app, emit, *server, id),
         Page::Search => pages::search(app, emit),
         Page::Queue => player::queue(app, emit),
+        Page::QueueHistory => player::history(app, emit),
         Page::Settings => settings::page(app, emit),
         Page::SettingsServers => settings::servers_page(app, emit),
         Page::SettingsPlayback => settings::playback_page(app, emit),
@@ -263,6 +264,19 @@ fn dialog(app: &VeloSonic, emit: &Emit) -> ContentDialog {
                             .content(TextBlock::new().text(t("playlists.artwork"))),
                         widgets::line(chosen).opacity(0.6),
                     )),
+                )
+        }
+        Some(Dialog::SaveEqPreset(name)) => {
+            let changed = emit.clone();
+            base.title(t("settings.eq.save_preset_title"))
+                .primary_button_text(t("common.action.save"))
+                .content(
+                    TextBox::new()
+                        .placeholder_text(t("settings.eq.preset_name_placeholder"))
+                        .text(name.clone())
+                        .on_text_changed(move |v: std::rc::Rc<str>| {
+                            changed.call(Message::DialogName(v.to_string()))
+                        }),
                 )
         }
         Some(Dialog::ClearStorage(_, title, question)) => base

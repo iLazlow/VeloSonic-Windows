@@ -11,6 +11,7 @@ use souvlaki::MediaControlEvent;
 use velosonic_core::api::{Client, normalize_host};
 use velosonic_core::audio::{Command, Engine, Event, Source, State, playable};
 use velosonic_core::db::Db;
+use velosonic_core::history::{self, Origin, SavedQueue};
 use velosonic_core::l10n::t;
 use velosonic_core::lyrics::Lyrics;
 use velosonic_core::models::*;
@@ -57,6 +58,9 @@ pub enum Message {
     PlayStation(i64, String),
     TrackMenu(Box<Track>, TrackAction),
     ToggleStar(StarKind, i64, String),
+    Rate(ItemKey, u8),
+    /// The server refused a rating; holds the one before.
+    RateFailed(ItemKey, u8, String),
     DownloadAll(Arc<Vec<Track>>),
     Downloaded(Box<Track>, Result<PathBuf, String>),
 
@@ -72,6 +76,9 @@ pub enum Message {
     JumpTo(usize),
     RemoveQueued(usize),
     ClearQueue,
+    RestoreQueue(usize),
+    /// Takes one queue out of the history, or all of them.
+    ForgetQueue(Option<usize>),
     /// `None` if the lookup was dropped because the song was skipped.
     LyricsLoaded(Box<(LyricsKey, Option<LyricsState>)>),
     RadiantEnabled(bool),
@@ -101,7 +108,10 @@ pub enum Message {
     EqEnabled(bool),
     EqPreset(usize),
     EqBand(usize, f64),
+    DeleteEqPreset(usize),
     StreamQuality(usize),
+    DownloadQuality(usize),
+    ShowRating(bool),
     Offline(bool),
     Scrobble(bool),
     ServerVisible(i64, bool),
@@ -184,6 +194,13 @@ pub struct VeloSonic {
     /// Counts station starts; a title poller ends once it is outdated.
     radio_generation: Arc<AtomicUsize>,
     pub queue: Queue,
+    /// Where the songs in the queue came from.
+    queue_origin: Option<Origin>,
+    pub queue_history: Vec<SavedQueue>,
+    /// Stars of all rated songs in the library, and 0 where they were taken away.
+    pub ratings: HashMap<ItemKey, u8>,
+    /// Given while a sync was running, which may still bring the old ones.
+    fresh_ratings: HashMap<ItemKey, u8>,
     pub state: State,
     pub position: f64,
     pub lyrics: Option<LyricsState>,
@@ -374,6 +391,16 @@ impl VeloSonic {
         self.starred.contains(&(server, id.to_string()))
     }
 
+    pub fn rating(&self, track: &Track) -> u8 {
+        let known = self.ratings.get(&(track.server, track.id.clone())).copied();
+        match known {
+            Some(stars) => stars,
+            // Before the first sync only the song itself knows.
+            None if self.library.tracks.is_empty() => track.user_rating.unwrap_or(0),
+            None => 0,
+        }
+    }
+
     pub fn current(&self) -> Option<&Track> {
         if self.radio.is_some() {
             None
@@ -409,6 +436,12 @@ impl VeloSonic {
             tracks: Arc::new(self.db.tracks().unwrap_or_default()),
             genres: self.db.genres().unwrap_or_default(),
         };
+        self.ratings = self
+            .library
+            .tracks
+            .iter()
+            .filter_map(|t| Some(((t.server, t.id.clone()), t.user_rating.filter(|s| *s > 0)?)))
+            .collect();
         self.downloads = self
             .db
             .downloaded_tracks()
@@ -1125,9 +1158,72 @@ impl VeloSonic {
         }
         // Keep the order of the other device.
         self.queue.shuffle = false;
-        self.drop_mix();
-        self.queue.replace(saved.entry, index);
+        self.replace_queue(saved.entry, index, None);
         self.start_current_at(context, false, start);
+    }
+
+    /// Starts a new queue and remembers the one it replaces.
+    fn replace_queue(&mut self, tracks: Vec<Track>, index: usize, origin: Option<Origin>) {
+        // Choosing another song of the same list replaces nothing.
+        let same = self.queue.len() == tracks.len()
+            && self
+                .queue
+                .tracks()
+                .zip(&tracks)
+                .all(|(a, b)| (a.server, &a.id) == (b.server, &b.id));
+        if !same {
+            self.remember_queue();
+        }
+        self.drop_mix();
+        self.queue.replace(tracks, index);
+        self.queue_origin = origin;
+        write_json("queue_origin.json", &self.queue_origin);
+    }
+
+    fn remember_queue(&mut self) {
+        let tracks: Vec<&Track> = self.queue.tracks().collect();
+        history::record(
+            &mut self.queue_history,
+            &tracks,
+            self.queue.index(),
+            self.queue_origin.clone(),
+            unix_now(),
+        );
+        write_json("queue_history.json", &self.queue_history);
+    }
+
+    /// The album or playlist on whose page the music was started.
+    fn origin(&self) -> Option<Origin> {
+        match self.page() {
+            Page::Album(server, id) => self
+                .library
+                .albums
+                .iter()
+                .find(|a| a.server == *server && a.id == *id)
+                .map(|a| Origin::Album(a.display_name().to_string())),
+            Page::Playlist(server, id) => self
+                .playlist
+                .as_ref()
+                .filter(|p| p.server == *server && p.id == *id)
+                .map(|p| Origin::Playlist(p.name.clone())),
+            _ => None,
+        }
+    }
+
+    fn restore_from_history(&mut self, context: &ComponentContext<Self>, index: usize) {
+        let Some(saved) = self.queue_history.get(index).cloned() else {
+            return;
+        };
+        let (tracks, start) = saved.resolve(&self.library.tracks);
+        if tracks.is_empty() {
+            self.notice = Some(t("common.status.not_found").into());
+            return;
+        }
+        // The songs come back in the order they had, shuffled or not.
+        self.queue.shuffle = false;
+        self.replace_queue(tracks, start, saved.origin);
+        self.start_current(context, true);
+        self.pages.pop_if(|p| *p == Page::QueueHistory);
     }
 
     /// Notes the playlist whose page the music was started from.
@@ -1584,12 +1680,14 @@ impl VeloSonic {
         let Some(client) = self.client(track.server) else {
             return;
         };
-        let (format, suffix) = if playable(track.suffix.as_deref()) {
-            ("raw", track.suffix.as_deref().unwrap_or("audio"))
-        } else {
-            ("mp3", "mp3")
+        let (format, suffix, kbps) = match self.settings.download_format.as_deref() {
+            Some(format) => (format, format, self.settings.download_kbps),
+            None if playable(track.suffix.as_deref()) => {
+                ("raw", track.suffix.as_deref().unwrap_or("audio"), None)
+            }
+            None => ("mp3", "mp3", None),
         };
-        let url = client.stream_url(&track.id, Some(format), None);
+        let url = client.stream_url(&track.id, Some(format), kbps);
         let file = paths::downloads_dir().join(format!(
             "{}.{suffix}",
             paths::file_key(track.server, &track.id)
@@ -1616,6 +1714,7 @@ impl VeloSonic {
             TrackAction::ToggleStar => {
                 self.toggle_star(context, StarKind::Track, track.server, track.id)
             }
+            TrackAction::Rate(stars) => self.rate(context, (track.server, track.id), stars),
             TrackAction::Download => self.enqueue_download(context, track),
             TrackAction::RemoveDownload => {
                 if let Ok(Some(path)) = self.db.download_path(&track) {
@@ -1697,6 +1796,43 @@ impl VeloSonic {
         self.server_call(context, server, move |c| c.set_star(param, &id, on));
     }
 
+    fn rate(&mut self, context: &ComponentContext<Self>, key: ItemKey, stars: u8) {
+        if !self.online() {
+            return;
+        }
+        let Some(client) = self.client(key.0).cloned() else {
+            return;
+        };
+        let before = self
+            .ratings
+            .get(&key)
+            .copied()
+            .or_else(|| {
+                let song = self
+                    .queue
+                    .tracks()
+                    .find(|t| (t.server, &t.id) == (key.0, &key.1));
+                song.map(|t| self.rating(t))
+            })
+            .unwrap_or(0);
+        self.note_rating(key.clone(), stars);
+        background(context, move || match client.set_rating(&key.1, stars) {
+            Ok(()) => Message::Done(Ok(())),
+            Err(e) => Message::RateFailed(key, before, e.to_string()),
+        });
+    }
+
+    fn note_rating(&mut self, key: ItemKey, stars: u8) {
+        let _ = self.db.set_rating(key.0, &key.1, stars);
+        self.queue.rate(key.0, &key.1, stars);
+        if self.syncing {
+            self.fresh_ratings.insert(key.clone(), stars);
+        }
+        self.ratings.insert(key, stars);
+        // Also bumps the revision.
+        self.save_queue();
+    }
+
     fn load_section(&mut self, context: &ComponentContext<Self>, kind: &'static str) {
         let clients = self.visible_clients();
         if self.settings.offline || clients.is_empty() {
@@ -1772,12 +1908,19 @@ impl VeloSonic {
     }
 
     fn dialog_confirmed(&mut self, context: &ComponentContext<Self>, dialog: Dialog) {
-        let local = matches!(dialog, Dialog::DeleteServer(..) | Dialog::ClearStorage(..));
+        let local = matches!(
+            dialog,
+            Dialog::DeleteServer(..) | Dialog::ClearStorage(..) | Dialog::SaveEqPreset(_)
+        );
         if !local && !self.online() {
             return;
         }
         match dialog {
             Dialog::Info(..) => {}
+            Dialog::SaveEqPreset(name) => {
+                self.settings.save_eq_preset(&name);
+                self.save_settings();
+            }
             Dialog::ClearStorage(storage, ..) => self.clear_storage(context, storage),
             Dialog::NewPlaylist { name, server } => {
                 let name = name.trim().to_string();
@@ -1837,6 +1980,8 @@ impl VeloSonic {
                 self.drop_mix();
                 self.queue.replace(kept, 0);
                 self.save_queue();
+                history::forget_server(&mut self.queue_history, id);
+                write_json("queue_history.json", &self.queue_history);
                 self.reload_servers();
                 self.reload_library();
                 self.show_cached_remote();
@@ -1899,6 +2044,10 @@ impl Component for VeloSonic {
             radio_title: None,
             radio_generation: Arc::default(),
             queue: Queue::default(),
+            queue_origin: read_json("queue_origin.json").unwrap_or_default(),
+            queue_history: read_json("queue_history.json").unwrap_or_default(),
+            ratings: HashMap::new(),
+            fresh_ratings: HashMap::new(),
             state: State::Stopped,
             position: 0.0,
             lyrics: None,
@@ -2067,6 +2216,9 @@ impl Component for VeloSonic {
                 if let Err(e) = result {
                     self.request_failed(e, context);
                 }
+                for ((server, id), stars) in std::mem::take(&mut self.fresh_ratings) {
+                    let _ = self.db.set_rating(server, &id, stars);
+                }
                 self.reload_library();
             }
             Message::RemoteLoaded(result) => match *result {
@@ -2091,8 +2243,7 @@ impl Component for VeloSonic {
 
             Message::Play(tracks, index) => {
                 self.remember_playlist();
-                self.drop_mix();
-                self.queue.replace(tracks.to_vec(), index);
+                self.replace_queue(tracks.to_vec(), index, self.origin());
                 self.start_current(context, true);
             }
             Message::PlayShuffled(tracks) => {
@@ -2100,14 +2251,18 @@ impl Component for VeloSonic {
                     self.remember_playlist();
                     let start = rand_index(tracks.len());
                     self.queue.shuffle = true;
-                    self.drop_mix();
-                    self.queue.replace(tracks.to_vec(), start);
+                    self.replace_queue(tracks.to_vec(), start, self.origin());
                     self.start_current(context, true);
                 }
             }
             Message::PlayStation(server, id) => self.play_station(server, &id),
             Message::TrackMenu(track, action) => self.track_menu(context, *track, action),
             Message::ToggleStar(kind, server, id) => self.toggle_star(context, kind, server, id),
+            Message::Rate(key, stars) => self.rate(context, key, stars),
+            Message::RateFailed(key, before, error) => {
+                self.note_rating(key, before);
+                self.notice = Some(error);
+            }
             Message::DownloadAll(tracks) => {
                 for track in tracks.iter() {
                     self.enqueue_download(context, track.clone());
@@ -2173,10 +2328,23 @@ impl Component for VeloSonic {
                 self.revision += 1;
             }
             Message::ClearQueue => {
+                self.remember_queue();
                 self.drop_mix();
                 self.queue.clear_upcoming();
                 self.prepare_next();
                 self.save_queue();
+                self.revision += 1;
+            }
+            Message::RestoreQueue(index) => self.restore_from_history(context, index),
+            Message::ForgetQueue(index) => {
+                match index {
+                    Some(index) if index < self.queue_history.len() => {
+                        self.queue_history.remove(index);
+                    }
+                    Some(_) => {}
+                    None => self.queue_history.clear(),
+                }
+                write_json("queue_history.json", &self.queue_history);
                 self.revision += 1;
             }
             Message::LyricsLoaded(result) => {
@@ -2248,8 +2416,11 @@ impl Component for VeloSonic {
 
             Message::ShowDialog(dialog) => self.dialog = Some(dialog),
             Message::DialogName(value) => {
-                if let Some(Dialog::NewPlaylist { name, .. } | Dialog::EditPlaylist { name, .. }) =
-                    &mut self.dialog
+                if let Some(
+                    Dialog::NewPlaylist { name, .. }
+                    | Dialog::EditPlaylist { name, .. }
+                    | Dialog::SaveEqPreset(name),
+                ) = &mut self.dialog
                 {
                     *name = value;
                 }
@@ -2315,8 +2486,15 @@ impl Component for VeloSonic {
                 self.save_settings();
             }
             Message::EqPreset(index) => {
-                if let Some((_, gains)) = EQ_PRESETS.get(index) {
-                    self.settings.eq_gains = *gains;
+                let own = |i: usize| self.settings.eq_presets.get(i).map(|p| p.gains);
+                let gains = match index.checked_sub(EQ_PRESETS.len()) {
+                    Some(i) => own(i),
+                    None => Some(EQ_PRESETS[index].1),
+                };
+                if let Some(gains) = gains
+                    && self.settings.eq_gains != gains
+                {
+                    self.settings.eq_gains = gains;
                     self.save_settings();
                 }
             }
@@ -2324,6 +2502,24 @@ impl Component for VeloSonic {
                 let gain = gain as f32;
                 if (self.settings.eq_gains[band] - gain).abs() > 0.01 {
                     self.settings.eq_gains[band] = gain;
+                    self.save_settings();
+                }
+            }
+            Message::DeleteEqPreset(index) => {
+                if index < self.settings.eq_presets.len() {
+                    self.settings.eq_presets.remove(index);
+                    self.save_settings();
+                }
+            }
+            Message::DownloadQuality(index) => {
+                let (_, format, kbps) = STREAM_QUALITIES[index.min(STREAM_QUALITIES.len() - 1)];
+                self.settings.download_format = format.map(str::to_string);
+                self.settings.download_kbps = kbps;
+                self.save_settings();
+            }
+            Message::ShowRating(on) => {
+                if self.settings.player_rating != on {
+                    self.settings.player_rating = on;
                     self.save_settings();
                 }
             }
@@ -2589,6 +2785,12 @@ fn clear_stream_buffers() {
             let _ = std::fs::remove_file(entry.path());
         }
     }
+}
+
+fn unix_now() -> i64 {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_or(0, |d| d.as_secs() as i64)
 }
 
 fn rand_index(len: usize) -> usize {

@@ -3,6 +3,7 @@ pub mod api;
 pub mod audio;
 pub mod cache;
 pub mod db;
+pub mod history;
 pub mod l10n;
 pub mod lyrics;
 pub mod mix;

@@ -74,6 +74,7 @@ pub enum Page {
     Artist(i64, String),
     Search,
     Queue,
+    QueueHistory,
     NowPlaying,
     /// All albums behind a start-page heading; holds the getAlbumList2 type.
     Section(&'static str),
@@ -185,6 +186,8 @@ pub enum Dialog {
         /// A new cover, if one was chosen.
         image: Option<std::path::PathBuf>,
     },
+    /// The name for the current equalizer setting.
+    SaveEqPreset(String),
     DeletePlaylist(i64, String, String),
     DeleteServer(i64, String),
     /// Title and question before files are deleted.
@@ -262,6 +265,7 @@ pub enum TrackAction {
     PlayNext,
     Enqueue,
     ToggleStar,
+    Rate(u8),
     Download,
     RemoveDownload,
     GoToAlbum,

@@ -206,7 +206,30 @@ fn equalizer(app: &VeloSonic, emit: &Emit) -> View {
         ));
         KeyedView::new(i as u64, column)
     });
-    let preset = EQ_PRESETS.iter().position(|p| p.1 == settings.eq_gains);
+    let preset = settings.eq_preset();
+    let names = EQ_PRESETS
+        .iter()
+        .map(|p| p.0.to_string())
+        .chain(settings.eq_presets.iter().map(|p| p.name.clone()))
+        .collect();
+    let own = preset.and_then(|i| i.checked_sub(EQ_PRESETS.len()));
+    let save = Button::new()
+        .on_click(send(
+            emit,
+            Message::ShowDialog(Dialog::SaveEqPreset(String::new())),
+        ))
+        .content(t("settings.eq.save_as_preset").to_string());
+    let delete = Button::new()
+        .is_enabled(own.is_some())
+        .on_click(send(
+            emit,
+            Message::DeleteEqPreset(own.unwrap_or(usize::MAX)),
+        ))
+        .content(t("common.action.delete").to_string());
+    let reset = Button::new()
+        .is_enabled(settings.eq_enabled)
+        .on_click(send(emit, Message::EqPreset(0)))
+        .content(t("settings.eq.reset").to_string());
     StackPanel::new()
         .spacing(4.0)
         .children((
@@ -218,13 +241,9 @@ fn equalizer(app: &VeloSonic, emit: &Emit) -> View {
             card(
                 t("settings.eq.preset"),
                 "",
-                combo(
-                    EQ_PRESETS.iter().map(|p| p.0.to_string()).collect(),
-                    preset,
-                    emit,
-                    Message::EqPreset,
-                ),
+                combo(names, preset, emit, Message::EqPreset),
             ),
+            row(8.0, vec![save.into(), delete.into(), reset.into()]),
             StackPanel::new()
                 .orientation(Orientation::Horizontal)
                 .keyed_children(bands),
@@ -322,6 +341,12 @@ pub fn servers_page(app: &VeloSonic, emit: &Emit) -> View {
     settings_page(t("settings.manage_servers"), vec![servers(app, emit)])
 }
 
+fn quality_index(format: Option<&str>, kbps: Option<u32>) -> Option<usize> {
+    STREAM_QUALITIES
+        .iter()
+        .position(|q| q.1 == format && q.2 == kbps)
+}
+
 pub fn playback_page(app: &VeloSonic, emit: &Emit) -> View {
     let settings = &app.settings;
     let gain = match settings.replay_gain {
@@ -329,9 +354,7 @@ pub fn playback_page(app: &VeloSonic, emit: &Emit) -> View {
         ReplayGainMode::Track => 1,
         ReplayGainMode::Album => 2,
     };
-    let quality = STREAM_QUALITIES
-        .iter()
-        .position(|q| q.1 == settings.stream_format.as_deref() && q.2 == settings.stream_kbps);
+    let quality = quality_index(settings.stream_format.as_deref(), settings.stream_kbps);
     let mut rows = vec![
         card(
             t("settings.playback.scrobble"),
@@ -352,6 +375,11 @@ pub fn playback_page(app: &VeloSonic, emit: &Emit) -> View {
                 emit,
                 Message::StreamQuality,
             ),
+        ),
+        card(
+            t("settings.appearance.show_player_rating"),
+            "",
+            switch(settings.player_rating, emit, Message::ShowRating),
         ),
         card(
             t("settings.playback.replaygain"),
@@ -602,6 +630,17 @@ pub fn storage_page(app: &VeloSonic, emit: &Emit) -> View {
                     .position(|mb| *mb == settings.cache_limit_mb),
                 emit,
                 Message::CacheLimit,
+            ),
+        ),
+        section(t("settings.storage.download_quality")),
+        card(
+            t("common.label.quality"),
+            t("settings.storage.download_quality_footer"),
+            combo(
+                STREAM_QUALITIES.iter().map(|q| q.0.to_string()).collect(),
+                quality_index(settings.download_format.as_deref(), settings.download_kbps),
+                emit,
+                Message::DownloadQuality,
             ),
         ),
         section(t("settings.storage.pre_caching")),

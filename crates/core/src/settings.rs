@@ -35,6 +35,14 @@ pub const EQ_PRESETS: [(&str, [f32; 10]); 9] = [
     ),
 ];
 
+/// An equalizer setting the user has saved.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct EqPreset {
+    pub name: String,
+    pub gains: [f32; 10],
+}
+
 #[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub enum ReplayGainMode {
     #[default]
@@ -71,10 +79,17 @@ pub struct Settings {
     pub volume: f32,
     pub eq_enabled: bool,
     pub eq_gains: [f32; 10],
+    /// The user's own, listed after the built-in ones.
+    pub eq_presets: Vec<EqPreset>,
     pub replay_gain: ReplayGainMode,
     /// `None` streams the original file.
     pub stream_format: Option<String>,
     pub stream_kbps: Option<u32>,
+    /// The same for permanent downloads.
+    pub download_format: Option<String>,
+    pub download_kbps: Option<u32>,
+    /// Stars in the now-playing view.
+    pub player_rating: bool,
     pub scrobble: bool,
     pub offline: bool,
     pub show_lyrics: bool,
@@ -104,9 +119,13 @@ impl Default for Settings {
             volume: 0.8,
             eq_enabled: false,
             eq_gains: [0.0; 10],
+            eq_presets: Vec::new(),
             replay_gain: ReplayGainMode::Off,
             stream_format: None,
             stream_kbps: None,
+            download_format: None,
+            download_kbps: None,
+            player_rating: false,
             scrobble: true,
             offline: false,
             show_lyrics: false,
@@ -141,6 +160,32 @@ impl Settings {
             .unwrap_or_default()
     }
 
+    /// Which preset the equalizer is set to, counting the user's own after the built-in ones.
+    pub fn eq_preset(&self) -> Option<usize> {
+        let own = self
+            .eq_presets
+            .iter()
+            .position(|p| p.gains == self.eq_gains);
+        own.map(|i| i + EQ_PRESETS.len())
+            .or_else(|| EQ_PRESETS.iter().position(|p| p.1 == self.eq_gains))
+    }
+
+    /// Keeps the current equalizer setting; an own preset of that name is replaced.
+    pub fn save_eq_preset(&mut self, name: &str) {
+        let name = name.trim();
+        if name.is_empty() {
+            return;
+        }
+        let gains = self.eq_gains;
+        match self.eq_presets.iter_mut().find(|p| p.name == name) {
+            Some(preset) => preset.gains = gains,
+            None => self.eq_presets.push(EqPreset {
+                name: name.to_string(),
+                gains,
+            }),
+        }
+    }
+
     pub fn save(&self) {
         if let Ok(json) = serde_json::to_vec_pretty(self) {
             let temp = Self::path().with_extension("tmp");
@@ -148,5 +193,27 @@ impl Settings {
                 let _ = std::fs::rename(temp, Self::path());
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn own_presets_follow_the_built_in_ones() {
+        // Settings of an older version lack the new fields.
+        let mut settings: Settings = serde_json::from_str(r#"{"volume":0.5}"#).unwrap();
+        assert_eq!(settings.eq_preset(), Some(0));
+        settings.eq_gains[3] = 2.5;
+        assert_eq!(settings.eq_preset(), None);
+        settings.save_eq_preset("  ");
+        assert!(settings.eq_presets.is_empty());
+        settings.save_eq_preset(" Mine ");
+        assert_eq!(settings.eq_preset(), Some(EQ_PRESETS.len()));
+        settings.eq_gains[3] = 5.0;
+        settings.save_eq_preset("Mine");
+        assert_eq!(settings.eq_presets.len(), 1);
+        assert_eq!(settings.eq_presets[0].gains[3], 5.0);
     }
 }

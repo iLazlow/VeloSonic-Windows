@@ -215,6 +215,12 @@ impl Client {
         Ok(())
     }
 
+    /// One to five stars; 0 takes the rating away.
+    pub fn set_rating(&self, id: &str, stars: u8) -> Result<()> {
+        self.call("setRating", &[("id", id), ("rating", &stars.to_string())])?;
+        Ok(())
+    }
+
     /// `time` is when a song was listened to, in milliseconds since 1970; without it the
     /// server takes the time of the call.
     pub fn scrobble(&self, id: &str, submission: bool, time: Option<u64>) -> Result<()> {

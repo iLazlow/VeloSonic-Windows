@@ -90,6 +90,23 @@ einmal pro Minute auf dem Server des laufenden Titels. „Synchronisierte Wartes
 der Startseite holt die neueste zurück (pausiert). Von sehr langen Warteschlangen werden 5.000 Titel
 rund um den aktuellen gespeichert, weil der Server die Zahl der Parameter begrenzt.
 
+**Vorspulen:** Beim Sprung in einen noch ladenden Titel holt die App zuerst die nötige Stelle per
+HTTP-Range und füllt die Lücken danach auf; erst dann landet der Titel im Cache. Gemessen am echten
+Server: jeweils rund 1 s bei einem 78-Minuten-MP3 (vorher 14 s), einer Stunde FLAC, WAV und M4A.
+MP3s mit konstanter Bitrate werden berechnet (Abweichung unter 0,05 s).
+
+**Warteschlangen-Verlauf:** Die letzten zehn ersetzten oder geleerten Warteschlangen lassen sich über
+das Uhr-Symbol in „Als Nächstes“ zurückholen, mit dem Titel, der zuletzt lief. Gespeichert werden nur
+die IDs; Titel, die nicht mehr in der Bibliothek sind, fehlen dann.
+
+**Bewertung:** Ein bis fünf Sterne im großen Player (Einstellungen → Wiedergabe, Vorgabe: aus) und im Menü jedes Titels. Ein Klick
+auf den letzten gefüllten Stern entfernt sie. Offline gesperrt, wie Favoriten.
+
+**Equalizer:** Eigene Voreinstellungen lassen sich speichern und löschen; derselbe Name überschreibt.
+Anders als auf iOS sind die eingebauten nicht änderbar.
+
+**Download-Qualität:** Original, MP3 oder AAC. Gilt für neue Downloads, vorhandene bleiben, wie sie sind.
+
 **Kontinuierliche Wiedergabe:** Läuft der letzte Titel der Warteschlange, werden weitere angehängt:
 ähnliche Songs (vom Server), Künstler-, Genre- oder globaler Mix. Offline kommen nur
 heruntergeladene oder zwischengespeicherte Titel in Frage. Bei Wiederholen und Radio passiert nichts.
@@ -127,9 +144,11 @@ geöffnete Playlists sind sichtbar; Änderungen am Server sind gesperrt.
 Windows-Mediensteuerung, Stream-Cache, Vorab-Caching, Queue-Sync, nachgereichte Scrobbles, kontinuierliche Wiedergabe (ähnliche Songs),
 Crossfade, Taskleisten-Knöpfe (über die Fensternachricht); Favorit und eigene Playlist anlegen/ändern/löschen über die API;
 Playlist umbenennen, Cover hochladen, sortieren und Titel daraus entfernen in der App;
+Bewertung über die API; Downloads in allen Qualitäten (abspielen und springen);
 Radiant Lyrics (auch offline aus dem Speicher) und LRCLIB.
 
-**Noch nicht geprüft:** die meisten Einträge der Rechtsklick-Menüs an Titeln,
+**Noch nicht geprüft:** die Oberfläche von Bewertung, Warteschlangen-Verlauf und eigenen EQ-Voreinstellungen,
+die meisten Einträge der Rechtsklick-Menüs an Titeln,
 Wechsel des Ausgabegeräts, die physischen Medientasten (geprüft ist die Windows-Schnittstelle
 dahinter).
 
@@ -137,17 +156,17 @@ dahinter).
 
 - Smart Playlists und Playlist-Import (Spotify/CSV)
 - Liste der gespeicherten Lyrics (Radiant Lyrics)
-- Queue-Verlauf
 - Teilen/Share-Links, Server-Scan, mehrere Adressen je Server
-- Audio-Analyse (BPM/Tonart), animierte Cover, Server-Badges, SFW-Modus, Sterne-Bewertung
+- Audio-Analyse (BPM/Tonart), animierte Cover, Server-Badges, SFW-Modus
 - Datenbank-Backup, Debug-Ansicht, Erscheinungsbild-Einstellungen
-- Eigene EQ-Presets, Download-Qualität, Aufräumen verwaister Dateien
+- Aufräumen verwaister Dateien
 - RTL-Spiegelung für Arabisch und Jiddisch, lokalisierte Namen der EQ-Presets
 
 **Nicht relevant unter Windows:** Apple Watch, Widgets, Live Activities, SharePlay, Haptik.
 
 **Bekannte Grenzen:** Opus und andere nicht dekodierbare Formate lässt der Server nach MP3
 wandeln, auch bei Downloads.
-Weites Vorspulen wartet, bis der Download die Stelle erreicht hat (keine HTTP-Range-Anfragen);
-bei einem 78-Minuten-MP3 waren das etwa 15 s für den Sprung auf 70 %.
+MP3s mit wechselnder Bitrate warten beim weiten Vorspulen, bis der Download die Stelle erreicht hat,
+weil sich ihre Zeit nicht aus der Dateiposition ergibt. Dasselbe gilt für frisch umgewandelte Titel und
+für Server ohne HTTP-Range.
 Der erste Sync und das Laden der Bibliotheksansichten sind nicht inkrementell.

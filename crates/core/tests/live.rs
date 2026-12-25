@@ -282,3 +282,116 @@ fn live_play_queue() {
     client.save_play_queue(&[], None, 0).expect("clear");
     assert!(client.play_queue().expect("read").is_none());
 }
+
+/// Rates a song that has no rating yet and takes the rating away again.
+#[test]
+#[ignore = "needs a real server"]
+fn live_rating() {
+    let (server, password) = login();
+    let client = Client::new(&server, &password);
+    let songs = client.all_songs(200, 0).expect("songs");
+    let song = songs
+        .iter()
+        .find(|s| s.album_id.is_some() && s.user_rating.unwrap_or(0) == 0)
+        .expect("a song without a rating");
+    let rating = || {
+        let album = client.album(song.album_id.as_ref().unwrap()).unwrap();
+        let found = album.1.into_iter().find(|s| s.id == song.id).unwrap();
+        found.user_rating.unwrap_or(0)
+    };
+    client.set_rating(&song.id, 4).expect("rate");
+    let rated = rating();
+    client.set_rating(&song.id, 0).expect("take back");
+    assert_eq!((rated, rating()), (4, 0));
+    println!("ok   rating set and taken away");
+}
+
+/// Downloads a song in every quality of the settings and plays the files, silently.
+#[test]
+#[ignore = "needs a real server and an audio device"]
+fn live_download_qualities() {
+    let (server, password) = login();
+    let client = Client::new(&server, &password);
+    let songs = client.all_songs(500, 0).expect("songs");
+    let song = songs
+        .iter()
+        .find(|s| s.suffix.as_deref() == Some("flac") && (120..300).contains(&s.duration))
+        .expect("a FLAC song");
+    let (engine, events) = Engine::start();
+    engine.send(Command::Volume(0.0));
+    let folder = std::env::temp_dir().join(format!("velosonic-quality-{}", std::process::id()));
+    std::fs::create_dir_all(&folder).unwrap();
+    let mut failures = Vec::new();
+    for (format, suffix, kbps) in [
+        ("raw", "flac", None),
+        ("mp3", "mp3", Some(320)),
+        ("mp3", "mp3", Some(128)),
+        ("aac", "aac", Some(256)),
+    ] {
+        let file = folder.join(format!("song-{}.{suffix}", kbps.unwrap_or(0)));
+        let url = client.stream_url(&song.id, Some(format), kbps);
+        velosonic_core::net::download(&url, &file).expect("download");
+        let size = std::fs::metadata(&file).unwrap().len();
+        let target = f64::from(song.duration) * 0.7;
+        let outcome = start(&engine, &events, Source::File(file)).and_then(|_| {
+            engine.send(Command::Seek(target));
+            until(
+                &events,
+                20,
+                |e| matches!(e, Event::Position(p) if *p > target + 0.5 && *p < target + 5.0),
+            )
+        });
+        let real = size * 8 / 1000 / u64::from(song.duration);
+        println!("{format} {kbps:?}: {size} bytes, {real} kbps, {outcome:?}");
+        if outcome.is_err() {
+            failures.push((format, kbps));
+        }
+        engine.send(Command::Stop);
+        while events.recv_timeout(Duration::from_millis(300)).is_ok() {}
+    }
+    drop(engine);
+    let _ = std::fs::remove_dir_all(folder);
+    assert!(failures.is_empty(), "{failures:?}");
+}
+
+/// Jumps far into the longest song of each kind while it has only begun to load, silently.
+#[test]
+#[ignore = "needs a real server and an audio device"]
+fn live_far_jumps() {
+    let (server, password) = login();
+    let client = Client::new(&server, &password);
+    let songs = client.all_songs(50_000, 0).expect("songs");
+    let (engine, events) = Engine::start();
+    engine.send(Command::Volume(0.0));
+    let mut failures = Vec::new();
+    for suffix in ["mp3", "flac", "wav", "m4a"] {
+        let Some(song) = songs
+            .iter()
+            .filter(|s| s.suffix.as_deref() == Some(suffix))
+            .max_by_key(|s| s.duration)
+        else {
+            continue;
+        };
+        let source = Source::Stream(client.stream_url(&song.id, None, None), None);
+        let first = start(&engine, &events, source);
+        for part in [0.7, 0.2, 0.95] {
+            let target = f64::from(song.duration) * part;
+            engine.send(Command::Seek(target));
+            let took = until(
+                &events,
+                30,
+                |e| matches!(e, Event::Position(p) if *p > target + 0.3 && *p < target + 5.0),
+            );
+            println!(
+                "{suffix} {} s, start {first:.1?}, to {part}: {took:.1?}",
+                song.duration
+            );
+            if took.is_err() {
+                failures.push((suffix, part));
+            }
+        }
+        engine.send(Command::Stop);
+        while events.recv_timeout(Duration::from_millis(300)).is_ok() {}
+    }
+    assert!(failures.is_empty(), "{failures:?}");
+}

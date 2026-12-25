@@ -219,6 +219,11 @@ fn player_column(app: &VeloSonic, emit: &Emit, track: &Track) -> View {
         }),
         artists,
         middle(row(8.0, vec![like, words, more])),
+        if app.settings.player_rating {
+            middle(rating(app, emit, track))
+        } else {
+            StackPanel::new().into()
+        },
         Border::new()
             .margin(Thickness::new(0.0, 16.0, 0.0, 0.0))
             .content(progress(app, emit))
@@ -239,6 +244,31 @@ fn player_column(app: &VeloSonic, emit: &Emit, track: &Track) -> View {
         );
     }
     column(8.0, items)
+}
+
+/// Five stars; a click on the last filled one takes the rating away.
+fn rating(app: &VeloSonic, emit: &Emit, track: &Track) -> View {
+    let stars = app.rating(track);
+    let star = |n: u8| {
+        let filled = n <= stars;
+        let mut icon = glyph(if filled { "\u{E735}" } else { "\u{E734}" }, 16.0);
+        icon = if filled {
+            icon.foreground(Color::argb(255, 245, 190, 40))
+        } else {
+            icon.opacity(0.4)
+        };
+        let chosen = if n == stars { 0 } else { n };
+        Button::new()
+            .style(ButtonStyle::Subtle)
+            .padding(6.0)
+            .on_click(send(
+                emit,
+                Message::Rate((track.server, track.id.clone()), chosen),
+            ))
+            .content(icon)
+            .tooltip(format!("{}: {n}", t("song_info.field.user_rating")))
+    };
+    row(2.0, (1..=5).map(star).collect())
 }
 
 /// "FLAC • 1707 kbps • 24-bit • 44.1 kHz", as far as the server knows.

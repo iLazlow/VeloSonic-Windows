@@ -2,7 +2,8 @@
 use std::sync::Arc;
 
 use velosonic_core::audio::State;
-use velosonic_core::l10n::t;
+use velosonic_core::history::Origin;
+use velosonic_core::l10n::{t, tf};
 use velosonic_core::models::*;
 use velosonic_core::queue::Repeat;
 use windows_reactor::*;
@@ -305,7 +306,15 @@ pub fn bar(app: &VeloSonic, emit: &Emit) -> View {
 pub fn queue(app: &VeloSonic, emit: &Emit) -> View {
     let mut clear = Action::labeled("\u{E74D}", t("up_next.delete_queue"), Message::ClearQueue);
     clear.enabled = app.queue.len() > app.queue.index() + 1;
-    let head = header(t("home.up_next"), vec![clear.view(emit)]);
+    let history = Action::icon(
+        "\u{E81C}",
+        t("queue_history.title"),
+        Message::Navigate(Page::QueueHistory),
+    );
+    let head = header(
+        t("home.up_next"),
+        vec![history.view(emit), clear.view(emit)],
+    );
     if app.queue.is_empty() {
         return page(head, empty(t("up_next.empty")));
     }
@@ -369,6 +378,94 @@ pub fn queue(app: &VeloSonic, emit: &Emit) -> View {
                     )),
             )
             .into()
+        }),
+    )
+}
+
+/// Local date and time in the format of the Windows region.
+fn local_time(unix: i64) -> String {
+    use windows::Foundation::DateTime;
+    use windows::Globalization::DateTimeFormatting::DateTimeFormatter;
+    // WinRT counts steps of 100 ns since 1601.
+    let time = DateTime {
+        UniversalTime: (unix + 11_644_473_600) * 10_000_000,
+    };
+    DateTimeFormatter::CreateDateTimeFormatter(&"shortdate shorttime".into())
+        .and_then(|formatter| formatter.Format(time))
+        .map(|text| text.to_string())
+        .unwrap_or_default()
+}
+
+/// The queues that were replaced lately; a click brings one back.
+pub fn history(app: &VeloSonic, emit: &Emit) -> View {
+    let mut clear = Action::labeled(
+        "\u{E74D}",
+        t("common.action.clear"),
+        Message::ForgetQueue(None),
+    );
+    clear.enabled = !app.queue_history.is_empty();
+    let head = header(t("queue_history.title"), vec![clear.view(emit)]);
+    if app.queue_history.is_empty() {
+        return page(head, empty(t("queue_history.empty")));
+    }
+    let rows: Vec<_> = app
+        .queue_history
+        .iter()
+        .map(|saved| {
+            let art = saved.cover.as_ref();
+            let count = tf(
+                "queue_history.songs_count %lld",
+                &[&saved.songs.len().to_string()],
+            );
+            let (name, detail) = match &saved.origin {
+                Some(Origin::Album(name)) => {
+                    (name, format!("{} · {count}", t("common.label.album")))
+                }
+                Some(Origin::Playlist(name)) => {
+                    (name, format!("{} · {count}", t("common.label.playlist")))
+                }
+                None => (&saved.title, count),
+            };
+            (
+                art.and_then(|(server, id)| app.cover(*server, Some(id))),
+                name.clone(),
+                detail,
+                saved.saved_at,
+            )
+        })
+        .collect();
+    let emit = emit.clone();
+    page(
+        head,
+        virtual_list(app, 0, rows.len(), move |i| {
+            let (art, name, detail, saved_at) = &rows[i];
+            let content = Grid::new()
+                .columns([
+                    GridLength::Auto,
+                    GridLength::STAR,
+                    GridLength::Auto,
+                    GridLength::Auto,
+                ])
+                .column_spacing(12.0)
+                .children((
+                    cover(art.clone(), 44.0),
+                    StackPanel::new()
+                        .grid_column(1)
+                        .vertical_alignment(VerticalAlignment::Center)
+                        .children((line(name).font_weight(FontWeight::SEMI_BOLD), dim(detail))),
+                    dim(local_time(*saved_at))
+                        .grid_column(2)
+                        .vertical_alignment(VerticalAlignment::Center),
+                    Border::new()
+                        .grid_column(3)
+                        .vertical_alignment(VerticalAlignment::Center)
+                        .content(icon_button(
+                            "\u{E711}",
+                            t("common.action.remove"),
+                            send(&emit, Message::ForgetQueue(Some(i))),
+                        )),
+                ));
+            clickable_row(content, send(&emit, Message::RestoreQueue(i)))
         }),
     )
 }

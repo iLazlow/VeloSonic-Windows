@@ -13,6 +13,7 @@ use symphonia::core::formats::{FormatOptions, FormatReader, SeekMode, SeekTo, Tr
 use symphonia::core::io::MediaSourceStream;
 use symphonia::core::meta::MetadataOptions;
 use symphonia::core::units::Time;
+use symphonia::default::formats::MpaReader;
 
 use super::dsp::Equalizer;
 use super::source::{self, Gauge, Source};
@@ -94,9 +95,10 @@ impl Decoder {
     }
 
     fn open(source: &Source, gain: f32, pending: &Arc<AtomicUsize>) -> Result<Self, String> {
-        let (media, gauge) = source::open(source, pending.clone()).map_err(|e| e.to_string())?;
+        let (media, mut gauge) =
+            source::open(source, pending.clone()).map_err(|e| e.to_string())?;
         let stream = MediaSourceStream::new(media, Default::default());
-        let format = symphonia::default::get_probe()
+        let mut format = symphonia::default::get_probe()
             .probe(
                 &Hint::new(),
                 stream,
@@ -104,6 +106,17 @@ impl Decoder {
                 MetadataOptions::default(),
             )
             .map_err(|e| format!("unsupported format: {e}"))?;
+        gauge.opened(format.format_info().short_name == "mp3");
+        let length = format
+            .default_track(TrackType::Audio)
+            .and_then(|t| t.num_frames);
+        if gauge.even_mp3() && length.is_none() {
+            // Without a header the length follows from the file size, known only now.
+            let stream = format.into_inner();
+            let reader = MpaReader::try_new(stream, FormatOptions::default())
+                .map_err(|e| format!("unsupported format: {e}"))?;
+            format = Box::new(reader);
+        }
         let track = format
             .default_track(TrackType::Audio)
             .ok_or("no audio track")?;
@@ -163,15 +176,17 @@ impl Decoder {
 
     fn seek(&mut self, seconds: f64) -> Result<(), String> {
         let time = Time::try_from_secs_f64(seconds.max(0.0)).ok_or("invalid position")?;
-        self.format
-            .seek(
-                SeekMode::Accurate,
-                SeekTo::Time {
-                    time,
-                    track_id: Some(self.track),
-                },
-            )
-            .map_err(|e| e.to_string())?;
+        let to = || SeekTo::Time {
+            time,
+            track_id: Some(self.track),
+        };
+        // An MP3 has no index: the exact way reads all of it up to the position.
+        let estimated = self.gauge.estimates() && self.format.seek(SeekMode::Coarse, to()).is_ok();
+        if !estimated {
+            self.format
+                .seek(SeekMode::Accurate, to())
+                .map_err(|e| e.to_string())?;
+        }
         self.decoder.reset();
         self.scratch.clear();
         Ok(())

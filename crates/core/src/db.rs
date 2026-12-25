@@ -179,6 +179,21 @@ impl Db {
         )
     }
 
+    pub fn set_rating(&self, server: i64, id: &str, stars: u8) -> Result<()> {
+        let found = self.items::<Track>(
+            "SELECT json FROM tracks WHERE server = ?1 AND id = ?2",
+            params![server, id],
+        )?;
+        for mut track in found {
+            track.user_rating = (stars > 0).then_some(stars);
+            self.0.execute(
+                "UPDATE tracks SET json = ?3 WHERE server = ?1 AND id = ?2",
+                params![server, id, json(&track)],
+            )?;
+        }
+        Ok(())
+    }
+
     pub fn genres(&self) -> Result<Vec<(String, u32)>> {
         self.0
             .prepare(&format!(
@@ -258,6 +273,10 @@ mod tests {
         assert_eq!(db.tracks().unwrap(), vec![track]);
         assert_eq!(db.genres().unwrap(), vec![("Rock".to_string(), 1)]);
         assert!(db.synced_at(id).unwrap().is_some());
+        db.set_rating(id, "t1", 4).unwrap();
+        assert_eq!(db.tracks().unwrap()[0].user_rating, Some(4));
+        db.set_rating(id, "t1", 0).unwrap();
+        assert_eq!(db.tracks().unwrap()[0].user_rating, None);
 
         db.set_server_visible(id, false).unwrap();
         assert!(db.tracks().unwrap().is_empty());

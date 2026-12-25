@@ -48,6 +48,15 @@ impl Queue {
         self.items.iter().map(|e| &e.1)
     }
 
+    /// Notes a new rating on every copy of a song.
+    pub fn rate(&mut self, server: i64, id: &str, stars: u8) {
+        for (_, track) in &mut self.items {
+            if track.server == server && track.id == id {
+                track.user_rating = (stars > 0).then_some(stars);
+            }
+        }
+    }
+
     pub fn replace(&mut self, tracks: Vec<Track>, start: usize) {
         self.items = tracks.into_iter().map(|t| self.entry(t)).collect();
         self.original = self.items.iter().map(|e| e.0).collect();
