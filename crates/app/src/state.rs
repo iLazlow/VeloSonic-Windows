@@ -9,6 +9,7 @@ use souvlaki::MediaControlEvent;
 use velosonic_core::audio::Event;
 use velosonic_core::lyrics::Lyrics;
 use velosonic_core::models::*;
+use velosonic_core::settings::LyricsSource;
 use windows_reactor::{ElementObservation, ElementRef, ScrollView, ScrollViewMetrics};
 
 /// Scroll position of one start-page shelf.
@@ -51,6 +52,8 @@ pub enum External {
     RadioTitle(usize, Option<String>),
     /// A song arrived in the cache ahead of its turn.
     Cached,
+    /// Time to try the waiting scrobbles again.
+    Tick,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -174,6 +177,14 @@ pub enum Dialog {
         name: String,
         server: i64,
     },
+    EditPlaylist {
+        server: i64,
+        id: String,
+        name: String,
+        public: bool,
+        /// A new cover, if one was chosen.
+        image: Option<std::path::PathBuf>,
+    },
     DeletePlaylist(i64, String, String),
     DeleteServer(i64, String),
     /// Title and question before files are deleted.
@@ -188,6 +199,8 @@ pub enum Storage {
     Cache,
     Downloads,
     Artwork,
+    /// Radiant Lyrics kept on disk.
+    Lyrics,
     All,
 }
 
@@ -217,10 +230,30 @@ pub enum Field {
     Password,
 }
 
+/// Everything that decides which lyrics a song gets; a change means looking them up again.
+#[derive(Clone, PartialEq, Eq, Hash)]
+pub struct LyricsKey {
+    pub track: ItemKey,
+    pub radiant: bool,
+    pub romanize: bool,
+    pub synthesize: bool,
+    pub source: LyricsSource,
+    pub offline: bool,
+}
+
+#[derive(Clone, Copy, PartialEq)]
+pub enum LyricsOrigin {
+    Radiant,
+    Server,
+    Lrclib,
+}
+
 #[derive(Clone)]
 pub struct LyricsState {
-    pub track: ItemKey,
-    pub lyrics: Lyrics,
+    pub key: LyricsKey,
+    pub lyrics: Arc<Lyrics>,
+    /// `None` if there are none.
+    pub origin: Option<LyricsOrigin>,
 }
 
 /// What a track menu can do.

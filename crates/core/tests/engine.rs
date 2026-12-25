@@ -78,16 +78,91 @@ fn engine_end_to_end() {
     engine.send(Command::Prepare {
         source: Some((Source::File(media.join("short48.wav")), None)),
         gain: 1.0,
+        fade: 0.0,
     });
     wait(&events, "gapless", 10, |e| matches!(e, Event::Advanced));
     engine.send(Command::Prepare {
         source: Some((Source::File(media.join("a.mp3")), None)),
         gain: 1.0,
+        fade: 0.0,
     });
     wait(&events, "48 to 44.1 kHz", 10, |e| {
         matches!(e, Event::Advanced)
     });
     wait(&events, "after the change", 10, past(0.5));
+
+    println!("crossfade");
+    let prepare = |name: &str, fade: f64| {
+        engine.send(Command::Prepare {
+            source: Some((Source::File(media.join(name)), None)),
+            gain: 1.0,
+            fade,
+        });
+    };
+    let advanced = |e: &Event| matches!(e, Event::Advanced);
+    // a.* last 20 s; with 4 s of fade the next one starts after about 15.5 s.
+    for (from, into) in [("a.wav", "a.mp3"), ("a.mp3", "short48.wav")] {
+        load(&engine, Source::File(media.join(from)));
+        prepare(into, 4.0);
+        wait(&events, "start before the fade", 10, past(0.3));
+        engine.send(Command::Seek(12.0));
+        let asked = Instant::now();
+        wait(&events, "crossfade", 10, advanced);
+        let after = asked.elapsed().as_secs_f64();
+        assert!(
+            (2.5..5.0).contains(&after),
+            "{from}: advanced after {after}"
+        );
+        wait(&events, "after the fade", 10, past(0.5));
+    }
+
+    println!("pause, seek and stop during a fade");
+    for command in ["pause", "seek", "stop"] {
+        load(&engine, Source::File(media.join("a.wav")));
+        prepare("a.flac", 5.0);
+        wait(&events, command, 10, past(0.3));
+        engine.send(Command::Seek(13.0));
+        wait(&events, command, 10, advanced);
+        std::thread::sleep(Duration::from_millis(800));
+        match command {
+            "pause" => {
+                engine.send(Command::Pause);
+                wait(&events, command, 5, state(State::Paused));
+                std::thread::sleep(Duration::from_secs(1));
+                engine.send(Command::Play);
+                wait(&events, command, 5, state(State::Playing));
+                wait(&events, command, 10, past(2.0));
+            }
+            "seek" => {
+                engine.send(Command::Seek(10.0));
+                wait(&events, command, 5, past(10.3));
+            }
+            _ => {
+                engine.send(Command::Stop);
+                wait(&events, command, 5, state(State::Stopped));
+            }
+        }
+    }
+
+    println!("crossfade prepared late, and taken back");
+    load(&engine, Source::File(media.join("a.wav")));
+    wait(&events, "late", 10, past(0.3));
+    engine.send(Command::Seek(10.0));
+    prepare("a.mp3", 4.0);
+    wait(&events, "late crossfade", 15, advanced);
+    wait(&events, "late", 10, past(0.5));
+    engine.send(Command::Seek(10.0));
+    prepare("a.mp3", 4.0);
+    std::thread::sleep(Duration::from_secs(1));
+    engine.send(Command::Prepare {
+        source: None,
+        gain: 1.0,
+        fade: 0.0,
+    });
+    wait(&events, "nothing left to advance to", 20, |e| {
+        assert!(!matches!(e, Event::Advanced));
+        matches!(e, Event::Ended)
+    });
 
     println!("fallback");
     engine.send(Command::Load {

@@ -1,10 +1,12 @@
 //! The full-window now-playing view: player, song info and similar music.
+use velosonic_core::audio::State;
 use velosonic_core::l10n::t;
 use velosonic_core::models::*;
 use windows_reactor::*;
 
 use super::backdrop::backdrop;
 use super::cover::{avatar, cover};
+use super::lyrics::{LyricsInput, lyrics_pane};
 use super::marquee::{MarqueeInput, marquee};
 use super::player::{progress, transport};
 use super::widgets::*;
@@ -71,7 +73,8 @@ pub fn view(app: &VeloSonic, emit: &Emit) -> View {
                 Border::new()
                     .grid_column(1)
                     .grid_column_span(widths.len() as i32 - 1)
-                    .content(lyrics(app, track))
+                    // The columns beside the player, including the gap between them.
+                    .content(lyrics(app, emit, track, if three { 732.0 } else { 380.0 }))
                     .into(),
             );
         } else if three {
@@ -426,46 +429,28 @@ fn similar_column(app: &VeloSonic, emit: &Emit, track: &Track) -> View {
     column(10.0, blocks)
 }
 
-/// Synced lyrics show a window of lines around the one being sung.
-fn lyrics(app: &VeloSonic, track: &Track) -> View {
+fn lyrics(app: &VeloSonic, emit: &Emit, track: &Track, width: f64) -> View {
+    let seek = emit.clone();
     let Some(state) = app
         .lyrics
         .as_ref()
-        .filter(|l| l.track.0 == track.server && l.track.1 == track.id)
+        .filter(|l| l.key.track.0 == track.server && l.key.track.1 == track.id)
     else {
         return dim(t("lyrics.loading")).into();
     };
-    let lyrics = &state.lyrics;
-    if lyrics.lines.is_empty() {
+    if state.lyrics.lines.is_empty() {
         return dim(t("lyrics.not_available")).into();
     }
-    let active = lyrics.active_line((app.position * 1000.0) as u64);
-    let range = if lyrics.synced {
-        let from = active.unwrap_or(0).saturating_sub(4);
-        from..(from + 12).min(lyrics.lines.len())
-    } else {
-        0..lyrics.lines.len()
-    };
-    let lines = StackPanel::new()
-        .spacing(14.0)
-        .vertical_alignment(VerticalAlignment::Center)
-        .keyed_children(range.map(|i| {
-            let mut text = TextBlock::new()
-                .text(&lyrics.lines[i].text)
-                .font_size(22.0)
-                .text_wrapping(TextWrapping::Wrap);
-            if lyrics.synced {
-                text = if Some(i) == active {
-                    text.font_weight(FontWeight::BOLD)
-                } else {
-                    text.opacity(0.45)
-                };
-            }
-            KeyedView::new(i as u64, text)
-        }));
-    if lyrics.synced {
-        lines.into()
-    } else {
-        ScrollViewer::new().height(600.0).content(lines).into()
-    }
+    lyrics_pane(LyricsInput {
+        lyrics: state.lyrics.clone(),
+        origin: state.origin,
+        position: app.position,
+        playing: app.state == State::Playing,
+        sparkles: app.settings.radiant_sparkles,
+        dark: app.dark,
+        width,
+        // What is left of the window below the title bar and the back button.
+        height: (app.height - 150.0).clamp(420.0, 1100.0),
+        seek: Callback::new(move |seconds| seek.call(Message::Seek(seconds))),
+    })
 }

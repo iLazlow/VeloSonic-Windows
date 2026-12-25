@@ -215,9 +215,16 @@ impl Client {
         Ok(())
     }
 
-    pub fn scrobble(&self, id: &str, submission: bool) -> Result<()> {
+    /// `time` is when a song was listened to, in milliseconds since 1970; without it the
+    /// server takes the time of the call.
+    pub fn scrobble(&self, id: &str, submission: bool, time: Option<u64>) -> Result<()> {
         let submission = if submission { "true" } else { "false" };
-        self.call("scrobble", &[("id", id), ("submission", submission)])?;
+        let time = time.map(|t| t.to_string());
+        let mut params = vec![("id", id), ("submission", submission)];
+        if let Some(time) = &time {
+            params.push(("time", time));
+        }
+        self.call("scrobble", &params)?;
         Ok(())
     }
 
@@ -238,6 +245,55 @@ impl Client {
 
     pub fn create_playlist(&self, name: &str) -> Result<()> {
         self.call("createPlaylist", &[("name", name)])?;
+        Ok(())
+    }
+
+    pub fn update_playlist(&self, id: &str, name: &str, public: bool) -> Result<()> {
+        self.call(
+            "updatePlaylist",
+            &[
+                ("playlistId", id),
+                ("name", name),
+                ("public", if public { "true" } else { "false" }),
+            ],
+        )?;
+        Ok(())
+    }
+
+    /// Gives a playlist its own cover. Only Navidrome's own API can do that, and it wants a
+    /// login with the password.
+    pub fn upload_playlist_image(&self, id: &str, password: &str, jpeg: &[u8]) -> Result<()> {
+        let network = |e: ureq::Error| ApiError::Network(e.to_string());
+        let login = serde_json::json!({ "username": self.username, "password": password });
+        let mut response = self
+            .agent
+            .post(&format!("{}/auth/login", self.host))
+            .header("Content-Type", "application/json")
+            .send(login.to_string())
+            .map_err(network)?;
+        let text = response.body_mut().read_to_string().map_err(network)?;
+        let token = serde_json::from_str::<serde_json::Value>(&text)
+            .ok()
+            .and_then(|v| v.get("token")?.as_str().map(str::to_string))
+            .ok_or(ApiError::Format)?;
+
+        let boundary = format!("VeloSonic{}", self.salt);
+        let mut body = format!(
+            "--{boundary}\r\nContent-Disposition: form-data; name=\"image\"; \
+             filename=\"cover.jpg\"\r\nContent-Type: image/jpeg\r\n\r\n"
+        )
+        .into_bytes();
+        body.extend_from_slice(jpeg);
+        body.extend_from_slice(format!("\r\n--{boundary}--\r\n").as_bytes());
+        self.agent
+            .post(&format!("{}/api/playlist/{}/image", self.host, encode(id)))
+            .header("x-nd-authorization", &format!("Bearer {token}"))
+            .header(
+                "Content-Type",
+                &format!("multipart/form-data; boundary={boundary}"),
+            )
+            .send(&body[..])
+            .map_err(network)?;
         Ok(())
     }
 
@@ -313,6 +369,20 @@ impl Client {
         Ok(self.tag_tracks(list(&body, &["similarSongs2", "song"])?))
     }
 
+    /// Songs that sound alike; needs an analysis plugin on the server.
+    pub fn sonic_similar(&self, id: &str, count: u32) -> Result<Vec<Track>> {
+        #[derive(serde::Deserialize)]
+        struct Match {
+            entry: Track,
+        }
+        let body = self.call(
+            "getSonicSimilarTracks",
+            &[("id", id), ("count", &count.to_string())],
+        )?;
+        let matches: Vec<Match> = list(&body, &["sonicSimilarTracks", "sonicMatch"])?;
+        Ok(self.tag_tracks(matches.into_iter().map(|m| m.entry).collect()))
+    }
+
     /// Biography and similar artists; empty unless the server has a metadata provider.
     pub fn artist_info(&self, id: &str) -> Result<ArtistInfo> {
         let body = self.call("getArtistInfo2", &[("id", id), ("count", "8")])?;
@@ -323,8 +393,17 @@ impl Client {
         Ok(info)
     }
 
+    /// The recording code of a song, which finds lyrics more reliably than its name.
+    pub fn isrc(&self, id: &str) -> Result<Option<String>> {
+        let body = self.call("getSong", &[("id", id)])?;
+        let isrc = body.get("song").and_then(|s| s.get("isrc"));
+        let first = isrc.and_then(|v| v.as_array()?.first()?.as_str());
+        Ok(first.map(str::to_string))
+    }
+
     pub fn lyrics(&self, id: &str) -> Result<crate::lyrics::Lyrics> {
-        let body = self.call("getLyricsBySongId", &[("id", id)])?;
+        // `enhanced` asks for word timing; servers without it ignore the wish.
+        let body = self.call("getLyricsBySongId", &[("id", id), ("enhanced", "true")])?;
         Ok(crate::lyrics::from_structured(list(
             &body,
             &["lyricsList", "structuredLyrics"],

@@ -7,6 +7,9 @@ mod status_icon;
 
 pub mod backdrop;
 pub mod cover;
+pub use cover::load_ahead as load_covers_ahead;
+mod lyrics;
+mod lyrics_paint;
 mod marquee;
 pub mod widgets;
 
@@ -153,24 +156,13 @@ fn content(app: &VeloSonic, emit: &Emit) -> View {
         Page::SettingsLyrics => settings::lyrics_page(app, emit),
         Page::SettingsStorage => settings::storage_page(app, emit),
     };
-    let status: View = if app.syncing {
+    // The start page shows the sync below its heading, as the C# version does.
+    let status: View = if app.syncing && *app.page() != Page::Home {
         let (done, total) = app.sync_progress;
-        let info = InfoBar::new()
-            .is_open(true)
-            .is_closable(false)
-            .title(t("sync.live_activity.title"))
-            .message(if total > 0 {
-                format!("{done} / {total}")
-            } else {
-                String::new()
-            });
-        let bar = ProgressBar::new()
-            .width(240.0)
-            .horizontal_alignment(HorizontalAlignment::Left)
-            .maximum(total.max(1) as f64)
-            .value(done.min(total) as f64)
-            .is_indeterminate(total == 0 || done >= total);
-        widgets::column(4.0, vec![info.into(), bar.into()])
+        Border::new()
+            .margin(Thickness::new(0.0, 16.0, 0.0, 0.0))
+            .content(widgets::sync_card(done, total))
+            .into()
     } else if app.downloading > 0 {
         InfoBar::new()
             .is_open(true)
@@ -237,6 +229,39 @@ fn dialog(app: &VeloSonic, emit: &Emit) -> ContentDialog {
                                 changed.call(Message::DialogName(v.to_string()))
                             }),
                         picker,
+                    )),
+                )
+        }
+        Some(Dialog::EditPlaylist {
+            name,
+            public,
+            image,
+            ..
+        }) => {
+            let changed = emit.clone();
+            let toggled = emit.clone();
+            let chosen = image
+                .as_ref()
+                .and_then(|p| p.file_name())
+                .map_or_else(String::new, |n| n.to_string_lossy().into_owned());
+            base.title(t("playlists.edit_playlist"))
+                .primary_button_text(t("common.action.save"))
+                .content(
+                    StackPanel::new().spacing(12.0).children((
+                        TextBox::new()
+                            .placeholder_text(t("common.label.name"))
+                            .text(name.clone())
+                            .on_text_changed(move |v: std::rc::Rc<str>| {
+                                changed.call(Message::DialogName(v.to_string()))
+                            }),
+                        ToggleSwitch::new()
+                            .header(t("common.status.public"))
+                            .is_on(*public)
+                            .on_toggled(move |on| toggled.call(Message::DialogPublic(on))),
+                        Button::new()
+                            .on_click(send(emit, Message::PickCover))
+                            .content(TextBlock::new().text(t("playlists.artwork"))),
+                        widgets::line(chosen).opacity(0.6),
                     )),
                 )
         }

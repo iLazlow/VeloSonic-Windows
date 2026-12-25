@@ -1,2 +1,4 @@
 /target
 .claude-login
+
+secrets.env

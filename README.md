@@ -12,13 +12,41 @@ cargo run --release     # starten
 cargo test              # Tests des Kerns
 ```
 
+Für Radiant Lyrics braucht der Build eine `secrets.env` im Projektordner (nicht im Git), oder
+dieselben Namen als Umgebungsvariablen:
+
+```
+RL_API_ID=...
+RL_API_KEY=...
+```
+
+Ohne sie baut die App trotzdem, Radiant Lyrics liefert dann nichts.
+
 `crates/core/tests/engine.rs` prüft die Audio-Engine mit echten Dateien und ist standardmäßig
 abgeschaltet; die Voraussetzungen stehen im Kopf der Datei. Ebenso `live.rs`, das gegen einen
 echten Server testet (`VELOSONIC_TEST_LOGIN` zeigt auf eine `.claude-login`). Achtung: der Test
 `live_play_queue` überschreibt und leert die gespeicherte Warteschlange dieses Kontos.
 
-Zum Weitergeben reicht die `.exe` allein **nicht**: die DLLs und Ordner neben
-`target/release/velosonic.exe` gehören dazu.
+Zum Weitergeben reicht die `.exe` allein **nicht**: die DLLs und Ordner daneben gehören dazu.
+Dafür gibt es den Installer.
+
+## Installer
+
+```powershell
+winget install --id JRSoftware.InnoSetup -e --scope user   # einmalig
+powershell -ExecutionPolicy Bypass -File installer\build.ps1
+```
+
+Ergebnis: `target/installer/VeloSonic-<Version>.exe` (Version aus `crates/app/Cargo.toml`).
+
+- Installiert ohne Admin-Rechte nach `%LOCALAPPDATA%\Programs\VeloSonic`, ab Windows 10 1809, nur x64.
+- Eine neue Version einfach darüber installieren.
+- Die Deinstallation entfernt Programm und Verknüpfung. Einstellungen, Downloads und Anmeldung
+  bleiben erhalten.
+- Der Installer ist **nicht signiert**: auf fremden PCs warnt SmartScreen wahrscheinlich.
+- Der Radiant-API-Schlüssel aus `secrets.env` steckt in der `.exe` und lässt sich dort auslesen.
+- `build.ps1 -Test` baut eine getrennte Testvariante, die eine vorhandene Installation nicht anfasst.
+- Das Icon erzeugt `installer/make-icon.ps1` aus dem Logo der iOS-App.
 
 ## Aufbau
 
@@ -43,7 +71,8 @@ lokale Suche, Warteschlange, einzeln anklickbare Künstler, Stream-Cache mit ein
 heruntergeladene Titel, Queue-Sync, „Zuletzt abgespielte Playlists“, Laufschrift bei langen Titeln,
 Einstellungen nach Kategorien (Server, Wiedergabe, Songtexte, Speicher), Radio mit Senderlogo und Live-Titel,
 Taskleisten-Knöpfe in der Fenstervorschau, Shuffle/Repeat, Gapless, ReplayGain, 10-Band-EQ mit Presets,
-Lyrics vom Server, Scrobbling, Windows-Medientasten, Offline-Modus, 23 Sprachen (siehe unten).
+Lyrics vom Server, aus LRCLIB und von Radiant Lyrics (Wort für Wort), Scrobbling (offline gehörte Titel werden nachgereicht), kontinuierliche
+Wiedergabe, Crossfade, Windows-Medientasten, Offline-Modus, 23 Sprachen (siehe unten).
 
 **Aussehen:** an die C#-Version angelehnt (Suche in der Titelleiste, Banner und großer Player
 mit unscharfem Cover).
@@ -52,35 +81,68 @@ mit unscharfem Cover).
 `HKCU\Software\Classes\AppUserModelId\VeloSonic.Rust` an, damit Windows sie in der
 Mediensteuerung beim Namen nennt.
 
+**Playlists:** Eigene Playlists lassen sich umbenennen, öffentlich schalten und mit einem Coverbild
+versehen (das Cover geht über die Navidrome-API). Die Sortierung nach Titel oder Länge gilt nur für
+die Ansicht; auf dem Server bleibt die Reihenfolge.
+
 **Queue-Sync:** Ist er eingeschaltet, sichert die App die Warteschlange beim Pausieren und höchstens
 einmal pro Minute auf dem Server des laufenden Titels. „Synchronisierte Warteschlange neu laden“ auf
 der Startseite holt die neueste zurück (pausiert). Von sehr langen Warteschlangen werden 5.000 Titel
 rund um den aktuellen gespeichert, weil der Server die Zahl der Parameter begrenzt.
+
+**Kontinuierliche Wiedergabe:** Läuft der letzte Titel der Warteschlange, werden weitere angehängt:
+ähnliche Songs (vom Server), Künstler-, Genre- oder globaler Mix. Offline kommen nur
+heruntergeladene oder zwischengespeicherte Titel in Frage. Bei Wiederholen und Radio passiert nichts.
+
+**Crossfade:** 1 bis 15 Sekunden, nur wenn beide Titel vollständig vorliegen; sonst wird lückenlos
+angeschlossen.
+
+**Lyrics:** Ist Radiant Lyrics eingeschaltet (Vorgabe: aus), wird es zuerst gefragt; dorthin gehen
+Titel, erster Künstler und ISRC. Sonst gilt die eingestellte Quelle: Server, LRCLIB oder
+„Automatisch“ (erst Server, dann LRCLIB; dorthin gehen Titel, Künstler, Album und Länge).
+Wortgenaue Texte werden gespeichert und stehen auch offline bereit. Liefert Radiant Lyrics nur Text
+ohne Zeitmarken, zählt eine synchrone Fassung vom Server oder von LRCLIB mehr. Server mit
+OpenSubsonic-Lyrics in Version 2 können Wort-Timing liefern (nur per Test geprüft, der Testserver hat
+keines). Rechts-nach-links-Zeilen sollen sich von rechts füllen (noch nicht mit einem Titel geprüft),
+Begleitstimmen werden weggelassen.
+
+Die Ansicht folgt der iOS-App: Pillen für Quelle und Modus (bei Radiant Lyrics mit Glanz), Zeilen
+werden mit Abstand zur gesungenen kleiner, blasser und unscharf, dazu Funken an der Füllkante
+(abschaltbar). Mausrad, Touchpad und Touch scrollen; beim nächsten Zeilenwechsel nach 3 Sekunden
+folgt sie wieder dem Song. Ein Klick auf ein Wort oder eine Zeile springt dorthin. Sie wird mit
+Direct2D auf Flächen des XAML-Compositors gezeichnet (`ui/lyrics_paint.rs`, `composition.rs`), eine
+unsichtbare `ScrollView` darüber nimmt die Eingaben an. Ein `SwapChainPanel` ginge nicht, weil
+WinUI 3 dafür den Hintergrund ausstanzt. Neu gezeichnet wird nur, was sich ändert; dem Bildtakt
+folgt die Ansicht nur, solange sich etwas bewegt.
+
+**Cover:** Sichtbare Cover werden zuerst geladen. Ist nichts Sichtbares offen, lädt die App die
+übrigen Album- und Künstlerbilder im Hintergrund vor (außer im Offline-Modus), weil der Server sie
+beim ersten Mal erst verkleinern muss.
 
 **Offline:** Bibliothek, Downloads, zwischengespeicherte Titel, zuletzt geladene Startseite/Favoriten und schon einmal
 geöffnete Playlists sind sichtbar; Änderungen am Server sind gesperrt.
 
 **Gegen einen echten Server geprüft** (Navidrome 0.64.2, ca. 38.000 Titel): Anmelden, Sync
 (rund 20 s), Bibliotheksseiten samt Album- und Künstleransicht, Suche, Download, Wiedergabe (FLAC, MP3, M4A, WAV, WMA), Radio, Lyrics,
-Windows-Mediensteuerung, Stream-Cache, Vorab-Caching, Queue-Sync, Taskleisten-Knöpfe (über die Fensternachricht); Favorit und eigene Playlist anlegen/ändern/löschen über die API.
+Windows-Mediensteuerung, Stream-Cache, Vorab-Caching, Queue-Sync, nachgereichte Scrobbles, kontinuierliche Wiedergabe (ähnliche Songs),
+Crossfade, Taskleisten-Knöpfe (über die Fensternachricht); Favorit und eigene Playlist anlegen/ändern/löschen über die API;
+Playlist umbenennen, Cover hochladen, sortieren und Titel daraus entfernen in der App;
+Radiant Lyrics (auch offline aus dem Speicher) und LRCLIB.
 
-**Noch nicht geprüft:** die Rechtsklick-Menüs an Titeln,
+**Noch nicht geprüft:** die meisten Einträge der Rechtsklick-Menüs an Titeln,
 Wechsel des Ausgabegeräts, die physischen Medientasten (geprüft ist die Windows-Schnittstelle
 dahinter).
 
 **Fehlt noch:**
 
 - Smart Playlists und Playlist-Import (Spotify/CSV)
-- Playlists umbenennen, sortieren, Cover hochladen
-- Radiant Lyrics (wortgenau) und LRCLIB
-- Kontinuierliche Wiedergabe (ähnliche Titel, Mixe), Crossfade, Queue-Verlauf
+- Liste der gespeicherten Lyrics (Radiant Lyrics)
+- Queue-Verlauf
 - Teilen/Share-Links, Server-Scan, mehrere Adressen je Server
 - Audio-Analyse (BPM/Tonart), animierte Cover, Server-Badges, SFW-Modus, Sterne-Bewertung
 - Datenbank-Backup, Debug-Ansicht, Erscheinungsbild-Einstellungen
 - Eigene EQ-Presets, Download-Qualität, Aufräumen verwaister Dateien
-- Scrobbles im Offline-Modus zwischenspeichern
 - RTL-Spiegelung für Arabisch und Jiddisch, lokalisierte Namen der EQ-Presets
-- Installer
 
 **Nicht relevant unter Windows:** Apple Watch, Widgets, Live Activities, SharePlay, Haptik.
 

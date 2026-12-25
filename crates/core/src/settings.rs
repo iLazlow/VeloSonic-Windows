@@ -43,6 +43,28 @@ pub enum ReplayGainMode {
     Album,
 }
 
+/// Sizes of one continuous playback batch, as on iOS.
+pub const MIX_LIMITS: [u32; 6] = [1, 5, 10, 20, 50, 100];
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub enum MixMode {
+    #[default]
+    Similar,
+    Artist,
+    Genre,
+    Global,
+}
+
+/// Where lyrics come from when Radiant Lyrics has none.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub enum LyricsSource {
+    /// The server, then LRCLIB.
+    #[default]
+    Auto,
+    Server,
+    Lrclib,
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Settings {
@@ -61,6 +83,19 @@ pub struct Settings {
     pub cache_limit_mb: u32,
     pub precache: bool,
     pub precache_count: u32,
+    /// Keep playing once the queue runs out.
+    pub continuous: bool,
+    pub continuous_mode: MixMode,
+    pub mix_limit: u32,
+    pub sonic_similar: bool,
+    pub crossfade: bool,
+    pub crossfade_seconds: u32,
+    pub lyrics_source: LyricsSource,
+    pub radiant: bool,
+    pub radiant_romanize: bool,
+    pub radiant_synthesize: bool,
+    /// Sparks where the singing has got to.
+    pub radiant_sparkles: bool,
 }
 
 impl Default for Settings {
@@ -79,6 +114,17 @@ impl Default for Settings {
             cache_limit_mb: 500,
             precache: false,
             precache_count: 3,
+            continuous: false,
+            continuous_mode: MixMode::Similar,
+            mix_limit: 20,
+            sonic_similar: false,
+            crossfade: false,
+            crossfade_seconds: 5,
+            lyrics_source: LyricsSource::Auto,
+            radiant: false,
+            radiant_romanize: false,
+            radiant_synthesize: false,
+            radiant_sparkles: true,
         }
     }
 }

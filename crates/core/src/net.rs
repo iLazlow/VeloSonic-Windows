@@ -1,22 +1,35 @@
 //! One HTTP setup for the whole app.
 use std::io::Read;
 use std::path::Path;
+use std::sync::OnceLock;
 use std::time::Duration;
 
 use ureq::tls::{RootCerts, TlsConfig};
 
 /// Certificates are checked against the Windows store, so private CAs work.
+/// Certificates are checked the way Windows does it.
+pub(crate) fn tls() -> TlsConfig {
+    TlsConfig::builder()
+        .root_certs(RootCerts::PlatformVerifier)
+        .build()
+}
+
 pub fn agent() -> ureq::Agent {
     ureq::Agent::config_builder()
         .timeout_connect(Some(Duration::from_secs(10)))
         .timeout_recv_response(Some(Duration::from_secs(30)))
-        .tls_config(
-            TlsConfig::builder()
-                .root_certs(RootCerts::PlatformVerifier)
-                .build(),
-        )
+        // A screen full of covers wants many connections, and soon the next screen.
+        .max_idle_connections(24)
+        .max_idle_connections_per_host(24)
+        .tls_config(tls())
         .build()
         .into()
+}
+
+/// One for all downloads, so that they reuse connections instead of shaking hands anew.
+fn downloader() -> &'static ureq::Agent {
+    static AGENT: OnceLock<ureq::Agent> = OnceLock::new();
+    AGENT.get_or_init(agent)
 }
 
 /// The "now playing" text a web radio puts into its stream, if it has one.
@@ -55,7 +68,7 @@ fn parse_stream_title(block: &[u8]) -> Option<String> {
 
 /// Writes `url` to `target`, going through a temporary file so a partial download never counts.
 pub fn download(url: &str, target: &Path) -> Result<(), String> {
-    let response = agent().get(url).call().map_err(|e| e.to_string())?;
+    let response = downloader().get(url).call().map_err(|e| e.to_string())?;
     // Errors arrive as a successful response holding XML or JSON.
     let kind = response
         .headers()

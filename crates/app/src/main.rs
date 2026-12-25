@@ -1,6 +1,8 @@
 #![windows_subsystem = "windows"]
 
 mod app;
+mod composition;
+mod file_dialog;
 mod media;
 mod memo;
 mod shell;

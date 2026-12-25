@@ -1,8 +1,143 @@
 //! Cover art with a disk cache.
+//!
+//! The server takes a while to scale a picture for the first time, so covers are fetched by a
+//! few threads of their own: those on screen first, and when none is waiting, the rest of the
+//! library ahead of time.
+use std::collections::{HashMap, VecDeque};
 use std::path::PathBuf;
+use std::sync::{Arc, Condvar, LazyLock, Mutex, Weak};
+use std::time::Duration;
 
 use velosonic_core::net::download;
 use windows_reactor::*;
+
+const WORKERS: usize = 12;
+/// Of these, how many may load ahead; the others stay free for what comes on screen.
+const AHEAD: usize = 4;
+
+/// One picture someone on screen waits for.
+struct Waiter {
+    /// Gone once the cover scrolled away or shows something else.
+    alive: Weak<()>,
+    done: Box<dyn FnOnce() + Send>,
+}
+
+struct Wanted {
+    url: String,
+    waiters: Vec<Waiter>,
+}
+
+#[derive(Default)]
+struct Queue {
+    /// The covers on screen, in the order they appeared.
+    order: VecDeque<PathBuf>,
+    wanted: HashMap<PathBuf, Wanted>,
+    later: VecDeque<(String, PathBuf)>,
+    ahead: usize,
+    /// Failures in a row while loading ahead.
+    failed: usize,
+}
+
+enum Job {
+    Shown(PathBuf, String, Vec<Waiter>),
+    Ahead(String, PathBuf),
+}
+
+impl Queue {
+    fn want(&mut self, url: String, path: PathBuf, waiter: Waiter) {
+        match self.wanted.get_mut(&path) {
+            Some(wanted) => wanted.waiters.push(waiter),
+            None => {
+                self.order.push_back(path.clone());
+                self.wanted.insert(
+                    path,
+                    Wanted {
+                        url,
+                        waiters: vec![waiter],
+                    },
+                );
+            }
+        }
+    }
+
+    fn next(&mut self) -> Option<Job> {
+        while let Some(path) = self.order.pop_front() {
+            let Some(mut wanted) = self.wanted.remove(&path) else {
+                continue;
+            };
+            // Rows that were scrolled past need no picture anymore.
+            wanted.waiters.retain(|w| w.alive.strong_count() > 0);
+            if !wanted.waiters.is_empty() {
+                return Some(Job::Shown(path, wanted.url, wanted.waiters));
+            }
+        }
+        if self.ahead >= AHEAD {
+            return None;
+        }
+        let (url, path) = self.later.pop_front()?;
+        self.ahead += 1;
+        Some(Job::Ahead(url, path))
+    }
+}
+
+static QUEUE: LazyLock<Arc<(Mutex<Queue>, Condvar)>> = LazyLock::new(|| {
+    let shared = Arc::new((Mutex::new(Queue::default()), Condvar::new()));
+    for _ in 0..WORKERS {
+        let shared = shared.clone();
+        std::thread::spawn(move || work(&shared));
+    }
+    shared
+});
+
+fn work((queue, more): &(Mutex<Queue>, Condvar)) {
+    let lock = || queue.lock().unwrap_or_else(|e| e.into_inner());
+    loop {
+        let job = {
+            let mut queue = lock();
+            loop {
+                if let Some(job) = queue.next() {
+                    break job;
+                }
+                queue = more.wait(queue).unwrap_or_else(|e| e.into_inner());
+            }
+        };
+        match job {
+            Job::Shown(path, url, waiters) => {
+                if !path.exists() && download(&url, &path).is_err() {
+                    // Networks and servers hiccup; one more try.
+                    std::thread::sleep(Duration::from_millis(800));
+                    let _ = download(&url, &path);
+                }
+                for waiter in waiters {
+                    (waiter.done)();
+                }
+            }
+            Job::Ahead(url, path) => {
+                let ok = path.exists() || download(&url, &path).is_ok();
+                let mut queue = lock();
+                queue.ahead -= 1;
+                queue.failed = if ok { 0 } else { queue.failed + 1 };
+                // Probably no connection: do not run through the whole list failing.
+                if queue.failed >= 10 {
+                    queue.later.clear();
+                }
+                drop(queue);
+                more.notify_one();
+            }
+        }
+    }
+}
+
+/// Fetches these `(url, path)` pictures when there is nothing else to do; replaces the list
+/// given before.
+pub fn load_ahead(pictures: Vec<(String, PathBuf)>) {
+    let (queue, more) = &**QUEUE;
+    let mut waiting = queue.lock().unwrap_or_else(|e| e.into_inner());
+    waiting.later = pictures.into();
+    waiting.failed = 0;
+    drop(waiting);
+    more.notify_all();
+}
 
 #[derive(Clone, PartialEq)]
 pub struct CoverInput {
@@ -15,21 +150,32 @@ pub struct CoverInput {
 
 pub struct Cover {
     ready: Option<PathBuf>,
+    /// Replaced with each new picture, so the queue knows which are still wanted.
+    wanted: Arc<()>,
 }
 
 impl Cover {
     fn load(&mut self, input: &CoverInput, context: &ComponentContext<Self>) {
         self.ready = None;
+        self.wanted = Arc::new(());
         let Some((url, path)) = input.source.clone() else {
             return;
         };
         if path.exists() {
             self.ready = Some(path);
         } else if !url.is_empty() {
-            _ = context.spawn_background(move |_| {
-                let _ = download(&url, &path);
-                path
-            });
+            let completion = context.completion();
+            let shown = path.clone();
+            let waiter = Waiter {
+                alive: Arc::downgrade(&self.wanted),
+                done: Box::new(move || _ = completion.complete(shown)),
+            };
+            let (queue, more) = &**QUEUE;
+            queue
+                .lock()
+                .unwrap_or_else(|e| e.into_inner())
+                .want(url, path, waiter);
+            more.notify_one();
         }
     }
 }
@@ -39,7 +185,10 @@ impl Component for Cover {
     type Message = PathBuf;
 
     fn create(input: &CoverInput, context: &ComponentContext<Self>) -> Self {
-        let mut cover = Self { ready: None };
+        let mut cover = Self {
+            ready: None,
+            wanted: Arc::new(()),
+        };
         cover.load(input, context);
         cover
     }
@@ -117,4 +266,30 @@ pub fn avatar(source: Option<(String, PathBuf)>, name: &str, size: f64) -> View 
         radius: size / 2.0,
         initial,
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn what_is_on_screen_comes_first_and_only_once() {
+        let mut queue = Queue::default();
+        let waiter = |alive: &Arc<()>| Waiter {
+            alive: Arc::downgrade(alive),
+            done: Box::new(|| {}),
+        };
+        let (here, gone) = (Arc::new(()), Arc::new(()));
+        queue.later = [("l".into(), "later".into())].into();
+        queue.want("a".into(), "scrolled-past".into(), waiter(&gone));
+        queue.want("b".into(), "shown".into(), waiter(&here));
+        queue.want("b".into(), "shown".into(), waiter(&here));
+        drop(gone);
+        let Some(Job::Shown(path, _, waiters)) = queue.next() else {
+            panic!("nothing shown");
+        };
+        assert_eq!((path, waiters.len()), (PathBuf::from("shown"), 2));
+        assert!(matches!(queue.next(), Some(Job::Ahead(..))));
+        assert!(queue.next().is_none());
+    }
 }

@@ -31,6 +31,9 @@ pub enum Command {
     Prepare {
         source: Option<(Source, Option<Source>)>,
         gain: f32,
+        /// Seconds to crossfade into it, 0 to join without a gap. Only applies if both
+        /// tracks are completely there by then.
+        fade: f64,
     },
     Play,
     Pause,
@@ -175,13 +178,28 @@ impl Decoder {
     }
 }
 
+/// What every output obeys, also the one that is fading out.
+#[derive(Default)]
+struct Controls {
+    volume: AtomicU64,
+    paused: AtomicBool,
+}
+
 /// Samples waiting for the sound card.
 #[derive(Default)]
 struct Ring {
     samples: Mutex<VecDeque<f32>>,
-    volume: AtomicU64,
-    paused: AtomicBool,
+    controls: Arc<Controls>,
     broken: AtomicBool,
+}
+
+impl Ring {
+    fn new(controls: &Arc<Controls>) -> Arc<Self> {
+        Arc::new(Self {
+            controls: controls.clone(),
+            ..Default::default()
+        })
+    }
 }
 
 struct Output {
@@ -206,10 +224,10 @@ fn open_output(ring: &Arc<Ring>, rate: u32, channels: usize) -> Result<Output, S
             config,
             move |out: &mut [f32], _: &cpal::OutputCallbackInfo| {
                 out.fill(0.0);
-                if data.paused.load(Ordering::Relaxed) {
+                if data.controls.paused.load(Ordering::Relaxed) {
                     return;
                 }
-                let volume = f32::from_bits(data.volume.load(Ordering::Relaxed) as u32);
+                let volume = f32::from_bits(data.controls.volume.load(Ordering::Relaxed) as u32);
                 let mut samples = data.samples.lock().unwrap();
                 let n = out.len().min(samples.len());
                 for (slot, sample) in out.iter_mut().zip(samples.drain(..n)) {
@@ -245,7 +263,7 @@ enum Message {
 #[derive(Clone)]
 pub struct Engine {
     commands: Sender<Message>,
-    ring: Arc<Ring>,
+    controls: Arc<Controls>,
     /// Queued commands that must not wait behind a blocking network read.
     pending: Arc<AtomicUsize>,
 }
@@ -262,16 +280,18 @@ impl Engine {
         let (commands, inbox) = mpsc::channel();
         let (events, outbox) = mpsc::channel();
         let loopback = commands.clone();
-        let ring = Arc::new(Ring::default());
+        let controls = Arc::new(Controls::default());
         let pending = Arc::new(AtomicUsize::new(0));
-        let (shared_ring, shared_pending) = (ring.clone(), pending.clone());
+        let (shared_controls, shared_pending) = (controls.clone(), pending.clone());
         std::thread::Builder::new()
             .name("audio".into())
-            .spawn(move || Player::new(loopback, events, shared_ring, shared_pending).run(inbox))
+            .spawn(move || {
+                Player::new(loopback, events, shared_controls, shared_pending).run(inbox)
+            })
             .expect("cannot start the audio thread");
         let engine = Self {
             commands,
-            ring,
+            controls,
             pending,
         };
         (engine, outbox)
@@ -280,7 +300,7 @@ impl Engine {
     pub fn send(&self, command: Command) {
         // Silence at once, even if the audio thread is busy.
         if matches!(command, Command::Pause) {
-            self.ring.paused.store(true, Ordering::Relaxed);
+            self.controls.paused.store(true, Ordering::Relaxed);
         }
         if interrupts(&command) {
             self.pending.fetch_add(1, Ordering::Relaxed);
@@ -292,10 +312,19 @@ impl Engine {
 struct Player {
     loopback: Sender<Message>,
     events: Sender<Event>,
+    controls: Arc<Controls>,
     ring: Arc<Ring>,
     output: Option<Output>,
     current: Option<Box<Decoder>>,
     next: Option<Box<Decoder>>,
+    /// Decoded samples held back, so the end of a track is known before it is heard.
+    ahead: VecDeque<f32>,
+    /// Seconds to crossfade into `next`.
+    fade: f64,
+    /// Frames done and total of the current fade-in.
+    fade_in: Option<(u64, u64)>,
+    /// The previous track while it fades out, on an output of its own.
+    outgoing: Option<(Output, Arc<Ring>)>,
     equalizer: Equalizer,
     eq: (bool, [f32; 10]),
     state: State,
@@ -316,18 +345,24 @@ impl Player {
     fn new(
         loopback: Sender<Message>,
         events: Sender<Event>,
-        ring: Arc<Ring>,
+        controls: Arc<Controls>,
         pending: Arc<AtomicUsize>,
     ) -> Self {
-        ring.volume
+        controls
+            .volume
             .store(u64::from(1f32.to_bits()), Ordering::Relaxed);
         Self {
             loopback,
             events,
-            ring,
+            ring: Ring::new(&controls),
+            controls,
             output: None,
             current: None,
             next: None,
+            ahead: VecDeque::new(),
+            fade: 0.0,
+            fade_in: None,
+            outgoing: None,
             equalizer: Equalizer::default(),
             eq: (false, [0.0; 10]),
             state: State::Stopped,
@@ -402,9 +437,52 @@ impl Player {
         self.prepare_generation += 1;
         self.current = None;
         self.next = None;
+        self.fade = 0.0;
+        self.drop_held();
         self.flush(0.0);
         self.output = None;
         self.set_state(State::Stopped);
+    }
+
+    /// Forgets what is held back and any fade under way.
+    fn drop_held(&mut self) {
+        self.ahead.clear();
+        self.fade_in = None;
+        self.outgoing = None;
+    }
+
+    /// Frames to keep in `ahead`. None for a track that is still arriving.
+    fn held_frames(&self, rate: u32) -> u64 {
+        match &self.current {
+            Some(decoder) if self.fade > 0.0 && decoder.gauge.complete() => {
+                (self.fade * f64::from(rate)) as u64
+            }
+            _ => 0,
+        }
+    }
+
+    /// Hands the first `count` held samples to the sound card.
+    fn feed(&mut self, count: usize) {
+        if count == 0 {
+            return;
+        }
+        let Some(channels) = self.output.as_ref().map(|o| o.channels) else {
+            return;
+        };
+        let mut samples: Vec<f32> = self.ahead.drain(..count.min(self.ahead.len())).collect();
+        self.equalizer.process(&mut samples);
+        if let Some((done, total)) = &mut self.fade_in {
+            for frame in samples.chunks_mut(channels) {
+                let level = (*done as f32 / *total as f32).min(1.0);
+                frame.iter_mut().for_each(|s| *s *= level);
+                *done += 1;
+            }
+            if done >= total {
+                self.fade_in = None;
+            }
+        }
+        self.queued += (samples.len() / channels) as u64;
+        self.ring.samples.lock().unwrap().extend(samples);
     }
 
     fn fail(&mut self, message: String) {
@@ -433,19 +511,26 @@ impl Player {
         Ok(())
     }
 
-    /// Decodes ahead by about half a second. Returns whether more work is waiting.
+    /// Keeps about half a second with the sound card, plus what a crossfade holds back.
+    /// Returns whether more work is waiting.
     fn fill(&mut self) -> bool {
         if self.ring.broken.load(Ordering::Relaxed) && self.current.is_some() {
             // The default device changed or vanished: keep the position and reopen.
             let position = self.position();
             self.output = None;
+            self.outgoing = None;
             self.flush(position);
             if let Err(e) = self.begin() {
                 self.fail(e);
                 return false;
             }
         }
-        let Some(rate) = self.output.as_ref().map(|o| o.rate) else {
+        if self.outgoing.as_ref().is_some_and(|(_, ring)| {
+            ring.broken.load(Ordering::Relaxed) || ring.samples.lock().unwrap().is_empty()
+        }) {
+            self.outgoing = None;
+        }
+        let Some((rate, channels)) = self.output.as_ref().map(|o| (o.rate, o.channels)) else {
             return false;
         };
         if self.current.is_none() {
@@ -458,7 +543,20 @@ impl Player {
             }
             return false;
         }
-        if self.buffered_frames() >= u64::from(rate / 2) {
+        let target = u64::from(rate / 2);
+        let held = self.held_frames(rate);
+        let buffered = self.buffered_frames();
+        if buffered < target {
+            let spare = (self.ahead.len() / channels).saturating_sub(held as usize);
+            let mut frames = spare.min((target - buffered) as usize);
+            // Running low: what is held back matters less than a dropout.
+            let low = u64::from(rate / 10);
+            if buffered + (frames as u64) < low {
+                frames = (self.ahead.len() / channels).min((low - buffered) as usize);
+            }
+            self.feed(frames * channels);
+        }
+        if self.buffered_frames() + (self.ahead.len() / channels) as u64 >= target + held {
             return false;
         }
 
@@ -497,33 +595,42 @@ impl Player {
         let decoder = self.current.as_mut().unwrap();
         if decoder.rate != rate {
             // Format changed inside the stream.
+            self.ahead.clear();
             if let Err(e) = self.begin() {
                 self.fail(e);
             }
             return true;
         }
-        let mut samples = std::mem::take(&mut decoder.scratch);
-        if decoder.gain != 1.0 {
-            samples.iter_mut().for_each(|s| *s *= decoder.gain);
-        }
-        self.equalizer.process(&mut samples);
-        self.queued += (samples.len() / decoder.channels) as u64;
-        self.ring.samples.lock().unwrap().extend(samples.iter());
-        // Hand the allocation back to the decoder.
-        samples.clear();
-        decoder.scratch = samples;
+        let gain = decoder.gain;
+        self.ahead
+            .extend(decoder.scratch.drain(..).map(|s| s * gain));
         true
     }
 
     fn end_of_track(&mut self) -> bool {
+        let Some((rate, channels)) = self.output.as_ref().map(|o| (o.rate, o.channels)) else {
+            return false;
+        };
+        let complete = |d: &Option<Box<Decoder>>| d.as_ref().is_some_and(|d| d.gauge.complete());
+        // A tail of less than a quarter second is not worth fading.
+        if self.fade > 0.0
+            && complete(&self.current)
+            && complete(&self.next)
+            && self.ahead.len() / channels >= (rate / 4) as usize
+        {
+            return self.want_play && self.crossfade();
+        }
+        self.feed(self.ahead.len());
         let same_format = |a: &Decoder, b: &Decoder| a.rate == b.rate && a.channels == b.channels;
         match (&self.current, &self.next) {
             (Some(a), Some(b)) if same_format(a, b) => {
-                // Gapless: the next samples go straight behind the ones still buffered.
                 let tail = self.buffered_frames();
+                // Announce it when it is about to be heard, not seconds before.
+                if tail > u64::from(rate / 2) {
+                    return false;
+                }
+                // Gapless: the next samples go straight behind the ones still buffered.
                 self.current = self.next.take();
-                let rate = self.output.as_ref().map_or(1, |o| o.rate);
-                self.queued = 0;
                 self.base = -(tail as f64) / f64::from(rate);
                 self.queued = tail;
                 let _ = self.events.send(Event::Advanced);
@@ -550,6 +657,57 @@ impl Player {
         }
     }
 
+    /// Lets the held tail fade out on the old output while `next` fades in on a new one.
+    fn crossfade(&mut self) -> bool {
+        let (Some(next), Some(output)) = (&self.next, &self.output) else {
+            return false;
+        };
+        let (old_rate, old_channels) = (output.rate, output.channels);
+        let ring = Ring::new(&self.controls);
+        let opened = match open_output(&ring, next.rate, next.channels) {
+            Ok(opened) => opened,
+            Err(_) => {
+                // No second output: join them without a fade.
+                self.fade = 0.0;
+                return true;
+            }
+        };
+        // What the old output still has to play before the tail starts.
+        let lead = self.buffered_frames() as f64 / f64::from(old_rate);
+        let mut tail: Vec<f32> = self.ahead.drain(..).collect();
+        self.equalizer.process(&mut tail);
+        let frames = tail.len() / old_channels;
+        for (i, frame) in tail.chunks_mut(old_channels).enumerate() {
+            let level = 1.0 - i as f32 / frames as f32;
+            frame.iter_mut().for_each(|s| *s *= level);
+        }
+        self.ring.samples.lock().unwrap().extend(tail);
+
+        let (rate, channels) = (opened.rate, opened.channels);
+        let silence = (lead * f64::from(rate)) as u64;
+        ring.samples
+            .lock()
+            .unwrap()
+            .resize(silence as usize * channels, 0.0);
+        let old_ring = std::mem::replace(&mut self.ring, ring);
+        self.outgoing = self.output.replace(opened).map(|o| (o, old_ring));
+        self.current = self.next.take();
+        self.equalizer
+            .configure(self.eq.0, &self.eq.1, rate, channels);
+        self.queued = silence;
+        self.base = -lead;
+        let overlap = frames as f64 / f64::from(old_rate);
+        self.fade_in = Some((0, (overlap * f64::from(rate)).max(1.0) as u64));
+        let _ = self.events.send(Event::Advanced);
+        true
+    }
+
+    fn outputs(&self) -> impl Iterator<Item = &Output> {
+        self.output
+            .iter()
+            .chain(self.outgoing.iter().map(|(o, _)| o))
+    }
+
     fn handle(&mut self, message: Message) {
         match message {
             Message::Command(command) => {
@@ -569,7 +727,9 @@ impl Player {
                 let started = result.and_then(|decoder| {
                     self.current = Some(decoder);
                     self.flush(start);
-                    self.ring.paused.store(!self.want_play, Ordering::Relaxed);
+                    self.controls
+                        .paused
+                        .store(!self.want_play, Ordering::Relaxed);
                     self.begin()
                 });
                 match started {
@@ -626,9 +786,10 @@ impl Player {
                     });
                 });
             }
-            Command::Prepare { source, gain } => {
+            Command::Prepare { source, gain, fade } => {
                 self.prepare_generation += 1;
                 self.next = None;
+                self.fade = if source.is_some() { fade } else { 0.0 };
                 if let Some((source, fallback)) = source {
                     let generation = self.prepare_generation;
                     let loopback = self.loopback.clone();
@@ -646,8 +807,8 @@ impl Player {
             Command::Play => {
                 self.want_play = true;
                 if self.current.is_some() {
-                    self.ring.paused.store(false, Ordering::Relaxed);
-                    if let Some(output) = &self.output {
+                    self.controls.paused.store(false, Ordering::Relaxed);
+                    for output in self.outputs() {
                         let _ = output.stream.play();
                     }
                     self.set_state(State::Playing);
@@ -656,8 +817,8 @@ impl Player {
             Command::Pause => {
                 self.want_play = false;
                 if self.current.is_some() {
-                    self.ring.paused.store(true, Ordering::Relaxed);
-                    if let Some(output) = &self.output {
+                    self.controls.paused.store(true, Ordering::Relaxed);
+                    for output in self.outputs() {
                         let _ = output.stream.pause();
                     }
                     self.set_state(State::Paused);
@@ -670,6 +831,7 @@ impl Player {
                 };
                 match decoder.seek(seconds) {
                     Ok(()) => {
+                        self.drop_held();
                         self.flush(seconds);
                         let _ = self.events.send(Event::Position(seconds));
                     }
@@ -683,7 +845,7 @@ impl Player {
             Command::Volume(volume) => {
                 // Squared so the slider feels even to the ear.
                 let v = volume.clamp(0.0, 1.0);
-                self.ring
+                self.controls
                     .volume
                     .store(u64::from((v * v).to_bits()), Ordering::Relaxed);
             }

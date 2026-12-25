@@ -7,9 +7,13 @@ use velosonic_core::l10n::t;
 use windows::Media::SystemMediaTransportControls;
 use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, PROPERTYKEY, WPARAM};
 use windows::Win32::System::Com::StructuredStorage::PROPVARIANT;
-use windows::Win32::System::Com::{CLSCTX_INPROC_SERVER, CoCreateInstance, IPersistFile};
+use windows::Win32::System::Com::{
+    CLSCTX_INPROC_SERVER, CoCreateInstance, IPersistFile, STGM_READ,
+};
+use windows::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows::Win32::System::Registry::{HKEY_CURRENT_USER, REG_SZ, RegSetKeyValueW};
 use windows::Win32::System::WinRT::ISystemMediaTransportControlsInterop;
+use windows::Win32::UI::HiDpi::{GetDpiForWindow, GetSystemMetricsForDpi};
 use windows::Win32::UI::Shell::PropertiesSystem::IPropertyStore;
 use windows::Win32::UI::Shell::{
     DefSubclassProc, IShellLinkW, ITaskbarList3, SetCurrentProcessExplicitAppUserModelID,
@@ -17,7 +21,8 @@ use windows::Win32::UI::Shell::{
     THBF_HIDDEN, THBN_CLICKED, THUMBBUTTON, TaskbarList,
 };
 use windows::Win32::UI::WindowsAndMessaging::{
-    CreateIcon, HICON, RegisterWindowMessageW, WM_COMMAND,
+    CreateIcon, HICON, ICON_BIG, ICON_SMALL, IMAGE_ICON, LR_DEFAULTCOLOR, LoadImageW,
+    RegisterWindowMessageW, SM_CXICON, SM_CXSMICON, SendMessageW, WM_COMMAND, WM_SETICON,
 };
 use windows::core::{GUID, HSTRING, Interface, PCWSTR, w};
 
@@ -61,11 +66,12 @@ pub fn create_start_menu_entry() {
     if std::env::var_os("VELOSONIC_DATA_DIR").is_some() && link.exists() {
         return;
     }
-    let wide = |text: &str| -> Vec<u8> { text.encode_utf16().flat_map(u16::to_le_bytes).collect() };
+    // Someone else's shortcut stays as it is, and so does ours while its program exists:
+    // a development build must not take over the entry of the installed app.
     if let Ok(existing) = std::fs::read(&link) {
-        let holds = |needle: Vec<u8>| existing.windows(needle.len()).any(|w| w == needle);
-        // Someone else's shortcut stays as it is; ours only changes when the program moved.
-        if !holds(wide(APP_ID)) || holds(wide(&exe.to_string_lossy())) {
+        let id: Vec<u8> = APP_ID.encode_utf16().flat_map(u16::to_le_bytes).collect();
+        let ours = existing.windows(id.len()).any(|w| w == id);
+        if !ours || link_target(&link).is_some_and(|target| target.exists()) {
             return;
         }
     }
@@ -86,6 +92,50 @@ pub fn create_start_menu_entry() {
         }
     };
     let _ = write();
+}
+
+/// The program a shortcut starts.
+fn link_target(link: &std::path::Path) -> Option<std::path::PathBuf> {
+    let mut path = [0u16; 1024];
+    unsafe {
+        let shortcut: IShellLinkW =
+            CoCreateInstance(&ShellLink, None, CLSCTX_INPROC_SERVER).ok()?;
+        let file: IPersistFile = shortcut.cast().ok()?;
+        file.Load(&HSTRING::from(link.as_os_str()), STGM_READ)
+            .ok()?;
+        shortcut.GetPath(&mut path, std::ptr::null_mut(), 0).ok()?;
+    }
+    let length = path.iter().position(|unit| *unit == 0)?;
+    (length > 0).then(|| String::from_utf16_lossy(&path[..length]).into())
+}
+
+/// Gives the window the executable's icon; a WinUI window starts without one.
+fn set_window_icon(window: HWND) {
+    let Ok(module) = (unsafe { GetModuleHandleW(None) }) else {
+        return;
+    };
+    for (kind, size) in [(ICON_SMALL, SM_CXSMICON), (ICON_BIG, SM_CXICON)] {
+        unsafe {
+            let size = GetSystemMetricsForDpi(size, GetDpiForWindow(window));
+            // Resource 1 is the icon `build.rs` embeds.
+            let Ok(icon) = LoadImageW(
+                Some(module.into()),
+                PCWSTR(std::ptr::without_provenance(1)),
+                IMAGE_ICON,
+                size,
+                size,
+                LR_DEFAULTCOLOR,
+            ) else {
+                continue;
+            };
+            SendMessageW(
+                window,
+                WM_SETICON,
+                Some(WPARAM(kind as usize)),
+                Some(LPARAM(icon.0 as isize)),
+            );
+        }
+    }
 }
 
 /// White 32×32 transport symbols, drawn here so no icon files are needed.
@@ -223,6 +273,7 @@ unsafe extern "system" fn procedure(
 /// Adds Previous, Play/Pause and Next below the taskbar preview. UI thread only.
 pub fn attach(hwnd: usize, events: Sender<External>) {
     let window = HWND(hwnd as *mut std::ffi::c_void);
+    set_window_icon(window);
     let Ok(taskbar) =
         (unsafe { CoCreateInstance::<_, ITaskbarList3>(&TaskbarList, None, CLSCTX_INPROC_SERVER) })
     else {

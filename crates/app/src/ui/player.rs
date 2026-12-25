@@ -193,11 +193,7 @@ pub fn bar(app: &VeloSonic, emit: &Emit) -> View {
         }
         (None, Some(track)) => (
             app.cover(track.server, track.cover_art.as_deref()),
-            if track.is_explicit() {
-                format!("{}  {EXPLICIT}", track.title)
-            } else {
-                track.title.clone()
-            },
+            track.title.clone(),
             track.artist.clone(),
         ),
         (None, None) => (None, String::new(), String::new()),
@@ -231,12 +227,20 @@ pub fn bar(app: &VeloSonic, emit: &Emit) -> View {
                             .margin(Thickness::new(-2.0, 0.0, 0.0, 0.0))
                             .horizontal_alignment(HorizontalAlignment::Left)
                             .on_click(open())
-                            .content(marquee(MarqueeInput {
-                                text: name,
-                                size: 15.0,
-                                weight: FontWeight::SEMI_BOLD,
-                                width: 276.0,
-                                centered: false,
+                            .content(row(6.0, {
+                                let explicit =
+                                    app.current().is_some_and(|track| track.is_explicit());
+                                let mut parts = vec![marquee(MarqueeInput {
+                                    text: name,
+                                    size: 15.0,
+                                    weight: FontWeight::SEMI_BOLD,
+                                    width: if explicit { 256.0 } else { 276.0 },
+                                    centered: false,
+                                })];
+                                if explicit {
+                                    parts.push(explicit_badge());
+                                }
+                                parts
                             })),
                         second,
                     ))
@@ -314,7 +318,7 @@ pub fn queue(app: &VeloSonic, emit: &Emit) -> View {
     let len = tracks.len();
     page(
         head,
-        virtual_list(app.revision, len, move |i| {
+        virtual_list(app, 0, len, move |i| {
             let track = &tracks[i];
             let mut name = line(&track.title);
             if i == current {

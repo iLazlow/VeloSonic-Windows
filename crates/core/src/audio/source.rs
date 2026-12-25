@@ -100,6 +100,14 @@ impl Gauge {
         })
     }
 
+    /// Whether the whole track is here: a file, or a finished download.
+    pub(super) fn complete(&self) -> bool {
+        self.shared.as_ref().is_none_or(|shared| {
+            let p = shared.progress.lock().unwrap();
+            p.done && !p.failed
+        })
+    }
+
     pub(super) fn make_interruptible(&self) {
         if let Some(shared) = &self.shared {
             shared.interruptible.store(true, Ordering::Relaxed);

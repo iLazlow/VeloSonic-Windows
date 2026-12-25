@@ -5,6 +5,7 @@ use std::collections::HashSet;
 use std::fs::{self, File};
 use std::io;
 use std::path::{Path, PathBuf};
+use std::sync::Mutex;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::SystemTime;
 
@@ -13,13 +14,24 @@ use crate::paths;
 /// Size budget in bytes; the settings change it.
 static LIMIT: AtomicU64 = AtomicU64::new(500 * 1024 * 1024);
 
+/// File keys of the playing and the upcoming songs, which eviction leaves alone.
+static PROTECTED: Mutex<Vec<String>> = Mutex::new(Vec::new());
+
+pub fn protect(keys: Vec<String>) {
+    *PROTECTED.lock().unwrap() = keys;
+}
+
 pub fn set_limit(megabytes: u32) {
     LIMIT.store(u64::from(megabytes) * 1024 * 1024, Ordering::Relaxed);
 }
 
 /// Removes old songs until the cache fits its limit again.
 pub fn trim() {
-    evict(&dir(), LIMIT.load(Ordering::Relaxed));
+    evict(
+        &dir(),
+        LIMIT.load(Ordering::Relaxed),
+        &PROTECTED.lock().unwrap(),
+    );
 }
 
 /// Downloads a song into the cache ahead of playing it.
@@ -119,13 +131,17 @@ pub(crate) fn keep(buffer: &Path, target: &Path) -> io::Result<()> {
         fs::rename(&temp, target)?;
     }
     if let Some(folder) = target.parent() {
-        evict(folder, LIMIT.load(Ordering::Relaxed));
+        evict(
+            folder,
+            LIMIT.load(Ordering::Relaxed),
+            &PROTECTED.lock().unwrap(),
+        );
     }
     Ok(())
 }
 
 /// Removes the least recently used files until the rest fits.
-fn evict(folder: &Path, limit: u64) {
+fn evict(folder: &Path, limit: u64, protected: &[String]) {
     let mut all: Vec<(SystemTime, u64, PathBuf)> = fs::read_dir(folder)
         .into_iter()
         .flatten()
@@ -140,6 +156,13 @@ fn evict(folder: &Path, limit: u64) {
     for (_, size, path) in all {
         if total <= limit {
             break;
+        }
+        let name = path
+            .file_name()
+            .and_then(|n| n.to_str())
+            .unwrap_or_default();
+        if protected.iter().any(|key| key == key_of(name)) {
+            continue;
         }
         if fs::remove_file(path).is_ok() {
             total -= size;
@@ -171,9 +194,12 @@ mod tests {
             file.set_modified(SystemTime::now() - std::time::Duration::from_secs(age))
                 .unwrap();
         }
-        evict(&folder, 20);
+        evict(&folder, 20, &[]);
         assert!(!folder.join("old").exists());
         assert!(folder.join("middle").exists() && folder.join("new").exists());
+        // A protected song stays, however old it is.
+        evict(&folder, 10, &["middle".to_string()]);
+        assert!(folder.join("middle").exists() && !folder.join("new").exists());
         fs::remove_dir_all(folder).unwrap();
     }
 }

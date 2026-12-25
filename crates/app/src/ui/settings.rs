@@ -7,7 +7,10 @@ use windows_reactor::*;
 
 use super::widgets::*;
 use super::{Emit, send};
-use crate::app::{CACHE_LIMITS, Message, PRECACHE_COUNTS, STREAM_QUALITIES, VeloSonic};
+use crate::app::{
+    CACHE_LIMITS, LYRICS_SOURCES, MAX_CROSSFADE, MIX_MODES, Message, PRECACHE_COUNTS,
+    STREAM_QUALITIES, VeloSonic,
+};
 use crate::state::*;
 
 fn field(emit: &Emit, field: Field, label: &str, value: &str, hint: &str) -> View {
@@ -329,58 +332,191 @@ pub fn playback_page(app: &VeloSonic, emit: &Emit) -> View {
     let quality = STREAM_QUALITIES
         .iter()
         .position(|q| q.1 == settings.stream_format.as_deref() && q.2 == settings.stream_kbps);
-    settings_page(
-        t("settings.playback"),
-        vec![
-            card(
-                t("settings.playback.scrobble"),
-                "",
-                switch(settings.scrobble, emit, Message::Scrobble),
+    let mut rows = vec![
+        card(
+            t("settings.playback.scrobble"),
+            "",
+            switch(settings.scrobble, emit, Message::Scrobble),
+        ),
+        card(
+            t("settings.playback.sync_queue"),
+            "",
+            switch(settings.sync_queue, emit, Message::SyncQueueEnabled),
+        ),
+        card(
+            t("common.label.quality"),
+            "",
+            combo(
+                STREAM_QUALITIES.iter().map(|q| q.0.to_string()).collect(),
+                quality,
+                emit,
+                Message::StreamQuality,
             ),
-            card(
-                t("settings.playback.sync_queue"),
-                "",
-                switch(settings.sync_queue, emit, Message::SyncQueueEnabled),
+        ),
+        card(
+            t("settings.playback.replaygain"),
+            "",
+            combo(
+                vec![
+                    t("common.status.off").to_string(),
+                    t("song_info.field.track").to_string(),
+                    t("common.label.album").to_string(),
+                ],
+                Some(gain),
+                emit,
+                Message::ReplayGain,
             ),
-            card(
-                t("common.label.quality"),
-                "",
-                combo(
-                    STREAM_QUALITIES.iter().map(|q| q.0.to_string()).collect(),
-                    quality,
-                    emit,
-                    Message::StreamQuality,
-                ),
+        ),
+        section(t("settings.playback.continuous_playback")),
+        card(
+            t("settings.playback.continuous_playback"),
+            "",
+            switch(settings.continuous, emit, Message::Continuous),
+        ),
+    ];
+    if settings.continuous {
+        let modes = MIX_MODES.map(|mode| {
+            t(match mode {
+                MixMode::Similar => "settings.playback.mode_similar_mix",
+                MixMode::Artist => "settings.playback.mode_artist_mix",
+                MixMode::Genre => "settings.playback.mode_genre_mix",
+                MixMode::Global => "settings.playback.mode_global_mix",
+            })
+            .to_string()
+        });
+        rows.push(card(
+            t("common.label.mode"),
+            "",
+            combo(
+                modes.to_vec(),
+                MIX_MODES
+                    .iter()
+                    .position(|m| *m == settings.continuous_mode),
+                emit,
+                Message::ContinuousMode,
             ),
-            card(
-                t("settings.playback.replaygain"),
-                "",
-                combo(
-                    vec![
-                        t("common.status.off").to_string(),
-                        t("song_info.field.track").to_string(),
-                        t("common.label.album").to_string(),
-                    ],
-                    Some(gain),
-                    emit,
-                    Message::ReplayGain,
-                ),
+        ));
+        rows.push(card(
+            t("settings.playback.mix_limit"),
+            "",
+            combo(
+                MIX_LIMITS.iter().map(u32::to_string).collect(),
+                MIX_LIMITS.iter().position(|n| *n == settings.mix_limit),
+                emit,
+                Message::MixLimit,
             ),
-            section(t("settings.eq")),
-            equalizer(app, emit),
-        ],
-    )
+        ));
+        rows.push(card(
+            t("settings.playback.sonic_similar_songs"),
+            t("settings.playback.sonic_similar_songs_footer"),
+            switch(settings.sonic_similar, emit, Message::SonicSimilar),
+        ));
+    }
+    rows.push(section(t("settings.playback.crossfade")));
+    rows.push(card(
+        t("settings.playback.crossfade"),
+        t("settings.playback.crossfade_footer"),
+        switch(settings.crossfade, emit, Message::Crossfade),
+    ));
+    if settings.crossfade {
+        rows.push(card(
+            t("settings.playback.crossfade_duration"),
+            "",
+            combo(
+                (1..=MAX_CROSSFADE).map(|n| format!("{n} s")).collect(),
+                (settings.crossfade_seconds as usize).checked_sub(1),
+                emit,
+                Message::CrossfadeSeconds,
+            ),
+        ));
+    }
+    rows.push(section(t("settings.eq")));
+    rows.push(equalizer(app, emit));
+    let waiting = app.waiting_scrobbles.len();
+    if waiting > 0 {
+        rows.insert(
+            1,
+            card(
+                t("settings.playback.queued_offline"),
+                "",
+                line(waiting.to_string()),
+            ),
+        );
+    }
+    settings_page(t("settings.playback"), rows)
 }
 
 pub fn lyrics_page(app: &VeloSonic, emit: &Emit) -> View {
-    settings_page(
-        t("settings.lyrics"),
-        vec![card(
+    let settings = &app.settings;
+    let mut rows = vec![
+        card(
             t("settings.lyrics"),
             "",
-            switch(app.settings.show_lyrics, emit, Message::ShowLyrics),
-        )],
-    )
+            switch(settings.show_lyrics, emit, Message::ShowLyrics),
+        ),
+        section(t("settings.lyrics.radiant_lyrics")),
+        card(
+            t("settings.lyrics.radiant_lyrics_enabled"),
+            t("settings.lyrics.radiant_lyrics_footer"),
+            switch(settings.radiant, emit, Message::RadiantEnabled),
+        ),
+    ];
+    if settings.radiant {
+        rows.push(card(
+            t("settings.lyrics.radiant_lyrics_romanization"),
+            "",
+            switch(settings.radiant_romanize, emit, Message::RadiantRomanize),
+        ));
+        rows.push(card(
+            t("settings.lyrics.radiant_lyrics_sparkles"),
+            "",
+            switch(settings.radiant_sparkles, emit, Message::RadiantSparkles),
+        ));
+        rows.push(card(
+            t("settings.lyrics.ai_synthesize"),
+            t("settings.lyrics.ai_synthesize_footer"),
+            switch(
+                settings.radiant_synthesize,
+                emit,
+                Message::RadiantSynthesize,
+            ),
+        ));
+    }
+    rows.push(card(
+        t("settings.lyrics.radiant_lyrics_clear_cache"),
+        "",
+        clear_button(
+            emit,
+            Storage::Lyrics,
+            t("settings.lyrics.radiant_lyrics_clear_cache"),
+            t("settings.lyrics.radiant_lyrics_clear_cache_confirm"),
+        ),
+    ));
+    rows.push(
+        HyperlinkButton::new()
+            .navigate_uri("https://github.com/meowarex")
+            .expect("a valid address")
+            .content(t("settings.lyrics.radiant_lyrics_credit").to_string())
+            .into(),
+    );
+    rows.push(section(t("settings.playback.lyrics_source")));
+    rows.push(card(
+        t("settings.playback.lyrics_source"),
+        t("settings.playback.lyrics_source_footer"),
+        combo(
+            vec![
+                t("settings.playback.lyrics_source_auto").to_string(),
+                t("settings.playback.lyrics_source_server").to_string(),
+                "Lrclib".to_string(),
+            ],
+            LYRICS_SOURCES
+                .iter()
+                .position(|s| *s == settings.lyrics_source),
+            emit,
+            Message::LyricsSource,
+        ),
+    ));
+    settings_page(t("settings.lyrics"), rows)
 }
 
 fn size_text(bytes: u64) -> String {

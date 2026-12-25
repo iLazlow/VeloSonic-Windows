@@ -5,6 +5,7 @@ use std::sync::Arc;
 
 use velosonic_core::l10n::{t, tf};
 use velosonic_core::models::*;
+use velosonic_core::playlist_sort::{self, PlaylistSort, SortField};
 use windows_reactor::*;
 
 use super::cover::{avatar, cover};
@@ -110,6 +111,15 @@ fn home_card(label: &str, name: &str, detail: String, art: View, page: Page, emi
 
 pub fn home(app: &VeloSonic, emit: &Emit) -> View {
     let mut blocks: Vec<View> = Vec::new();
+    if app.syncing {
+        let (done, total) = app.sync_progress;
+        blocks.push(
+            Border::new()
+                .margin(Thickness::new(0.0, 0.0, 24.0, 20.0))
+                .content(sync_card(done, total))
+                .into(),
+        );
+    }
     let upcoming = app.queue.len().saturating_sub(app.queue.index() + 1);
     if upcoming > 0
         && let Some(next) = app.queue.tracks().nth(app.queue.index() + 1)
@@ -205,7 +215,7 @@ pub fn artists(app: &VeloSonic, emit: &Emit) -> View {
         let emit = emit.clone();
         let clients = app.clients.clone();
         let offline = app.settings.offline;
-        virtual_list(app.revision, artists.len(), move |i| {
+        virtual_list(app, 0, artists.len(), move |i| {
             let a = &artists[i];
             let letter = |name: &str| {
                 let first = name.chars().next().unwrap_or('#');
@@ -310,7 +320,7 @@ pub fn genres(app: &VeloSonic, emit: &Emit) -> View {
     let len = genres.len();
     page(
         header(t("library.genres"), Vec::new()),
-        virtual_list(app.revision, len, move |i| {
+        virtual_list(app, 0, len, move |i| {
             let (name, count) = &genres[i];
             link_row(
                 name,
@@ -468,6 +478,11 @@ pub fn playlists(app: &VeloSonic, emit: &Emit) -> View {
     )
 }
 
+/// A menu entry with a tick if it is the chosen one.
+fn checked(name: &str, on: bool) -> String {
+    format!("{} {name}", if on { "✓" } else { "\u{2003}" })
+}
+
 pub fn playlist(app: &VeloSonic, emit: &Emit, server: i64, id: &str) -> View {
     let Some(playlist) = app
         .playlist
@@ -476,8 +491,15 @@ pub fn playlist(app: &VeloSonic, emit: &Emit, server: i64, id: &str) -> View {
     else {
         return ProgressRing::new().is_active(true).into();
     };
-    let tracks = Arc::clone(&app.memo.get(app.revision, "playlist", || {
-        Arc::new(playlist.entry.clone())
+    let sort = app.playlist_sort(server, id);
+    let key = format!("playlist:{server}:{id}");
+    let tracks = Arc::clone(&app.memo.get(app.revision, &key, || {
+        Arc::new(
+            playlist_sort::order(&playlist.entry, sort)
+                .into_iter()
+                .map(|i| playlist.entry[i].clone())
+                .collect::<Vec<_>>(),
+        )
     }));
     let mut actions = play_actions(&tracks);
     actions.push(Action::icon(
@@ -485,6 +507,43 @@ pub fn playlist(app: &VeloSonic, emit: &Emit, server: i64, id: &str) -> View {
         t("common.action.download"),
         Message::DownloadAll(tracks.clone()),
     ));
+    let mut choices: Vec<(String, Message)> = [
+        (SortField::Custom, "playlist_detail.sort.custom"),
+        (SortField::Title, "playlist_detail.sort.title"),
+        (SortField::Duration, "playlist_detail.sort.duration"),
+    ]
+    .map(|(field, name)| {
+        let next = PlaylistSort { field, ..sort };
+        (
+            checked(t(name), sort.field == field),
+            Message::SortPlaylist(server, id.to_string(), next),
+        )
+    })
+    .into();
+    let flipped = PlaylistSort {
+        reversed: !sort.reversed,
+        ..sort
+    };
+    choices.push((
+        checked(t("playlist_detail.sort.reversed"), sort.reversed),
+        Message::SortPlaylist(server, id.to_string(), flipped),
+    ));
+    let mut order = Action::icon("\u{E8CB}", t("playlist_detail.sort"), Message::Dismiss);
+    order.menu = choices;
+    actions.push(order);
+    if app.owns(playlist) {
+        actions.push(Action::icon(
+            "\u{E70F}",
+            t("common.action.edit"),
+            Message::ShowDialog(Dialog::EditPlaylist {
+                server,
+                id: id.to_string(),
+                name: playlist.name.clone(),
+                public: playlist.is_public == Some(true),
+                image: None,
+            }),
+        ));
+    }
     let editable = playlist.readonly != Some(true);
     if editable {
         actions.push(Action::icon(

@@ -17,7 +17,45 @@ use crate::state::*;
 
 pub type CoverSource = Option<(String, PathBuf)>;
 
-pub const EXPLICIT: &str = "\u{1F174}";
+/// `e.square.fill` of iOS: a filled square with the letter cut out, on a 14×14 field.
+const EXPLICIT: &str = concat!(
+    "M3,0 H11 A3,3 0 0 1 14,3 V11 A3,3 0 0 1 11,14 H3 A3,3 0 0 1 0,11 V3 A3,3 0 0 1 3,0 Z ",
+    "M4,3 V11 H10.5 V9.2 H6 V7.9 H10 V6.1 H6 V4.8 H10.5 V3 Z",
+);
+
+pub fn explicit_badge() -> View {
+    Border::new()
+        .vertical_alignment(VerticalAlignment::Center)
+        .content(
+            PathIcon::new()
+                .data(EXPLICIT)
+                .width(14.0)
+                .height(14.0)
+                .opacity(0.65),
+        )
+        .into()
+}
+
+/// The badge behind a title. The title still trims, the badge stays visible.
+fn badged(name: TextBlock, explicit: bool) -> View {
+    if !explicit {
+        return name.into();
+    }
+    // Left aligned, the star column is only as wide as the title needs.
+    Grid::new()
+        .columns([GridLength::STAR, GridLength::Auto])
+        .column_spacing(6.0)
+        .horizontal_alignment(HorizontalAlignment::Left)
+        .keyed_children(keyed_list([
+            name.into(),
+            Border::new()
+                .grid_column(1)
+                .vertical_alignment(VerticalAlignment::Center)
+                .content(explicit_badge())
+                .into(),
+        ]))
+        .into()
+}
 
 pub fn title(text: impl AsRef<str>) -> TextBlock {
     TextBlock::new()
@@ -77,6 +115,54 @@ pub fn empty(text: &str) -> View {
         .into()
 }
 
+/// The sync notice of the C# version: an informational InfoBar with the progress bar
+/// inside. Built by hand, as the reactor's InfoBar takes no content.
+pub fn sync_card(done: usize, total: usize) -> View {
+    let mut heading = vec![
+        TextBlock::new()
+            .text(t("sync.live_activity.title"))
+            .font_weight(FontWeight::SEMI_BOLD)
+            .into(),
+    ];
+    if total > 0 {
+        heading.push(TextBlock::new().text(format!("{done} / {total}")).into());
+    }
+    // The filled "i" of an InfoBar: a disc with the letter on top.
+    let icon = Grid::new()
+        .vertical_alignment(VerticalAlignment::Top)
+        .margin(Thickness::new(0.0, 2.0, 0.0, 0.0))
+        .keyed_children(keyed_list([
+            glyph("\u{F136}", 16.0)
+                .foreground(ThemeBrush::Accent)
+                .into(),
+            glyph("\u{F13F}", 16.0)
+                .foreground(ThemeBrush::SolidBackground)
+                .into(),
+        ]));
+    let text = StackPanel::new().grid_column(1).spacing(12.0).children((
+        row(12.0, heading),
+        ProgressBar::new()
+            .width(240.0)
+            .horizontal_alignment(HorizontalAlignment::Left)
+            .maximum(total.max(1) as f64)
+            .value(done.min(total) as f64)
+            .is_indeterminate(total == 0 || done >= total),
+    ));
+    Border::new()
+        .background(ThemeBrush::CardBackground)
+        .border_brush(ThemeBrush::CardStroke)
+        .border_thickness(1.0)
+        .corner_radius(4.0)
+        .padding(Thickness::new(16.0, 14.0, 16.0, 18.0))
+        .content(
+            Grid::new()
+                .columns([GridLength::Auto, GridLength::STAR])
+                .column_spacing(14.0)
+                .keyed_children(keyed_list([icon.into(), text.into()])),
+        )
+        .into()
+}
+
 pub fn glyph(code: &str, size: f64) -> FontIcon {
     FontIcon::new().glyph(code).font_size(size)
 }
@@ -127,8 +213,22 @@ pub fn scroll(body: impl Into<View>) -> View {
         .into()
 }
 
-pub fn virtual_list(revision: u64, len: usize, row: impl Fn(usize) -> View + 'static) -> View {
-    let source = VirtualSource::new(revision, len, |i| i as u64, row);
+/// A long list whose rows are built as they scroll into view. `layout` tells apart what the
+/// revision does not, such as the column widths.
+///
+/// The source is kept until then: the app renders several times a second while music plays,
+/// and a new source would rebuild every row in view each time, which moves the scroll position.
+pub fn virtual_list(
+    app: &VeloSonic,
+    layout: u64,
+    len: usize,
+    row: impl Fn(usize) -> View + 'static,
+) -> View {
+    let key = format!("list {:?} {layout} {len}", app.page());
+    let source = app.memo.get(app.revision, &key, || {
+        VirtualSource::new(app.revision, len, |i| i as u64, row)
+    });
+    let source = VirtualSource::clone(&source);
     ScrollViewer::new()
         .content(
             ItemsRepeater::new()
@@ -149,6 +249,8 @@ pub fn card_row(body: impl Into<View>) -> Border {
 
 /// A whole card row that reacts to clicks.
 pub fn clickable_row(body: impl Into<View>, on_click: impl Fn() + 'static) -> View {
+    // A clicked row does not take the focus: WinUI may scroll a focused row back into view
+    // when the list is rebuilt, for instance at the next song. The Tab key still reaches it.
     card_row(
         Button::new()
             .style(ButtonStyle::Subtle)
@@ -158,6 +260,7 @@ pub fn clickable_row(body: impl Into<View>, on_click: impl Fn() + 'static) -> Vi
             .on_click(on_click)
             .content(body),
     )
+    .allow_focus_on_interaction(false)
     .into()
 }
 
@@ -278,6 +381,8 @@ pub struct Action {
     pub accent: bool,
     pub enabled: bool,
     pub message: Message,
+    /// If set, the button opens these choices instead of sending `message`.
+    pub menu: Vec<(String, Message)>,
 }
 
 impl Action {
@@ -289,6 +394,7 @@ impl Action {
             accent: false,
             enabled: true,
             message,
+            menu: Vec::new(),
         }
     }
 
@@ -311,14 +417,32 @@ impl Action {
                 ],
             )
         };
-        let mut button = Button::new()
-            .height(32.0)
-            .is_enabled(self.enabled)
-            .on_click(send(emit, self.message.clone()));
+        let mut button = Button::new().height(32.0).is_enabled(self.enabled);
+        if self.menu.is_empty() {
+            button = button.on_click(send(emit, self.message.clone()));
+        }
         if self.accent {
             button = button.style(ButtonStyle::Accent);
         }
-        let button: View = button.content(content).into();
+        let button = button.content(content);
+        let button: View = if self.menu.is_empty() {
+            button.into()
+        } else {
+            let items: Vec<MenuItem> = self
+                .menu
+                .iter()
+                .enumerate()
+                .map(|(i, choice)| MenuItem::item(i.to_string().as_str(), choice.0.as_str()))
+                .collect();
+            let choices = self.menu.clone();
+            let emit = emit.clone();
+            button.menu(Menu::new(items, move |key: Key| {
+                let chosen = (0..choices.len()).find(|i| Key::from(i.to_string().as_str()) == key);
+                if let Some(i) = chosen {
+                    emit.call(choices[i].1.clone());
+                }
+            }))
+        };
         if self.tip.is_empty() {
             button
         } else {
@@ -636,17 +760,13 @@ pub fn track_row(
     let playing = cx.current.as_ref() == Some(&key);
     let starred = cx.starred.contains(&key);
 
-    let name = if track.is_explicit() {
-        format!("{}  {EXPLICIT}", track.title)
-    } else {
-        track.title.clone()
-    };
-    let mut name = line(name);
+    let mut name = line(&track.title);
     if playing {
         name = name
             .foreground(ThemeBrush::AccentText)
             .font_weight(FontWeight::SEMI_BOLD);
     }
+    let name = badged(name, track.is_explicit());
     let check = storage_mark(cx, track);
     let artists = |size: f64, opacity: f64, length: usize| {
         artist_links(
@@ -751,9 +871,7 @@ pub fn track_row(
                 .height(22.0)
                 .keyed_children(keyed_list([
                     marks(0, number),
-                    name.grid_column(1)
-                        .vertical_alignment(VerticalAlignment::Center)
-                        .into(),
+                    marks(1, name),
                     View::from(
                         Border::new()
                             .grid_column(2)
@@ -793,7 +911,7 @@ pub fn track_row(
 
 pub fn track_list(app: &VeloSonic, emit: &Emit, tracks: Arc<Vec<Track>>) -> View {
     let cx = row_context(app, emit);
-    virtual_list(app.revision, tracks.len(), move |i| {
+    virtual_list(app, 0, tracks.len(), move |i| {
         track_row(&cx, &tracks, i, RowStyle::List, false)
     })
 }
@@ -816,7 +934,7 @@ pub fn banner_list(
         RowStyle::List => 0,
         RowStyle::Table { wide, artists } => u64::from(artists) * 2 + u64::from(wide),
     };
-    virtual_list(app.revision * 4096 + layout, count, move |i| {
+    virtual_list(app, layout, count, move |i| {
         if i == 0 {
             banner(&head, &emit)
         } else if tracks.is_empty() {
@@ -866,11 +984,6 @@ pub fn album_tile(app: &VeloSonic, album: &Album) -> Tile {
 }
 
 fn tile(emit: &Emit, tile: &Tile) -> View {
-    let name = if tile.explicit {
-        format!("{}  {EXPLICIT}", tile.name)
-    } else {
-        tile.name.clone()
-    };
     Button::new()
         .style(ButtonStyle::Subtle)
         .padding(8.0)
@@ -880,9 +993,12 @@ fn tile(emit: &Emit, tile: &Tile) -> View {
         .content(
             StackPanel::new().width(TILE).spacing(2.0).children((
                 cover(tile.cover.clone(), TILE),
-                line(name)
-                    .font_size(15.0)
-                    .font_weight(FontWeight::SEMI_BOLD),
+                badged(
+                    line(&tile.name)
+                        .font_size(15.0)
+                        .font_weight(FontWeight::SEMI_BOLD),
+                    tile.explicit,
+                ),
                 line(&tile.detail).font_size(13.0).opacity(0.6),
             )),
         )
@@ -910,7 +1026,8 @@ pub fn grid<T: 'static>(
     let columns = columns(app);
     let emit = emit.clone();
     virtual_list(
-        app.revision * 64 + columns as u64,
+        app,
+        columns as u64,
         items.len().div_ceil(columns),
         move |row| {
             let tiles: Vec<Tile> = items

@@ -6,17 +6,25 @@ use std::sync::mpsc::{self, Receiver, Sender};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
+use image::ImageDecoder;
 use souvlaki::MediaControlEvent;
 use velosonic_core::api::{Client, normalize_host};
 use velosonic_core::audio::{Command, Engine, Event, Source, State, playable};
 use velosonic_core::db::Db;
 use velosonic_core::l10n::t;
+use velosonic_core::lyrics::Lyrics;
 use velosonic_core::models::*;
+use velosonic_core::playlist_sort::{self, PlaylistSort};
+use velosonic_core::providers::{self, RadiantOptions};
 use velosonic_core::queue::{Queue, Repeat};
-use velosonic_core::settings::{EQ_PRESETS, ReplayGainMode, Settings};
-use velosonic_core::{cache, net, paths, secrets, sync};
+use velosonic_core::scrobbles::{self, Scrobble};
+use velosonic_core::settings::{
+    EQ_PRESETS, LyricsSource, MIX_LIMITS, MixMode, ReplayGainMode, Settings,
+};
+use velosonic_core::{cache, mix, net, paths, secrets, sync};
 use windows_reactor::*;
 
+use crate::file_dialog;
 use crate::media::Media;
 use crate::memo::Memo;
 use crate::shell;
@@ -27,7 +35,8 @@ use crate::ui::backdrop;
 #[derive(Clone)]
 pub enum Message {
     WindowReady(usize),
-    Resized(f64),
+    Resized(f64, f64),
+    ColorScheme(ColorScheme),
     External(Vec<Arc<Mutex<Option<External>>>>),
 
     Navigate(Page),
@@ -57,11 +66,19 @@ pub enum Message {
     ToggleShuffle,
     CycleRepeat,
     Seek(f64),
+    /// The server could not be reached a while ago.
+    Retry,
     Volume(f64),
     JumpTo(usize),
     RemoveQueued(usize),
     ClearQueue,
-    LyricsLoaded(Box<LyricsState>),
+    /// `None` if the lookup was dropped because the song was skipped.
+    LyricsLoaded(Box<(LyricsKey, Option<LyricsState>)>),
+    RadiantEnabled(bool),
+    RadiantRomanize(bool),
+    RadiantSynthesize(bool),
+    RadiantSparkles(bool),
+    LyricsSource(usize),
     ToggleLyrics,
 
     Search(String),
@@ -72,6 +89,12 @@ pub enum Message {
     ShowDialog(Dialog),
     DialogName(String),
     DialogServer(usize),
+    DialogPublic(bool),
+    PickCover,
+    CoverPicked(Option<PathBuf>),
+    SortPlaylist(i64, String, PlaylistSort),
+    /// The playlist and whether the server took the changes.
+    PlaylistSaved(i64, String, Result<(), String>),
     DialogClosed(ContentDialogResult),
 
     ReplayGain(usize),
@@ -88,7 +111,19 @@ pub enum Message {
     CacheLimit(usize),
     Precache(bool),
     PrecacheCount(usize),
+    Continuous(bool),
+    ContinuousMode(usize),
+    MixLimit(usize),
+    SonicSimilar(bool),
+    /// Generation and songs.
+    MixFetched(u64, Vec<Track>),
+    Crossfade(bool),
+    CrossfadeSeconds(usize),
     StorageMeasured(Box<StorageUse>),
+
+    /// The outcome of reporting one listen.
+    Scrobbled(Scrobble, bool),
+    ScrobblesFlushed(Vec<Scrobble>),
 
     /// Loads the newest queue a server has saved.
     FetchQueue,
@@ -112,6 +147,20 @@ pub const STREAM_QUALITIES: [(&str, Option<&str>, Option<u32>); 5] = [
 pub const CACHE_LIMITS: [u32; 6] = [250, 500, 1024, 2048, 5120, 10240];
 
 /// Choices for how many upcoming songs are fetched ahead.
+pub const LYRICS_SOURCES: [LyricsSource; 3] = [
+    LyricsSource::Auto,
+    LyricsSource::Server,
+    LyricsSource::Lrclib,
+];
+pub const MIX_MODES: [MixMode; 4] = [
+    MixMode::Similar,
+    MixMode::Artist,
+    MixMode::Genre,
+    MixMode::Global,
+];
+
+pub const MAX_CROSSFADE: u32 = 15;
+
 pub const PRECACHE_COUNTS: [u32; 5] = [1, 3, 5, 10, 20];
 
 pub struct VeloSonic {
@@ -138,6 +187,10 @@ pub struct VeloSonic {
     pub state: State,
     pub position: f64,
     pub lyrics: Option<LyricsState>,
+    /// Lookups on their way, so that none is sent twice.
+    lyrics_pending: HashSet<LyricsKey>,
+    /// The lookup now playing waits for.
+    lyrics_wanted: Arc<Mutex<Option<LyricsKey>>>,
     pub radio: Option<RadioStation>,
     pub search: String,
     pub login: LoginForm,
@@ -148,12 +201,23 @@ pub struct VeloSonic {
     pub section: Option<(&'static str, Arc<Vec<Album>>)>,
     pub about: Option<About>,
     pub notice: Option<String>,
+    /// Runs while the server could not be reached.
+    retry: Option<ComponentTimer>,
+    retries: u32,
+    /// The notice the next answer of the server takes away.
+    network_notice: Option<String>,
     pub width: f64,
+    pub height: f64,
+    /// The app follows the system theme.
+    pub dark: bool,
     /// Bumped whenever something that list rows show has changed.
     pub revision: u64,
     pub memo: Memo,
     pub recent_playlists: Vec<RecentPlaylist>,
     pub fetching_queue: bool,
+    /// Listens the server has not heard of yet.
+    pub waiting_scrobbles: Vec<Scrobble>,
+    flushing_scrobbles: bool,
     /// Measured when the storage settings open.
     pub storage: Option<StorageUse>,
     queue_saved: Option<Instant>,
@@ -162,13 +226,79 @@ pub struct VeloSonic {
     /// Held by the one run that is downloading.
     precache_running: Arc<Mutex<()>>,
     scrobbled: bool,
+    /// Bumped when a mix still being fetched no longer belongs to the queue.
+    mix_generation: u64,
+    mix_fetching: bool,
+    /// The queue ran out: play on as soon as the mix is there.
+    mix_wanted: bool,
     /// An index-based playlist edit is on its way; another one would hit the wrong song.
     playlist_busy: bool,
+    /// Chosen order per playlist, keyed by `server:id`.
+    playlist_sorts: HashMap<String, PlaylistSort>,
+    window: usize,
     loaded: bool,
     engine: Engine,
     media: Media,
     events: Arc<Mutex<Receiver<External>>>,
     events_in: Sender<External>,
+}
+
+/// Radiant Lyrics if enabled, else the chosen source. `None` if the song was skipped meanwhile.
+fn find_lyrics(
+    track: &Track,
+    client: Option<Client>,
+    key: &LyricsKey,
+    wanted: &Mutex<Option<LyricsKey>>,
+) -> Option<LyricsState> {
+    // Skipping through a queue must not send a request per song.
+    std::thread::sleep(Duration::from_millis(500));
+    if wanted.lock().unwrap_or_else(|e| e.into_inner()).as_ref() != Some(key) {
+        return None;
+    }
+    let state = |lyrics: Lyrics, origin| LyricsState {
+        key: key.clone(),
+        lyrics: Arc::new(lyrics),
+        origin,
+    };
+    let none = state(Lyrics::default(), None);
+    if key.offline {
+        return Some(none);
+    }
+    // Text without timing from Radiant; only shown if nobody has a timed version.
+    let mut untimed = None;
+    if key.radiant {
+        // The ISRC makes the match exact.
+        let isrc = client
+            .as_ref()
+            .and_then(|c| c.isrc(&track.id).ok().flatten());
+        let options = RadiantOptions {
+            romanize: key.romanize,
+            synthesize: key.synthesize,
+        };
+        if let Some(lyrics) = providers::radiant(track, isrc.as_deref(), options) {
+            let synced = lyrics.synced;
+            let found = state(lyrics, Some(LyricsOrigin::Radiant));
+            if synced {
+                return Some(found);
+            }
+            untimed = Some(found);
+        }
+    }
+    let server = || {
+        let lyrics = client.as_ref()?.lyrics(&track.id).ok()?;
+        (!lyrics.lines.is_empty()).then(|| state(lyrics, Some(LyricsOrigin::Server)))
+    };
+    let lrclib = || providers::lrclib(track).map(|l| state(l, Some(LyricsOrigin::Lrclib)));
+    let found = match key.source {
+        LyricsSource::Auto => server().or_else(lrclib),
+        LyricsSource::Server => server(),
+        LyricsSource::Lrclib => lrclib(),
+    };
+    let found = match (found, untimed) {
+        (Some(found), Some(untimed)) if !found.lyrics.synced => Some(untimed),
+        (found, untimed) => found.or(untimed),
+    };
+    Some(found.unwrap_or(none))
 }
 
 /// Runs a blocking server call off the UI thread.
@@ -287,6 +417,31 @@ impl VeloSonic {
             .map(|t| (t.server, t.id.clone()))
             .collect();
         self.revision += 1;
+        self.load_covers_ahead();
+    }
+
+    /// So that albums and artists have their pictures by the time they are opened.
+    fn load_covers_ahead(&self) {
+        if self.settings.offline {
+            crate::ui::load_covers_ahead(Vec::new());
+            return;
+        }
+        let albums = self
+            .library
+            .albums
+            .iter()
+            .map(|a| (a.server, a.cover_art.as_deref()));
+        let artists = self
+            .library
+            .artists
+            .iter()
+            .map(|a| (a.server, a.cover_art.as_deref()));
+        crate::ui::load_covers_ahead(
+            albums
+                .chain(artists)
+                .filter_map(|(server, id)| self.cover(server, id))
+                .collect(),
+        );
     }
 
     /// Server data saved by the last successful load, limited to visible servers.
@@ -344,6 +499,39 @@ impl VeloSonic {
         });
     }
 
+    /// Shows why the server could not be asked, and asks again later if it was the network.
+    fn request_failed(&mut self, error: String, context: &ComponentContext<Self>) {
+        if !error.contains("network error") {
+            self.notice = Some(error);
+            return;
+        }
+        // No route to anywhere, or no name service: Windows is not connected.
+        let disconnected = ["10050", "10051", "10065", "11001"]
+            .iter()
+            .any(|code| error.contains(&format!("os error {code}")));
+        self.notice = Some(if disconnected {
+            t("status.no_network").into()
+        } else {
+            error
+        });
+        self.network_notice = self.notice.clone();
+        let delay = Duration::from_secs((5 << self.retries.min(4)).min(60));
+        self.retries += 1;
+        self.retry = Some(context.set_timeout(delay, Message::Retry));
+    }
+
+    fn server_answered(&mut self) {
+        if self
+            .network_notice
+            .take()
+            .is_some_and(|n| self.notice.as_ref() == Some(&n))
+        {
+            self.notice = None;
+        }
+        self.retry = None;
+        self.retries = 0;
+    }
+
     /// Home shelves, favorites, playlists and radio stations of all visible servers.
     fn load_remote(&self, context: &ComponentContext<Self>) {
         let clients = self.visible_clients();
@@ -398,6 +586,107 @@ impl VeloSonic {
             background(context, move || {
                 Message::PlaylistLoaded(Box::new(client.playlist(&id).map_err(|e| e.to_string())))
             });
+        }
+    }
+
+    pub fn playlist_sort(&self, server: i64, id: &str) -> PlaylistSort {
+        self.playlist_sorts
+            .get(&format!("{server}:{id}"))
+            .copied()
+            .unwrap_or_default()
+    }
+
+    /// Only the owner may rename a playlist or change its cover.
+    pub fn owns(&self, playlist: &Playlist) -> bool {
+        playlist.readonly != Some(true)
+            && self.servers.iter().any(|s| {
+                s.id == playlist.server
+                    && playlist
+                        .owner
+                        .as_deref()
+                        .is_some_and(|owner| owner.eq_ignore_ascii_case(&s.username))
+            })
+    }
+
+    /// Sends the edit dialog to the server and shows it at once.
+    fn save_playlist(
+        &mut self,
+        context: &ComponentContext<Self>,
+        server: i64,
+        id: String,
+        name: String,
+        public: bool,
+        image: Option<PathBuf>,
+    ) {
+        let name = name.trim().to_string();
+        let Some(client) = self.client(server).cloned() else {
+            return;
+        };
+        if name.is_empty() {
+            return;
+        }
+        let account = self
+            .servers
+            .iter()
+            .find(|s| s.id == server)
+            .map(|s| (s.host.clone(), s.username.clone()));
+        self.rename_playlist(server, &id, &name, public);
+        background(context, move || {
+            let result = client
+                .update_playlist(&id, &name, public)
+                .map_err(|e| e.to_string())
+                .and_then(|()| {
+                    let Some(image) = image else { return Ok(()) };
+                    let jpeg = cover_jpeg(&image)?;
+                    let password = account
+                        .and_then(|(host, user)| secrets::load(&host, &user))
+                        .ok_or("no password stored")?;
+                    client
+                        .upload_playlist_image(&id, &password, &jpeg)
+                        .map_err(|e| e.to_string())
+                });
+            Message::PlaylistSaved(server, id, result)
+        });
+    }
+
+    fn rename_playlist(&mut self, server: i64, id: &str, name: &str, public: bool) {
+        let open = self.playlist.iter_mut();
+        for playlist in open.chain(self.remote.playlists.iter_mut()) {
+            if playlist.server == server && playlist.id == id {
+                playlist.name = name.to_string();
+                playlist.is_public = Some(public);
+            }
+        }
+        for recent in &mut self.recent_playlists {
+            if recent.server == server && recent.id == id {
+                recent.name = name.to_string();
+            }
+        }
+        write_json("recent.json", &self.recent_playlists);
+        write_json("remote.json", &self.remote);
+        self.revision += 1;
+    }
+
+    /// Names and covers change on the server; the recently played shelf follows.
+    fn refresh_recent_playlists(&mut self) {
+        let mut changed = false;
+        for recent in &mut self.recent_playlists {
+            let Some(now) = self
+                .remote
+                .playlists
+                .iter()
+                .find(|p| p.server == recent.server && p.id == recent.id)
+            else {
+                continue;
+            };
+            if recent.name != now.name || recent.cover_art != now.cover_art {
+                recent.name = now.name.clone();
+                recent.cover_art = now.cover_art.clone();
+                changed = true;
+            }
+        }
+        if changed {
+            write_json("recent.json", &self.recent_playlists);
         }
     }
 
@@ -526,6 +815,7 @@ impl VeloSonic {
 
     fn start_current_at(&mut self, context: &ComponentContext<Self>, play: bool, start: f64) {
         self.stop_radio();
+        self.mix_wanted = false;
         let Some(track) = self.queue.current().cloned() else {
             return;
         };
@@ -561,12 +851,114 @@ impl VeloSonic {
         let cover = self.cover(track.server, track.cover_art.as_deref());
         self.media
             .track(&track, cover.as_ref().map(|c| c.1.as_path()));
-        if playing && self.settings.scrobble && !self.settings.offline {
+        if playing
+            && self.settings.scrobble
+            && !self.settings.offline
+            && let Some(client) = self.client(track.server).cloned()
+        {
+            // Only says what is playing right now, so a failure does not matter.
             let id = track.id.clone();
-            self.server_call(context, track.server, move |c| c.scrobble(&id, false));
+            std::thread::spawn(move || client.scrobble(&id, false, None));
         }
         self.load_lyrics(context);
         self.load_about(context);
+        self.fill_mix(context);
+    }
+
+    // ---- continuous playback --------------------------------------------
+
+    fn continues(&self) -> bool {
+        self.settings.continuous && self.queue.repeat == Repeat::Off && self.radio.is_none()
+    }
+
+    /// The queue changed under a mix that may still be on its way.
+    fn drop_mix(&mut self) {
+        self.mix_generation += 1;
+        self.mix_fetching = false;
+        self.mix_wanted = false;
+    }
+
+    /// Fetches more songs once the last queued one is playing.
+    fn fill_mix(&mut self, context: &ComponentContext<Self>) {
+        if self.mix_fetching || !self.continues() || self.queue.index() + 1 < self.queue.len() {
+            return;
+        }
+        let Some(seed) = self.queue.current().cloned() else {
+            return;
+        };
+        let mode = self.settings.continuous_mode;
+        let limit = self.settings.mix_limit as usize;
+        let sonic = self.settings.sonic_similar;
+        let queued: Vec<String> = self.queue.tracks().map(|t| t.id.clone()).collect();
+        let library = self.library.tracks.clone();
+        // Offline only what is on this computer can follow.
+        let local = self
+            .settings
+            .offline
+            .then(|| (self.downloads.clone(), self.cached.clone()));
+        let client = self
+            .client(seed.server)
+            .filter(|_| !self.settings.offline && mode == MixMode::Similar)
+            .cloned();
+        let generation = self.mix_generation;
+        self.mix_fetching = true;
+        background(context, move || {
+            let similar = client.map_or_else(Vec::new, |client| {
+                let count = (limit as u32 * 2).max(20);
+                let sounding = if sonic {
+                    client.sonic_similar(&seed.id, count).unwrap_or_default()
+                } else {
+                    Vec::new()
+                };
+                if sounding.is_empty() {
+                    client.similar_songs(&seed.id, count).unwrap_or_default()
+                } else {
+                    sounding
+                }
+            });
+            let pool: Vec<Track> = library
+                .iter()
+                .filter(|t| t.server == seed.server)
+                .filter(|t| {
+                    local.as_ref().is_none_or(|(downloads, cached)| {
+                        downloads.contains(&(t.server, t.id.clone()))
+                            || cached.contains(&paths::file_key(t.server, &t.id))
+                    })
+                })
+                .cloned()
+                .collect();
+            let queued: Vec<&str> = queued.iter().map(String::as_str).collect();
+            Message::MixFetched(
+                generation,
+                mix::pick(mode, &seed, &queued, similar, &pool, limit),
+            )
+        });
+    }
+
+    fn append_mix(
+        &mut self,
+        context: &ComponentContext<Self>,
+        generation: u64,
+        tracks: Vec<Track>,
+    ) {
+        if generation != self.mix_generation {
+            return;
+        }
+        self.mix_fetching = false;
+        let wanted = std::mem::take(&mut self.mix_wanted);
+        if !self.continues() {
+            return;
+        }
+        for track in tracks {
+            self.queue.append(track);
+        }
+        self.revision += 1;
+        self.save_queue();
+        if wanted && self.queue.advance(false).is_some() {
+            self.start_current(context, true);
+        } else {
+            self.prepare_next();
+        }
     }
 
     fn prepare_next(&mut self) {
@@ -579,13 +971,42 @@ impl VeloSonic {
             .peek_next(false)
             .and_then(|i| self.queue.tracks().nth(i).cloned());
         let gain = next.as_ref().map_or(1.0, |t| self.replay_gain(t));
+        let fade = next.as_ref().map_or(0.0, |t| self.fade_into(t));
         let source = next.and_then(|t| self.source(&t));
-        self.engine.send(Command::Prepare { source, gain });
+        self.engine.send(Command::Prepare { source, gain, fade });
         self.precache();
+    }
+
+    /// Seconds to crossfade from the current song into `next`. Whether both are
+    /// completely there is for the engine to tell.
+    fn fade_into(&self, next: &Track) -> f64 {
+        let Some(current) = self.queue.current() else {
+            return 0.0;
+        };
+        if !self.settings.crossfade || self.queue.repeat == Repeat::One {
+            return 0.0;
+        }
+        // Less than half of the shorter song: it has to pass the scrobble mark at its
+        // middle before the next one takes over.
+        let shorter = f64::from(current.duration.min(next.duration));
+        f64::from(self.settings.crossfade_seconds).min((shorter / 2.0 - 1.0).max(0.0))
     }
 
     /// Fetches the songs after the next one; preparing that one already downloads it.
     fn precache(&mut self) {
+        let keep = if self.settings.precache {
+            self.settings.precache_count as usize + 1
+        } else {
+            2
+        };
+        cache::protect(
+            self.queue
+                .tracks()
+                .skip(self.queue.index())
+                .take(keep)
+                .map(|t| paths::file_key(t.server, &t.id))
+                .collect(),
+        );
         let generation = self.precache_generation.clone();
         let own = generation.fetch_add(1, Ordering::Relaxed) + 1;
         if !self.settings.precache || self.settings.offline {
@@ -704,6 +1125,7 @@ impl VeloSonic {
         }
         // Keep the order of the other device.
         self.queue.shuffle = false;
+        self.drop_mix();
         self.queue.replace(saved.entry, index);
         self.start_current_at(context, false, start);
     }
@@ -760,7 +1182,13 @@ impl VeloSonic {
             self.downloads.clear();
         }
         if all || storage == Storage::Artwork {
+            // Or it would fill up again right away.
+            crate::ui::load_covers_ahead(Vec::new());
             cache::clear(&paths::artwork_dir());
+        }
+        if all || storage == Storage::Lyrics {
+            providers::clear_radiant_cache();
+            self.lyrics = None;
         }
         // The prepared song may have been one of the deleted files.
         self.prepare_next();
@@ -800,17 +1228,62 @@ impl VeloSonic {
         if !self.settings.show_lyrics || *self.page() != Page::NowPlaying {
             return;
         }
-        let Some(track) = self.current() else { return };
-        let key = (track.server, track.id.clone());
-        if self.lyrics.as_ref().is_some_and(|l| l.track == key) || self.settings.offline {
+        let Some(track) = self.current().cloned() else {
+            return;
+        };
+        let key = LyricsKey {
+            track: (track.server, track.id.clone()),
+            radiant: self.settings.radiant,
+            romanize: self.settings.radiant_romanize,
+            synthesize: self.settings.radiant_synthesize,
+            source: self.settings.lyrics_source,
+            offline: self.settings.offline,
+        };
+        *self.lyrics_wanted.lock().unwrap_or_else(|e| e.into_inner()) = Some(key.clone());
+        if self.lyrics.as_ref().is_some_and(|l| l.key == key) || self.lyrics_pending.contains(&key)
+        {
             return;
         }
-        if let Some(client) = self.client(key.0).cloned() {
-            background(context, move || {
-                let lyrics = client.lyrics(&key.1).unwrap_or_default();
-                Message::LyricsLoaded(Box::new(LyricsState { track: key, lyrics }))
+        let options = RadiantOptions {
+            romanize: key.romanize,
+            synthesize: key.synthesize,
+        };
+        if key.radiant
+            && let Some(lyrics) = providers::radiant_cached(&track, options)
+        {
+            self.lyrics = Some(LyricsState {
+                key,
+                lyrics: Arc::new(lyrics),
+                origin: Some(LyricsOrigin::Radiant),
             });
+            return;
         }
+        self.lyrics_pending.insert(key.clone());
+        let client = self.client(track.server).cloned();
+        let wanted = self.lyrics_wanted.clone();
+        background(context, move || {
+            let found = find_lyrics(&track, client, &key, &wanted);
+            Message::LyricsLoaded(Box::new((key, found)))
+        });
+    }
+
+    fn lyrics_loaded(
+        &mut self,
+        key: LyricsKey,
+        found: Option<LyricsState>,
+        context: &ComponentContext<Self>,
+    ) {
+        self.lyrics_pending.remove(&key);
+        let wanted = self
+            .lyrics_wanted
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .clone();
+        if wanted.as_ref() == Some(&key) && found.is_some() {
+            self.lyrics = found;
+        }
+        // A skipped lookup may be wanted again by now.
+        self.load_lyrics(context);
     }
 
     /// Call after every change to the queue.
@@ -832,16 +1305,53 @@ impl VeloSonic {
     }
 
     fn scrobble_if_due(&mut self, context: &ComponentContext<Self>) {
-        if self.scrobbled || !self.settings.scrobble || self.settings.offline {
+        if self.scrobbled || !self.settings.scrobble {
             return;
         }
         let Some(track) = self.current() else { return };
         let threshold = (f64::from(track.duration) * 0.5).min(240.0);
         if track.duration > 0 && self.position >= threshold {
-            let (server, id) = (track.server, track.id.clone());
+            let listen = Scrobble::now(track.server, track.id.clone());
             self.scrobbled = true;
-            self.server_call(context, server, move |c| c.scrobble(&id, true));
+            self.report(context, listen);
         }
+    }
+
+    fn report(&mut self, context: &ComponentContext<Self>, listen: Scrobble) {
+        let client = self.client(listen.server).cloned();
+        match client {
+            Some(client) if !self.settings.offline => background(context, move || {
+                let sent = listen.send(&client).is_ok();
+                Message::Scrobbled(listen, sent)
+            }),
+            _ => {
+                self.waiting_scrobbles.push(listen);
+                self.save_scrobbles();
+            }
+        }
+    }
+
+    fn save_scrobbles(&self) {
+        write_json("scrobbles.json", &self.waiting_scrobbles);
+    }
+
+    /// Reports waiting listens, one run at a time.
+    fn flush_scrobbles(&mut self, context: &ComponentContext<Self>) {
+        if self.flushing_scrobbles || self.settings.offline || self.waiting_scrobbles.is_empty() {
+            return;
+        }
+        // Hidden servers count as well: the listening happened.
+        let clients: Vec<Client> = self.clients.values().cloned().collect();
+        let waiting = self.waiting_scrobbles.clone();
+        self.flushing_scrobbles = true;
+        background(context, move || {
+            Message::ScrobblesFlushed(
+                clients
+                    .iter()
+                    .flat_map(|c| scrobbles::flush(c, &waiting))
+                    .collect(),
+            )
+        });
     }
 
     fn play_station(&mut self, server: i64, id: &str) {
@@ -862,6 +1372,7 @@ impl VeloSonic {
             play: true,
             start: 0.0,
         });
+        self.drop_mix();
         self.radio = Some(station.clone());
         self.radio_title = None;
         self.position = 0.0;
@@ -940,8 +1451,14 @@ impl VeloSonic {
 
     fn next(&mut self, context: &ComponentContext<Self>) {
         // A live stream has nothing to skip to, whoever asks.
-        if self.radio.is_none() && self.queue.advance(true).is_some() {
+        if self.radio.is_some() {
+            return;
+        }
+        if self.queue.advance(true).is_some() {
             self.start_current(context, true);
+        } else if self.continues() {
+            self.mix_wanted = true;
+            self.fill_mix(context);
         }
     }
 
@@ -1001,6 +1518,9 @@ impl VeloSonic {
             Event::Ended => {
                 if self.queue.advance(false).is_some() {
                     self.start_current(context, true);
+                } else if self.continues() {
+                    self.mix_wanted = true;
+                    self.fill_mix(context);
                 }
             }
             Event::Error(message) => self.notice = Some(message),
@@ -1128,8 +1648,13 @@ impl VeloSonic {
                 if self.playlist_busy || !self.online() {
                     return;
                 }
-                if let Some(playlist) = &mut self.playlist
-                    && index < playlist.entry.len()
+                // The row is not the position if the list is sorted.
+                let position = self.playlist.as_ref().and_then(|p| {
+                    let sort = self.playlist_sort(p.server, &p.id);
+                    playlist_sort::order(&p.entry, sort).get(index).copied()
+                });
+                if let Some(index) = position
+                    && let Some(playlist) = &mut self.playlist
                 {
                     playlist.entry.remove(index);
                     let (server, id) = (playlist.server, playlist.id.clone());
@@ -1260,7 +1785,16 @@ impl VeloSonic {
                     self.server_call(context, server, move |c| c.create_playlist(&name));
                 }
             }
+            Dialog::EditPlaylist {
+                server,
+                id,
+                name,
+                public,
+                image,
+            } => self.save_playlist(context, server, id, name, public, image),
             Dialog::DeletePlaylist(server, id, _) => {
+                self.playlist_sorts.remove(&format!("{server}:{id}"));
+                write_json("playlist_sort.json", &self.playlist_sorts);
                 self.remote
                     .playlists
                     .retain(|p| !(p.server == server && p.id == id));
@@ -1282,7 +1816,14 @@ impl VeloSonic {
                     }
                 }
                 let _ = self.db.delete_server(id);
+                self.playlist_sorts
+                    .retain(|key, _| !key.starts_with(&format!("{id}:")));
+                write_json("playlist_sort.json", &self.playlist_sorts);
                 cache::remove_server(id);
+                providers::forget_server(id);
+                self.lyrics = None;
+                self.waiting_scrobbles.retain(|s| s.server != id);
+                self.save_scrobbles();
                 self.recent_playlists.retain(|p| p.server != id);
                 write_json("recent.json", &self.recent_playlists);
                 self.cached = cache::keys();
@@ -1293,6 +1834,7 @@ impl VeloSonic {
                     .cloned()
                     .collect();
                 self.engine.send(Command::Stop);
+                self.drop_mix();
                 self.queue.replace(kept, 0);
                 self.save_queue();
                 self.reload_servers();
@@ -1360,6 +1902,8 @@ impl Component for VeloSonic {
             state: State::Stopped,
             position: 0.0,
             lyrics: None,
+            lyrics_pending: HashSet::new(),
+            lyrics_wanted: Arc::default(),
             radio: None,
             search: String::new(),
             login: LoginForm::default(),
@@ -1373,17 +1917,29 @@ impl Component for VeloSonic {
             section: None,
             about: None,
             notice: None,
+            retry: None,
+            retries: 0,
+            network_notice: None,
             width: 1280.0,
+            height: 820.0,
+            dark: true,
             revision: 0,
             memo: Memo::default(),
             recent_playlists: read_json("recent.json").unwrap_or_default(),
             fetching_queue: false,
+            waiting_scrobbles: read_json("scrobbles.json").unwrap_or_default(),
+            flushing_scrobbles: false,
             storage: None,
             queue_saved: None,
             precache_generation: Arc::default(),
             precache_running: Arc::default(),
             scrobbled: false,
+            mix_generation: 0,
+            mix_fetching: false,
+            mix_wanted: false,
             playlist_busy: false,
+            playlist_sorts: read_json("playlist_sort.json").unwrap_or_default(),
+            window: 0,
             loaded: false,
             engine,
             media: Media::none(),
@@ -1401,6 +1957,16 @@ impl Component for VeloSonic {
             app.load_remote(context);
             app.start_sync(context);
         }
+        let ticks = app.events_in.clone();
+        std::thread::spawn(move || {
+            loop {
+                std::thread::sleep(Duration::from_secs(300));
+                if ticks.send(External::Tick).is_err() {
+                    break;
+                }
+            }
+        });
+        app.flush_scrobbles(context);
         app.pump(context);
         _ = context.run_window(|window| Message::WindowReady(window.as_raw() as usize));
         app
@@ -1411,12 +1977,17 @@ impl Component for VeloSonic {
             Message::WindowReady(hwnd) => {
                 if !self.loaded {
                     self.loaded = true;
+                    self.window = hwnd;
                     self.media = Media::attach(hwnd, self.events_in.clone());
                     shell::create_start_menu_entry();
                     shell::attach(hwnd, self.events_in.clone());
                 }
             }
-            Message::Resized(width) => self.width = width,
+            Message::ColorScheme(scheme) => self.dark = scheme == ColorScheme::Dark,
+            Message::Resized(width, height) => {
+                self.width = width;
+                self.height = height;
+            }
             Message::External(batch) => {
                 for slot in batch {
                     match slot.lock().unwrap().take() {
@@ -1434,6 +2005,7 @@ impl Component for VeloSonic {
                             self.announce_station();
                             self.media.playback(self.state, 0.0);
                         }
+                        Some(External::Tick) => self.flush_scrobbles(context),
                         Some(External::Cached) => {
                             self.cached = cache::keys();
                             self.revision += 1;
@@ -1486,14 +2058,14 @@ impl Component for VeloSonic {
                 self.login.error = Some(e);
             }
 
-            Message::Sync => {
+            Message::Sync | Message::Retry => {
                 self.load_remote(context);
                 self.start_sync(context);
             }
             Message::Synced(result) => {
                 self.syncing = false;
                 if let Err(e) = result {
-                    self.notice = Some(e);
+                    self.request_failed(e, context);
                 }
                 self.reload_library();
             }
@@ -1502,9 +2074,11 @@ impl Component for VeloSonic {
                     write_json("remote.json", &remote);
                     self.starred = starred_keys(&remote.starred);
                     self.remote = remote;
+                    self.refresh_recent_playlists();
                     self.revision += 1;
+                    self.server_answered();
                 }
-                Err(e) => self.notice = Some(e),
+                Err(e) => self.request_failed(e, context),
             },
             Message::PlaylistLoaded(result) => match *result {
                 Ok(playlist) => {
@@ -1517,6 +2091,7 @@ impl Component for VeloSonic {
 
             Message::Play(tracks, index) => {
                 self.remember_playlist();
+                self.drop_mix();
                 self.queue.replace(tracks.to_vec(), index);
                 self.start_current(context, true);
             }
@@ -1525,6 +2100,7 @@ impl Component for VeloSonic {
                     self.remember_playlist();
                     let start = rand_index(tracks.len());
                     self.queue.shuffle = true;
+                    self.drop_mix();
                     self.queue.replace(tracks.to_vec(), start);
                     self.start_current(context, true);
                 }
@@ -1569,6 +2145,7 @@ impl Component for VeloSonic {
                     Repeat::One => Repeat::Off,
                 };
                 self.prepare_next();
+                self.fill_mix(context);
             }
             Message::Seek(seconds) => {
                 // The slider also reports the positions we set ourselves.
@@ -1596,12 +2173,48 @@ impl Component for VeloSonic {
                 self.revision += 1;
             }
             Message::ClearQueue => {
+                self.drop_mix();
                 self.queue.clear_upcoming();
                 self.prepare_next();
                 self.save_queue();
                 self.revision += 1;
             }
-            Message::LyricsLoaded(lyrics) => self.lyrics = Some(*lyrics),
+            Message::LyricsLoaded(result) => {
+                let (key, found) = *result;
+                self.lyrics_loaded(key, found, context);
+            }
+            Message::RadiantEnabled(on) => {
+                if self.settings.radiant != on {
+                    self.settings.radiant = on;
+                    self.save_settings();
+                }
+            }
+            Message::RadiantRomanize(on) => {
+                if self.settings.radiant_romanize != on {
+                    self.settings.radiant_romanize = on;
+                    self.save_settings();
+                }
+            }
+            Message::RadiantSynthesize(on) => {
+                if self.settings.radiant_synthesize != on {
+                    self.settings.radiant_synthesize = on;
+                    self.save_settings();
+                }
+            }
+            Message::RadiantSparkles(on) => {
+                if self.settings.radiant_sparkles != on {
+                    self.settings.radiant_sparkles = on;
+                    self.save_settings();
+                }
+            }
+            Message::LyricsSource(index) => {
+                if let Some(&source) = LYRICS_SOURCES.get(index)
+                    && self.settings.lyrics_source != source
+                {
+                    self.settings.lyrics_source = source;
+                    self.save_settings();
+                }
+            }
             Message::ToggleLyrics => {
                 self.settings.show_lyrics = !self.settings.show_lyrics;
                 self.settings.save();
@@ -1635,8 +2248,43 @@ impl Component for VeloSonic {
 
             Message::ShowDialog(dialog) => self.dialog = Some(dialog),
             Message::DialogName(value) => {
-                if let Some(Dialog::NewPlaylist { name, .. }) = &mut self.dialog {
+                if let Some(Dialog::NewPlaylist { name, .. } | Dialog::EditPlaylist { name, .. }) =
+                    &mut self.dialog
+                {
                     *name = value;
+                }
+            }
+            Message::DialogPublic(on) => {
+                if let Some(Dialog::EditPlaylist { public, .. }) = &mut self.dialog {
+                    *public = on;
+                }
+            }
+            Message::PickCover => {
+                let window = self.window;
+                background(context, move || {
+                    Message::CoverPicked(file_dialog::pick_image(window))
+                });
+            }
+            Message::CoverPicked(path) => {
+                if let Some(Dialog::EditPlaylist { image, .. }) = &mut self.dialog
+                    && path.is_some()
+                {
+                    *image = path;
+                }
+            }
+            Message::SortPlaylist(server, id, sort) => {
+                self.playlist_sorts.insert(format!("{server}:{id}"), sort);
+                write_json("playlist_sort.json", &self.playlist_sorts);
+                self.revision += 1;
+            }
+            Message::PlaylistSaved(server, id, result) => {
+                if result.is_err() {
+                    self.notice = Some(t("playlists.edit_failed").into());
+                }
+                // Brings the new cover, or the old name if the server refused.
+                self.load_remote(context);
+                if *self.page() == Page::Playlist(server, id.clone()) {
+                    self.load_playlist(context, server, id);
                 }
             }
             Message::DialogServer(index) => {
@@ -1690,7 +2338,10 @@ impl Component for VeloSonic {
                     self.settings.offline = on;
                     self.save_settings();
                     self.load_remote(context);
+                    // Starts or stops with the connection.
+                    self.load_covers_ahead();
                     self.next_download(context);
+                    self.flush_scrobbles(context);
                 }
             }
             Message::Scrobble(on) => {
@@ -1753,7 +2404,67 @@ impl Component for VeloSonic {
                     self.precache();
                 }
             }
+            Message::Continuous(on) => {
+                if self.settings.continuous != on {
+                    self.settings.continuous = on;
+                    self.save_settings();
+                    self.drop_mix();
+                    self.fill_mix(context);
+                }
+            }
+            Message::ContinuousMode(index) => {
+                if let Some(&mode) = MIX_MODES.get(index)
+                    && self.settings.continuous_mode != mode
+                {
+                    self.settings.continuous_mode = mode;
+                    self.save_settings();
+                }
+            }
+            Message::MixLimit(index) => {
+                if let Some(&limit) = MIX_LIMITS.get(index)
+                    && self.settings.mix_limit != limit
+                {
+                    self.settings.mix_limit = limit;
+                    self.save_settings();
+                }
+            }
+            Message::SonicSimilar(on) => {
+                if self.settings.sonic_similar != on {
+                    self.settings.sonic_similar = on;
+                    self.save_settings();
+                }
+            }
+            Message::MixFetched(generation, tracks) => self.append_mix(context, generation, tracks),
+            Message::Crossfade(on) => {
+                if self.settings.crossfade != on {
+                    self.settings.crossfade = on;
+                    self.save_settings();
+                    self.prepare_next();
+                }
+            }
+            Message::CrossfadeSeconds(index) => {
+                let seconds = index as u32 + 1;
+                if seconds <= MAX_CROSSFADE && self.settings.crossfade_seconds != seconds {
+                    self.settings.crossfade_seconds = seconds;
+                    self.save_settings();
+                    self.prepare_next();
+                }
+            }
             Message::StorageMeasured(used) => self.storage = Some(*used),
+            Message::Scrobbled(listen, sent) => {
+                if sent {
+                    // The connection works, so the others may go out too.
+                    self.flush_scrobbles(context);
+                } else {
+                    self.waiting_scrobbles.push(listen);
+                    self.save_scrobbles();
+                }
+            }
+            Message::ScrobblesFlushed(finished) => {
+                self.flushing_scrobbles = false;
+                self.waiting_scrobbles.retain(|s| !finished.contains(s));
+                self.save_scrobbles();
+            }
             Message::FetchQueue => self.fetch_queue(context),
             Message::QueueFetched(result) => {
                 self.fetching_queue = false;
@@ -1797,7 +2508,9 @@ impl Component for VeloSonic {
             self.radio.is_some(),
         );
         context.window_visuals(WindowVisuals::new().backdrop(SystemBackdrop::Mica));
-        context.on_window_size(context.callback(|s: WindowSize| Message::Resized(s.width)));
+        context.on_color_scheme(context.callback(Message::ColorScheme));
+        context
+            .on_window_size(context.callback(|s: WindowSize| Message::Resized(s.width, s.height)));
         ui::root(self, context.forward())
     }
 }
@@ -1838,6 +2551,31 @@ fn write_json<T: serde::Serialize>(name: &str, value: &T) {
     if let Ok(json) = serde_json::to_vec(value) {
         let _ = std::fs::write(paths::data_dir().join(name), json);
     }
+}
+
+/// The chosen picture as a JPEG of moderate size.
+fn cover_jpeg(path: &std::path::Path) -> Result<Vec<u8>, String> {
+    let failed = |e: image::ImageError| e.to_string();
+    // The content decides the format, and a phone photo says in EXIF which way is up.
+    let mut decoder = image::ImageReader::open(path)
+        .and_then(|reader| reader.with_guessed_format())
+        .map_err(|e| e.to_string())?
+        .into_decoder()
+        .map_err(failed)?;
+    let orientation = decoder.orientation().map_err(failed)?;
+    let mut picture = image::DynamicImage::from_decoder(decoder).map_err(failed)?;
+    picture.apply_orientation(orientation);
+    let picture = if picture.width().max(picture.height()) > 1200 {
+        picture.thumbnail(1200, 1200)
+    } else {
+        picture
+    };
+    let mut jpeg = std::io::Cursor::new(Vec::new());
+    picture
+        .to_rgb8()
+        .write_to(&mut jpeg, image::ImageFormat::Jpeg)
+        .map_err(|e| e.to_string())?;
+    Ok(jpeg.into_inner())
 }
 
 fn playlist_file(server: i64, id: &str) -> String {
