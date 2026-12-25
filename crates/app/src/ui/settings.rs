@@ -88,7 +88,7 @@ pub fn login(app: &VeloSonic, emit: &Emit) -> View {
 }
 
 /// One setting: a name, perhaps an explanation, and its control on the right.
-fn card(name: &str, description: &str, control: impl Into<View>) -> View {
+pub fn card(name: &str, description: &str, control: impl Into<View>) -> View {
     let mut text: Vec<View> = vec![line(name).into()];
     if !description.is_empty() {
         text.push(dim(description).text_wrapping(TextWrapping::Wrap).into());
@@ -136,7 +136,7 @@ fn link(emit: &Emit, icon: &str, name: &str, target: Page) -> View {
     )
 }
 
-fn section(name: &str) -> View {
+pub fn section(name: &str) -> View {
     line(name)
         .font_size(14.0)
         .font_weight(FontWeight::SEMI_BOLD)
@@ -145,7 +145,7 @@ fn section(name: &str) -> View {
 }
 
 /// Every settings page: a title above a column of limited width.
-fn settings_page(name: &str, rows: Vec<View>) -> View {
+pub fn settings_page(name: &str, rows: Vec<View>) -> View {
     super::widgets::page(
         title(name),
         scroll(Border::new().max_width(900.0).content(column(4.0, rows))),
@@ -329,6 +329,7 @@ pub fn page(app: &VeloSonic, emit: &Emit) -> View {
                 t("settings.storage"),
                 Page::SettingsStorage,
             ),
+            link(emit, "\u{E8D7}", t("settings.api"), Page::SettingsApi),
             dim(format!("VeloSonic {}", env!("CARGO_PKG_VERSION")))
                 .horizontal_alignment(HorizontalAlignment::Center)
                 .margin(Thickness::new(0.0, 20.0, 0.0, 0.0))

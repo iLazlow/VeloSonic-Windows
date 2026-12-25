@@ -2,9 +2,11 @@
 
 mod app;
 mod composition;
+mod dates;
 mod file_dialog;
 mod media;
 mod memo;
+mod playlist_tools;
 mod shell;
 mod state;
 mod ui;

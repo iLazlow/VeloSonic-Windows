@@ -266,23 +266,106 @@ impl Client {
         Ok(())
     }
 
-    /// Gives a playlist its own cover. Only Navidrome's own API can do that, and it wants a
-    /// login with the password.
-    pub fn upload_playlist_image(&self, id: &str, password: &str, jpeg: &[u8]) -> Result<()> {
-        let network = |e: ureq::Error| ApiError::Network(e.to_string());
+    /// A login for Navidrome's own API, which wants the password.
+    fn native_token(&self, password: &str) -> Result<String> {
         let login = serde_json::json!({ "username": self.username, "password": password });
-        let mut response = self
-            .agent
-            .post(&format!("{}/auth/login", self.host))
-            .header("Content-Type", "application/json")
-            .send(login.to_string())
-            .map_err(network)?;
-        let text = response.body_mut().read_to_string().map_err(network)?;
-        let token = serde_json::from_str::<serde_json::Value>(&text)
-            .ok()
-            .and_then(|v| v.get("token")?.as_str().map(str::to_string))
-            .ok_or(ApiError::Format)?;
+        let answer = read_json(
+            self.agent
+                .post(&format!("{}/auth/login", self.host))
+                .header("Content-Type", "application/json")
+                .send(login.to_string()),
+        )?;
+        let token = answer.get("token").and_then(|t| t.as_str());
+        Ok(format!("Bearer {}", token.ok_or(ApiError::Format)?))
+    }
 
+    /// Creates a smart playlist and returns its id. Only Navidrome has them.
+    pub fn create_smart_playlist(
+        &self,
+        password: &str,
+        name: &str,
+        public: bool,
+        rules: &serde_json::Value,
+    ) -> Result<String> {
+        let token = self.native_token(password)?;
+        let body = serde_json::json!({ "name": name, "public": public, "rules": rules });
+        let answer = read_json(
+            self.agent
+                .post(&format!("{}/api/playlist", self.host))
+                .header("x-nd-authorization", &token)
+                .header("Content-Type", "application/json")
+                .send(body.to_string()),
+        )?;
+        object(&answer, "id")
+    }
+
+    /// The rules of a smart playlist.
+    pub fn smart_rules(&self, password: &str, id: &str) -> Result<serde_json::Value> {
+        let token = self.native_token(password)?;
+        let mut answer = read_json(
+            self.agent
+                .get(&format!("{}/api/playlist/{}", self.host, encode(id)))
+                .header("x-nd-authorization", &token)
+                .call(),
+        )?;
+        let rules = answer.get_mut("rules").map(serde_json::Value::take);
+        rules.filter(|r| r.is_object()).ok_or(ApiError::Format)
+    }
+
+    pub fn update_smart_playlist(
+        &self,
+        password: &str,
+        id: &str,
+        name: &str,
+        public: bool,
+        rules: &serde_json::Value,
+    ) -> Result<()> {
+        let token = self.native_token(password)?;
+        let body = serde_json::json!({ "name": name, "public": public, "rules": rules });
+        self.agent
+            .put(&format!("{}/api/playlist/{}", self.host, encode(id)))
+            .header("x-nd-authorization", &token)
+            .header("Content-Type", "application/json")
+            .send(body.to_string())
+            .map_err(|e| ApiError::Network(e.to_string()))?;
+        Ok(())
+    }
+
+    /// Creates a playlist with these songs, or replaces all songs of `existing`, which keeps
+    /// its id. Returns the id. After an error the playlist may hold only some of the songs.
+    pub fn write_playlist(
+        &self,
+        existing: Option<&str>,
+        name: &str,
+        songs: &[&str],
+    ) -> Result<String> {
+        let mut batches = songs.chunks(SONGS_PER_REQUEST);
+        let mut form = vec![("name", name)];
+        if let Some(id) = existing {
+            form.push(("playlistId", id));
+        }
+        form.extend(batches.next().into_iter().flatten().map(|s| ("songId", *s)));
+        let body = self.post("createPlaylist", form)?;
+        let id = match existing {
+            Some(id) => id.to_string(),
+            None => object::<Playlist>(&body, "playlist")?.id,
+        };
+        for batch in batches {
+            let mut form = vec![("playlistId", id.as_str())];
+            form.extend(batch.iter().map(|s| ("songIdToAdd", *s)));
+            self.post("updatePlaylist", form)?;
+        }
+        Ok(id)
+    }
+
+    /// For lists that do not fit into an address.
+    fn post(&self, endpoint: &str, form: Vec<(&str, &str)>) -> Result<serde_json::Value> {
+        read_envelope(self.agent.post(&self.url(endpoint, &[])).send_form(form))
+    }
+
+    /// Gives a playlist its own cover. Only Navidrome's own API can do that.
+    pub fn upload_playlist_image(&self, id: &str, password: &str, jpeg: &[u8]) -> Result<()> {
+        let token = self.native_token(password)?;
         let boundary = format!("VeloSonic{}", self.salt);
         let mut body = format!(
             "--{boundary}\r\nContent-Disposition: form-data; name=\"image\"; \
@@ -293,13 +376,13 @@ impl Client {
         body.extend_from_slice(format!("\r\n--{boundary}--\r\n").as_bytes());
         self.agent
             .post(&format!("{}/api/playlist/{}/image", self.host, encode(id)))
-            .header("x-nd-authorization", &format!("Bearer {token}"))
+            .header("x-nd-authorization", &token)
             .header(
                 "Content-Type",
                 &format!("multipart/form-data; boundary={boundary}"),
             )
             .send(&body[..])
-            .map_err(network)?;
+            .map_err(|e| ApiError::Network(e.to_string()))?;
         Ok(())
     }
 
@@ -351,11 +434,7 @@ impl Client {
             form.push(("current", current));
             form.push(("position", &position));
         }
-        let response = self
-            .agent
-            .post(&self.url("savePlayQueue", &[]))
-            .send_form(form);
-        read_envelope(response)?;
+        self.post("savePlayQueue", form)?;
         Ok(())
     }
 
@@ -427,18 +506,28 @@ impl Client {
     }
 }
 
-fn read_envelope(
-    response: std::result::Result<ureq::http::Response<ureq::Body>, ureq::Error>,
-) -> Result<serde_json::Value> {
-    let text = response
+type Response = std::result::Result<ureq::http::Response<ureq::Body>, ureq::Error>;
+
+fn read_envelope(response: Response) -> Result<serde_json::Value> {
+    parse_envelope(&read_text(response)?)
+}
+
+fn read_json(response: Response) -> Result<serde_json::Value> {
+    serde_json::from_str(&read_text(response)?).map_err(|_| ApiError::Format)
+}
+
+fn read_text(response: Response) -> Result<String> {
+    response
         .map_err(|e| ApiError::Network(e.to_string()))?
         .body_mut()
         .with_config()
         .limit(256 * 1024 * 1024)
         .read_to_string()
-        .map_err(|e| ApiError::Network(e.to_string()))?;
-    parse_envelope(&text)
+        .map_err(|e| ApiError::Network(e.to_string()))
 }
+
+/// Songs one request to change a playlist carries.
+const SONGS_PER_REQUEST: usize = 200;
 
 /// Songs of a queue that are saved at most.
 const SAVED_LIMIT: usize = 5000;

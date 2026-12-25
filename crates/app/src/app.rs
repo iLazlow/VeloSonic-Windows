@@ -28,6 +28,9 @@ use windows_reactor::*;
 use crate::file_dialog;
 use crate::media::Media;
 use crate::memo::Memo;
+use crate::playlist_tools::{
+    ImportForm, ImportStep, SmartEdit, SmartEditor, SpotifyEdit, SpotifyForm,
+};
 use crate::shell;
 use crate::state::*;
 use crate::ui;
@@ -142,6 +145,9 @@ pub enum Message {
     /// Outcome of a fire-and-forget server call.
     Done(Result<(), String>),
     PlaylistEdited(Result<(), String>),
+    Smart(SmartEdit),
+    Import(ImportStep),
+    Spotify(SpotifyEdit),
     Dismiss,
 }
 
@@ -212,6 +218,9 @@ pub struct VeloSonic {
     pub search: String,
     pub login: LoginForm,
     pub dialog: Option<Dialog>,
+    pub smart: Option<SmartEditor>,
+    pub import: ImportForm,
+    pub spotify: SpotifyForm,
     pub syncing: bool,
     pub sync_progress: (usize, usize),
     pub shelves: HashMap<&'static str, ShelfScroll>,
@@ -252,7 +261,7 @@ pub struct VeloSonic {
     playlist_busy: bool,
     /// Chosen order per playlist, keyed by `server:id`.
     playlist_sorts: HashMap<String, PlaylistSort>,
-    window: usize,
+    pub window: usize,
     loaded: bool,
     engine: Engine,
     media: Media,
@@ -319,7 +328,7 @@ fn find_lyrics(
 }
 
 /// Runs a blocking server call off the UI thread.
-fn background(
+pub fn background(
     context: &ComponentContext<VeloSonic>,
     work: impl FnOnce() -> Message + Send + 'static,
 ) {
@@ -409,7 +418,7 @@ impl VeloSonic {
         }
     }
 
-    fn visible_clients(&self) -> Vec<Client> {
+    pub fn visible_clients(&self) -> Vec<Client> {
         self.servers
             .iter()
             .filter(|s| s.visible)
@@ -504,7 +513,7 @@ impl VeloSonic {
     }
 
     /// `false` with a notice while offline mode forbids contacting servers.
-    fn online(&mut self) -> bool {
+    pub fn online(&mut self) -> bool {
         if self.settings.offline {
             self.notice = Some(t("settings.servers.offline_mode_active").into());
         }
@@ -566,7 +575,7 @@ impl VeloSonic {
     }
 
     /// Home shelves, favorites, playlists and radio stations of all visible servers.
-    fn load_remote(&self, context: &ComponentContext<Self>) {
+    pub fn load_remote(&self, context: &ComponentContext<Self>) {
         let clients = self.visible_clients();
         if self.settings.offline || clients.is_empty() {
             return;
@@ -629,16 +638,24 @@ impl VeloSonic {
             .unwrap_or_default()
     }
 
+    fn is_mine(&self, playlist: &Playlist) -> bool {
+        self.servers.iter().any(|s| {
+            s.id == playlist.server
+                && playlist
+                    .owner
+                    .as_deref()
+                    .is_some_and(|owner| owner.eq_ignore_ascii_case(&s.username))
+        })
+    }
+
     /// Only the owner may rename a playlist or change its cover.
     pub fn owns(&self, playlist: &Playlist) -> bool {
-        playlist.readonly != Some(true)
-            && self.servers.iter().any(|s| {
-                s.id == playlist.server
-                    && playlist
-                        .owner
-                        .as_deref()
-                        .is_some_and(|owner| owner.eq_ignore_ascii_case(&s.username))
-            })
+        playlist.readonly != Some(true) && self.is_mine(playlist)
+    }
+
+    /// The server fills smart playlists itself, so it reports even one's own as read-only.
+    pub fn owns_smart(&self, playlist: &Playlist) -> bool {
+        playlist.readonly == Some(true) && self.is_mine(playlist)
     }
 
     /// Sends the edit dialog to the server and shows it at once.
@@ -682,7 +699,7 @@ impl VeloSonic {
         });
     }
 
-    fn rename_playlist(&mut self, server: i64, id: &str, name: &str, public: bool) {
+    pub fn rename_playlist(&mut self, server: i64, id: &str, name: &str, public: bool) {
         let open = self.playlist.iter_mut();
         for playlist in open.chain(self.remote.playlists.iter_mut()) {
             if playlist.server == server && playlist.id == id {
@@ -1847,7 +1864,7 @@ impl VeloSonic {
         });
     }
 
-    fn open(&mut self, context: &ComponentContext<Self>, page: Page) {
+    pub fn open(&mut self, context: &ComponentContext<Self>, page: Page) {
         match &page {
             Page::Playlist(server, id) => {
                 self.playlist = None;
@@ -1857,6 +1874,7 @@ impl VeloSonic {
                 self.load_remote(context)
             }
             Page::SettingsStorage => self.measure_storage(context),
+            Page::SettingsApi => self.spotify = SpotifyForm::stored(),
             _ => {}
         }
         if let Page::Section(kind) = page {
@@ -2057,6 +2075,9 @@ impl Component for VeloSonic {
             search: String::new(),
             login: LoginForm::default(),
             dialog: None,
+            smart: None,
+            import: ImportForm::default(),
+            spotify: SpotifyForm::default(),
             syncing: false,
             sync_progress: (0, 0),
             shelves: ["recent", "newest", "frequent", "random", "playlists"]
@@ -2692,6 +2713,9 @@ impl Component for VeloSonic {
                     self.load_playlist(context, server, id);
                 }
             }
+            Message::Smart(edit) => self.smart_edited(context, edit),
+            Message::Import(step) => self.import_step(context, step),
+            Message::Spotify(edit) => self.spotify_edited(edit),
             Message::Dismiss => self.notice = None,
         }
     }

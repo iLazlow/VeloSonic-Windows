@@ -395,3 +395,117 @@ fn live_far_jumps() {
     }
     assert!(failures.is_empty(), "{failures:?}");
 }
+
+#[test]
+#[ignore = "needs a real server"]
+fn live_smart_playlists_and_import() {
+    use velosonic_core::import::{Index, parse_csv};
+    use velosonic_core::smart::{Criteria, Rule, Value};
+
+    let (server, password) = login();
+    let client = Client::new(&server, &password);
+    let smart = |id: &str| client.playlist(id).unwrap();
+    let mut made: Vec<String> = Vec::new();
+    let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut criteria = Criteria::default();
+        let first = criteria.rules[0].0;
+        let rule = criteria.rule(first).unwrap();
+        rule.set_value(Value::Text("love".into()));
+        criteria.limit = Some(7);
+        let id = client
+            .create_smart_playlist(&password, "VeloSonic test smart", false, &criteria.json())
+            .unwrap();
+        made.push(id.clone());
+        let list = smart(&id);
+        assert_eq!((list.entry.len(), list.readonly), (7, Some(true)));
+        assert!(
+            list.entry
+                .iter()
+                .all(|t| t.title.to_lowercase().contains("love"))
+        );
+
+        let mut read = Criteria::read(&client.smart_rules(&password, &id).unwrap()).unwrap();
+        assert_eq!(read, criteria);
+        let rule = read.rule(0).unwrap();
+        rule.set_field(5, "2026-01-01");
+        rule.set_operator(4, "2026-01-01");
+        rule.set_value(Value::Range(Some(2000.0), Some(2002.0)));
+        assert!(matches!(rule, Rule::Known { .. }));
+        client
+            .update_smart_playlist(
+                &password,
+                &id,
+                "VeloSonic test smart 2",
+                false,
+                &read.json(),
+            )
+            .unwrap();
+        let list = smart(&id);
+        assert_eq!(list.name, "VeloSonic test smart 2");
+        assert!(
+            list.entry
+                .iter()
+                .all(|t| (2000..=2002).contains(&t.year.unwrap()))
+        );
+        client.delete_playlist(&id).unwrap();
+        made.clear();
+        assert!(client.playlists().unwrap().iter().all(|p| p.id != id));
+
+        // More songs than one request carries, through a CSV file and back.
+        let library = client.all_songs(2000, 0).unwrap();
+        let quoted = |s: &str| format!("\"{}\"", s.replace('"', "\"\""));
+        let mut csv = String::from("Track Name,Artist Name(s),Album Name,Duration (ms)\n");
+        for t in &library[..450] {
+            let artists: Vec<&str> = t.artists.iter().map(|a| a.name.as_str()).collect();
+            let album = t.album.as_deref().unwrap_or("");
+            csv.push_str(&format!(
+                "{},{},{},{}\n",
+                quoted(&t.title),
+                quoted(&artists.join(";")),
+                quoted(album),
+                t.duration * 1000
+            ));
+        }
+        let source = parse_csv(csv.as_bytes(), "VeloSonic test import".into()).unwrap();
+        let start = Instant::now();
+        let index = Index::new(library.iter());
+        let found: Vec<_> = source.tracks.iter().map(|t| index.find(t)).collect();
+        let right = found
+            .iter()
+            .zip(&library)
+            .filter(|(f, t)| f.is_some_and(|f| f.id == t.id))
+            .count();
+        println!(
+            "{} of {} found, {right} the very same file, {:?}",
+            found.iter().flatten().count(),
+            source.tracks.len(),
+            start.elapsed()
+        );
+        assert!(right > 420);
+        let ids: Vec<&str> = library[..450].iter().map(|t| t.id.as_str()).collect();
+        let entries = |id: &str| -> Vec<String> {
+            let list = client.playlist(id).unwrap();
+            list.entry.into_iter().map(|t| t.id).collect()
+        };
+        let id = client.write_playlist(None, &source.name, &ids).unwrap();
+        made.push(id.clone());
+        assert_eq!(entries(&id), ids);
+        let turned: Vec<&str> = ids.iter().rev().take(401).copied().collect();
+        let same = client
+            .write_playlist(Some(&id), &source.name, &turned)
+            .unwrap();
+        assert_eq!(same, id);
+        assert_eq!(entries(&id), turned);
+    }));
+    for id in made {
+        client.delete_playlist(&id).unwrap();
+    }
+    assert!(
+        client
+            .playlists()
+            .unwrap()
+            .iter()
+            .all(|p| !p.name.starts_with("VeloSonic test"))
+    );
+    result.unwrap();
+}

@@ -70,6 +70,9 @@ pub enum Page {
     Downloads,
     Playlists,
     Playlist(i64, String),
+    /// Creates or changes the smart playlist in `VeloSonic::smart`.
+    SmartPlaylist,
+    ImportPlaylist,
     Album(i64, String),
     Artist(i64, String),
     Search,
@@ -83,6 +86,7 @@ pub enum Page {
     SettingsPlayback,
     SettingsLyrics,
     SettingsStorage,
+    SettingsApi,
 }
 
 impl Page {

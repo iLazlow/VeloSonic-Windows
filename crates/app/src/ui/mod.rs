@@ -2,6 +2,7 @@
 mod now_playing;
 mod pages;
 mod player;
+mod playlist_tools;
 mod settings;
 mod status_icon;
 
@@ -146,6 +147,8 @@ fn content(app: &VeloSonic, emit: &Emit) -> View {
         Page::Downloads => pages::downloads(app, emit),
         Page::Playlists => pages::playlists(app, emit),
         Page::Playlist(server, id) => pages::playlist(app, emit, *server, id),
+        Page::SmartPlaylist => playlist_tools::smart(app, emit),
+        Page::ImportPlaylist => playlist_tools::import(app, emit),
         Page::Album(server, id) => pages::album(app, emit, *server, id),
         Page::Artist(server, id) => pages::artist(app, emit, *server, id),
         Page::Search => pages::search(app, emit),
@@ -156,6 +159,7 @@ fn content(app: &VeloSonic, emit: &Emit) -> View {
         Page::SettingsPlayback => settings::playback_page(app, emit),
         Page::SettingsLyrics => settings::lyrics_page(app, emit),
         Page::SettingsStorage => settings::storage_page(app, emit),
+        Page::SettingsApi => playlist_tools::api_settings(app, emit),
     };
     // The start page shows the sync below its heading, as the C# version does.
     let status: View = if app.syncing && *app.page() != Page::Home {

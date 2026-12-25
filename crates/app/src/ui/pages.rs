@@ -12,6 +12,7 @@ use super::cover::{avatar, cover};
 use super::widgets::*;
 use super::{Emit, send, sort_album};
 use crate::app::{Message, VeloSonic};
+use crate::playlist_tools::{ImportStep, SmartEdit};
 use crate::state::*;
 
 /// Every album's tracks in play order, grouped once per library revision.
@@ -456,6 +457,16 @@ pub fn playlists(app: &VeloSonic, emit: &Emit) -> View {
             server,
         }),
     );
+    let smart = Action::labeled(
+        "\u{E945}",
+        t("playlists.smart.type_toggle"),
+        Message::Smart(SmartEdit::New),
+    );
+    let import = Action::labeled(
+        "\u{E8B5}",
+        t("playlists.import_playlist"),
+        Message::Import(ImportStep::Open),
+    );
     let all: Vec<Tile> = app
         .remote
         .playlists
@@ -473,7 +484,10 @@ pub fn playlists(app: &VeloSonic, emit: &Emit) -> View {
         })
         .collect();
     page(
-        header(t("tab.playlists"), vec![new.view(emit)]),
+        header(
+            t("tab.playlists"),
+            vec![new.view(emit), smart.view(emit), import.view(emit)],
+        ),
         scroll(tiles(app, emit, all)),
     )
 }
@@ -544,8 +558,16 @@ pub fn playlist(app: &VeloSonic, emit: &Emit, server: i64, id: &str) -> View {
             }),
         ));
     }
+    let smart = app.owns_smart(playlist);
+    if smart {
+        actions.push(Action::icon(
+            "\u{E70F}",
+            t("common.action.edit"),
+            Message::Smart(SmartEdit::Open(server, id.to_string())),
+        ));
+    }
     let editable = playlist.readonly != Some(true);
-    if editable {
+    if editable || smart {
         actions.push(Action::icon(
             "\u{E74D}",
             t("playlists.delete"),
