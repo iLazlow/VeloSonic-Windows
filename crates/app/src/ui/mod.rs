@@ -31,6 +31,7 @@ use crate::app::{Message, VeloSonic};
 use crate::state::*;
 use velosonic_core::l10n::{right_to_left, t, tf};
 use velosonic_core::models::Track;
+use velosonic_core::net::readable;
 
 pub type Emit = Callback<Message>;
 
@@ -224,7 +225,7 @@ fn content(app: &VeloSonic, emit: &Emit) -> View {
     let notice = InfoBar::new()
         .is_open(app.notice.is_some())
         .severity(InfoBarSeverity::Error)
-        .message(app.notice.as_deref().unwrap_or_default())
+        .message(app.notice.as_deref().map(readable).unwrap_or_default())
         .on_closed(send(emit, Message::Dismiss));
 
     Grid::new()

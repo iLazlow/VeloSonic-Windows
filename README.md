@@ -233,6 +233,11 @@ Windows-Mediensteuerung behalten die Originalnamen. Bei mehreren Künstlern wird
 übrigen Album- und Künstlerbilder im Hintergrund vor (außer im Offline-Modus), weil der Server sie
 beim ersten Mal erst verkleinern muss.
 
+**Weiterhören:** Nach einem Neustart steht der letzte Titel pausiert an der Stelle, an der die App geschlossen wurde; Abspielen setzt dort fort.
+
+**Verbindung:** Kommt keine Verbindung zustande, versucht die App es sofort ein zweites Mal. Adressen, zu denen es von diesem PC
+keinen Weg gibt (meist IPv6), lässt sie aus. Danach heißt es „Der Server antwortet nicht“ oder „Kein Netzwerk“; der genaue Fehler steht im Protokoll.
+
 **Offline:** Bibliothek, Downloads, zwischengespeicherte Titel, zuletzt geladene Startseite/Favoriten und schon einmal
 geöffnete Playlists sind sichtbar; Änderungen am Server sind gesperrt.
 

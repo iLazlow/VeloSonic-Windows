@@ -871,3 +871,4 @@
 "windows.open_folder" = "Deschide dosarul";
 "windows.enter_password" = "Introdu parola";
 "windows.lyrics_hint" = "Afișează în playerul mare versurile care urmează muzica. Balonul din bara de redare le deschide direct.";
+"windows.server_silent" = "Serverul nu răspunde.";

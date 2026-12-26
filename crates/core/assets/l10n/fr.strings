@@ -871,3 +871,4 @@
 "windows.open_folder" = "Ouvrir le dossier";
 "windows.enter_password" = "Saisir le mot de passe";
 "windows.lyrics_hint" = "Affiche dans le grand lecteur les paroles synchronisées avec la musique. La bulle de la barre de lecture les ouvre directement.";
+"windows.server_silent" = "Le serveur ne répond pas.";

@@ -871,3 +871,4 @@
 "windows.open_folder" = "Abrir pasta";
 "windows.enter_password" = "Introduzir palavra-passe";
 "windows.lyrics_hint" = "Mostra no leitor grande a letra que acompanha a música. O balão na barra de reprodução abre-a diretamente.";
+"windows.server_silent" = "O servidor não está a responder.";

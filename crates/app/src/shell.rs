@@ -24,7 +24,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
     CreateIcon, GWL_EXSTYLE, GetWindowLongPtrW, HICON, ICON_BIG, ICON_SMALL, IMAGE_ICON,
     LR_DEFAULTCOLOR, LoadImageW, RegisterWindowMessageW, SM_CXICON, SM_CXSMICON, SWP_FRAMECHANGED,
     SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SWP_NOZORDER, SendMessageW, SetWindowLongPtrW,
-    SetWindowPos, WM_COMMAND, WM_SETICON, WS_EX_LAYOUTRTL,
+    SetWindowPos, WM_CLOSE, WM_COMMAND, WM_DESTROY, WM_ENDSESSION, WM_SETICON, WS_EX_LAYOUTRTL,
 };
 use windows::core::{GUID, HSTRING, Interface, PCWSTR, w};
 
@@ -256,6 +256,9 @@ unsafe extern "system" fn procedure(
     _: usize,
     _: usize,
 ) -> LRESULT {
+    if [WM_CLOSE, WM_ENDSESSION, WM_DESTROY].contains(&message) {
+        crate::resume::save();
+    }
     // Only data is taken out while borrowed: taskbar calls may re-enter this procedure.
     let state = BUTTONS.with(|b| {
         b.try_borrow().ok().and_then(|b| {

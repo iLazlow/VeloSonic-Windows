@@ -42,6 +42,7 @@ use crate::motion;
 use crate::playlist_tools::{
     ImportForm, ImportStep, SmartEdit, SmartEditor, SpotifyEdit, SpotifyForm,
 };
+use crate::resume;
 use crate::server_tools::{ServerDetail, ServerStep, ShareEdit, ShareForm, ShareKind};
 use crate::shell;
 use crate::state::*;
@@ -833,15 +834,7 @@ impl VeloSonic {
             self.notice = Some(error);
             return;
         }
-        // No route to anywhere, or no name service: Windows is not connected.
-        let disconnected = ["10050", "10051", "10065", "11001"]
-            .iter()
-            .any(|code| error.contains(&format!("os error {code}")));
-        self.notice = Some(if disconnected {
-            t("status.no_network").into()
-        } else {
-            error
-        });
+        self.notice = Some(error);
         self.network_notice = self.notice.clone();
         let delay = Duration::from_secs((5 << self.retries.min(4)).min(60));
         self.retries += 1;
@@ -1183,6 +1176,9 @@ impl VeloSonic {
                 });
                 self.track_started(context, play);
                 self.position = start;
+                self.note_position();
+                // The part before was listened to earlier, and counted then.
+                self.scrobbled = start > 0.0 && start >= scrobble_threshold(&track);
                 self.prepare_next();
             }
             None => {
@@ -1792,6 +1788,10 @@ impl VeloSonic {
     /// Call after every change to the queue.
     fn save_queue(&mut self) {
         self.revision += 1;
+        // Another song took the place of the current one: it starts at its beginning.
+        if self.current().is_some_and(|t| !resume::is_noted(t)) {
+            self.position = 0.0;
+        }
         let tracks: Vec<&Track> = self.queue.tracks().collect();
         if let Ok(json) = serde_json::to_vec(&(self.queue.index(), tracks)) {
             let _ = std::fs::write(paths::data_dir().join("queue.json"), json);
@@ -1804,6 +1804,15 @@ impl VeloSonic {
         };
         if let Ok((index, tracks)) = serde_json::from_slice::<(usize, Vec<Track>)>(&bytes) {
             self.queue.replace(tracks, index);
+            self.position = self.queue.current().map_or(0.0, resume::saved);
+            self.note_position();
+        }
+    }
+
+    /// The song goes on here after a restart.
+    fn note_position(&self) {
+        if let Some(track) = self.current() {
+            resume::note(track, self.position);
         }
     }
 
@@ -1812,7 +1821,7 @@ impl VeloSonic {
             return;
         }
         let Some(track) = self.current() else { return };
-        let threshold = (f64::from(track.duration) * 0.5).min(240.0);
+        let threshold = scrobble_threshold(track);
         if track.duration > 0 && self.position >= threshold {
             let listen = Scrobble::now(track.server, track.id.clone());
             self.scrobbled = true;
@@ -1948,7 +1957,11 @@ impl VeloSonic {
         match self.state {
             State::Playing | State::Buffering => self.engine.send(Command::Pause),
             State::Paused => self.engine.send(Command::Play),
-            State::Stopped => self.start_current(context, true),
+            State::Stopped => {
+                let current = self.queue.current();
+                let start = current.map_or(0.0, |t| resume::start(t, self.position));
+                self.start_current_at(context, true, start);
+            }
         }
     }
 
@@ -1971,6 +1984,8 @@ impl VeloSonic {
         }
         // Like most players: restart the song unless it just began.
         if self.position > 3.0 {
+            self.position = 0.0;
+            self.note_position();
             self.engine.send(Command::Seek(0.0));
         } else if self.queue.previous().is_some() {
             self.start_current(context, true);
@@ -1987,6 +2002,8 @@ impl VeloSonic {
                 self.state = state;
                 self.sounding.set(state == State::Playing);
                 if paused {
+                    self.note_position();
+                    resume::save();
                     self.save_queue_to_server();
                 }
                 // A paused radio is stopped, but it should stay in the media controls.
@@ -2000,6 +2017,7 @@ impl VeloSonic {
                 self.media.refresh_cover();
                 let jumped = (position - self.position).abs() > 2.0;
                 self.position = position.max(0.0);
+                self.note_position();
                 if jumped {
                     self.media.playback(self.state, self.position);
                 }
@@ -2018,6 +2036,7 @@ impl VeloSonic {
             Event::Advanced => {
                 if self.queue.advance(false).is_some() {
                     self.track_started(context, true);
+                    self.note_position();
                     self.media.playback(self.state, 0.0);
                     self.prepare_next();
                 }
@@ -2933,6 +2952,7 @@ impl Component for VeloSonic {
                 // The slider also reports the positions we set ourselves.
                 if (seconds - self.position).abs() > 1.5 {
                     self.position = seconds;
+                    self.note_position();
                     self.engine.send(Command::Seek(seconds));
                 }
             }
@@ -3525,6 +3545,11 @@ fn clear_stream_buffers() {
             let _ = std::fs::remove_file(entry.path());
         }
     }
+}
+
+/// Seconds after which a song counts as listened to.
+fn scrobble_threshold(track: &Track) -> f64 {
+    (f64::from(track.duration) * 0.5).min(240.0)
 }
 
 fn unix_now() -> i64 {

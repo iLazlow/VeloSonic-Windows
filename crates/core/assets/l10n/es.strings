@@ -871,3 +871,4 @@
 "windows.open_folder" = "Abrir carpeta";
 "windows.enter_password" = "Introducir contraseña";
 "windows.lyrics_hint" = "Muestra en el reproductor grande la letra sincronizada con la música. El bocadillo de la barra de reproducción la abre directamente.";
+"windows.server_silent" = "El servidor no responde.";

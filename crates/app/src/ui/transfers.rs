@@ -3,6 +3,7 @@ use std::sync::Arc;
 
 use velosonic_core::l10n::t;
 use velosonic_core::models::Track;
+use velosonic_core::net::readable;
 use velosonic_core::romaji;
 use windows_reactor::*;
 
@@ -233,7 +234,12 @@ pub fn queue(app: &VeloSonic, emit: &Emit) -> View {
                 t("downloads.retry"),
                 Message::Transfer(TransferStep::Retry(key(track))),
             );
-            padded(song(&cx, track, Some(why), retry.view(&emit_row)))
+            padded(song(
+                &cx,
+                track,
+                Some(&readable(why)),
+                retry.view(&emit_row),
+            ))
         }
         Line::Waiting(track) => {
             let clock = glyph("\u{E823}", 14.0).opacity(0.5);

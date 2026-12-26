@@ -871,3 +871,4 @@
 "windows.open_folder" = "Apri cartella";
 "windows.enter_password" = "Inserisci password";
 "windows.lyrics_hint" = "Mostra nel lettore grande il testo sincronizzato con la musica. Il fumetto nella barra di riproduzione lo apre direttamente.";
+"windows.server_silent" = "Il server non risponde.";

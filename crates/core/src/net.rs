@@ -1,11 +1,17 @@
 //! One HTTP setup for the whole app.
 use std::io::Read;
+use std::net::{Ipv4Addr, Ipv6Addr, SocketAddr, UdpSocket};
 use std::path::Path;
 use std::sync::OnceLock;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
+use ureq::config::Config;
 use ureq::tls::{RootCerts, TlsConfig};
+use ureq::unversioned::resolver::{DefaultResolver, ResolvedSocketAddrs, Resolver};
+use ureq::unversioned::transport::{DefaultConnector, NextTimeout};
+
+use crate::l10n::t;
 
 /// Certificates are checked the way Windows does it.
 pub(crate) fn tls() -> TlsConfig {
@@ -14,8 +20,79 @@ pub(crate) fn tls() -> TlsConfig {
         .build()
 }
 
+/// Looks names up like ureq, then sorts out where connecting is worth a try.
+#[derive(Debug)]
+struct Routed(DefaultResolver);
+
+impl Resolver for Routed {
+    fn resolve(
+        &self,
+        uri: &ureq::http::Uri,
+        config: &Config,
+        timeout: NextTimeout,
+    ) -> Result<ResolvedSocketAddrs, ureq::Error> {
+        let found = self.0.resolve(uri, config, timeout)?;
+        let mut tries = self.0.empty();
+        for address in tries_for(&found, has_route) {
+            tries.push(address);
+        }
+        Ok(tries)
+    }
+}
+
+/// Whether Windows knows a way there. This sends nothing.
+fn has_route(address: &SocketAddr) -> bool {
+    let any: SocketAddr = match address {
+        SocketAddr::V4(_) => (Ipv4Addr::UNSPECIFIED, 0).into(),
+        SocketAddr::V6(_) => (Ipv6Addr::UNSPECIFIED, 0).into(),
+    };
+    UdpSocket::bind(any).is_ok_and(|socket| socket.connect(address).is_ok())
+}
+
+/// Without IPv6 on this PC, a server's IPv6 address fails at once, and that error would hide
+/// what went wrong with the other. The first address gets a second chance, as a connection
+/// now and then does not come about.
+fn tries_for(found: &[SocketAddr], route: impl Fn(&SocketAddr) -> bool) -> Vec<SocketAddr> {
+    let mut tries: Vec<SocketAddr> = found.iter().copied().filter(route).collect();
+    if tries.is_empty() {
+        // Not connected at all; trying tells.
+        return found.to_vec();
+    }
+    if tries.len() < 16 {
+        tries.push(tries[0]);
+    }
+    tries
+}
+
+/// What to tell about an error that only a programmer understands. Others stay as they are,
+/// and so does whatever stands before it.
+pub fn readable(error: &str) -> String {
+    let network = error.find("network error: ");
+    let Some(start) = network
+        .or_else(|| error.find("timeout: "))
+        .or_else(|| error.find("io: "))
+    else {
+        return error.to_string();
+    };
+    let (before, cause) = error.split_at(start);
+    let has = |codes: &[&str]| {
+        codes
+            .iter()
+            .any(|c| cause.contains(&format!("os error {c})")))
+    };
+    // No route to anywhere, or no name service: Windows is not connected.
+    let text = if has(&["10050", "10051", "10065", "11001"]) {
+        t("status.no_network")
+    } else if cause.contains("timeout: ") || has(&["10053", "10054", "10060", "10061"]) {
+        t("windows.server_silent")
+    } else {
+        return error.to_string();
+    };
+    format!("{before}{text}")
+}
+
 pub fn agent() -> ureq::Agent {
-    ureq::Agent::config_builder()
+    let config = ureq::Agent::config_builder()
         .timeout_connect(Some(Duration::from_secs(10)))
         .timeout_recv_response(Some(Duration::from_secs(30)))
         // A screen full of covers wants many connections, and soon the next screen.
@@ -23,8 +100,9 @@ pub fn agent() -> ureq::Agent {
         .max_idle_connections_per_host(24)
         .middleware(crate::log::request)
         .tls_config(tls())
-        .build()
-        .into()
+        .build();
+    let resolver = Routed(DefaultResolver::default());
+    ureq::Agent::with_parts(config, DefaultConnector::default(), resolver)
 }
 
 /// One for all downloads, so that they reuse connections instead of shaking hands anew.
@@ -181,6 +259,31 @@ mod tests {
     use super::*;
 
     #[test]
+    fn only_addresses_with_a_route_are_tried() {
+        let four: SocketAddr = "192.0.2.1:443".parse().unwrap();
+        let six: SocketAddr = "[2001:db8::1]:443".parse().unwrap();
+        assert_eq!(tries_for(&[six, four], |a| a.is_ipv4()), [four, four]);
+        assert_eq!(tries_for(&[four, six], |_| true), [four, six, four]);
+        assert_eq!(tries_for(&[four, six], |_| false), [four, six]);
+        assert!(has_route(&"127.0.0.1:80".parse().unwrap()));
+    }
+
+    #[test]
+    fn network_errors_are_told_in_plain_words() {
+        let silent = t("windows.server_silent");
+        assert_eq!(readable("network error: timeout: connect"), silent);
+        assert_eq!(
+            readable("Song: timeout: receive response"),
+            format!("Song: {silent}")
+        );
+        let lost = "network error: io: Network unreachable. (os error 10051)";
+        assert_eq!(readable(lost), t("status.no_network"));
+        for other in ["network error: http status: 502", "server error 40: Wrong"] {
+            assert_eq!(readable(other), other);
+        }
+    }
+
+    #[test]
     fn only_a_missing_song_is_blamed_on_the_song() {
         let error = |code: u32| {
             format!(r#"{{"subsonic-response":{{"status":"failed","error":{{"code":{code}}}}}}}"#)
@@ -229,6 +332,14 @@ mod tests {
         assert!(super::download(&url, &target).is_err());
         assert!(!target.exists());
         server.join().unwrap();
+    }
+
+    #[test]
+    #[ignore = "takes ten seconds"]
+    fn a_silent_server_is_named_as_such() {
+        // An address reserved for documentation: nobody answers.
+        let error = super::agent().get("http://192.0.2.1/").call().unwrap_err();
+        assert_eq!(readable(&error.to_string()), t("windows.server_silent"));
     }
 
     #[test]

@@ -871,3 +871,4 @@
 "windows.open_folder" = "Otvori mapu";
 "windows.enter_password" = "Unesi lozinku";
 "windows.lyrics_hint" = "Prikazuje u velikom playeru tekst koji prati glazbu. Oblačić u traci za reprodukciju otvara ga izravno.";
+"windows.server_silent" = "Poslužitelj ne odgovara.";

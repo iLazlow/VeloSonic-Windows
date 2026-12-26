@@ -2,6 +2,7 @@
 use std::rc::Rc;
 
 use velosonic_core::l10n::{t, tf};
+use velosonic_core::net::readable;
 use velosonic_core::settings::*;
 use windows_reactor::*;
 
@@ -126,7 +127,7 @@ pub fn login(app: &VeloSonic, emit: &Emit) -> View {
                 .is_open(form.error.is_some())
                 .is_closable(false)
                 .severity(InfoBarSeverity::Error)
-                .message(form.error.as_deref().unwrap_or_default()),
+                .message(form.error.as_deref().map(readable).unwrap_or_default()),
             Button::new()
                 .style(ButtonStyle::Accent)
                 .horizontal_alignment(HorizontalAlignment::Stretch)
