@@ -237,8 +237,9 @@ impl VeloSonic {
                 self.add_to_queue(tracks, action == A::PlayNext);
             }
             A::Download => {
-                if let Collection::Playlist(..) = item {
-                    self.keep_playlist(key);
+                match item {
+                    Collection::Playlist(..) => self.keep_playlist(key),
+                    Collection::Album(..) => self.keep_album(key),
                 }
                 self.enqueue_downloads(context, tracks);
             }

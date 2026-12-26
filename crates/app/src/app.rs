@@ -94,6 +94,8 @@ pub enum Message {
     /// Songs for a playlist whose server cannot be reached.
     PlaylistAddsWait(Vec<PlaylistAdd>),
     PlaylistAddsFlushed(Flushed),
+    /// Songs were added to it.
+    PlaylistGrew(ItemKey),
     /// Leaves a server's songs out of the liked ones, or shows them again.
     HideLiked(i64),
 
@@ -207,6 +209,8 @@ pub enum Message {
     SongDetails(Box<SongDetails>),
     /// Looks for songs missing from downloaded playlists.
     CheckKept,
+    /// Whether a downloaded album has got other songs.
+    AlbumsLookedAt(bool),
     /// State of the changes, whether the user asked, what was found, and downloads whose file is gone.
     KeptChecked(u64, bool, Box<Result<(Checked, HashSet<ItemKey>), String>>),
     CopyKeptLyrics(String),
@@ -349,6 +353,11 @@ pub struct VeloSonic {
     pub song_details: Option<SongDetails>,
     /// Playlists to be downloaded as a whole.
     pub kept_playlists: HashSet<ItemKey>,
+    pub kept_albums: HashSet<ItemKey>,
+    /// Song count and time of change of the playlists at the last check.
+    pub kept_seen: HashMap<ItemKey, (u32, Option<String>)>,
+    /// When the servers were last asked for new songs of what is downloaded.
+    pub looked: Instant,
     pub checking_kept: bool,
     /// Counts what the user removed; a check from before is outdated.
     pub kept_changes: u64,
@@ -1695,6 +1704,8 @@ impl VeloSonic {
             self.kept_changes += 1;
             self.kept_playlists.clear();
             self.save_kept();
+            self.kept_albums.clear();
+            self.save_kept_albums();
         }
         if all || storage == Storage::Artwork {
             // Or it would fill up again right away.
@@ -2135,7 +2146,7 @@ impl VeloSonic {
                     let _ = std::fs::remove_file(path);
                 }
                 let _ = self.db.remove_download(&track);
-                self.release_playlists_with(&HashSet::from([(track.server, track.id.clone())]));
+                self.release_with(&HashSet::from([(track.server, track.id.clone())]));
                 self.downloads.remove(&(track.server, track.id));
                 self.revision += 1;
             }
@@ -2525,6 +2536,8 @@ impl VeloSonic {
                 self.kept_changes += 1;
                 self.kept_playlists.retain(|key| key.0 != id);
                 self.save_kept();
+                self.kept_albums.retain(|key| key.0 != id);
+                self.save_kept_albums();
                 let _ = self.db.delete_server(id);
                 self.pages.retain(|p| *p != Page::Server(id));
                 self.playlist_sorts
@@ -2696,6 +2709,9 @@ impl Component for VeloSonic {
             debug: Debug::default(),
             song_details: None,
             kept_playlists: crate::kept::load(),
+            kept_albums: crate::kept::load_albums(),
+            kept_seen: HashMap::new(),
+            looked: Instant::now(),
             checking_kept: false,
             kept_changes: 0,
             kept_checked: false,
@@ -2712,6 +2728,7 @@ impl Component for VeloSonic {
         };
         app.reload_servers();
         app.reload_library();
+        app.keep_complete_albums();
         app.reload_analysis();
         app.note_start();
         app.restore_queue();
@@ -2789,6 +2806,7 @@ impl Component for VeloSonic {
                         Some(External::Tick) => {
                             self.flush_scrobbles(context);
                             self.flush_playlist_adds(context);
+                            self.look_for_new_songs(context);
                         }
                         Some(External::Cached) => {
                             self.cached = cache::keys();
@@ -2881,7 +2899,10 @@ impl Component for VeloSonic {
                 for ((server, id), stars) in std::mem::take(&mut self.fresh_ratings) {
                     let _ = self.db.set_rating(server, &id, stars);
                 }
+                // As they were before the server's news.
+                self.keep_complete_albums();
                 self.reload_library();
+                self.complete_albums(context);
             }
             Message::RemoteLoaded(result) => match *result {
                 Ok(remote) => {
@@ -2892,7 +2913,7 @@ impl Component for VeloSonic {
                     self.revision += 1;
                     self.server_answered();
                     self.flush_playlist_adds(context);
-                    if !self.kept_checked {
+                    if !self.kept_checked || self.kept_playlists_changed() {
                         self.check_kept(context, false);
                     }
                 }
@@ -2901,6 +2922,7 @@ impl Component for VeloSonic {
             Message::PlaylistLoaded(result) => match *result {
                 Ok(mut playlist) => {
                     write_json(&playlist_file(playlist.server, &playlist.id), &playlist);
+                    self.complete_playlist(context, &playlist);
                     self.append_waiting(playlist.server, &playlist.id, &mut playlist.entry);
                     self.playlist = Some(playlist);
                     self.revision += 1;
@@ -2942,7 +2964,7 @@ impl Component for VeloSonic {
                 self.notice = Some(error);
             }
             Message::DownloadAll(tracks) => {
-                self.keep_open_playlist();
+                self.keep_open_page();
                 self.enqueue_downloads(context, tracks.iter().cloned());
             }
             Message::Transfer(step) => self.transfer_step(context, step),
@@ -2961,6 +2983,7 @@ impl Component for VeloSonic {
                     self.revision += 1;
                 }
             }
+            Message::PlaylistGrew(key) => self.playlist_grew(context, key),
             Message::PlaylistAddsWait(adds) => self.playlist_adds_wait(context, adds),
             Message::PlaylistAddsFlushed(flushed) => self.playlist_adds_flushed(context, flushed),
             Message::HideLiked(server) => {
@@ -3481,6 +3504,11 @@ impl Component for VeloSonic {
             Message::Analysis(step) => self.analysis_step(step),
             Message::Debug(step) => self.debug_step(context, step),
             Message::SongDetails(details) => self.song_details = Some(*details),
+            Message::AlbumsLookedAt(grown) => {
+                if grown {
+                    self.start_sync(context);
+                }
+            }
             Message::CheckKept => self.check_kept(context, true),
             Message::KeptChecked(changes, asked, result) => {
                 self.kept_checked(context, changes, asked, *result)

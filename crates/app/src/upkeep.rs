@@ -189,6 +189,10 @@ impl VeloSonic {
             .retain(|a| self.servers.iter().any(|known| known.id == a.server));
         self.save_playlist_adds();
         self.reload_library();
+        // The servers may have other numbers now.
+        self.kept_albums.clear();
+        self.keep_complete_albums();
+        self.save_kept_albums();
         self.reload_analysis();
         self.show_cached_remote();
         self.cached = cache::keys();

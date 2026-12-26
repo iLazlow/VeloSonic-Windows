@@ -1,8 +1,8 @@
-//! Playlists that are to stay downloaded as a whole.
-use std::collections::HashSet;
+//! Playlists and albums that are to stay downloaded as a whole.
+use std::collections::{HashMap, HashSet};
 
 use crate::api::{ApiError, Client};
-use crate::models::{Playlist, Track};
+use crate::models::{Album, Playlist, Track};
 
 /// Server and id.
 pub type Key = (i64, String);
@@ -90,6 +90,49 @@ fn check_with(
     result
 }
 
+fn album_of(track: &Track) -> Option<Key> {
+    let id = track.album_id.clone().filter(|id| !id.is_empty())?;
+    Some((track.server, id))
+}
+
+fn is_here(track: &Track, have: &HashSet<Key>) -> bool {
+    have.contains(&(track.server, track.id.clone()))
+}
+
+/// The albums of which every song is here.
+pub fn complete_albums(library: &[Track], have: &HashSet<Key>) -> HashSet<Key> {
+    let mut albums: HashMap<Key, bool> = HashMap::new();
+    for track in library {
+        if let Some(album) = album_of(track) {
+            *albums.entry(album).or_insert(true) &= is_here(track, have);
+        }
+    }
+    let complete = albums.into_iter().filter(|(_, complete)| *complete);
+    complete.map(|(album, _)| album).collect()
+}
+
+/// The songs of these albums without a file.
+pub fn missing_songs(library: &[Track], albums: &HashSet<Key>, have: &HashSet<Key>) -> Vec<Track> {
+    let wanted = |track: &&Track| album_of(track).is_some_and(|a| albums.contains(&a));
+    let songs = library.iter().filter(wanted);
+    songs.filter(|t| !is_here(t, have)).cloned().collect()
+}
+
+/// The albums these songs are on.
+pub fn albums_with(library: &[Track], songs: &HashSet<Key>) -> HashSet<Key> {
+    let chosen = library.iter().filter(|t| is_here(t, songs));
+    chosen.filter_map(album_of).collect()
+}
+
+/// Whether the server lists more or fewer songs for one of these albums than before.
+pub fn albums_changed(albums: &HashSet<Key>, before: &[Album], now: &[Album]) -> bool {
+    let key = |album: &Album| (album.server, album.id.clone());
+    let kept = before.iter().filter(|a| albums.contains(&key(a)));
+    let counts: HashMap<Key, Option<u32>> = kept.map(|a| (key(a), a.song_count)).collect();
+    let mut now = now.iter();
+    now.any(|a| counts.get(&key(a)).is_some_and(|c| *c != a.song_count))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -146,6 +189,46 @@ mod tests {
         let mut missing: Vec<&str> = found.missing.iter().map(|t| t.id.as_str()).collect();
         missing.sort_unstable();
         assert_eq!(missing, ["new", "z"]);
+    }
+
+    #[test]
+    fn new_songs_of_downloaded_albums_are_found() {
+        let track = |id: &str, album: &str| Track {
+            server: 1,
+            id: id.into(),
+            album_id: Some(album.into()),
+            ..Track::default()
+        };
+        let mut library = vec![
+            track("a", "full"),
+            track("b", "full"),
+            track("c", "part"),
+            track("d", "part"),
+            track("e", ""),
+        ];
+        let have = keys(&["a", "b", "c", "e"]);
+        let albums = complete_albums(&library, &have);
+        assert_eq!(albums, keys(&["full"]));
+        assert!(missing_songs(&library, &albums, &have).is_empty());
+        library.push(track("new", "full"));
+        let missing = missing_songs(&library, &albums, &have);
+        assert_eq!(missing.len(), 1);
+        assert_eq!(missing[0].id, "new");
+        assert_eq!(albums_with(&library, &keys(&["a", "e"])), keys(&["full"]));
+
+        let album = |id: &str, songs| Album {
+            server: 1,
+            id: id.into(),
+            song_count: Some(songs),
+            ..Album::default()
+        };
+        let before = [album("full", 2), album("part", 2)];
+        assert!(!albums_changed(
+            &albums,
+            &before,
+            &[album("full", 2), album("part", 9)]
+        ));
+        assert!(albums_changed(&albums, &before, &[album("full", 3)]));
     }
 
     #[test]

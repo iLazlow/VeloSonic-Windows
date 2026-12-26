@@ -28,6 +28,11 @@ pub fn romaji(client: &Client, password: &str, db: &mut Db) {
     }
 }
 
+/// Every album of a server, without its songs.
+pub fn all_albums(client: &Client) -> Result<Vec<Album>, ApiError> {
+    pages(|offset| client.all_albums(PAGE, offset))
+}
+
 /// `progress` receives the number of songs fetched and the number expected.
 pub fn sync(
     client: &Client,
@@ -36,7 +41,7 @@ pub fn sync(
 ) -> Result<usize, String> {
     let text = |e: ApiError| e.to_string();
     let artists = client.artists().map_err(text)?;
-    let albums: Vec<Album> = pages(|offset| client.all_albums(PAGE, offset)).map_err(text)?;
+    let albums = all_albums(client).map_err(text)?;
     let expected: usize = albums
         .iter()
         .map(|a| a.song_count.unwrap_or(0) as usize)

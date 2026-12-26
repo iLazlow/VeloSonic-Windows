@@ -147,6 +147,8 @@ pub struct Playlist {
     #[serde(rename = "public")]
     pub is_public: Option<bool>,
     pub readonly: Option<bool>,
+    /// When the server last changed it.
+    pub changed: Option<String>,
     pub entry: Vec<Track>,
 }
 

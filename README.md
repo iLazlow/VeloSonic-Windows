@@ -199,7 +199,10 @@ Die nächste Synchronisierung kann Änderungen an der Bibliothek wieder übersch
 steht dort nur, was die Bibliothek kennt.
 
 **Heruntergeladene Playlists:** Wird eine Playlist über ihren Download-Knopf geladen oder liegen alle ihre Titel schon hier (das erkennt die App nur bei Playlists, die schon einmal geöffnet waren), bleibt sie vollständig:
-Einmal je App-Start lädt die App fehlende und neu hinzugekommene Titel nach, wie auf iOS. Von Hand geht es unter Einstellungen → Speicher.
+Fehlende und neu hinzugekommene Titel lädt die App von selbst nach: beim App-Start, sobald der Server die Playlist als geändert meldet, beim Öffnen der Playlist und nach dem Hinzufügen
+in der App. Von Hand geht es unter Einstellungen → Speicher.
+Dasselbe gilt für **Alben**, deren Titel alle heruntergeladen sind: Was eine Synchronisierung neu findet, wird nachgeladen. Bleibt die App offen, fragt sie stündlich nach.
+Wer einen Titel vom PC löscht oder Downloads abbricht, nimmt dessen Alben und Playlists davon aus, bis sie wieder vollständig hier sind.
 Wer einen Titel daraus vom PC entfernt oder alle Downloads löscht, beendet das. Ein Backup bringt seine Liste mit: Nach dem Einlesen lädt die App die Titel dieser Playlists nach, die hier fehlen.
 
 **Download-Warteschlange:** Die Karte auf der Startseite zeigt den Fortschritt und die geschätzte Restzeit. Ein Klick darauf (oder der Knopf unter

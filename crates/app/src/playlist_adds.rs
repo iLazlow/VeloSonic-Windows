@@ -9,7 +9,7 @@ use velosonic_core::playlist_adds::{self, Flushed, PlaylistAdd};
 use windows_reactor::ComponentContext;
 
 use crate::app::{Message, VeloSonic, background, read_json, write_json};
-use crate::state::Page;
+use crate::state::{ItemKey, Page};
 
 const FILE: &str = "playlist_adds.json";
 
@@ -49,9 +49,19 @@ impl VeloSonic {
                         log::write(|| format!("[Playlists] adding failed: {e}"));
                         Message::PlaylistAddsWait(adds)
                     }
-                    result => Message::Done(result.map_err(|e| e.to_string())),
+                    Ok(()) => Message::PlaylistGrew((server, playlist)),
+                    Err(e) => Message::Done(Err(e.to_string())),
                 }
             });
+        }
+    }
+
+    pub fn playlist_grew(&mut self, context: &ComponentContext<Self>, key: ItemKey) {
+        if self.kept_playlists.contains(&key) {
+            self.check_kept(context, false);
+        }
+        if *self.page() == Page::Playlists {
+            self.load_remote(context);
         }
     }
 
@@ -149,6 +159,13 @@ impl VeloSonic {
         self.save_playlist_adds();
         if flushed.refused.is_some() {
             self.notice = flushed.refused;
+        }
+        let mut grown = flushed.finished.iter();
+        if grown.any(|a| {
+            let key = (a.server, a.playlist.clone());
+            self.kept_playlists.contains(&key)
+        }) {
+            self.check_kept(context, false);
         }
         if let Page::Playlist(server, id) = self.base_page().clone() {
             let mut finished = flushed.finished.iter();

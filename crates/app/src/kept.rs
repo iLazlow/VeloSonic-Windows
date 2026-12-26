@@ -1,18 +1,22 @@
-//! Keeps whole playlists downloaded, and gathers what is known about a song.
+//! Keeps whole playlists and albums downloaded, and gathers what is known about a song.
 use std::collections::HashSet;
+use std::time::{Duration, Instant};
 
 use serde_json::Value;
 use velosonic_core::db::Db;
 use velosonic_core::kept::{self, Checked};
 use velosonic_core::l10n::{t, tf};
 use velosonic_core::models::{Playlist, Track};
-use velosonic_core::{cache, log};
+use velosonic_core::{cache, log, sync};
 use windows_reactor::ComponentContext;
 
 use crate::app::{Message, VeloSonic, background, playlist_file, read_json, write_json};
 use crate::state::{Dialog, ItemKey, Page};
 
 const FILE: &str = "kept_playlists.json";
+const ALBUMS: &str = "kept_albums.json";
+/// How often the servers are asked for new songs while the app stays open.
+const EVERY: Duration = Duration::from_secs(60 * 60);
 
 /// A song's file on this PC.
 #[derive(Clone)]
@@ -36,15 +40,95 @@ pub fn load() -> HashSet<ItemKey> {
     read_json(FILE).unwrap_or_default()
 }
 
+pub fn load_albums() -> HashSet<ItemKey> {
+    read_json(ALBUMS).unwrap_or_default()
+}
+
 impl VeloSonic {
+    /// Albums that are here as a whole get the songs the server adds to them later.
+    pub fn keep_complete_albums(&mut self) {
+        let before = self.kept_albums.len();
+        self.kept_albums
+            .extend(kept::complete_albums(&self.library.tracks, &self.downloads));
+        if self.kept_albums.len() != before {
+            self.save_kept_albums();
+        }
+    }
+
+    pub fn keep_album(&mut self, album: ItemKey) {
+        if self.kept_albums.insert(album) {
+            self.save_kept_albums();
+        }
+    }
+
+    pub fn save_kept_albums(&self) {
+        write_json(ALBUMS, &self.kept_albums);
+    }
+
+    /// Call after the library was read anew.
+    pub fn complete_albums(&mut self, context: &ComponentContext<Self>) {
+        let library = &self.library.tracks;
+        let missing = kept::missing_songs(library, &self.kept_albums, &self.downloads);
+        if !missing.is_empty() {
+            let count = missing.len();
+            log::write(|| format!("[Albums] {count} songs missing from downloaded albums"));
+            self.enqueue_downloads(context, missing);
+        }
+    }
+
+    /// Whether the server lists a downloaded playlist differently than at the last check.
+    pub fn kept_playlists_changed(&self) -> bool {
+        let mut listed = self.remote.playlists.iter();
+        listed.any(|p| {
+            let key = (p.server, p.id.clone());
+            self.kept_playlists.contains(&key)
+                && self.kept_seen.get(&key) != Some(&(p.song_count, p.changed.clone()))
+        })
+    }
+
+    /// Fetches what is new in a downloaded playlist right when it is seen.
+    pub fn complete_playlist(&mut self, context: &ComponentContext<Self>, playlist: &Playlist) {
+        let key = (playlist.server, playlist.id.clone());
+        if self.kept_playlists.contains(&key) {
+            self.enqueue_downloads(context, playlist.entry.iter().cloned());
+        }
+    }
+
+    /// Looks for new songs now and then, as the app may stay open for days.
+    pub fn look_for_new_songs(&mut self, context: &ComponentContext<Self>) {
+        if self.settings.offline || self.looked.elapsed() < EVERY {
+            return;
+        }
+        self.looked = Instant::now();
+        if !self.kept_playlists.is_empty() {
+            self.check_kept(context, false);
+        }
+        self.keep_complete_albums();
+        if self.kept_albums.is_empty() || self.syncing {
+            return;
+        }
+        let mut clients = self.visible_clients();
+        clients.retain(|c| self.kept_albums.iter().any(|album| album.0 == c.server));
+        let kept = self.kept_albums.clone();
+        let before = self.library.albums.clone();
+        background(context, move || {
+            let grown = clients.iter().any(|client| {
+                sync::all_albums(client).is_ok_and(|now| kept::albums_changed(&kept, &before, &now))
+            });
+            Message::AlbumsLookedAt(grown)
+        });
+    }
+
     pub fn save_kept(&self) {
         write_json(FILE, &self.kept_playlists);
     }
 
-    /// The open playlist is downloaded as a whole from now on.
-    pub fn keep_open_playlist(&mut self) {
-        if let Page::Playlist(server, id) = self.page().clone() {
-            self.keep_playlist((server, id));
+    /// The open playlist or album is downloaded as a whole from now on.
+    pub fn keep_open_page(&mut self) {
+        match self.page().clone() {
+            Page::Playlist(server, id) => self.keep_playlist((server, id)),
+            Page::Album(server, id) => self.keep_album((server, id)),
+            _ => {}
         }
     }
 
@@ -54,9 +138,14 @@ impl VeloSonic {
         }
     }
 
-    /// Whoever removes a song from this PC does not want it to come back with its playlist.
-    pub fn release_playlists_with(&mut self, songs: &HashSet<ItemKey>) {
+    /// Whoever removes a song from this PC does not want it to come back with its playlist
+    /// or album.
+    pub fn release_with(&mut self, songs: &HashSet<ItemKey>) {
         self.kept_changes += 1;
+        // All of them count: one may be complete without having been noted yet.
+        let albums = kept::albums_with(&self.library.tracks, songs);
+        self.kept_albums.retain(|key| !albums.contains(key));
+        self.save_kept_albums();
         let before = self.kept_playlists.len();
         self.kept_playlists.retain(|key| {
             !songs.iter().any(|song| song.0 == key.0)
@@ -78,6 +167,13 @@ impl VeloSonic {
         }
         self.checking_kept = true;
         self.kept_checked = true;
+        let listed = self.remote.playlists.iter();
+        self.kept_seen = listed
+            .map(|p| {
+                let key = (p.server, p.id.clone());
+                (key, (p.song_count, p.changed.clone()))
+            })
+            .collect();
         let changes = self.kept_changes;
         let kept = self.kept_playlists.clone();
         let known = self.remote.playlists.clone();
@@ -109,6 +205,7 @@ impl VeloSonic {
         let (found, lost) = match result {
             Ok(found) => found,
             Err(e) => {
+                self.kept_seen.clear();
                 if asked {
                     self.notice = Some(e);
                 }
@@ -119,10 +216,15 @@ impl VeloSonic {
         self.downloads.retain(|key| !lost.contains(key));
         if changes != self.kept_changes {
             // The user removed something meanwhile, which must not come back.
+            self.kept_seen.clear();
             if asked {
                 self.check_kept(context, true);
             }
             return;
+        }
+        if found.error.is_some() {
+            // The next list of playlists brings another try.
+            self.kept_seen.clear();
         }
         log::write(|| {
             format!(

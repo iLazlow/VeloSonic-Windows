@@ -231,7 +231,7 @@ impl VeloSonic {
                 }
                 self.transfers.since = None;
                 // Or the next check of downloaded playlists would bring them back.
-                self.release_playlists_with(&dropped);
+                self.release_with(&dropped);
                 self.revision += 1;
             }
             TransferStep::Retry(wanted) => {
