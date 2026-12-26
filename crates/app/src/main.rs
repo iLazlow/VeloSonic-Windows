@@ -1,12 +1,14 @@
 #![windows_subsystem = "windows"]
 
 mod app;
+mod clipboard;
 mod composition;
 mod dates;
 mod file_dialog;
 mod media;
 mod memo;
 mod playlist_tools;
+mod server_tools;
 mod shell;
 mod state;
 mod ui;

@@ -196,6 +196,55 @@ pub fn format_duration(secs: u32) -> String {
     }
 }
 
+/// A public link to something on the server.
+#[derive(Clone, Debug, Default, PartialEq, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct Share {
+    pub server: i64,
+    pub id: String,
+    pub url: String,
+    pub description: Option<String>,
+    pub created: String,
+    pub expires: Option<String>,
+    pub visit_count: u32,
+    pub entry: Vec<Track>,
+}
+
+impl Share {
+    pub fn title(&self) -> String {
+        let note = self.description.as_deref().filter(|d| !d.is_empty());
+        match (self.entry.as_slice(), note) {
+            ([only], _) if !only.title.is_empty() => only.title.clone(),
+            (_, Some(note)) => note.to_string(),
+            ([first, rest @ ..], None) => format!("{} (+{})", first.title, rest.len()),
+            _ => self.id.clone(),
+        }
+    }
+}
+
+/// How the server's own search for music files is going.
+#[derive(Clone, Debug, Default, PartialEq, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct ScanStatus {
+    pub scanning: bool,
+    pub count: Option<u64>,
+    pub folder_count: Option<u64>,
+    pub last_scan: Option<String>,
+}
+
+/// What somebody is listening to on the server.
+#[derive(Clone, Debug, Default, PartialEq, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct NowPlaying {
+    pub title: String,
+    pub artist: Option<String>,
+    pub duration: Option<u32>,
+    pub username: String,
+    pub player_name: Option<String>,
+    /// Only from servers that know the position.
+    pub position_ms: Option<i64>,
+}
+
 /// The queue a server holds for resuming on another device.
 #[derive(Clone, Debug, Default, PartialEq, Deserialize)]
 #[serde(default)]
@@ -226,7 +275,7 @@ impl PlayQueue {
 }
 
 /// Milliseconds since 1970 of an ISO 8601 time such as `2026-01-02T03:04:05.6+01:00`.
-fn unix_millis(text: &str) -> Option<i64> {
+pub fn unix_millis(text: &str) -> Option<i64> {
     let number = |from: usize, to: usize| text.get(from..to)?.parse::<i64>().ok();
     let (year, month, day) = (number(0, 4)?, number(5, 7)?, number(8, 10)?);
     let (hour, minute, second) = (number(11, 13)?, number(14, 16)?, number(17, 19)?);

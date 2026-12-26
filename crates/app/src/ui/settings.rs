@@ -45,7 +45,12 @@ pub fn login(app: &VeloSonic, emit: &Emit) -> View {
         .horizontal_alignment(HorizontalAlignment::Center)
         .vertical_alignment(VerticalAlignment::Center)
         .children((
-            title("VeloSonic").horizontal_alignment(HorizontalAlignment::Center),
+            title(if form.editing.is_some() {
+                t("servers.edit_server")
+            } else {
+                "VeloSonic"
+            })
+            .horizontal_alignment(HorizontalAlignment::Center),
             field(
                 emit,
                 Field::Name,
@@ -68,9 +73,15 @@ pub fn login(app: &VeloSonic, emit: &Emit) -> View {
                 "",
             ),
             line(t("login.password")),
-            PasswordBox::new().on_password_changed(move |v: Rc<str>| {
-                password.call(Message::Field(Field::Password, v.to_string()))
-            }),
+            PasswordBox::new()
+                .placeholder_text(if form.has_password {
+                    "••••••••"
+                } else {
+                    ""
+                })
+                .on_password_changed(move |v: Rc<str>| {
+                    password.call(Message::Field(Field::Password, v.to_string()))
+                }),
             InfoBar::new()
                 .is_open(form.error.is_some())
                 .is_closable(false)
@@ -275,7 +286,12 @@ fn servers(app: &VeloSonic, emit: &Emit) -> View {
                 )),
             ))
             .content(t("common.action.delete").to_string());
-        let controls = row(16.0, vec![visible.into(), delete.into()]);
+        let open = icon_button(
+            "\u{E946}",
+            t("server_detail.section.info"),
+            send(emit, Message::Navigate(Page::Server(id))),
+        );
+        let controls = row(16.0, vec![visible.into(), open, delete.into()]);
         let row = card(server.display_name(), &detail, controls);
         KeyedView::new(id as u64, row)
     });
@@ -339,7 +355,19 @@ pub fn page(app: &VeloSonic, emit: &Emit) -> View {
 }
 
 pub fn servers_page(app: &VeloSonic, emit: &Emit) -> View {
-    settings_page(t("settings.manage_servers"), vec![servers(app, emit)])
+    settings_page(
+        t("settings.manage_servers"),
+        vec![
+            servers(app, emit),
+            Border::new().height(12.0).into(),
+            link(
+                emit,
+                "\u{E72D}",
+                t("settings.servers.manage_shares"),
+                Page::Shares,
+            ),
+        ],
+    )
 }
 
 fn quality_index(format: Option<&str>, kbps: Option<u32>) -> Option<usize> {

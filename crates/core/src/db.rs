@@ -9,6 +9,16 @@ pub type Result<T> = rusqlite::Result<T>;
 
 pub struct Db(Connection);
 
+/// How much of a server is stored here.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Counts {
+    pub artists: i64,
+    pub albums: i64,
+    pub tracks: i64,
+    pub genres: i64,
+    pub downloads: i64,
+}
+
 const SCHEMA: &str = "
 CREATE TABLE IF NOT EXISTS servers(
     id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, host TEXT, username TEXT, visible INTEGER,
@@ -69,6 +79,29 @@ impl Db {
             params![server.name, server.host, server.username],
         )?;
         Ok(self.0.last_insert_rowid())
+    }
+
+    /// Changes name, address and account; everything stored stays with the server.
+    pub fn update_server(&self, server: &Server) -> Result<()> {
+        self.0.execute(
+            "UPDATE servers SET name = ?2, host = ?3, username = ?4 WHERE id = ?1",
+            params![server.id, server.name, server.host, server.username],
+        )?;
+        Ok(())
+    }
+
+    pub fn counts(&self, server: i64) -> Result<Counts> {
+        let count = |what: &str, table: &str| {
+            let sql = format!("SELECT COUNT({what}) FROM {table} WHERE server = ?1");
+            self.0.query_row(&sql, [server], |r| r.get::<_, i64>(0))
+        };
+        Ok(Counts {
+            artists: count("*", "artists")?,
+            albums: count("*", "albums")?,
+            tracks: count("*", "tracks")?,
+            genres: count("DISTINCT NULLIF(genre, '')", "tracks")?,
+            downloads: count("*", "downloads")?,
+        })
     }
 
     pub fn set_server_visible(&self, id: i64, visible: bool) -> Result<()> {
@@ -280,5 +313,34 @@ mod tests {
 
         db.set_server_visible(id, false).unwrap();
         assert!(db.tracks().unwrap().is_empty());
+    }
+
+    #[test]
+    fn a_new_address_keeps_the_library() {
+        let mut db = Db::open_in_memory().unwrap();
+        let mut server = Server {
+            host: "http://old".into(),
+            username: "me".into(),
+            ..Server::default()
+        };
+        server.id = db.add_server(&server).unwrap();
+        let track = |id: &str, genre: Option<&str>| Track {
+            server: server.id,
+            id: id.into(),
+            genre: genre.map(Into::into),
+            ..Track::default()
+        };
+        let tracks = [
+            track("a", Some("Rock")),
+            track("b", Some("Rock")),
+            track("c", None),
+        ];
+        db.replace_library(server.id, &[], &[], &tracks).unwrap();
+        db.set_download(&tracks[0], "x").unwrap();
+        server.host = "http://new".into();
+        db.update_server(&server).unwrap();
+        assert_eq!(db.servers().unwrap()[0].host, "http://new");
+        let counts = db.counts(server.id).unwrap();
+        assert_eq!((counts.tracks, counts.genres, counts.downloads), (3, 1, 1));
     }
 }

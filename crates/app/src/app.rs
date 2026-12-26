@@ -31,6 +31,7 @@ use crate::memo::Memo;
 use crate::playlist_tools::{
     ImportForm, ImportStep, SmartEdit, SmartEditor, SpotifyEdit, SpotifyForm,
 };
+use crate::server_tools::{ServerDetail, ServerStep, ShareEdit, ShareForm, ShareKind};
 use crate::shell;
 use crate::state::*;
 use crate::ui;
@@ -148,6 +149,13 @@ pub enum Message {
     Smart(SmartEdit),
     Import(ImportStep),
     Spotify(SpotifyEdit),
+    Share(ShareEdit),
+    Shared(Box<Result<Share, String>>),
+    /// The shares, and why some may be missing.
+    SharesLoaded(Vec<Share>, Option<String>),
+    ShareDeleted(Result<(), String>),
+    Copy(String),
+    Server(ServerStep),
     Dismiss,
 }
 
@@ -221,6 +229,9 @@ pub struct VeloSonic {
     pub smart: Option<SmartEditor>,
     pub import: ImportForm,
     pub spotify: SpotifyForm,
+    pub server_detail: ServerDetail,
+    /// `None` while they are loading.
+    pub shares: Option<Vec<Share>>,
     pub syncing: bool,
     pub sync_progress: (usize, usize),
     pub shelves: HashMap<&'static str, ShelfScroll>,
@@ -426,7 +437,7 @@ impl VeloSonic {
             .collect()
     }
 
-    fn reload_servers(&mut self) {
+    pub fn reload_servers(&mut self) {
         self.servers = self.db.servers().unwrap_or_default();
         self.clients = self
             .servers
@@ -520,7 +531,7 @@ impl VeloSonic {
         !self.settings.offline
     }
 
-    fn start_sync(&mut self, context: &ComponentContext<Self>) {
+    pub fn start_sync(&mut self, context: &ComponentContext<Self>) {
         let clients = self.visible_clients();
         if self.syncing || self.settings.offline || clients.is_empty() {
             return;
@@ -1751,6 +1762,12 @@ impl VeloSonic {
                     self.pages.push(Page::Artist(track.server, id));
                 }
             }
+            TrackAction::Share => {
+                if self.online() {
+                    let form = ShareForm::new(track.server, ShareKind::Song, track.id, track.title);
+                    self.dialog = Some(Dialog::Share(Box::new(form)));
+                }
+            }
             TrackAction::AddToPlaylist(playlist) => {
                 if !self.online() {
                     return;
@@ -1875,6 +1892,11 @@ impl VeloSonic {
             }
             Page::SettingsStorage => self.measure_storage(context),
             Page::SettingsApi => self.spotify = SpotifyForm::stored(),
+            Page::Server(id) => self.visit_server(context, *id),
+            Page::Shares => {
+                self.shares = None;
+                self.load_shares(context);
+            }
             _ => {}
         }
         if let Page::Section(kind) = page {
@@ -1894,8 +1916,23 @@ impl VeloSonic {
 
     fn login(&mut self, context: &ComponentContext<Self>) {
         let form = &mut self.login;
+        let old = form
+            .editing
+            .and_then(|id| self.servers.iter().find(|s| s.id == id));
+        // An unchanged password is not typed again.
+        if form.password.is_empty()
+            && let Some(old) = old
+        {
+            match secrets::load(&old.host, &old.username) {
+                Some(password) => form.password = password,
+                None => {
+                    form.error = Some(t("login.password").to_string());
+                    return;
+                }
+            }
+        }
         let server = Server {
-            id: 0,
+            id: form.editing.unwrap_or(0),
             name: form.name.trim().to_string(),
             host: normalize_host(&form.host),
             username: form.username.trim().to_string(),
@@ -1907,7 +1944,7 @@ impl VeloSonic {
         if self
             .servers
             .iter()
-            .any(|s| s.host == server.host && s.username == server.username)
+            .any(|s| s.id != server.id && s.host == server.host && s.username == server.username)
         {
             form.error = Some(format!("{} @ {} ✓", server.username, server.host));
             return;
@@ -1928,13 +1965,26 @@ impl VeloSonic {
     fn dialog_confirmed(&mut self, context: &ComponentContext<Self>, dialog: Dialog) {
         let local = matches!(
             dialog,
-            Dialog::DeleteServer(..) | Dialog::ClearStorage(..) | Dialog::SaveEqPreset(_)
+            Dialog::DeleteServer(..)
+                | Dialog::ClearStorage(..)
+                | Dialog::SaveEqPreset(_)
+                | Dialog::Shared(_)
         );
         if !local && !self.online() {
             return;
         }
         match dialog {
             Dialog::Info(..) => {}
+            Dialog::Share(form) => self.create_share(context, *form),
+            Dialog::Shared(share) => self.copy(&share.url),
+            Dialog::DeleteShare(server, id) => {
+                if let Some(client) = self.client(server).cloned() {
+                    background(context, move || {
+                        let result = client.delete_share(&id);
+                        Message::ShareDeleted(result.map_err(|e| e.to_string()))
+                    });
+                }
+            }
             Dialog::SaveEqPreset(name) => {
                 self.settings.save_eq_preset(&name);
                 self.save_settings();
@@ -1977,6 +2027,7 @@ impl VeloSonic {
                     }
                 }
                 let _ = self.db.delete_server(id);
+                self.pages.retain(|p| *p != Page::Server(id));
                 self.playlist_sorts
                     .retain(|key, _| !key.starts_with(&format!("{id}:")));
                 write_json("playlist_sort.json", &self.playlist_sorts);
@@ -2078,6 +2129,8 @@ impl Component for VeloSonic {
             smart: None,
             import: ImportForm::default(),
             spotify: SpotifyForm::default(),
+            server_detail: ServerDetail::default(),
+            shares: None,
             syncing: false,
             sync_progress: (0, 0),
             shelves: ["recent", "newest", "frequent", "random", "playlists"]
@@ -2199,8 +2252,11 @@ impl Component for VeloSonic {
                 if self.pages.len() > 1 {
                     self.pages.pop();
                     self.revision += 1;
-                    if let Page::Playlist(server, id) = self.page().clone() {
-                        self.load_playlist(context, server, id);
+                    match self.page().clone() {
+                        Page::Playlist(server, id) => self.load_playlist(context, server, id),
+                        Page::Server(id) => self.visit_server(context, id),
+                        Page::Shares => self.load_shares(context),
+                        _ => {}
                     }
                 }
             }
@@ -2212,6 +2268,18 @@ impl Component for VeloSonic {
                 Field::Password => self.login.password = value,
             },
             Message::Login => self.login(context),
+            Message::LoggedIn(Ok(server)) if server.id != 0 => {
+                if self.login.editing == Some(server.id) && *self.page() == Page::Login {
+                    self.server_changed(context, &server);
+                } else if !self
+                    .servers
+                    .iter()
+                    .any(|s| (&s.host, &s.username) == (&server.host, &server.username))
+                {
+                    // Cancelled: the password was stored for an account nobody has.
+                    secrets::delete(&server.host, &server.username);
+                }
+            }
             Message::LoggedIn(Ok(server)) => {
                 if let Err(e) = self.db.add_server(&server) {
                     self.login.error = Some(e.to_string());
@@ -2716,6 +2784,24 @@ impl Component for VeloSonic {
             Message::Smart(edit) => self.smart_edited(context, edit),
             Message::Import(step) => self.import_step(context, step),
             Message::Spotify(edit) => self.spotify_edited(edit),
+            Message::Share(edit) => self.share_edited(edit),
+            Message::Shared(share) => self.shared(context, *share),
+            Message::SharesLoaded(shares, error) => {
+                self.shares = Some(shares);
+                if let Some(e) = error {
+                    self.notice = Some(e);
+                }
+            }
+            Message::ShareDeleted(result) => {
+                if let Err(e) = result {
+                    self.notice = Some(e);
+                }
+                if *self.page() == Page::Shares {
+                    self.load_shares(context);
+                }
+            }
+            Message::Copy(text) => self.copy(&text),
+            Message::Server(step) => self.server_step(context, step),
             Message::Dismiss => self.notice = None,
         }
     }

@@ -509,3 +509,67 @@ fn live_smart_playlists_and_import() {
     );
     result.unwrap();
 }
+
+#[test]
+#[ignore = "needs a real server"]
+fn live_shares_and_server_state() {
+    let (server, password) = login();
+    let client = Client::new(&server, &password);
+    println!("admin: {}", client.is_admin().unwrap());
+    println!("scan: {:?}", client.scan_status().unwrap());
+    println!("playing: {}", client.now_playing().unwrap().len());
+
+    let before = client.shares().unwrap().len();
+    let song = client.all_songs(1, 0).unwrap().remove(0);
+    let tomorrow = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap()
+        .as_millis() as i64
+        + 86_400_000;
+    let mut made = Vec::new();
+    let mut lists = Vec::new();
+    let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        for (expires, downloads) in [(Some(tomorrow), true), (None, false)] {
+            let share = client
+                .create_share(&password, &song.id, "VeloSonic test", expires, downloads)
+                .unwrap();
+            made.push(share.id.clone());
+            assert!(share.url.starts_with("http"));
+            assert_eq!(share.title(), song.title);
+            let all = client.shares().unwrap();
+            let kept = all.iter().find(|s| s.id == share.id).unwrap();
+            assert_eq!(kept.description.as_deref(), Some("VeloSonic test"));
+            let until = kept
+                .expires
+                .as_deref()
+                .and_then(velosonic_core::models::unix_millis);
+            println!("expires: {:?}", kept.expires.as_deref().map(|e| &e[..10]));
+            if let Some(expires) = expires {
+                assert!((until.unwrap() - expires).abs() < 1000);
+            }
+        }
+        let album = song.album_id.clone().unwrap();
+        let artist = song.artist_id.clone().unwrap();
+        let list = client
+            .write_playlist(None, "VeloSonic test share", &[&song.id])
+            .unwrap();
+        lists.push(list.clone());
+        for id in [album, artist, list] {
+            let share = client
+                .create_share(&password, &id, "", None, false)
+                .unwrap();
+            made.push(share.id.clone());
+            let all = client.shares().unwrap();
+            let kept = all.iter().find(|s| s.id == share.id).unwrap();
+            assert!(!kept.title().is_empty());
+        }
+    }));
+    for id in lists {
+        client.delete_playlist(&id).unwrap();
+    }
+    for id in made {
+        client.delete_share(&id).unwrap();
+    }
+    assert_eq!(client.shares().unwrap().len(), before);
+    result.unwrap();
+}

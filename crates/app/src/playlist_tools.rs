@@ -196,7 +196,7 @@ impl VeloSonic {
             .collect()
     }
 
-    fn account(&self, server: i64) -> Option<(Client, String, String)> {
+    pub fn account(&self, server: i64) -> Option<(Client, String, String)> {
         let client = self.client(server)?.clone();
         let server = self.servers.iter().find(|s| s.id == server)?;
         Some((client, server.host.clone(), server.username.clone()))

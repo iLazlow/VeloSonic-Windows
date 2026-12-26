@@ -13,6 +13,7 @@ use super::widgets::*;
 use super::{Emit, send, sort_album};
 use crate::app::{Message, VeloSonic};
 use crate::playlist_tools::{ImportStep, SmartEdit};
+use crate::server_tools::ShareKind;
 use crate::state::*;
 
 /// Every album's tracks in play order, grouped once per library revision.
@@ -578,6 +579,13 @@ pub fn playlist(app: &VeloSonic, emit: &Emit, server: i64, id: &str) -> View {
             )),
         ));
     }
+    actions.push(share_action(
+        t("playlists.share"),
+        server,
+        ShareKind::Playlist,
+        id,
+        &playlist.name,
+    ));
     let total: u32 = tracks.iter().map(|t| t.duration).sum();
     let head = Banner {
         backdrop: app.backdrop(server, playlist.cover_art.as_deref()),
@@ -654,6 +662,13 @@ pub fn album(app: &VeloSonic, emit: &Emit, server: i64, id: &str) -> View {
             "album.like"
         }),
         Message::ToggleStar(StarKind::Album, server, id.to_string()),
+    ));
+    actions.push(share_action(
+        t("album.share"),
+        server,
+        ShareKind::Album,
+        id,
+        album.display_name(),
     ));
     let head = Banner {
         backdrop: app.backdrop(server, album.cover_art.as_deref()),
@@ -753,6 +768,13 @@ pub fn artist(app: &VeloSonic, emit: &Emit, server: i64, id: &str) -> View {
             "track.like"
         }),
         Message::ToggleStar(StarKind::Artist, server, id.to_string()),
+    ));
+    actions.push(share_action(
+        t("artist.share"),
+        server,
+        ShareKind::Artist,
+        id,
+        &name,
     ));
     let head = Banner {
         backdrop: app.backdrop(server, cover_id),

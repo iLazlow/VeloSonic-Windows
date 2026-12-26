@@ -66,7 +66,8 @@ Umgebungsvariablen zum Testen: `VELOSONIC_DATA_DIR`, `VELOSONIC_LANG` (z. B. `de
 
 **Vorhanden:** Login, mehrere Server, Synchronisierung, Start, Künstler, Alben, Songs, Genres,
 Radio, Favoriten, Downloads, Playlists (anzeigen, anlegen, löschen, Titel hinzufügen/entfernen),
-Smart Playlists, Playlist-Import aus Exportify-CSV und Spotify,
+Smart Playlists, Playlist-Import aus Exportify-CSV und Spotify, öffentliche Links zum Teilen,
+Server bearbeiten und scannen,
 lokale Suche, Warteschlange, einzeln anklickbare Künstler, Stream-Cache mit einstellbarer Größe
 (250 MB bis 10 GB, Vorgabe 500 MB), Vorab-Caching, Anzeige für zwischengespeicherte und
 heruntergeladene Titel, Queue-Sync, „Zuletzt abgespielte Playlists“, Laufschrift bei langen Titeln,
@@ -98,6 +99,15 @@ schon eine eigene Playlist mit dem Namen, wird ihr **Inhalt ersetzt**, die ID bl
 Der Spotify-Weg braucht eine Client-ID und ein Client-Secret (Einstellungen → API, abgelegt in der
 Windows-Anmeldeinformationsverwaltung) und nutzt die seit 2026 gültige Adresse `/playlists/{id}/items`.
 Laut Spotify muss der Besitzer der dafür angelegten App Premium haben. Ob Spotify damit ohne Benutzer-Login fremde Playlists herausgibt, ist nicht dokumentiert.
+
+**Teilen:** Songs (Rechtsklick), Alben, Künstler und Playlists bekommen einen öffentlichen Link, mit
+Beschreibung, Ablaufdatum und auf Wunsch Downloads. Bei „Nie“ entscheidet der Server; Navidrome setzt
+normalerweise ein Jahr, das tatsächliche Datum steht neben dem fertigen Link. Alle Links liegen unter
+Einstellungen → Server → Freigaben verwalten. Die `velosonic://`-Links der iOS-App gibt es hier nicht.
+
+**Server-Seite:** Das Info-Symbol in der Serverliste zeigt Verbindung, Version und den lokalen Bestand. Dort
+lassen sich Name, Adresse und Konto ändern; Bibliothek, Downloads und Playlists bleiben, solange es
+derselbe Server ist. Admins sehen außerdem den Bibliotheksscan und was gerade gehört wird.
 
 **Queue-Sync:** Ist er eingeschaltet, sichert die App die Warteschlange beim Pausieren und höchstens
 einmal pro Minute auf dem Server des laufenden Titels. „Synchronisierte Warteschlange neu laden“ auf
@@ -158,11 +168,12 @@ geöffnete Playlists sind sichtbar; Änderungen am Server sind gesperrt.
 Windows-Mediensteuerung, Stream-Cache, Vorab-Caching, Queue-Sync, nachgereichte Scrobbles, kontinuierliche Wiedergabe (ähnliche Songs),
 Crossfade, Taskleisten-Knöpfe (über die Fensternachricht); Favorit und eigene Playlist anlegen/ändern/löschen über die API;
 Playlist umbenennen, Cover hochladen, sortieren und Titel daraus entfernen in der App;
-Bewertung über die API; Smart Playlist anlegen/ändern/löschen und CSV-Import mit 450 Titeln samt Ersetzen (über den Kern); Downloads in allen Qualitäten (abspielen und springen);
+Bewertung über die API; Smart Playlist anlegen/ändern/löschen und CSV-Import mit 450 Titeln samt Ersetzen (über den Kern); Freigaben anlegen und löschen (über den Kern); Downloads in allen Qualitäten (abspielen und springen);
 Radiant Lyrics (auch offline aus dem Speicher) und LRCLIB.
 
 **Noch nicht geprüft:** der Spotify-Import mit echten Zugangsdaten (nur gegen nachgestellte Antworten),
-die Oberfläche von Smart Playlists, Import, Bewertung, Warteschlangen-Verlauf und eigenen EQ-Voreinstellungen,
+der Server-Scan und die Admin-Ansicht (das Testkonto ist kein Admin),
+die Oberfläche von Teilen, Server-Seite, Smart Playlists, Import, Bewertung, Warteschlangen-Verlauf und eigenen EQ-Voreinstellungen,
 die meisten Einträge der Rechtsklick-Menüs an Titeln,
 Wechsel des Ausgabegeräts, die physischen Medientasten (geprüft ist die Windows-Schnittstelle
 dahinter).
@@ -170,7 +181,6 @@ dahinter).
 **Fehlt noch:**
 
 - Liste der gespeicherten Lyrics (Radiant Lyrics)
-- Teilen/Share-Links, Server-Scan, mehrere Adressen je Server
 - Audio-Analyse (BPM/Tonart), animierte Cover, Server-Badges, SFW-Modus
 - Datenbank-Backup, Debug-Ansicht, Erscheinungsbild-Einstellungen
 - Aufräumen verwaister Dateien

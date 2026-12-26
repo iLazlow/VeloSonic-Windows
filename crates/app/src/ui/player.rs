@@ -382,20 +382,6 @@ pub fn queue(app: &VeloSonic, emit: &Emit) -> View {
     )
 }
 
-/// Local date and time in the format of the Windows region.
-fn local_time(unix: i64) -> String {
-    use windows::Foundation::DateTime;
-    use windows::Globalization::DateTimeFormatting::DateTimeFormatter;
-    // WinRT counts steps of 100 ns since 1601.
-    let time = DateTime {
-        UniversalTime: (unix + 11_644_473_600) * 10_000_000,
-    };
-    DateTimeFormatter::CreateDateTimeFormatter(&"shortdate shorttime".into())
-        .and_then(|formatter| formatter.Format(time))
-        .map(|text| text.to_string())
-        .unwrap_or_default()
-}
-
 /// The queues that were replaced lately; a click brings one back.
 pub fn history(app: &VeloSonic, emit: &Emit) -> View {
     let mut clear = Action::labeled(
@@ -453,7 +439,7 @@ pub fn history(app: &VeloSonic, emit: &Emit) -> View {
                         .grid_column(1)
                         .vertical_alignment(VerticalAlignment::Center)
                         .children((line(name).font_weight(FontWeight::SEMI_BOLD), dim(detail))),
-                    dim(local_time(*saved_at))
+                    dim(crate::dates::moment_text(1000 * *saved_at))
                         .grid_column(2)
                         .vertical_alignment(VerticalAlignment::Center),
                     Border::new()

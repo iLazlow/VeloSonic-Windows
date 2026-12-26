@@ -28,7 +28,7 @@ pub struct Client {
     agent: ureq::Agent,
 }
 
-#[derive(Debug, Default)]
+#[derive(Clone, Debug, Default)]
 pub struct ServerInfo {
     pub server_type: Option<String>,
     pub version: Option<String>,
@@ -435,6 +435,101 @@ impl Client {
             form.push(("position", &position));
         }
         self.post("savePlayQueue", form)?;
+        Ok(())
+    }
+
+    /// Whether this account may scan and see what others play.
+    pub fn is_admin(&self) -> Result<bool> {
+        let body = self.call("getUser", &[("username", &self.username)])?;
+        let role = body.get("user").and_then(|u| u.get("adminRole"));
+        Ok(role.and_then(|r| r.as_bool()).unwrap_or(false))
+    }
+
+    pub fn scan_status(&self) -> Result<ScanStatus> {
+        object(&self.call("getScanStatus", &[])?, "scanStatus")
+    }
+
+    /// Lets the server look for changed music files; `full` reads every file again.
+    pub fn start_scan(&self, full: bool) -> Result<ScanStatus> {
+        let full = if full { "true" } else { "false" };
+        object(
+            &self.call("startScan", &[("fullScan", full)])?,
+            "scanStatus",
+        )
+    }
+
+    pub fn now_playing(&self) -> Result<Vec<NowPlaying>> {
+        list(&self.call("getNowPlaying", &[])?, &["nowPlaying", "entry"])
+    }
+
+    pub fn shares(&self) -> Result<Vec<Share>> {
+        let mut shares: Vec<Share> = list(&self.call("getShares", &[])?, &["shares", "share"])?;
+        shares.iter_mut().for_each(|s| s.server = self.server);
+        Ok(shares)
+    }
+
+    /// Makes a public link. `expires` is in milliseconds since 1970; without it the server
+    /// decides, which for Navidrome means a year.
+    pub fn create_share(
+        &self,
+        password: &str,
+        id: &str,
+        description: &str,
+        expires: Option<i64>,
+        downloads: bool,
+    ) -> Result<Share> {
+        let expires = expires.map(|e| e.to_string());
+        let mut form = vec![("id", id)];
+        if !description.is_empty() {
+            form.push(("description", description));
+        }
+        if let Some(expires) = &expires {
+            form.push(("expires", expires));
+        }
+        let body = self.post("createShare", form)?;
+        let mut share = list::<Share>(&body, &["shares", "share"])?
+            .into_iter()
+            .next()
+            .ok_or(ApiError::Format)?;
+        share.server = self.server;
+        if let Err(e) = self.allow_downloads(password, &share, description, downloads) {
+            // Better no link than one that allows more than was asked for.
+            let _ = self.delete_share(&share.id);
+            return Err(e);
+        }
+        Ok(share)
+    }
+
+    /// Only Navidrome's own API knows this choice; other servers do without.
+    fn allow_downloads(
+        &self,
+        password: &str,
+        share: &Share,
+        description: &str,
+        downloads: bool,
+    ) -> Result<()> {
+        let kind = self.ping()?.server_type.unwrap_or_default();
+        if !kind.eq_ignore_ascii_case("navidrome") {
+            return Ok(());
+        }
+        let token = self.native_token(password)?;
+        // The server forgets what is not sent along.
+        let body = serde_json::json!({
+            "downloadable": downloads,
+            "description": description,
+            "expiresAt": share.expires,
+        });
+        self.agent
+            .put(&format!("{}/api/share/{}", self.host, encode(&share.id)))
+            .header("x-nd-authorization", &token)
+            .header("Content-Type", "application/json")
+            .send(body.to_string())
+            .map_err(|e| ApiError::Network(e.to_string()))?;
+        Ok(())
+    }
+
+    pub fn delete_share(&self, id: &str) -> Result<()> {
+        self.call("deleteShare", &[("id", id)])?;
         Ok(())
     }
 

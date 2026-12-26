@@ -3,6 +3,7 @@ mod now_playing;
 mod pages;
 mod player;
 mod playlist_tools;
+mod server_tools;
 mod settings;
 mod status_icon;
 
@@ -156,6 +157,8 @@ fn content(app: &VeloSonic, emit: &Emit) -> View {
         Page::QueueHistory => player::history(app, emit),
         Page::Settings => settings::page(app, emit),
         Page::SettingsServers => settings::servers_page(app, emit),
+        Page::Server(id) => server_tools::server(app, emit, *id),
+        Page::Shares => server_tools::shares(app, emit),
         Page::SettingsPlayback => settings::playback_page(app, emit),
         Page::SettingsLyrics => settings::lyrics_page(app, emit),
         Page::SettingsStorage => settings::storage_page(app, emit),
@@ -292,6 +295,13 @@ fn dialog(app: &VeloSonic, emit: &Emit) -> ContentDialog {
             .title(t("common.action.delete"))
             .primary_button_text(t("common.action.delete"))
             .content(name.clone()),
+        Some(Dialog::Share(form)) => server_tools::share_dialog(base, form, emit),
+        Some(Dialog::Shared(share)) => server_tools::shared_dialog(base, share),
+        Some(Dialog::DeleteShare(..)) => base
+            .title(t("settings.shares.delete"))
+            .primary_button_text(t("common.action.delete"))
+            .default_button(ContentDialogButton::Close)
+            .content(t("settings.shares.delete_confirm")),
         Some(Dialog::Info(title, text)) => base
             .title(title.as_str())
             .close_button_text(t("common.action.done"))

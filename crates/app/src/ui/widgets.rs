@@ -13,6 +13,7 @@ use super::cover::cover;
 use super::status_icon::{Status, status_icon};
 use super::{Emit, send};
 use crate::app::{Message, VeloSonic};
+use crate::server_tools::{ShareForm, ShareKind};
 use crate::state::*;
 
 pub type CoverSource = Option<(String, PathBuf)>;
@@ -451,6 +452,16 @@ impl Action {
     }
 }
 
+/// Opens the dialog for a public link.
+pub fn share_action(tip: &str, server: i64, kind: ShareKind, id: &str, name: &str) -> Action {
+    let form = ShareForm::new(server, kind, id.to_string(), name.to_string());
+    Action::icon(
+        "\u{E72D}",
+        tip,
+        Message::ShowDialog(Dialog::Share(Box::new(form))),
+    )
+}
+
 /// "Play All" and "Shuffle" for a list of tracks.
 pub fn play_actions(tracks: &Arc<Vec<Track>>) -> Vec<Action> {
     let mut play = Action::labeled(
@@ -699,6 +710,8 @@ pub fn track_menu(cx: &RowContext, track: &Track, index: usize, removable: bool)
     items.push(MenuItem::separator("s2"));
     items.push(MenuItem::item("album", t("common.label.album")));
     items.push(MenuItem::item("artist", t("common.label.artist")));
+    items.push(MenuItem::separator("s3"));
+    items.push(MenuItem::item("share", t("track.share_song")));
 
     // The menu reports only the chosen key, so build the key → action table up front.
     let mut actions: Vec<(Key, TrackAction)> = vec![
@@ -709,6 +722,7 @@ pub fn track_menu(cx: &RowContext, track: &Track, index: usize, removable: bool)
         ("undl".into(), TrackAction::RemoveDownload),
         ("album".into(), TrackAction::GoToAlbum),
         ("artist".into(), TrackAction::GoToArtist),
+        ("share".into(), TrackAction::Share),
         ("remove".into(), TrackAction::RemoveFromPlaylist(index)),
     ];
     actions.extend((0..=5).map(|n| {

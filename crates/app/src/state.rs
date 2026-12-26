@@ -4,6 +4,7 @@ use std::collections::HashSet;
 use std::rc::Rc;
 use std::sync::Arc;
 
+use crate::server_tools::ShareForm;
 use serde::{Deserialize, Serialize};
 use souvlaki::MediaControlEvent;
 use velosonic_core::audio::Event;
@@ -83,6 +84,8 @@ pub enum Page {
     Section(&'static str),
     Settings,
     SettingsServers,
+    Server(i64),
+    Shares,
     SettingsPlayback,
     SettingsLyrics,
     SettingsStorage,
@@ -194,6 +197,10 @@ pub enum Dialog {
     SaveEqPreset(String),
     DeletePlaylist(i64, String, String),
     DeleteServer(i64, String),
+    Share(Box<ShareForm>),
+    /// A finished link.
+    Shared(Box<Share>),
+    DeleteShare(i64, String),
     /// Title and question before files are deleted.
     ClearStorage(Storage, String, String),
     /// A title and a few lines of facts.
@@ -221,6 +228,9 @@ pub struct StorageUse {
 
 #[derive(Clone, Default)]
 pub struct LoginForm {
+    /// The server being changed; an empty password keeps the stored one.
+    pub editing: Option<i64>,
+    pub has_password: bool,
     pub name: String,
     pub host: String,
     pub username: String,
@@ -274,6 +284,7 @@ pub enum TrackAction {
     RemoveDownload,
     GoToAlbum,
     GoToArtist,
+    Share,
     AddToPlaylist(String),
     RemoveFromPlaylist(usize),
 }

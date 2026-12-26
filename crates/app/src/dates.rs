@@ -51,6 +51,48 @@ pub fn from_picker(date: DateTime) -> Option<String> {
     Some(text(&local))
 }
 
+const UNIX_EPOCH_MILLIS: i64 = 11_644_473_600_000;
+
+pub fn now_millis() -> i64 {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_or(0, |d| d.as_millis() as i64)
+}
+
+/// Local noon of a day, in milliseconds since 1970.
+pub fn noon_millis(date: &str) -> Option<i64> {
+    Some(to_picker(date)?.universal_time / 10_000 - UNIX_EPOCH_MILLIS)
+}
+
+fn from_millis(millis: i64) -> DateTime {
+    DateTime::from_ticks((millis + UNIX_EPOCH_MILLIS) * 10_000)
+}
+
+/// The day so many days from now.
+pub fn in_days(days: i64) -> String {
+    from_picker(from_millis(now_millis() + days * 24 * 60 * 60 * 1000)).unwrap_or_else(today)
+}
+
+fn formatted(template: &str, millis: i64) -> String {
+    use windows::Globalization::DateTimeFormatting::DateTimeFormatter;
+    let time = windows::Foundation::DateTime {
+        UniversalTime: from_millis(millis).universal_time,
+    };
+    DateTimeFormatter::CreateDateTimeFormatter(&template.into())
+        .and_then(|f| f.Format(time))
+        .map(|text| text.to_string())
+        .unwrap_or_default()
+}
+
+/// A day the way Windows is set to write it.
+pub fn day_text(millis: i64) -> String {
+    formatted("shortdate", millis)
+}
+
+pub fn moment_text(millis: i64) -> String {
+    formatted("shortdate shorttime", millis)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -62,5 +104,9 @@ mod tests {
         }
         assert_eq!(to_picker("2023-02-30"), None);
         assert!(parse_date(&today()).is_some());
+        assert_eq!(in_days(0), today());
+        let noon = noon_millis(&today()).unwrap();
+        assert!((noon - now_millis()).abs() <= 13 * 60 * 60 * 1000);
+        assert!(!day_text(noon).is_empty());
     }
 }
