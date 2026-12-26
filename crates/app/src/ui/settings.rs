@@ -232,7 +232,7 @@ fn equalizer(app: &VeloSonic, emit: &Emit) -> View {
     let preset = settings.eq_preset();
     let names = EQ_PRESETS
         .iter()
-        .map(|p| p.0.to_string())
+        .map(|p| t(p.0).to_string())
         .chain(settings.eq_presets.iter().map(|p| p.name.clone()))
         .collect();
     let own = preset.and_then(|i| i.checked_sub(EQ_PRESETS.len()));
@@ -501,6 +501,12 @@ pub fn playback_page(app: &VeloSonic, emit: &Emit) -> View {
             ),
         ));
     }
+    rows.push(section(t("settings.playback.sfw_mode")));
+    rows.push(card(
+        t("settings.playback.sfw_mode"),
+        t("settings.playback.sfw_mode_footer"),
+        switch(settings.sfw, emit, Message::Sfw),
+    ));
     rows.push(section(t("settings.eq")));
     rows.push(equalizer(app, emit));
     let waiting = app.waiting_scrobbles.len();

@@ -17,7 +17,7 @@ use velosonic_core::lyrics::Lyrics;
 use velosonic_core::models::*;
 use velosonic_core::playlist_sort::{self, PlaylistSort};
 use velosonic_core::providers::{self, KeptLyrics, RadiantOptions};
-use velosonic_core::queue::{Queue, Repeat};
+use velosonic_core::queue::{Queue, Repeat, without_explicit};
 use velosonic_core::scrobbles::{self, Scrobble};
 use velosonic_core::settings::{
     EQ_PRESETS, LyricsSource, MIX_LIMITS, MixMode, ReplayGainMode, Settings,
@@ -146,6 +146,7 @@ pub enum Message {
     /// Generation and songs.
     MixFetched(u64, Vec<Track>),
     Crossfade(bool),
+    Sfw(bool),
     CrossfadeSeconds(usize),
     StorageMeasured(Box<StorageUse>),
 
@@ -1114,6 +1115,7 @@ impl VeloSonic {
         let mode = self.settings.continuous_mode;
         let limit = self.settings.mix_limit as usize;
         let sonic = self.settings.sonic_similar;
+        let sfw = self.settings.sfw;
         let queued: Vec<String> = self.queue.tracks().map(|t| t.id.clone()).collect();
         let library = self.library.tracks.clone();
         // Offline only what is on this computer can follow.
@@ -1128,7 +1130,7 @@ impl VeloSonic {
         let generation = self.mix_generation;
         self.mix_fetching = true;
         background(context, move || {
-            let similar = client.map_or_else(Vec::new, |client| {
+            let mut similar = client.map_or_else(Vec::new, |client| {
                 let count = (limit as u32 * 2).max(20);
                 let sounding = if sonic {
                     client.sonic_similar(&seed.id, count).unwrap_or_default()
@@ -1141,9 +1143,10 @@ impl VeloSonic {
                     sounding
                 }
             });
+            similar.retain(|t| !(sfw && t.is_explicit()));
             let pool: Vec<Track> = library
                 .iter()
-                .filter(|t| t.server == seed.server)
+                .filter(|t| t.server == seed.server && !(sfw && t.is_explicit()))
                 .filter(|t| {
                     local.as_ref().is_none_or(|(downloads, cached)| {
                         downloads.contains(&(t.server, t.id.clone()))
@@ -1354,6 +1357,20 @@ impl VeloSonic {
         self.start_current_at(context, false, start);
     }
 
+    /// Whether the SFW mode keeps this song from being played.
+    pub fn blocked(&self, track: &Track) -> bool {
+        self.settings.sfw && track.is_explicit()
+    }
+
+    /// The songs of a list that may be played, and where to start in them.
+    fn playable(&self, tracks: Vec<Track>, start: usize) -> (Vec<Track>, usize) {
+        if self.settings.sfw {
+            without_explicit(tracks, start)
+        } else {
+            (tracks, start)
+        }
+    }
+
     /// Starts a new queue and remembers the one it replaces.
     fn replace_queue(&mut self, tracks: Vec<Track>, index: usize, origin: Option<Origin>) {
         // Choosing another song of the same list replaces nothing.
@@ -1407,6 +1424,7 @@ impl VeloSonic {
             return;
         };
         let (tracks, start) = saved.resolve(&self.library.tracks);
+        let (tracks, start) = self.playable(tracks, start);
         if tracks.is_empty() {
             self.notice = Some(t("common.status.not_found").into());
             return;
@@ -1895,6 +1913,7 @@ impl VeloSonic {
 
     fn track_menu(&mut self, context: &ComponentContext<Self>, track: Track, action: TrackAction) {
         match action {
+            TrackAction::PlayNext | TrackAction::Enqueue if self.blocked(&track) => {}
             TrackAction::PlayNext => {
                 self.queue.play_next(track);
                 self.prepare_next();
@@ -2531,16 +2550,20 @@ impl Component for VeloSonic {
             },
 
             Message::Play(tracks, index) => {
-                self.remember_playlist();
-                self.replace_queue(tracks.to_vec(), index, self.origin());
-                self.start_current(context, true);
+                let (tracks, index) = self.playable(tracks.to_vec(), index);
+                if !tracks.is_empty() {
+                    self.remember_playlist();
+                    self.replace_queue(tracks, index, self.origin());
+                    self.start_current(context, true);
+                }
             }
             Message::PlayShuffled(tracks) => {
+                let (tracks, _) = self.playable(tracks.to_vec(), 0);
                 if !tracks.is_empty() {
                     self.remember_playlist();
                     let start = rand_index(tracks.len());
                     self.queue.shuffle = true;
-                    self.replace_queue(tracks.to_vec(), start, self.origin());
+                    self.replace_queue(tracks, start, self.origin());
                     self.start_current(context, true);
                 }
             }
@@ -2979,6 +3002,13 @@ impl Component for VeloSonic {
                     self.settings.crossfade = on;
                     self.save_settings();
                     self.prepare_next();
+                }
+            }
+            Message::Sfw(on) => {
+                if self.settings.sfw != on {
+                    self.settings.sfw = on;
+                    self.save_settings();
+                    self.revision += 1;
                 }
             }
             Message::CrossfadeSeconds(index) => {

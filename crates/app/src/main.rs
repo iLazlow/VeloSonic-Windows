@@ -19,6 +19,7 @@ use windows_reactor::{App, WindowPolicy};
 
 fn main() {
     shell::register_app();
+    windows_reactor::set_right_to_left(velosonic_core::l10n::right_to_left());
     let policy = WindowPolicy::new()
         .title("VeloSonic")
         .client_size(1280.0, 820.0)

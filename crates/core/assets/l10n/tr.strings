@@ -859,3 +859,12 @@
 "playlists.smart.op.after" = "sonra";
 "playlists.smart.foreign_rule" = "Bu kural burada düzenlenemez. Olduğu gibi korunur.";
 "import.error.csv" = "Bu, Exportify'dan bir CSV dosyası değil.";
+"windows.eq.flat" = "Düz";
+"windows.eq.bass_boost" = "Bas Güçlendirme";
+"windows.eq.treble_boost" = "Tiz Güçlendirme";
+"windows.eq.rock" = "Rock";
+"windows.eq.pop" = "Pop";
+"windows.eq.jazz" = "Caz";
+"windows.eq.classical" = "Klasik";
+"windows.eq.electronic" = "Elektronik";
+"windows.eq.vocal_boost" = "Vokal Güçlendirme";

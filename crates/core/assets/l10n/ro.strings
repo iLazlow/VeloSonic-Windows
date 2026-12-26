@@ -859,3 +859,12 @@
 "playlists.smart.op.after" = "după";
 "playlists.smart.foreign_rule" = "Această regulă nu poate fi editată aici. Rămâne neschimbată.";
 "import.error.csv" = "Acesta nu este un fișier CSV de la Exportify.";
+"windows.eq.flat" = "Plat";
+"windows.eq.bass_boost" = "Mai mult bas";
+"windows.eq.treble_boost" = "Mai multe înalte";
+"windows.eq.rock" = "Rock";
+"windows.eq.pop" = "Pop";
+"windows.eq.jazz" = "Jazz";
+"windows.eq.classical" = "Clasică";
+"windows.eq.electronic" = "Electronică";
+"windows.eq.vocal_boost" = "Mai multă voce";

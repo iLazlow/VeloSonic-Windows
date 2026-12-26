@@ -859,3 +859,12 @@
 "playlists.smart.op.after" = "بعد";
 "playlists.smart.foreign_rule" = "لا يمكن تعديل هذه القاعدة هنا. ستبقى كما هي.";
 "import.error.csv" = "هذا ليس ملف CSV من Exportify.";
+"windows.eq.flat" = "مسطّح";
+"windows.eq.bass_boost" = "تعزيز الجهير";
+"windows.eq.treble_boost" = "تعزيز الطبقات العالية";
+"windows.eq.rock" = "روك";
+"windows.eq.pop" = "بوب";
+"windows.eq.jazz" = "جاز";
+"windows.eq.classical" = "كلاسيكي";
+"windows.eq.electronic" = "إلكتروني";
+"windows.eq.vocal_boost" = "تعزيز الصوت البشري";

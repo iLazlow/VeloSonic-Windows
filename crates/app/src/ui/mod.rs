@@ -21,7 +21,7 @@ use windows_reactor::*;
 
 use crate::app::{Message, VeloSonic};
 use crate::state::*;
-use velosonic_core::l10n::t;
+use velosonic_core::l10n::{right_to_left, t};
 use velosonic_core::models::Track;
 
 pub type Emit = Callback<Message>;
@@ -44,9 +44,21 @@ fn title_bar(app: &VeloSonic, emit: &Emit) -> View {
     let back = emit.clone();
     let mut bar = TitleBar::new()
         .title("VeloSonic")
-        .is_back_button_visible(*app.page() != Page::Login)
+        .is_back_button_visible(*app.page() != Page::Login && !right_to_left())
         .is_back_button_enabled(app.pages.len() > 1)
         .on_back_requested(move || back.call(Message::Back));
+    // The arrow of the title bar's own button points to the left even in mirrored layouts.
+    if *app.page() != Page::Login && right_to_left() {
+        bar = bar.left_header(
+            Button::new()
+                .style(ButtonStyle::Subtle)
+                .padding(Thickness::new(12.0, 8.0, 12.0, 8.0))
+                .is_enabled(app.pages.len() > 1)
+                .on_click(send(emit, Message::Back))
+                .content(FontIcon::new().glyph("\u{E72A}").font_size(14.0))
+                .tooltip(t("windows.back")),
+        );
+    }
     if *app.page() != Page::Login {
         let changed = emit.clone();
         bar = bar.content(

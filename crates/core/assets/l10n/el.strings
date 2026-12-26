@@ -859,3 +859,12 @@
 "playlists.smart.op.after" = "μετά από";
 "playlists.smart.foreign_rule" = "Αυτός ο κανόνας δεν μπορεί να τροποποιηθεί εδώ. Διατηρείται ως έχει.";
 "import.error.csv" = "Αυτό δεν είναι αρχείο CSV από το Exportify.";
+"windows.eq.flat" = "Επίπεδο";
+"windows.eq.bass_boost" = "Ενίσχυση μπάσων";
+"windows.eq.treble_boost" = "Ενίσχυση πρίμων";
+"windows.eq.rock" = "Ροκ";
+"windows.eq.pop" = "Ποπ";
+"windows.eq.jazz" = "Τζαζ";
+"windows.eq.classical" = "Κλασική";
+"windows.eq.electronic" = "Ηλεκτρονική";
+"windows.eq.vocal_boost" = "Ενίσχυση φωνής";

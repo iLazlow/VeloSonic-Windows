@@ -165,9 +165,44 @@ impl Queue {
     }
 }
 
+/// Leaves out the explicit songs of a list that is to be played from `start`. A start that
+/// is left out itself becomes the first song.
+pub fn without_explicit(tracks: Vec<Track>, start: usize) -> (Vec<Track>, usize) {
+    let start = match tracks.get(start) {
+        Some(track) if !track.is_explicit() => {
+            tracks[..start].iter().filter(|t| !t.is_explicit()).count()
+        }
+        _ => 0,
+    };
+    let clean = tracks.into_iter().filter(|t| !t.is_explicit()).collect();
+    (clean, start)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn explicit_songs_are_left_out() {
+        // Capitals are explicit; "a" is in the list twice.
+        let list = |ids: &str| -> Vec<Track> {
+            ids.chars()
+                .map(|c| Track {
+                    id: c.to_string(),
+                    explicit_status: c.is_uppercase().then(|| "explicit".to_string()),
+                    ..Default::default()
+                })
+                .collect()
+        };
+        let clean = |ids: &str, start| {
+            let (tracks, start) = without_explicit(list(ids), start);
+            (tracks.into_iter().map(|t| t.id).collect::<String>(), start)
+        };
+        assert_eq!(clean("aXbYac", 4), ("abac".into(), 2));
+        assert_eq!(clean("aXb", 1), ("ab".into(), 0));
+        assert_eq!(clean("ab", 9), ("ab".into(), 0));
+        assert_eq!(clean("XY", 1), (String::new(), 0));
+    }
 
     fn tracks(n: usize) -> Vec<Track> {
         (0..n)

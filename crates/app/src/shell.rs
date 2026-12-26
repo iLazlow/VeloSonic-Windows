@@ -3,7 +3,7 @@ use std::cell::RefCell;
 use std::sync::mpsc::Sender;
 
 use souvlaki::MediaControlEvent;
-use velosonic_core::l10n::t;
+use velosonic_core::l10n::{right_to_left, t};
 use windows::Media::SystemMediaTransportControls;
 use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, PROPERTYKEY, WPARAM};
 use windows::Win32::System::Com::StructuredStorage::PROPVARIANT;
@@ -21,8 +21,10 @@ use windows::Win32::UI::Shell::{
     THBF_HIDDEN, THBN_CLICKED, THUMBBUTTON, TaskbarList,
 };
 use windows::Win32::UI::WindowsAndMessaging::{
-    CreateIcon, HICON, ICON_BIG, ICON_SMALL, IMAGE_ICON, LR_DEFAULTCOLOR, LoadImageW,
-    RegisterWindowMessageW, SM_CXICON, SM_CXSMICON, SendMessageW, WM_COMMAND, WM_SETICON,
+    CreateIcon, GWL_EXSTYLE, GetWindowLongPtrW, HICON, ICON_BIG, ICON_SMALL, IMAGE_ICON,
+    LR_DEFAULTCOLOR, LoadImageW, RegisterWindowMessageW, SM_CXICON, SM_CXSMICON, SWP_FRAMECHANGED,
+    SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SWP_NOZORDER, SendMessageW, SetWindowLongPtrW,
+    SetWindowPos, WM_COMMAND, WM_SETICON, WS_EX_LAYOUTRTL,
 };
 use windows::core::{GUID, HSTRING, Interface, PCWSTR, w};
 
@@ -135,6 +137,16 @@ fn set_window_icon(window: HWND) {
                 Some(LPARAM(icon.0 as isize)),
             );
         }
+    }
+}
+
+/// Moves the window's buttons to the left, where the mirrored content leaves room for them.
+fn mirror_frame(window: HWND) {
+    unsafe {
+        let style = GetWindowLongPtrW(window, GWL_EXSTYLE);
+        SetWindowLongPtrW(window, GWL_EXSTYLE, style | WS_EX_LAYOUTRTL.0 as isize);
+        let keep = SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE | SWP_FRAMECHANGED;
+        _ = SetWindowPos(window, None, 0, 0, 0, 0, keep);
     }
 }
 
@@ -274,6 +286,9 @@ unsafe extern "system" fn procedure(
 pub fn attach(hwnd: usize, events: Sender<External>) {
     let window = HWND(hwnd as *mut std::ffi::c_void);
     set_window_icon(window);
+    if right_to_left() {
+        mirror_frame(window);
+    }
     let Ok(taskbar) =
         (unsafe { CoCreateInstance::<_, ITaskbarList3>(&TaskbarList, None, CLSCTX_INPROC_SERVER) })
     else {

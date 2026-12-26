@@ -437,7 +437,7 @@ fn similar_column(app: &VeloSonic, emit: &Emit, track: &Track) -> View {
             .songs
             .iter()
             .map(|song| {
-                small_tile(
+                let tile = small_tile(
                     cover(app.cover(song.server, song.cover_art.as_deref()), 82.0),
                     &romaji::title(song),
                     &romaji::track_artist(song),
@@ -445,7 +445,12 @@ fn similar_column(app: &VeloSonic, emit: &Emit, track: &Track) -> View {
                         emit,
                         Message::Play(std::sync::Arc::new(vec![song.clone()]), 0),
                     ),
-                )
+                );
+                if app.blocked(song) {
+                    blocked(tile)
+                } else {
+                    tile
+                }
             })
             .collect();
         blocks.push(four_wide(tiles));

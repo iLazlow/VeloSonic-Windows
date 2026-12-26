@@ -3,7 +3,7 @@ use std::sync::Arc;
 
 use velosonic_core::audio::State;
 use velosonic_core::history::Origin;
-use velosonic_core::l10n::{t, tf};
+use velosonic_core::l10n::{right_to_left, t, tf};
 use velosonic_core::models::*;
 use velosonic_core::queue::Repeat;
 use velosonic_core::romaji;
@@ -115,6 +115,10 @@ pub fn transport(app: &VeloSonic, emit: &Emit, play: f64, spacing: f64) -> View 
         );
         buttons.insert(1, previous);
         buttons.insert(3, next);
+    }
+    // The symbols keep their direction in mirrored layouts, so the order has to stay as well.
+    if right_to_left() {
+        buttons.reverse();
     }
     row(spacing, buttons)
 }

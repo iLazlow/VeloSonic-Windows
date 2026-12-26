@@ -175,6 +175,15 @@ impl LyricsPane {
     }
 }
 
+/// XAML counts from the right edge where the app is mirrored; the drawn lines are not.
+fn from_left(x: f64, width: f64) -> f64 {
+    if velosonic_core::l10n::right_to_left() {
+        width - x
+    } else {
+        x
+    }
+}
+
 impl Component for LyricsPane {
     type Input = LyricsInput;
     type Message = Message;
@@ -217,8 +226,12 @@ impl Component for LyricsPane {
         match message {
             Message::Wake => {}
             Message::Scrolled(offset) => self.scene.borrow_mut().scrolled(offset),
-            Message::Pressed(x, y) => self.scene.borrow_mut().press(x, y),
+            Message::Pressed(x, y) => {
+                let x = from_left(x, context.input().width);
+                self.scene.borrow_mut().press(x, y);
+            }
             Message::Released(x, y) => {
+                let x = from_left(x, context.input().width);
                 let start = self.scene.borrow_mut().release(x, y);
                 if let Some(seconds) = start {
                     self.seek.call(seconds);

@@ -859,3 +859,12 @@
 "playlists.smart.op.after" = "po";
 "playlists.smart.foreign_rule" = "Toto pravidlo zde nelze upravit. Zůstane beze změny.";
 "import.error.csv" = "Toto není soubor CSV z Exportify.";
+"windows.eq.flat" = "Rovný průběh";
+"windows.eq.bass_boost" = "Zesílení basů";
+"windows.eq.treble_boost" = "Zesílení výšek";
+"windows.eq.rock" = "Rock";
+"windows.eq.pop" = "Pop";
+"windows.eq.jazz" = "Jazz";
+"windows.eq.classical" = "Klasická hudba";
+"windows.eq.electronic" = "Elektronická hudba";
+"windows.eq.vocal_boost" = "Zesílení zpěvu";

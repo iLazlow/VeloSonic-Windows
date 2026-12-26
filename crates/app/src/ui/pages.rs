@@ -3,7 +3,7 @@ use std::collections::HashMap;
 use std::collections::HashSet;
 use std::sync::Arc;
 
-use velosonic_core::l10n::{t, tf};
+use velosonic_core::l10n::{joined, right_to_left, t, tf};
 use velosonic_core::models::*;
 use velosonic_core::playlist_sort::{self, PlaylistSort, SortField};
 use velosonic_core::romaji;
@@ -650,7 +650,7 @@ pub fn album(app: &VeloSonic, emit: &Emit, server: i64, id: &str) -> View {
             }),
     );
     let total: u32 = tracks.iter().map(|t| t.duration).sum();
-    let facts = [
+    let facts: Vec<String> = [
         album.genre.clone().filter(|g| !g.is_empty()),
         album.year.filter(|y| *y > 0).map(|y| y.to_string()),
         Some(tf("album_detail.track_count", &[&tracks.len().to_string()])),
@@ -658,8 +658,8 @@ pub fn album(app: &VeloSonic, emit: &Emit, server: i64, id: &str) -> View {
     ]
     .into_iter()
     .flatten()
-    .collect::<Vec<_>>()
-    .join(" • ");
+    .collect();
+    let facts = joined(&facts, right_to_left());
 
     let starred = app.is_starred(server, id);
     let mut actions = play_actions(&tracks);

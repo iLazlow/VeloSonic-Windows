@@ -54,6 +54,7 @@ Ergebnis: `target/installer/VeloSonic-<Version>.exe` (Version aus `crates/app/Ca
 |---|---|
 | `crates/core` | API-Client, lokale Bibliothek (SQLite), Einstellungen, Übersetzungen, Audio-Engine |
 | `crates/app` | Oberfläche (`windows-reactor`, Preview, deshalb fest auf 0.101.0) |
+| `vendor/windows-reactor` | `windows-reactor` 0.101.0 mit wenigen eigenen Zeilen für die Spiegelung (Aufruf von `set_right_to_left`) |
 | `crates/core/assets/l10n` | die iOS-`Localizable.strings`, plus `windows.*`-Schlüssel |
 
 Daten liegen in `%LOCALAPPDATA%\VeloSonicRust` (getrennt von der alten C#-Version),
@@ -125,6 +126,12 @@ die IDs; Titel, die nicht mehr in der Bibliothek sind, fehlen dann.
 
 **Bewertung:** Ein bis fünf Sterne im großen Player (Einstellungen → Wiedergabe, Vorgabe: aus) und im Menü jedes Titels. Ein Klick
 auf den letzten gefüllten Stern entfernt sie. Offline gesperrt, wie Favoriten.
+
+**SFW-Modus:** Explizite Titel sind ausgegraut und kommen weder beim Abspielen noch über „Als Nächstes“,
+die kontinuierliche Wiedergabe oder den Warteschlangen-Verlauf in die Warteschlange. Was beim
+Einschalten schon darin steht oder von einem anderen Gerät übernommen wird, bleibt wie auf iOS.
+
+**Arabisch und Jiddisch:** Die Oberfläche ist gespiegelt, Cover und gezeichnete Lyrics nicht.
 
 **Equalizer:** Eigene Voreinstellungen lassen sich speichern und löschen; derselbe Name überschreibt.
 Anders als auf iOS sind die eingebauten nicht änderbar.
@@ -200,7 +207,7 @@ Playlist umbenennen, Cover hochladen, sortieren und Titel daraus entfernen in de
 Bewertung über die API; Smart Playlist anlegen/ändern/löschen und CSV-Import mit 450 Titeln samt Ersetzen (über den Kern); Freigaben anlegen und löschen (über den Kern); Downloads in allen Qualitäten (abspielen und springen);
 Radiant Lyrics (auch offline aus dem Speicher) und LRCLIB.
 
-**Noch nicht geprüft:** Backup, Aufräumen und Lyrics-Liste in der App (geprüft sind Export, Import und die Auswahl der Dateien über den Kern), animierte Cover, Server-Badges und Romaji auf dem Bildschirm (geprüft sind Laden, Umwandeln und
+**Noch nicht geprüft:** in der gespiegelten Oberfläche die Rechtsklick-Menüs und Klicks in die Lyrics, Backup, Aufräumen und Lyrics-Liste in der App (geprüft sind Export, Import und die Auswahl der Dateien über den Kern), animierte Cover, Server-Badges und Romaji auf dem Bildschirm (geprüft sind Laden, Umwandeln und
 Dekodieren sowie das Abrufen der Romaji-Namen), der Spotify-Import mit echten Zugangsdaten (nur gegen nachgestellte Antworten),
 der Server-Scan und die Admin-Ansicht (das Testkonto ist kein Admin),
 die Oberfläche von Teilen, Server-Seite, Smart Playlists, Import, Bewertung, Warteschlangen-Verlauf und eigenen EQ-Voreinstellungen,
@@ -210,9 +217,8 @@ dahinter).
 
 **Fehlt noch:**
 
-- Audio-Analyse (BPM/Tonart), SFW-Modus
+- Audio-Analyse (BPM/Tonart)
 - Debug-Ansicht
-- RTL-Spiegelung für Arabisch und Jiddisch, lokalisierte Namen der EQ-Presets
 
 **Nicht relevant unter Windows:** Apple Watch, Widgets, Live Activities, SharePlay, Haptik.
 

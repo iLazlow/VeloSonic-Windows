@@ -859,3 +859,12 @@
 "playlists.smart.op.after" = "이후";
 "playlists.smart.foreign_rule" = "이 규칙은 여기에서 편집할 수 없습니다. 그대로 유지됩니다.";
 "import.error.csv" = "Exportify의 CSV 파일이 아닙니다.";
+"windows.eq.flat" = "평탄";
+"windows.eq.bass_boost" = "저음 강조";
+"windows.eq.treble_boost" = "고음 강조";
+"windows.eq.rock" = "록";
+"windows.eq.pop" = "팝";
+"windows.eq.jazz" = "재즈";
+"windows.eq.classical" = "클래식";
+"windows.eq.electronic" = "일렉트로닉";
+"windows.eq.vocal_boost" = "보컬 강조";

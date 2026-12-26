@@ -4,33 +4,39 @@ pub const EQ_FREQUENCIES: [f32; 10] = [
     32.0, 64.0, 125.0, 250.0, 500.0, 1000.0, 2000.0, 4000.0, 8000.0, 16000.0,
 ];
 
-/// Built-in presets, same values as the iOS app.
+/// Built-in presets, the keys of their names and the values of the iOS app.
 pub const EQ_PRESETS: [(&str, [f32; 10]); 9] = [
-    ("Flat", [0.0; 10]),
+    ("windows.eq.flat", [0.0; 10]),
     (
-        "Bass Boost",
+        "windows.eq.bass_boost",
         [6.0, 5.0, 4.0, 2.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
     ),
     (
-        "Treble Boost",
+        "windows.eq.treble_boost",
         [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 3.0, 5.0, 6.0],
     ),
-    ("Rock", [4.0, 3.0, 2.0, 0.0, -1.0, 0.0, 2.0, 3.0, 3.0, 3.0]),
     (
-        "Pop",
+        "windows.eq.rock",
+        [4.0, 3.0, 2.0, 0.0, -1.0, 0.0, 2.0, 3.0, 3.0, 3.0],
+    ),
+    (
+        "windows.eq.pop",
         [-1.0, 0.0, 2.0, 3.0, 3.0, 2.0, 0.0, -1.0, -1.0, -1.0],
     ),
-    ("Jazz", [3.0, 2.0, 1.0, 2.0, -1.0, -1.0, 0.0, 1.0, 2.0, 3.0]),
     (
-        "Classical",
+        "windows.eq.jazz",
+        [3.0, 2.0, 1.0, 2.0, -1.0, -1.0, 0.0, 1.0, 2.0, 3.0],
+    ),
+    (
+        "windows.eq.classical",
         [3.0, 2.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.0, 3.0],
     ),
     (
-        "Electronic",
+        "windows.eq.electronic",
         [4.0, 3.0, 1.0, 0.0, -1.0, -1.0, 0.0, 2.0, 3.0, 4.0],
     ),
     (
-        "Vocal Boost",
+        "windows.eq.vocal_boost",
         [-1.0, -1.0, 0.0, 2.0, 4.0, 4.0, 3.0, 1.0, 0.0, -1.0],
     ),
 ];
@@ -101,6 +107,8 @@ pub struct Settings {
     pub scrobble: bool,
     pub offline: bool,
     pub show_lyrics: bool,
+    /// Explicit songs are greyed out and never played.
+    pub sfw: bool,
     /// Save the queue on the server, so another device can resume it.
     pub sync_queue: bool,
     pub cache_limit_mb: u32,
@@ -142,6 +150,7 @@ impl Default for Settings {
             scrobble: true,
             offline: false,
             show_lyrics: false,
+            sfw: false,
             sync_queue: false,
             cache_limit_mb: 500,
             precache: false,

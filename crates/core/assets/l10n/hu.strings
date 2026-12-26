@@ -859,3 +859,12 @@
 "playlists.smart.op.after" = "után";
 "playlists.smart.foreign_rule" = "Ez a szabály itt nem szerkeszthető. Változatlanul megmarad.";
 "import.error.csv" = "Ez nem egy Exportify CSV-fájl.";
+"windows.eq.flat" = "Lapos hangzás";
+"windows.eq.bass_boost" = "Basszuskiemelés";
+"windows.eq.treble_boost" = "Magaskiemelés";
+"windows.eq.rock" = "Rock";
+"windows.eq.pop" = "Pop";
+"windows.eq.jazz" = "Dzsessz";
+"windows.eq.classical" = "Klasszikus";
+"windows.eq.electronic" = "Elektronikus";
+"windows.eq.vocal_boost" = "Énekkiemelés";

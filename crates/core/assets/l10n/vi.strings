@@ -859,3 +859,12 @@
 "playlists.smart.op.after" = "sau ngày";
 "playlists.smart.foreign_rule" = "Không thể chỉnh sửa quy tắc này ở đây. Quy tắc được giữ nguyên.";
 "import.error.csv" = "Đây không phải là tệp CSV của Exportify.";
+"windows.eq.flat" = "Bằng phẳng";
+"windows.eq.bass_boost" = "Tăng âm trầm";
+"windows.eq.treble_boost" = "Tăng âm cao";
+"windows.eq.rock" = "Rock";
+"windows.eq.pop" = "Pop";
+"windows.eq.jazz" = "Jazz";
+"windows.eq.classical" = "Cổ điển";
+"windows.eq.electronic" = "Điện tử";
+"windows.eq.vocal_boost" = "Tăng giọng hát";

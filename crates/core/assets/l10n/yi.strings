@@ -859,3 +859,12 @@
 "playlists.smart.op.after" = "נאָך";
 "playlists.smart.foreign_rule" = "מען קען די כּלל דאָ נישט רעדאַקטירן. זי בלײַבט ווי זי איז.";
 "import.error.csv" = "דאָס איז נישט קיין CSV־טעקע פֿון Exportify.";
+"windows.eq.flat" = "פֿלאַך";
+"windows.eq.bass_boost" = "מער באַס";
+"windows.eq.treble_boost" = "מער הויכע טענער";
+"windows.eq.rock" = "ראָק";
+"windows.eq.pop" = "פּאָפּ";
+"windows.eq.jazz" = "דזשעז";
+"windows.eq.classical" = "קלאַסיש";
+"windows.eq.electronic" = "עלעקטראָניש";
+"windows.eq.vocal_boost" = "מער געזאַנג";

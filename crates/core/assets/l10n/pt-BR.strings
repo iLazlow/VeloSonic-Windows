@@ -859,3 +859,12 @@
 "playlists.smart.op.after" = "depois de";
 "playlists.smart.foreign_rule" = "Esta regra não pode ser editada aqui. Ela será mantida como está.";
 "import.error.csv" = "Este não é um arquivo CSV do Exportify.";
+"windows.eq.flat" = "Plano";
+"windows.eq.bass_boost" = "Reforço de graves";
+"windows.eq.treble_boost" = "Reforço de agudos";
+"windows.eq.rock" = "Rock";
+"windows.eq.pop" = "Pop";
+"windows.eq.jazz" = "Jazz";
+"windows.eq.classical" = "Clássica";
+"windows.eq.electronic" = "Eletrônica";
+"windows.eq.vocal_boost" = "Reforço de voz";

@@ -859,3 +859,12 @@
 "playlists.smart.op.after" = "晚于";
 "playlists.smart.foreign_rule" = "此规则无法在此处编辑，将原样保留。";
 "import.error.csv" = "这不是 Exportify 的 CSV 文件。";
+"windows.eq.flat" = "平直";
+"windows.eq.bass_boost" = "低音增强";
+"windows.eq.treble_boost" = "高音增强";
+"windows.eq.rock" = "摇滚";
+"windows.eq.pop" = "流行";
+"windows.eq.jazz" = "爵士";
+"windows.eq.classical" = "古典";
+"windows.eq.electronic" = "电子";
+"windows.eq.vocal_boost" = "人声增强";

@@ -1731,7 +1731,7 @@ checksum = "accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426"
 
 [[package]]
 name = "velosonic"
-version = "0.7.0"
+version = "0.8.0"
 dependencies = [
  "image",
  "serde",
@@ -2007,8 +2007,6 @@ dependencies = [
 [[package]]
 name = "windows-reactor"
 version = "0.101.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3f2d755c3d2a33804af666bfb59ba478d57d6c0bffbcc20d8aa7d179af143dde"
 dependencies = [
  "windows-collections 0.101.0",
  "windows-core 0.101.0",

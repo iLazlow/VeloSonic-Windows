@@ -194,7 +194,7 @@ struct Badge {
     radiant: bool,
 }
 
-fn right_to_left(text: &[u16]) -> bool {
+pub fn right_to_left(text: &[u16]) -> bool {
     text.iter()
         .any(|&c| matches!(c, 0x0590..=0x08FF | 0xFB1D..=0xFDFF | 0xFE70..=0xFEFF))
 }

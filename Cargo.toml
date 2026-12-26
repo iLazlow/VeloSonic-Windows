@@ -1,8 +1,14 @@
 [workspace]
 resolver = "3"
 members = ["crates/core", "crates/app"]
+exclude = ["vendor"]
 
 [profile.release]
 lto = "thin"
 codegen-units = 1
 strip = true
+
+# windows-reactor 0.101.0 with a few lines for languages written from right to left; the changes
+# are marked with "VeloSonic" or ask `right_to_left()`.
+[patch.crates-io]
+windows-reactor = { path = "vendor/windows-reactor" }

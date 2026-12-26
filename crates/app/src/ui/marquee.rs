@@ -3,7 +3,10 @@ use std::cell::Cell;
 use std::rc::Rc;
 use std::time::{Duration, Instant};
 
+use velosonic_core::l10n;
 use windows_reactor::*;
+
+use super::lyrics_paint::right_to_left;
 
 /// Wait before the text starts moving, in seconds.
 const PAUSE: f64 = 2.0;
@@ -21,6 +24,17 @@ pub struct MarqueeInput {
     pub width: f64,
     /// Short texts sit in the middle instead of at the left.
     pub centered: bool,
+}
+
+/// Where to scroll for `offset` pixels into the text. A mirrored view counts from its right
+/// edge, which is the end of a text written from left to right.
+fn position(offset: f64, overflow: f64, mirrored: bool, text: &str) -> f64 {
+    let text: Vec<u16> = text.encode_utf16().collect();
+    if mirrored && !right_to_left(&text) {
+        (overflow - offset).max(0.0)
+    } else {
+        offset
+    }
 }
 
 #[derive(Clone)]
@@ -41,7 +55,11 @@ impl Marquee {
         self.timer = Some(context.set_timeout(delay, Tick));
     }
 
-    fn scroll_to(&mut self, offset: f64) {
+    fn scroll_to(&mut self, offset: f64, context: &ComponentContext<Self>) {
+        let metrics = self.metrics.get();
+        let overflow = metrics.extent_width - metrics.viewport_width;
+        let mirrored = l10n::right_to_left();
+        let offset = position(offset, overflow, mirrored, &context.input().text);
         if (offset - self.offset).abs() > 0.4 || (offset == 0.0 && self.offset != 0.0) {
             self.offset = offset;
             _ = self.view.request_scroll_to(offset, 0.0, false, |_| {});
@@ -49,7 +67,7 @@ impl Marquee {
     }
 
     fn restart(&mut self, context: &ComponentContext<Self>) {
-        self.scroll_to(0.0);
+        self.scroll_to(0.0, context);
         self.started = Instant::now();
         self.wait(Duration::from_millis(300), context);
     }
@@ -85,7 +103,7 @@ impl Component for Marquee {
         let overflow = metrics.extent_width - metrics.viewport_width;
         if overflow <= 2.0 {
             // It may stop fitting, for instance when the window shrinks.
-            self.scroll_to(0.0);
+            self.scroll_to(0.0, context);
             self.started = Instant::now();
             self.wait(Duration::from_secs(1), context);
             return;
@@ -93,19 +111,19 @@ impl Component for Marquee {
         let moving = overflow / SPEED;
         let elapsed = self.started.elapsed().as_secs_f64();
         if elapsed < PAUSE {
-            self.scroll_to(0.0);
+            self.scroll_to(0.0, context);
             self.wait(Duration::from_secs_f64(PAUSE - elapsed), context);
         } else if elapsed < PAUSE + moving {
-            self.scroll_to((elapsed - PAUSE) * SPEED);
+            self.scroll_to((elapsed - PAUSE) * SPEED, context);
             self.wait(FRAME, context);
         } else if elapsed < PAUSE + moving + HOLD {
-            self.scroll_to(overflow);
+            self.scroll_to(overflow, context);
             self.wait(
                 Duration::from_secs_f64(PAUSE + moving + HOLD - elapsed),
                 context,
             );
         } else {
-            self.scroll_to(0.0);
+            self.scroll_to(0.0, context);
             self.started = Instant::now();
             self.wait(FRAME, context);
         }
@@ -138,4 +156,21 @@ impl Component for Marquee {
 
 pub fn marquee(input: MarqueeInput) -> View {
     View::component::<Marquee>(input)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::position;
+
+    #[test]
+    fn mirrored_views_start_at_the_beginning_of_the_text() {
+        assert_eq!(position(10.0, 80.0, false, "Title"), 10.0);
+        assert_eq!(position(10.0, 80.0, true, "Title"), 70.0);
+        assert_eq!(
+            position(10.0, 80.0, true, "\u{623}\u{63A}\u{646}\u{64A}\u{629}"),
+            10.0
+        );
+        // Everything fits.
+        assert_eq!(position(0.0, -5.0, true, "Title"), 0.0);
+    }
 }

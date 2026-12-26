@@ -4,7 +4,7 @@ use std::path::PathBuf;
 use std::rc::Rc;
 use std::sync::Arc;
 
-use velosonic_core::l10n::t;
+use velosonic_core::l10n::{right_to_left, t};
 use velosonic_core::models::*;
 use velosonic_core::romaji;
 use windows_reactor::*;
@@ -26,12 +26,22 @@ const EXPLICIT: &str = concat!(
     "M4,3 V11 H10.5 V9.2 H6 V7.9 H10 V6.1 H6 V4.8 H10.5 V3 Z",
 );
 
+/// The same with the letter the wrong way round: mirrored layouts turn shapes over.
+const EXPLICIT_MIRRORED: &str = concat!(
+    "M3,0 H11 A3,3 0 0 1 14,3 V11 A3,3 0 0 1 11,14 H3 A3,3 0 0 1 0,11 V3 A3,3 0 0 1 3,0 Z ",
+    "M10,3 V11 H3.5 V9.2 H8 V7.9 H4 V6.1 H8 V4.8 H3.5 V3 Z",
+);
+
 pub fn explicit_badge() -> View {
     Border::new()
         .vertical_alignment(VerticalAlignment::Center)
         .content(
             PathIcon::new()
-                .data(EXPLICIT)
+                .data(if right_to_left() {
+                    EXPLICIT_MIRRORED
+                } else {
+                    EXPLICIT
+                })
                 .width(14.0)
                 .height(14.0)
                 .opacity(0.65),
@@ -167,6 +177,12 @@ pub fn sync_card(done: usize, total: usize) -> View {
 }
 
 pub fn glyph(code: &str, size: f64) -> FontIcon {
+    // Fonts are not mirrored: "further" points the other way in mirrored layouts.
+    let code = match code {
+        "\u{E76B}" if right_to_left() => "\u{E76C}",
+        "\u{E76C}" if right_to_left() => "\u{E76B}",
+        code => code,
+    };
     FontIcon::new().glyph(code).font_size(size)
 }
 
@@ -617,6 +633,7 @@ pub struct RowContext {
     cached: Rc<HashSet<String>>,
     playlists: Rc<Vec<Playlist>>,
     ratings: Rc<HashMap<ItemKey, u8>>,
+    sfw: bool,
 }
 
 pub fn row_context(app: &VeloSonic, emit: &Emit) -> RowContext {
@@ -655,6 +672,7 @@ fn build_row_context(app: &VeloSonic, emit: &Emit) -> RowContext {
         ),
         cached: Rc::new(app.cached.clone()),
         ratings: Rc::new(app.ratings.clone()),
+        sfw: app.settings.sfw,
         playlists: Rc::new(
             app.remote
                 .playlists
@@ -816,6 +834,15 @@ fn cell(column: i32, text: impl AsRef<str>, opacity: f64) -> View {
         .into()
 }
 
+/// Greys out what the SFW mode does not let the user play.
+pub fn blocked(view: View) -> View {
+    Border::new()
+        .opacity(0.4)
+        .is_hit_test_visible(false)
+        .content(view)
+        .into()
+}
+
 /// One track: click plays, right click opens the menu.
 pub fn track_row(
     cx: &RowContext,
@@ -972,6 +999,9 @@ pub fn track_row(
                 .into()
         }
     };
+    if cx.sfw && track.is_explicit() {
+        return blocked(clickable_row(body, || {}));
+    }
     let row = clickable_row(body, send(&cx.emit, Message::Play(tracks.clone(), index)));
     Border::new()
         .content(row)

@@ -859,3 +859,12 @@
 "playlists.smart.op.after" = "poslije";
 "playlists.smart.foreign_rule" = "Ovo se pravilo ovdje ne može uređivati. Ostaje nepromijenjeno.";
 "import.error.csv" = "Ovo nije CSV datoteka iz Exportifyja.";
+"windows.eq.flat" = "Ravno";
+"windows.eq.bass_boost" = "Pojačani bas";
+"windows.eq.treble_boost" = "Pojačani visoki tonovi";
+"windows.eq.rock" = "Rock";
+"windows.eq.pop" = "Pop";
+"windows.eq.jazz" = "Jazz";
+"windows.eq.classical" = "Klasična glazba";
+"windows.eq.electronic" = "Elektronička glazba";
+"windows.eq.vocal_boost" = "Pojačani vokal";
