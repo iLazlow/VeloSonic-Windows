@@ -50,7 +50,11 @@ fn clean_up() -> Result<usize, String> {
 impl VeloSonic {
     /// Whether the library may be replaced now.
     pub fn can_import(&self) -> bool {
-        !self.upkeep && !self.syncing && self.downloading == 0 && self.analysis.running.is_none()
+        !self.upkeep
+            && !self.syncing
+            && self.downloading == 0
+            && self.analysis.running.is_none()
+            && !self.checking_kept
     }
 
     pub fn upkeep_step(&mut self, context: &ComponentContext<Self>, step: UpkeepStep) {
@@ -159,6 +163,9 @@ impl VeloSonic {
             return;
         }
         self.forget_playback();
+        // Server numbers may mean others now.
+        self.kept_playlists.clear();
+        self.save_kept();
         self.settings = Settings::load();
         self.engine.send(Command::Volume(self.settings.volume));
         self.save_settings();

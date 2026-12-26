@@ -225,6 +225,8 @@ pub enum Dialog {
     ImportBackup(std::path::PathBuf),
     DeleteKeptLyrics(String),
     ClearLogs,
+    /// All about a song.
+    Song(Box<Track>),
     /// Everything the audio analysis found, or only its failures.
     ClearAnalysis {
         only_skips: bool,
@@ -313,6 +315,7 @@ pub enum TrackAction {
     GoToAlbum,
     GoToArtist,
     Share,
+    Info,
     AddToPlaylist(String),
     RemoveFromPlaylist(usize),
 }

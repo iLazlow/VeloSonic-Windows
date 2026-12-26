@@ -187,6 +187,13 @@ geschrieben. Songtitel und die Adressen anderer Dienste stehen offen darin. Neue
 **Datenbank-Viewer:** Einstellungen → Backup & Wiederherstellen → Datenbank-Viewer zeigt alle Tabellen und Zeilen. Anders als auf iOS lassen sich Werte
 nicht ändern.
 
+**Song-Infos:** Rechtsklick auf einen Titel oder der Knopf im großen Player zeigt alle Angaben des Servers und die lokale Datei. Offline
+steht dort nur, was die Bibliothek kennt.
+
+**Heruntergeladene Playlists:** Wird eine Playlist über ihren Download-Knopf geladen oder liegen alle ihre Titel schon hier (das erkennt die App nur bei Playlists, die schon einmal geöffnet waren), bleibt sie vollständig:
+Einmal je App-Start lädt die App fehlende und neu hinzugekommene Titel nach, wie auf iOS. Von Hand geht es unter Einstellungen → Speicher.
+Wer einen Titel daraus vom PC entfernt oder alle Downloads löscht, beendet das. Beim Einlesen eines Backups wird die Liste geleert.
+
 **Aufräumen:** Einstellungen → Speicher → Verwaiste Dateien bereinigen löscht Dateien, die zu keinem Download und keinem
 eingerichteten Server gehören, sowie Reste abgebrochener Downloads. Dateien der letzten zehn Minuten bleiben liegen.
 
@@ -225,7 +232,7 @@ Playlist umbenennen, Cover hochladen, sortieren und Titel daraus entfernen in de
 Bewertung über die API; Smart Playlist anlegen/ändern/löschen und CSV-Import mit 450 Titeln samt Ersetzen (über den Kern); Freigaben anlegen und löschen (über den Kern); Downloads in allen Qualitäten (abspielen und springen);
 Radiant Lyrics (auch offline aus dem Speicher) und LRCLIB.
 
-**Noch nicht geprüft:** die Debug-Seiten und der Datenbank-Viewer auf dem Bildschirm (geprüft sind Schreiben, Schwärzen und Lesen über den Kern), die Seite der Audioanalyse und ein langer Lauf in der App (geprüft sind Abruf und Berechnung an 20 Songs, Ablauf und Speichern über den Kern), in der gespiegelten Oberfläche die Rechtsklick-Menüs und Klicks in die Lyrics, Backup, Aufräumen und Lyrics-Liste in der App (geprüft sind Export, Import und die Auswahl der Dateien über den Kern), animierte Cover, Server-Badges und Romaji auf dem Bildschirm (geprüft sind Laden, Umwandeln und
+**Noch nicht geprüft:** Song-Infos und die Prüfung heruntergeladener Playlists in der App (geprüft sind Abruf und Vergleich über den Kern), die Debug-Seiten und der Datenbank-Viewer auf dem Bildschirm (geprüft sind Schreiben, Schwärzen und Lesen über den Kern), die Seite der Audioanalyse und ein langer Lauf in der App (geprüft sind Abruf und Berechnung an 20 Songs, Ablauf und Speichern über den Kern), in der gespiegelten Oberfläche die Rechtsklick-Menüs und Klicks in die Lyrics, Backup, Aufräumen und Lyrics-Liste in der App (geprüft sind Export, Import und die Auswahl der Dateien über den Kern), animierte Cover, Server-Badges und Romaji auf dem Bildschirm (geprüft sind Laden, Umwandeln und
 Dekodieren sowie das Abrufen der Romaji-Namen), der Spotify-Import mit echten Zugangsdaten (nur gegen nachgestellte Antworten),
 der Server-Scan und die Admin-Ansicht (das Testkonto ist kein Admin),
 die Oberfläche von Teilen, Server-Seite, Smart Playlists, Import, Bewertung, Warteschlangen-Verlauf und eigenen EQ-Voreinstellungen,
@@ -233,10 +240,7 @@ die meisten Einträge der Rechtsklick-Menüs an Titeln,
 Wechsel des Ausgabegeräts, die physischen Medientasten (geprüft ist die Windows-Schnittstelle
 dahinter).
 
-**Fehlt noch:**
-
-- Song-Infos-Fenster
-- „Heruntergeladene Playlists prüfen“
+**Fehlt noch:** Bearbeiten und Tabellensuche im Datenbank-Viewer, Protokoll auf der Anmeldeseite.
 
 **Nicht relevant unter Windows:** Apple Watch, Widgets, Live Activities, SharePlay, Haptik.
 

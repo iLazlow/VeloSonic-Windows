@@ -2,7 +2,7 @@
 //!
 //! `VELOSONIC_TEST_LOGIN` points to a file with `Address=`, `Username=` and `Password=` lines.
 //! Everything the test changes on the server it changes back.
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashSet};
 use std::sync::mpsc::Receiver;
 use std::time::{Duration, Instant};
 
@@ -12,7 +12,7 @@ use velosonic_core::audio::{Command, Engine, Event, Source, playable};
 use velosonic_core::db::Db;
 use velosonic_core::models::{Server, Track};
 use velosonic_core::settings::Settings;
-use velosonic_core::{log, sync};
+use velosonic_core::{kept, log, sync};
 
 pub fn login() -> (Server, String) {
     let path = std::env::var("VELOSONIC_TEST_LOGIN").expect("VELOSONIC_TEST_LOGIN");
@@ -765,4 +765,42 @@ fn live_log() {
     assert_eq!((count("[Panic]"), count("after the end")), (1, 0));
     log::clear();
     assert!(log::sessions().is_empty());
+}
+
+/// Only reads: the details of a song, and which songs of a playlist are missing here.
+#[test]
+#[ignore = "needs a real server"]
+fn live_song_and_kept_playlists() {
+    let (server, password) = login();
+    let client = Client::new(&server, &password);
+    let playlists = client.playlists().unwrap();
+    let small = |p: &&velosonic_core::models::Playlist| (3..500).contains(&p.song_count);
+    let known = playlists.iter().find(small).expect("a playlist");
+    let playlist = client.playlist(&known.id).unwrap();
+    let song = client.song(&playlist.entry[0].id).unwrap();
+    let mut fields: Vec<&String> = song.as_object().unwrap().keys().collect();
+    fields.sort();
+    println!("{fields:?}");
+    assert_eq!(song["title"].as_str(), Some(&*playlist.entry[0].title));
+
+    let key = |id: &str| (server.id, id.to_string());
+    let mut have: HashSet<_> = playlist.entry.iter().map(|t| key(&t.id)).collect();
+    let songs = have.len();
+    let check = |kept: &HashSet<_>, have: &HashSet<_>| {
+        let cached = |k: &(i64, String)| (k.1 == known.id).then(|| playlist.clone());
+        kept::check(kept, &playlists, have, cached, |_| Some(client.clone()))
+    };
+    let found = check(&HashSet::new(), &have);
+    assert_eq!(found.completed, [key(&known.id)]);
+    assert!(found.missing.is_empty() && found.error.is_none());
+    have.remove(&key(&playlist.entry[0].id));
+    let found = check(&HashSet::from([key(&known.id), key("no-such-id")]), &have);
+    println!(
+        "{songs} songs, gone {}, error {:?}",
+        found.gone.len(),
+        found.error
+    );
+    assert_eq!(found.missing.len(), 1);
+    assert_eq!(found.missing[0].id, playlist.entry[0].id);
+    assert_eq!(found.gone.len(), 1);
 }

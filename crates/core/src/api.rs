@@ -659,10 +659,17 @@ impl Client {
 
     /// The recording code of a song, which finds lyrics more reliably than its name.
     pub fn isrc(&self, id: &str) -> Result<Option<String>> {
-        let body = self.call("getSong", &[("id", id)])?;
-        let isrc = body.get("song").and_then(|s| s.get("isrc"));
-        let first = isrc.and_then(|v| v.as_array()?.first()?.as_str());
+        let song = self.song(id)?;
+        let first = song["isrc"]
+            .as_array()
+            .and_then(|all| all.first()?.as_str());
         Ok(first.map(str::to_string))
+    }
+
+    /// All a server tells about a song, also what the library does not keep.
+    pub fn song(&self, id: &str) -> Result<serde_json::Value> {
+        let mut body = self.call("getSong", &[("id", id)])?;
+        Ok(body["song"].take())
     }
 
     pub fn lyrics(&self, id: &str) -> Result<crate::lyrics::Lyrics> {

@@ -434,6 +434,14 @@ impl Db {
             .collect()
     }
 
+    /// All downloaded songs, also those that are not in the library.
+    pub fn download_keys(&self) -> Result<HashSet<(i64, String)>> {
+        self.0
+            .prepare("SELECT server, id FROM downloads")?
+            .query_map([], |r| Ok((r.get(0)?, r.get(1)?)))?
+            .collect()
+    }
+
     /// Takes out downloads whose file is gone.
     pub fn forget_lost_downloads(&self) -> Result<()> {
         for path in self.download_paths()? {

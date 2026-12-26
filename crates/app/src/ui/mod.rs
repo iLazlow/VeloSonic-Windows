@@ -7,6 +7,7 @@ mod player;
 mod playlist_tools;
 mod server_tools;
 mod settings;
+mod song_info;
 mod status_icon;
 mod upkeep;
 
@@ -352,6 +353,10 @@ fn dialog(app: &VeloSonic, emit: &Emit) -> ContentDialog {
                 "analysis.clear_skipped_confirm_message %lld",
                 &[&app.analysis.skipped.len().to_string()],
             )),
+        Some(Dialog::Song(track)) => base
+            .title(t("song_info.title"))
+            .close_button_text(t("common.action.done"))
+            .content(song_info::content(app, track)),
         Some(Dialog::ClearLogs) => base
             .title(t("settings.debug.clear_logs"))
             .primary_button_text(t("common.action.clear"))

@@ -7,6 +7,7 @@ mod composition;
 mod dates;
 mod debug;
 mod file_dialog;
+mod kept;
 mod media;
 mod memo;
 mod motion;

@@ -763,6 +763,7 @@ pub fn track_menu(cx: &RowContext, track: &Track, index: usize, removable: bool)
     items.push(MenuItem::item("artist", t("common.label.artist")));
     items.push(MenuItem::separator("s3"));
     items.push(MenuItem::item("share", t("track.share_song")));
+    items.push(MenuItem::item("info", t("song_info.title")));
 
     // The menu reports only the chosen key, so build the key → action table up front.
     let mut actions: Vec<(Key, TrackAction)> = vec![
@@ -774,6 +775,7 @@ pub fn track_menu(cx: &RowContext, track: &Track, index: usize, removable: bool)
         ("album".into(), TrackAction::GoToAlbum),
         ("artist".into(), TrackAction::GoToArtist),
         ("share".into(), TrackAction::Share),
+        ("info".into(), TrackAction::Info),
         ("remove".into(), TrackAction::RemoveFromPlaylist(index)),
     ];
     actions.extend((0..=5).map(|n| {

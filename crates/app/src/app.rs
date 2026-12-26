@@ -13,6 +13,7 @@ use velosonic_core::api::{Client, normalize_host};
 use velosonic_core::audio::{Command, Engine, Event, Source, State, playable};
 use velosonic_core::db::Db;
 use velosonic_core::history::{self, Origin, SavedQueue};
+use velosonic_core::kept::Checked;
 use velosonic_core::l10n::t;
 use velosonic_core::log;
 use velosonic_core::lyrics::Lyrics;
@@ -30,6 +31,7 @@ use windows_reactor::*;
 use crate::analysis::{Analysis, AnalysisStep};
 use crate::debug::{Debug, DebugStep};
 use crate::file_dialog;
+use crate::kept::SongDetails;
 use crate::media::Media;
 use crate::memo::Memo;
 use crate::motion;
@@ -179,6 +181,11 @@ pub enum Message {
     Upkeep(UpkeepStep),
     Analysis(AnalysisStep),
     Debug(DebugStep),
+    SongDetails(Box<SongDetails>),
+    /// Looks for songs missing from downloaded playlists.
+    CheckKept,
+    /// State of the changes, whether the user asked, what was found, and downloads whose file is gone.
+    KeptChecked(u64, bool, Box<Result<(Checked, HashSet<ItemKey>), String>>),
     CopyKeptLyrics(String),
 }
 
@@ -300,6 +307,14 @@ pub struct VeloSonic {
     pub upkeep: bool,
     pub analysis: Analysis,
     pub debug: Debug,
+    pub song_details: Option<SongDetails>,
+    /// Playlists to be downloaded as a whole.
+    pub kept_playlists: HashSet<ItemKey>,
+    pub checking_kept: bool,
+    /// Counts what the user removed; a check from before is outdated.
+    pub kept_changes: u64,
+    /// Checked since the app started.
+    pub kept_checked: bool,
     /// The notice last written to the log.
     logged_notice: Option<String>,
     /// Listed when their page opens.
@@ -1528,6 +1543,9 @@ impl VeloSonic {
                 let _ = self.db.remove_download(&track);
             }
             self.downloads.clear();
+            self.kept_changes += 1;
+            self.kept_playlists.clear();
+            self.save_kept();
         }
         if all || storage == Storage::Artwork {
             // Or it would fill up again right away.
@@ -1920,8 +1938,13 @@ impl VeloSonic {
 
     // ---- downloads ------------------------------------------------------
 
-    fn enqueue_download(&mut self, context: &ComponentContext<Self>, track: Track) {
-        if self.downloads.contains(&(track.server, track.id.clone())) {
+    pub fn enqueue_download(&mut self, context: &ComponentContext<Self>, track: Track) {
+        let key = (track.server, track.id.clone());
+        let waiting = |t: &Track| t.id == track.id && t.server == track.server;
+        if self.downloads.contains(&key)
+            || self.active_download.as_ref() == Some(&key)
+            || self.download_queue.iter().any(waiting)
+        {
             return;
         }
         self.download_queue.push_back(track);
@@ -1982,6 +2005,7 @@ impl VeloSonic {
                     let _ = std::fs::remove_file(path);
                 }
                 let _ = self.db.remove_download(&track);
+                self.release_playlists_with(track.server, &track.id);
                 self.downloads.remove(&(track.server, track.id));
                 self.revision += 1;
             }
@@ -1995,6 +2019,7 @@ impl VeloSonic {
                     self.pages.push(Page::Artist(track.server, id));
                 }
             }
+            TrackAction::Info => self.show_song(context, track),
             TrackAction::Share => {
                 if self.online() {
                     let form = ShareForm::new(track.server, ShareKind::Song, track.id, track.title);
@@ -2216,12 +2241,13 @@ impl VeloSonic {
                 | Dialog::DeleteKeptLyrics(_)
                 | Dialog::ClearAnalysis { .. }
                 | Dialog::ClearLogs
+                | Dialog::Song(_)
         );
         if !local && !self.online() {
             return;
         }
         match dialog {
-            Dialog::Info(..) => {}
+            Dialog::Info(..) | Dialog::Song(_) => {}
             Dialog::ImportBackup(path) => self.import_backup(context, path),
             Dialog::DeleteKeptLyrics(file) => self.delete_kept_lyrics(&file),
             Dialog::ClearLogs => self.clear_logs(context),
@@ -2261,6 +2287,10 @@ impl VeloSonic {
             } => self.save_playlist(context, server, id, name, public, image),
             Dialog::DeletePlaylist(server, id, _) => {
                 self.playlist_sorts.remove(&format!("{server}:{id}"));
+                self.kept_changes += 1;
+                if self.kept_playlists.remove(&(server, id.clone())) {
+                    self.save_kept();
+                }
                 write_json("playlist_sort.json", &self.playlist_sorts);
                 self.remote
                     .playlists
@@ -2283,6 +2313,9 @@ impl VeloSonic {
                     }
                 }
                 self.stop_analysis();
+                self.kept_changes += 1;
+                self.kept_playlists.retain(|key| key.0 != id);
+                self.save_kept();
                 let _ = self.db.delete_server(id);
                 self.pages.retain(|p| *p != Page::Server(id));
                 self.playlist_sorts
@@ -2442,6 +2475,11 @@ impl Component for VeloSonic {
             kept_lyrics: None,
             analysis: Analysis::default(),
             debug: Debug::default(),
+            song_details: None,
+            kept_playlists: crate::kept::load(),
+            checking_kept: false,
+            kept_changes: 0,
+            kept_checked: false,
             logged_notice: None,
             motion_arrived: 0,
             motion_pending: HashSet::new(),
@@ -2626,6 +2664,9 @@ impl Component for VeloSonic {
                     self.refresh_recent_playlists();
                     self.revision += 1;
                     self.server_answered();
+                    if !self.kept_checked {
+                        self.check_kept(context, false);
+                    }
                 }
                 Err(e) => self.request_failed(e, context),
             },
@@ -2665,6 +2706,7 @@ impl Component for VeloSonic {
                 self.notice = Some(error);
             }
             Message::DownloadAll(tracks) => {
+                self.keep_open_playlist();
                 for track in tracks.iter() {
                     self.enqueue_download(context, track.clone());
                 }
@@ -3186,6 +3228,11 @@ impl Component for VeloSonic {
             Message::Upkeep(step) => self.upkeep_step(context, step),
             Message::Analysis(step) => self.analysis_step(step),
             Message::Debug(step) => self.debug_step(context, step),
+            Message::SongDetails(details) => self.song_details = Some(*details),
+            Message::CheckKept => self.check_kept(context, true),
+            Message::KeptChecked(changes, asked, result) => {
+                self.kept_checked(context, changes, asked, *result)
+            }
             Message::CopyKeptLyrics(file) => {
                 if let Some(text) = providers::kept_raw(&file) {
                     self.copy(&text);
@@ -3250,7 +3297,7 @@ pub fn read_json<T: serde::de::DeserializeOwned>(name: &str) -> Option<T> {
     serde_json::from_slice(&std::fs::read(paths::data_dir().join(name)).ok()?).ok()
 }
 
-fn write_json<T: serde::Serialize>(name: &str, value: &T) {
+pub fn write_json<T: serde::Serialize>(name: &str, value: &T) {
     if let Ok(json) = serde_json::to_vec(value) {
         let _ = std::fs::write(paths::data_dir().join(name), json);
     }
@@ -3281,7 +3328,7 @@ fn cover_jpeg(path: &std::path::Path) -> Result<Vec<u8>, String> {
     Ok(jpeg.into_inner())
 }
 
-fn playlist_file(server: i64, id: &str) -> String {
+pub fn playlist_file(server: i64, id: &str) -> String {
     format!("playlist-{}.json", paths::file_key(server, id))
 }
 

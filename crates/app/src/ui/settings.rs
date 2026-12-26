@@ -777,6 +777,14 @@ pub fn storage_page(app: &VeloSonic, emit: &Emit) -> View {
                 UpkeepStep::CleanUp,
             ),
         ),
+        card(
+            t("settings.storage.verify_playlists"),
+            "",
+            Button::new()
+                .is_enabled(!app.checking_kept && !app.settings.offline)
+                .on_click(send(emit, Message::CheckKept))
+                .content(t("settings.storage.verify_playlists").to_string()),
+        ),
         section(t("settings.storage.cache_limit")),
         card(
             t("settings.storage.cache_limit_label"),

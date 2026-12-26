@@ -89,14 +89,17 @@ pub fn view(app: &VeloSonic, emit: &Emit) -> View {
                     .into(),
             );
         } else if three {
-            columns.push(at_top(1, info_column(app, track)));
+            columns.push(at_top(1, info_column(app, emit, track)));
             columns.push(at_top(2, similar_column(app, emit, track)));
         } else {
             columns.push(at_top(
                 1,
                 column(
                     20.0,
-                    vec![info_column(app, track), similar_column(app, emit, track)],
+                    vec![
+                        info_column(app, emit, track),
+                        similar_column(app, emit, track),
+                    ],
                 ),
             ));
         }
@@ -338,9 +341,9 @@ fn info_row(label: &str, value: String) -> View {
         .into()
 }
 
-fn info_column(app: &VeloSonic, track: &Track) -> View {
+fn info_column(app: &VeloSonic, emit: &Emit, track: &Track) -> View {
     let sound = app.features(track);
-    let rows: Vec<View> = [
+    let mut rows: Vec<View> = [
         ("player.about.album", romaji::track_album(track)),
         (
             "player.about.year",
@@ -370,6 +373,13 @@ fn info_column(app: &VeloSonic, track: &Track) -> View {
     .into_iter()
     .filter_map(|(key, value)| value.filter(|v| !v.is_empty()).map(|v| info_row(t(key), v)))
     .collect();
+    let all = Message::TrackMenu(Box::new(track.clone()), TrackAction::Info);
+    rows.push(
+        Button::new()
+            .on_click(send(emit, all))
+            .content(t("song_info.title").to_string())
+            .into(),
+    );
     let mut cards = vec![card(t("player.about.song_info"), rows)];
     if let Some(about) = app.about_current()
         && !about.biography.is_empty()
