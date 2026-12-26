@@ -872,3 +872,4 @@
 "windows.enter_password" = "输入密码";
 "windows.lyrics_hint" = "在大播放器中显示随音乐滚动的歌词。点按播放栏中的气泡图标可直接打开。";
 "windows.server_silent" = "服务器没有响应。";
+"windows.playlist_waiting" = "目前无法连接服务器。稍后会添加到播放列表。";

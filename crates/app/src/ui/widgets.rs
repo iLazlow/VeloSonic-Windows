@@ -5,7 +5,7 @@ use std::path::PathBuf;
 use std::rc::Rc;
 use std::sync::Arc;
 
-use velosonic_core::l10n::{right_to_left, t};
+use velosonic_core::l10n::{right_to_left, t, tf};
 use velosonic_core::models::*;
 use velosonic_core::romaji;
 use windows_reactor::*;
@@ -1028,9 +1028,70 @@ pub fn banner_list(
     removable: bool,
     nothing: &'static str,
 ) -> View {
+    let all = (0..tracks.len()).collect();
+    found_list(app, emit, head, tracks, all, style, removable, nothing)
+}
+
+/// A playlist with a field to look for its songs. A found one plays within the whole list.
+pub fn searched_list(
+    app: &VeloSonic,
+    emit: &Emit,
+    head: Banner,
+    tracks: Arc<Vec<Track>>,
+    style: RowStyle,
+    removable: bool,
+    nothing: &'static str,
+) -> View {
+    let changed = emit.clone();
+    let field = TextBox::new()
+        .placeholder_text(tf("playlist_detail.search_in %@", &[&head.title]))
+        .text(app.page_search.clone())
+        .on_text_changed(move |v: std::rc::Rc<str>| {
+            changed.call(Message::SearchPage(v.to_string()));
+        });
+    let wanted = app.page_search.trim().to_lowercase();
+    let found = app.memo.get(app.revision, &format!("found {wanted}"), || {
+        matching(&tracks, &wanted)
+    });
+    let nothing = if wanted.is_empty() {
+        nothing
+    } else {
+        t("common.status.not_found")
+    };
+    let found = found.to_vec();
+    page(
+        field,
+        found_list(app, emit, head, tracks, found, style, removable, nothing),
+    )
+}
+
+/// The positions of the songs with this text in the title or an artist's name.
+fn matching(tracks: &[Track], wanted: &str) -> Vec<usize> {
+    let has = |text: &str| text.to_lowercase().contains(wanted);
+    let found = tracks.iter().enumerate().filter(|(_, track)| {
+        wanted.is_empty()
+            || has(&track.title)
+            || has(&track.artist)
+            || has(&romaji::title(track))
+            || has(&romaji::track_artist(track))
+    });
+    found.map(|(i, _)| i).collect()
+}
+
+#[allow(clippy::too_many_arguments)]
+fn found_list(
+    app: &VeloSonic,
+    emit: &Emit,
+    head: Banner,
+    tracks: Arc<Vec<Track>>,
+    found: Vec<usize>,
+    style: RowStyle,
+    removable: bool,
+    nothing: &'static str,
+) -> View {
     let cx = row_context(app, emit);
     let emit = emit.clone();
-    let count = tracks.len().max(1) + 1;
+    let count = found.len().max(1) + 1;
     // Rows depend on the column widths, which follow the window.
     let layout = match style {
         RowStyle::List => 0,
@@ -1039,10 +1100,10 @@ pub fn banner_list(
     virtual_list(app, layout, count, move |i| {
         if i == 0 {
             banner(&head, &emit)
-        } else if tracks.is_empty() {
-            empty(nothing)
+        } else if let Some(&position) = found.get(i - 1) {
+            track_row(&cx, &tracks, position, style, removable)
         } else {
-            track_row(&cx, &tracks, i - 1, style, removable)
+            empty(nothing)
         }
     })
 }
@@ -1374,4 +1435,27 @@ pub fn shelf(
         .margin(Thickness::new(0.0, 0.0, 0.0, 20.0))
         .children((head, Grid::new().keyed_children(keyed_list(layers))))
         .into()
+}
+
+#[cfg(test)]
+mod search_tests {
+    use super::*;
+
+    #[test]
+    fn songs_are_found_by_title_and_artist() {
+        let track = |title: &str, artist: &str| Track {
+            title: title.into(),
+            artist: artist.into(),
+            ..Default::default()
+        };
+        let tracks = [
+            track("Über uns", "A"),
+            track("B", "Die Ärzte"),
+            track("C", "D"),
+        ];
+        assert_eq!(matching(&tracks, "über"), [0]);
+        assert_eq!(matching(&tracks, "ärzte"), [1]);
+        assert_eq!(matching(&tracks, ""), [0, 1, 2]);
+        assert!(matching(&tracks, "nothing").is_empty());
+    }
 }

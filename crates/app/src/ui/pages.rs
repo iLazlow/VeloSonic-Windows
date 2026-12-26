@@ -596,7 +596,7 @@ pub fn liked(app: &VeloSonic, emit: &Emit) -> View {
         ),
         actions,
     };
-    banner_list(
+    searched_list(
         app,
         emit,
         head,
@@ -698,7 +698,7 @@ pub fn playlist(app: &VeloSonic, emit: &Emit, server: i64, id: &str) -> View {
         ),
         actions,
     };
-    banner_list(
+    searched_list(
         app,
         emit,
         head,

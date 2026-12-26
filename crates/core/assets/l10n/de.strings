@@ -872,3 +872,4 @@
 "windows.enter_password" = "Passwort eingeben";
 "windows.lyrics_hint" = "Zeigt im großen Player den Songtext, der mit der Musik mitläuft. Schneller geht es über die Sprechblase in der Wiedergabeleiste.";
 "windows.server_silent" = "Der Server antwortet nicht.";
+"windows.playlist_waiting" = "Der Server ist gerade nicht erreichbar. Zur Playlist wird es später hinzugefügt.";

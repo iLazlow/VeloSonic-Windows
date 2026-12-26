@@ -872,3 +872,4 @@
 "windows.enter_password" = "Enter Password";
 "windows.lyrics_hint" = "Shows lyrics that follow the music in the large player. The speech bubble in the playback bar opens them directly.";
 "windows.server_silent" = "The server is not responding.";
+"windows.playlist_waiting" = "The server cannot be reached right now. This will be added to the playlist later.";

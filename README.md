@@ -235,6 +235,11 @@ beim ersten Mal erst verkleinern muss.
 
 **Weiterhören:** Nach einem Neustart steht der letzte Titel pausiert an der Stelle, an der die App geschlossen wurde; Abspielen setzt dort fort.
 
+**Playlists ergänzen:** Ist der Server nicht erreichbar oder der Offline-Modus an, merkt sich die App die Titel, zeigt sie schon in der
+Playlist und trägt sie nach, sobald der Server wieder antwortet, spätestens alle fünf Minuten. Was schon in der Playlist steht, wird dabei
+nicht noch einmal hinzugefügt. Entfernen geht nur mit Verbindung. Playlists und Lieblingssongs haben ein Suchfeld für Titel und Künstler;
+ein Treffer spielt innerhalb der ganzen Liste.
+
 **Verbindung:** Kommt keine Verbindung zustande, versucht die App es sofort ein zweites Mal. Adressen, zu denen es von diesem PC
 keinen Weg gibt (meist IPv6), lässt sie aus. Danach heißt es „Der Server antwortet nicht“ oder „Kein Netzwerk“; der genaue Fehler steht im Protokoll.
 
@@ -263,11 +268,11 @@ Server-Badges und Romaji auf dem Bildschirm (geprüft ist das Abrufen der Romaji
 der Spotify-Import mit echten Zugangsdaten (nur gegen nachgestellte Antworten),
 der Server-Scan und die Admin-Ansicht (das Testkonto ist kein Admin),
 Anlegen von Freigaben, Smart Playlists und EQ-Voreinstellungen sowie Bewerten über die Oberfläche,
-fehlgeschlagene Downloads samt „Erneut versuchen“, Bearbeiten/Löschen einer Playlist und „Zur Playlist hinzufügen“ eines Albums über das Rechtsklick-Menü, das sofort gezeigte Playlist-Cover,
+fehlgeschlagene Downloads samt „Erneut versuchen“, „Zur Playlist hinzufügen“ eines Albums über das Rechtsklick-Menü, das sofort gezeigte Playlist-Cover,
 Wechsel des Ausgabegeräts, die physischen Medientasten (geprüft ist die Windows-Schnittstelle
 dahinter).
 
-**Fehlt noch:** Suche innerhalb der Lieblingssongs, „App-Link kopieren“ (iOS).
+**Fehlt noch:** „App-Link kopieren“ (iOS).
 
 **Nicht relevant unter Windows:** Apple Watch, Widgets, Live Activities, SharePlay, Haptik.
 

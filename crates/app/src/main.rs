@@ -12,6 +12,7 @@ mod kept;
 mod media;
 mod memo;
 mod motion;
+mod playlist_adds;
 mod playlist_tools;
 mod resume;
 mod server_tools;

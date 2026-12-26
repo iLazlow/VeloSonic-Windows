@@ -11,6 +11,7 @@ use velosonic_core::api::Client;
 use velosonic_core::audio::{Command, Engine, Event, Source, playable};
 use velosonic_core::db::Db;
 use velosonic_core::models::{Server, Track};
+use velosonic_core::playlist_adds::{self, PlaylistAdd};
 use velosonic_core::settings::Settings;
 use velosonic_core::{kept, log, sync};
 
@@ -851,4 +852,34 @@ fn live_playlist_cover() {
     if let (Ok(old), Ok(new)) = (old, new) {
         assert_ne!(old, new, "the cover stays the same");
     }
+}
+
+/// Creates a playlist, adds waiting songs to it and deletes it again.
+#[test]
+#[ignore = "needs a server login"]
+fn live_playlist_adds() {
+    let (server, password) = login();
+    let client = Client::new(&server, &password);
+    let songs = client.all_songs(3, 0).expect("songs");
+    let add = |playlist: &str, song: usize| PlaylistAdd {
+        server: client.server,
+        playlist: playlist.into(),
+        song: songs[song].id.clone(),
+    };
+    let id = client
+        .write_playlist(None, "VeloSonic waiting test", &[&songs[0].id])
+        .expect("playlist");
+    // The first arrived already; the other playlist does not exist.
+    let waiting = [add(&id, 0), add("gone", 1), add(&id, 1), add(&id, 2)];
+    let flushed = playlist_adds::flush(&client, &waiting);
+    let again = playlist_adds::flush(&client, &waiting);
+    let found = client.playlist(&id);
+    client.delete_playlist(&id).expect("delete");
+    println!("refused: {:?}", flushed.refused);
+    assert_eq!(flushed.finished.len(), 4);
+    assert_eq!(again.finished.len(), 4);
+    assert!(flushed.refused.is_some());
+    let ids: Vec<String> = found.unwrap().entry.into_iter().map(|t| t.id).collect();
+    let wanted: Vec<String> = songs.iter().take(3).map(|t| t.id.clone()).collect();
+    assert_eq!(ids, wanted);
 }

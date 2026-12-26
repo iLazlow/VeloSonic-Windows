@@ -872,3 +872,4 @@
 "windows.enter_password" = "パスワードを入力";
 "windows.lyrics_hint" = "大きなプレーヤーに、音楽に合わせて進む歌詞を表示します。再生バーの吹き出しからすぐに開けます。";
 "windows.server_silent" = "サーバーが応答しません。";
+"windows.playlist_waiting" = "現在サーバーに接続できません。プレイリストには後で追加されます。";

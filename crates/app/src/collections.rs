@@ -204,6 +204,9 @@ impl VeloSonic {
         mut tracks: Vec<Track>,
     ) {
         use CollectionAction as A;
+        if let Collection::Playlist(server, id) = &item {
+            self.append_waiting(*server, id, &mut tracks);
+        }
         if tracks.is_empty() {
             self.notice = Some(t("playlist_detail.no_tracks").into());
             return;

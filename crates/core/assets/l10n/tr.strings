@@ -872,3 +872,4 @@
 "windows.enter_password" = "Parolayı gir";
 "windows.lyrics_hint" = "Büyük oynatıcıda müzikle birlikte ilerleyen şarkı sözlerini gösterir. Oynatma çubuğundaki konuşma balonu onları doğrudan açar.";
 "windows.server_silent" = "Sunucu yanıt vermiyor.";
+"windows.playlist_waiting" = "Sunucuya şu anda ulaşılamıyor. Çalma listesine daha sonra eklenecek.";

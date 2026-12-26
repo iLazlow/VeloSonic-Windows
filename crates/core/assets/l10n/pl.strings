@@ -872,3 +872,4 @@
 "windows.enter_password" = "Wprowadź hasło";
 "windows.lyrics_hint" = "Pokazuje w dużym odtwarzaczu tekst podążający za muzyką. Dymek na pasku odtwarzania otwiera go bezpośrednio.";
 "windows.server_silent" = "Serwer nie odpowiada.";
+"windows.playlist_waiting" = "Serwer jest teraz nieosiągalny. Dodanie do playlisty nastąpi później.";

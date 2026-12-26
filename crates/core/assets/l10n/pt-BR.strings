@@ -872,3 +872,4 @@
 "windows.enter_password" = "Digitar senha";
 "windows.lyrics_hint" = "Mostra no player grande a letra que acompanha a música. O balão na barra de reprodução a abre diretamente.";
 "windows.server_silent" = "O servidor não está respondendo.";
+"windows.playlist_waiting" = "O servidor não está acessível no momento. A adição à playlist será feita mais tarde.";

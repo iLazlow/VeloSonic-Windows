@@ -185,6 +185,9 @@ impl VeloSonic {
         self.waiting_scrobbles
             .retain(|s| self.servers.iter().any(|known| known.id == s.server));
         self.save_scrobbles();
+        self.waiting_adds
+            .retain(|a| self.servers.iter().any(|known| known.id == a.server));
+        self.save_playlist_adds();
         self.reload_library();
         self.reload_analysis();
         self.show_cached_remote();

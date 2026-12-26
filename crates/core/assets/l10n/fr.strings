@@ -872,3 +872,4 @@
 "windows.enter_password" = "Saisir le mot de passe";
 "windows.lyrics_hint" = "Affiche dans le grand lecteur les paroles synchronisées avec la musique. La bulle de la barre de lecture les ouvre directement.";
 "windows.server_silent" = "Le serveur ne répond pas.";
+"windows.playlist_waiting" = "Le serveur est injoignable pour le moment. L’ajout à la playlist se fera plus tard.";

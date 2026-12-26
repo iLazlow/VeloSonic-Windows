@@ -872,3 +872,4 @@
 "windows.enter_password" = "Zadat heslo";
 "windows.lyrics_hint" = "Zobrazí ve velkém přehrávači text, který běží s hudbou. Přímo ho otevře bublina v panelu přehrávání.";
 "windows.server_silent" = "Server neodpovídá.";
+"windows.playlist_waiting" = "Server teď není dostupný. Do playlistu se to přidá později.";

@@ -20,6 +20,7 @@ use velosonic_core::l10n::t;
 use velosonic_core::log;
 use velosonic_core::lyrics::Lyrics;
 use velosonic_core::models::*;
+use velosonic_core::playlist_adds::{Flushed, PlaylistAdd};
 use velosonic_core::playlist_sort::{self, LikedSort, PlaylistSort};
 use velosonic_core::providers::{self, KeptLyrics, RadiantOptions};
 use velosonic_core::queue::{Queue, Repeat, without_explicit};
@@ -88,6 +89,11 @@ pub enum Message {
     /// The songs it needs have been fetched.
     Collected(Collection, CollectionAction, Result<Vec<Track>, String>),
     SortLiked(LikedSort),
+    /// Looks for songs in the open playlist.
+    SearchPage(String),
+    /// Songs for a playlist whose server cannot be reached.
+    PlaylistAddsWait(Vec<PlaylistAdd>),
+    PlaylistAddsFlushed(Flushed),
     /// Leaves a server's songs out of the liked ones, or shows them again.
     HideLiked(i64),
 
@@ -311,6 +317,10 @@ pub struct VeloSonic {
     pub fetching_queue: bool,
     /// Listens the server has not heard of yet.
     pub waiting_scrobbles: Vec<Scrobble>,
+    pub waiting_adds: Vec<PlaylistAdd>,
+    pub flushing_adds: bool,
+    /// What is looked for in the open playlist or the liked songs.
+    pub page_search: String,
     flushing_scrobbles: bool,
     /// Measured when the storage settings open.
     pub storage: Option<StorageUse>,
@@ -835,6 +845,11 @@ impl VeloSonic {
             return;
         }
         self.notice = Some(error);
+        self.ask_again(context);
+    }
+
+    /// Tries to reach the server again later. The notice stays until then.
+    pub fn ask_again(&mut self, context: &ComponentContext<Self>) {
         self.network_notice = self.notice.clone();
         let delay = Duration::from_secs((5 << self.retries.min(4)).min(60));
         self.retries += 1;
@@ -890,17 +905,9 @@ impl VeloSonic {
         });
     }
 
-    fn load_playlist(&mut self, context: &ComponentContext<Self>, server: i64, id: String) {
+    pub fn load_playlist(&mut self, context: &ComponentContext<Self>, server: i64, id: String) {
         if self.settings.offline {
-            let cached = read_json::<Playlist>(&playlist_file(server, &id));
-            self.playlist = cached.or_else(|| {
-                self.remote
-                    .playlists
-                    .iter()
-                    .find(|p| p.server == server && p.id == id)
-                    .cloned()
-            });
-            self.revision += 1;
+            self.show_cached_playlist(server, &id);
             return;
         }
         if let Some(client) = self.client(server).cloned() {
@@ -908,6 +915,20 @@ impl VeloSonic {
                 Message::PlaylistLoaded(Box::new(client.playlist(&id).map_err(|e| e.to_string())))
             });
         }
+    }
+
+    /// The playlist as it was when it was last open.
+    fn show_cached_playlist(&mut self, server: i64, id: &str) {
+        let cached = read_json::<Playlist>(&playlist_file(server, id));
+        let mut playlist = cached.or_else(|| {
+            let mut known = self.remote.playlists.iter();
+            known.find(|p| p.server == server && p.id == id).cloned()
+        });
+        if let Some(playlist) = &mut playlist {
+            self.append_waiting(server, id, &mut playlist.entry);
+        }
+        self.playlist = playlist;
+        self.revision += 1;
     }
 
     pub fn playlist_sort(&self, server: i64, id: &str) -> PlaylistSort {
@@ -2136,23 +2157,20 @@ impl VeloSonic {
                 }
             }
             TrackAction::AddToPlaylist(playlist) => {
-                if !self.online() {
-                    return;
-                }
-                let id = track.id;
-                self.server_call(context, track.server, move |c| {
-                    c.add_to_playlist(&playlist, &[&id])
-                });
+                self.add_to_playlist(context, track.server, playlist, vec![track.id]);
             }
             TrackAction::RemoveFromPlaylist(index) => {
-                if self.playlist_busy || !self.online() {
-                    return;
-                }
                 // The row is not the position if the list is sorted.
                 let position = self.playlist.as_ref().and_then(|p| {
                     let sort = self.playlist_sort(p.server, &p.id);
                     playlist_sort::order(&p.entry, sort).get(index).copied()
                 });
+                if position.is_some_and(|p| self.take_back(p))
+                    || self.playlist_busy
+                    || !self.online()
+                {
+                    return;
+                }
                 if let Some(index) = position
                     && let Some(playlist) = &mut self.playlist
                 {
@@ -2297,6 +2315,9 @@ impl VeloSonic {
     }
 
     pub fn open(&mut self, context: &ComponentContext<Self>, page: Page) {
+        if matches!(page, Page::Playlist(..) | Page::Liked) {
+            self.page_search.clear();
+        }
         match &page {
             Page::Playlist(server, id) => {
                 self.playlist = None;
@@ -2460,13 +2481,13 @@ impl VeloSonic {
                     .get(chosen)
                     .map(|p| p.id.clone());
                 if let Some(playlist) = playlist {
-                    self.server_call(context, server, move |c| {
-                        let songs: Vec<&str> = songs.iter().map(String::as_str).collect();
-                        c.add_to_playlist(&playlist, &songs)
-                    });
+                    self.add_to_playlist(context, server, playlist, songs.to_vec());
                 }
             }
             Dialog::DeletePlaylist(server, id, _) => {
+                self.waiting_adds
+                    .retain(|a| !(a.server == server && a.playlist == id));
+                self.save_playlist_adds();
                 self.playlist_sorts.remove(&format!("{server}:{id}"));
                 self.kept_changes += 1;
                 if self.kept_playlists.remove(&(server, id.clone())) {
@@ -2512,6 +2533,8 @@ impl VeloSonic {
                 cache::remove_server(id);
                 providers::forget_server(id);
                 self.lyrics = None;
+                self.waiting_adds.retain(|a| a.server != id);
+                self.save_playlist_adds();
                 self.waiting_scrobbles.retain(|s| s.server != id);
                 self.save_scrobbles();
                 self.recent_playlists.retain(|p| p.server != id);
@@ -2651,6 +2674,9 @@ impl Component for VeloSonic {
             recent_playlists: read_json("recent.json").unwrap_or_default(),
             fetching_queue: false,
             waiting_scrobbles: read_json("scrobbles.json").unwrap_or_default(),
+            waiting_adds: crate::playlist_adds::load(),
+            flushing_adds: false,
+            page_search: String::new(),
             flushing_scrobbles: false,
             storage: None,
             queue_saved: None,
@@ -2760,7 +2786,10 @@ impl Component for VeloSonic {
                         Some(External::AnalysisEnded(generation, end)) => {
                             self.analysis_ended(generation, end);
                         }
-                        Some(External::Tick) => self.flush_scrobbles(context),
+                        Some(External::Tick) => {
+                            self.flush_scrobbles(context);
+                            self.flush_playlist_adds(context);
+                        }
                         Some(External::Cached) => {
                             self.cached = cache::keys();
                             self.revision += 1;
@@ -2862,6 +2891,7 @@ impl Component for VeloSonic {
                     self.refresh_recent_playlists();
                     self.revision += 1;
                     self.server_answered();
+                    self.flush_playlist_adds(context);
                     if !self.kept_checked {
                         self.check_kept(context, false);
                     }
@@ -2869,12 +2899,20 @@ impl Component for VeloSonic {
                 Err(e) => self.request_failed(e, context),
             },
             Message::PlaylistLoaded(result) => match *result {
-                Ok(playlist) => {
+                Ok(mut playlist) => {
                     write_json(&playlist_file(playlist.server, &playlist.id), &playlist);
+                    self.append_waiting(playlist.server, &playlist.id, &mut playlist.entry);
                     self.playlist = Some(playlist);
                     self.revision += 1;
                 }
-                Err(e) => self.notice = Some(e),
+                Err(e) => {
+                    self.notice = Some(e);
+                    if let Page::Playlist(server, id) = self.base_page().clone()
+                        && self.playlist.is_none()
+                    {
+                        self.show_cached_playlist(server, &id);
+                    }
+                }
             },
 
             Message::Play(tracks, index) => {
@@ -2917,6 +2955,14 @@ impl Component for VeloSonic {
                 self.liked_sort = sort;
                 self.revision += 1;
             }
+            Message::SearchPage(text) => {
+                if self.page_search != text {
+                    self.page_search = text;
+                    self.revision += 1;
+                }
+            }
+            Message::PlaylistAddsWait(adds) => self.playlist_adds_wait(context, adds),
+            Message::PlaylistAddsFlushed(flushed) => self.playlist_adds_flushed(context, flushed),
             Message::HideLiked(server) => {
                 if !self.liked_hidden.remove(&server) {
                     self.liked_hidden.insert(server);

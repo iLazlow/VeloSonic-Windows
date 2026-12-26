@@ -17,6 +17,7 @@ pub mod mix;
 pub mod models;
 pub mod net;
 pub mod paths;
+pub mod playlist_adds;
 pub mod playlist_sort;
 pub mod providers;
 pub mod queue;

@@ -872,3 +872,4 @@
 "windows.enter_password" = "Wachtwoord invoeren";
 "windows.lyrics_hint" = "Toont in de grote speler songteksten die met de muziek meelopen. De tekstballon in de afspeelbalk opent ze direct.";
 "windows.server_silent" = "De server reageert niet.";
+"windows.playlist_waiting" = "De server is nu niet bereikbaar. Dit wordt later aan de playlist toegevoegd.";
