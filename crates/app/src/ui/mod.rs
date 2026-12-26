@@ -13,6 +13,7 @@ pub use cover::load_ahead as load_covers_ahead;
 mod lyrics;
 mod lyrics_paint;
 mod marquee;
+pub mod moving;
 pub mod widgets;
 
 use windows_reactor::*;
@@ -159,6 +160,8 @@ fn content(app: &VeloSonic, emit: &Emit) -> View {
         Page::SettingsServers => settings::servers_page(app, emit),
         Page::Server(id) => server_tools::server(app, emit, *id),
         Page::Shares => server_tools::shares(app, emit),
+        Page::SettingsAppearance => settings::appearance_page(app, emit),
+        Page::RomajiInfo => settings::romaji_page(),
         Page::SettingsPlayback => settings::playback_page(app, emit),
         Page::SettingsLyrics => settings::lyrics_page(app, emit),
         Page::SettingsStorage => settings::storage_page(app, emit),
@@ -302,6 +305,11 @@ fn dialog(app: &VeloSonic, emit: &Emit) -> ContentDialog {
             .primary_button_text(t("common.action.delete"))
             .default_button(ContentDialogButton::Close)
             .content(t("settings.shares.delete_confirm")),
+        Some(Dialog::ResetArtworkApi) => base
+            .title(t("settings.appearance.reset_to_default"))
+            .primary_button_text(t("common.action.reset"))
+            .default_button(ContentDialogButton::Close)
+            .content(t("settings.appearance.reset_confirm")),
         Some(Dialog::Info(title, text)) => base
             .title(title.as_str())
             .close_button_text(t("common.action.done"))

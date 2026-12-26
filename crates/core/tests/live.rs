@@ -573,3 +573,54 @@ fn live_shares_and_server_state() {
     assert_eq!(client.shares().unwrap().len(), before);
     result.unwrap();
 }
+
+#[test]
+#[ignore = "needs a real server"]
+fn live_romaji() {
+    let (server, password) = login();
+    let client = Client::new(&server, &password);
+    let start = Instant::now();
+    let names = client.romaji(&password).unwrap();
+    let count = |pick: fn(&velosonic_core::romaji::Names) -> bool| {
+        names.values().filter(|n| pick(n)).count()
+    };
+    println!(
+        "{} songs in {:?}: {} titles, {} artists, {} albums",
+        names.len(),
+        start.elapsed(),
+        count(|n| n.title.is_some()),
+        count(|n| !n.artists.is_empty()),
+        count(|n| n.album.is_some())
+    );
+    assert!(client.romaji("wrong password").is_err());
+    let mut db = Db::open_in_memory().unwrap();
+    db.add_server(&server).unwrap();
+    sync::romaji(&client, &password, &mut db);
+    assert_eq!(db.romaji().unwrap().len(), names.len());
+}
+
+#[test]
+#[ignore = "asks the public artwork service"]
+fn live_animated_cover() {
+    use velosonic_core::artwork::*;
+    let song = |album: &str| Song {
+        artist: "Taylor Swift".into(),
+        album: album.into(),
+        title: "Lavender Haze".into(),
+        isrc: String::new(),
+    };
+    let url = find(DEFAULT_API, &song("Midnights")).unwrap().unwrap();
+    let target = std::env::temp_dir().join(format!("velosonic-video-{}.mp4", std::process::id()));
+    download(&url, &target).unwrap();
+    let bytes = std::fs::read(&target).unwrap();
+    std::fs::remove_file(&target).unwrap();
+    println!("{} bytes", bytes.len());
+    assert_eq!(&bytes[4..8], b"ftyp");
+    let nothing = Song {
+        artist: "Nobody Qwxyz".into(),
+        album: "Nothing Qwxyz".into(),
+        title: "None Qwxyz".into(),
+        isrc: String::new(),
+    };
+    assert_eq!(find(DEFAULT_API, &nothing).unwrap(), None);
+}

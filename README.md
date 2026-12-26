@@ -156,6 +156,26 @@ unsichtbare `ScrollView` darüber nimmt die Eingaben an. Ein `SwapChainPanel` gi
 WinUI 3 dafür den Hintergrund ausstanzt. Neu gezeichnet wird nur, was sich ändert; dem Bildtakt
 folgt die Ansicht nur, solange sich etwas bewegt.
 
+**Darstellung:** Einstellungen → Darstellung, mit denselben Voreinstellungen wie auf iOS (animierte Cover und
+Artwork-API an; Sternebewertung, Romaji und animiertes Album-Grid aus).
+
+**Animierte Cover:** Album- und Playlist-Seite, Player und Radio zeigen sie, Album-Kacheln nur auf Wunsch. Quellen sind
+animierte WebP-Cover vom Server und Videos der Artwork-API; in den Kacheln bewegen sich wie auf iOS
+nur die vom Server. Verdeckt der Player eine Seite, ruhen deren Cover. Ein animiertes WebP wandelt die App einmalig
+in ein kleines MP4 um (einige Sekunden im Hintergrund), weil das Abspielen dann deutlich weniger CPU braucht.
+Media Foundation dekodiert, gezeichnet wird über dem stehenden Cover; minimiert ruht beides.
+Die Dateien liegen im Artwork-Cache.
+
+**Artwork-API:** Bei jedem Album, von dem ein Titel länger als zwei Sekunden läuft oder heruntergeladen wird, fragt die App
+einmal einen **fremden Dienst** (voreingestellt `ama.trainswift.net`) und schickt ihm Künstler, Album, Titel und ISRC. Alben ohne
+Treffer werden 14 Tage lang nicht erneut angefragt. Abschalten oder eine andere Adresse eintragen: Einstellungen → Darstellung.
+
+**Romaji:** Namen aus den Navidrome-Tags `ROMAJI_TITLE`, `ROMAJI_ARTIST` und `ROMAJI_ALBUM`, geladen beim Einschalten und bei
+jedem Sync. Nur die Anzeige ändert sich; die Suche findet beide Schreibweisen, Scrobbles, Lyrics, Freigaben und die
+Windows-Mediensteuerung behalten die Originalnamen. Bei mehreren Künstlern wird nur ersetzt, wessen Name eindeutig zuzuordnen ist.
+
+**Server-Badges:** Ab zwei Servern steht der Servername an Alben, Künstlern, Playlists, Radiosendern und Freigaben.
+
 **Cover:** Sichtbare Cover werden zuerst geladen. Ist nichts Sichtbares offen, lädt die App die
 übrigen Album- und Künstlerbilder im Hintergrund vor (außer im Offline-Modus), weil der Server sie
 beim ersten Mal erst verkleinern muss.
@@ -171,7 +191,8 @@ Playlist umbenennen, Cover hochladen, sortieren und Titel daraus entfernen in de
 Bewertung über die API; Smart Playlist anlegen/ändern/löschen und CSV-Import mit 450 Titeln samt Ersetzen (über den Kern); Freigaben anlegen und löschen (über den Kern); Downloads in allen Qualitäten (abspielen und springen);
 Radiant Lyrics (auch offline aus dem Speicher) und LRCLIB.
 
-**Noch nicht geprüft:** der Spotify-Import mit echten Zugangsdaten (nur gegen nachgestellte Antworten),
+**Noch nicht geprüft:** animierte Cover, Server-Badges und Romaji auf dem Bildschirm (geprüft sind Laden, Umwandeln und
+Dekodieren sowie das Abrufen der Romaji-Namen), der Spotify-Import mit echten Zugangsdaten (nur gegen nachgestellte Antworten),
 der Server-Scan und die Admin-Ansicht (das Testkonto ist kein Admin),
 die Oberfläche von Teilen, Server-Seite, Smart Playlists, Import, Bewertung, Warteschlangen-Verlauf und eigenen EQ-Voreinstellungen,
 die meisten Einträge der Rechtsklick-Menüs an Titeln,
@@ -181,8 +202,8 @@ dahinter).
 **Fehlt noch:**
 
 - Liste der gespeicherten Lyrics (Radiant Lyrics)
-- Audio-Analyse (BPM/Tonart), animierte Cover, Server-Badges, SFW-Modus
-- Datenbank-Backup, Debug-Ansicht, Erscheinungsbild-Einstellungen
+- Audio-Analyse (BPM/Tonart), SFW-Modus
+- Datenbank-Backup, Debug-Ansicht
 - Aufräumen verwaister Dateien
 - RTL-Spiegelung für Arabisch und Jiddisch, lokalisierte Namen der EQ-Presets
 

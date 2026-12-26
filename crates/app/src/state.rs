@@ -86,6 +86,8 @@ pub enum Page {
     SettingsServers,
     Server(i64),
     Shares,
+    SettingsAppearance,
+    RomajiInfo,
     SettingsPlayback,
     SettingsLyrics,
     SettingsStorage,
@@ -201,6 +203,8 @@ pub enum Dialog {
     /// A finished link.
     Shared(Box<Share>),
     DeleteShare(i64, String),
+    /// Back to the web service for animated covers the app comes with.
+    ResetArtworkApi,
     /// Title and question before files are deleted.
     ClearStorage(Storage, String, String),
     /// A title and a few lines of facts.

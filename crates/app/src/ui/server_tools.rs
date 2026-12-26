@@ -87,7 +87,7 @@ pub fn shared_dialog(base: ContentDialog, share: &Share) -> ContentDialog {
         ))
 }
 
-fn share_row(share: &Share, emit: &Emit) -> View {
+fn share_row(app: &VeloSonic, share: &Share, emit: &Emit) -> View {
     let mut facts: Vec<String> = Vec::new();
     if let [only] = share.entry.as_slice() {
         facts.push(only.artist.clone());
@@ -99,31 +99,30 @@ fn share_row(share: &Share, emit: &Emit) -> View {
     }
     facts.push(expiry(share));
     facts.retain(|f| !f.is_empty());
-    let controls = row(
-        8.0,
-        vec![
-            glyph("\u{E7B3}", 14.0)
-                .vertical_alignment(VerticalAlignment::Center)
-                .into(),
-            line(share.visit_count.to_string())
-                .vertical_alignment(VerticalAlignment::Center)
-                .into(),
-            icon_button(
-                "\u{E8C8}",
-                t("settings.shares.copy_link"),
-                send(emit, Message::Copy(share.url.clone())),
+    let server = app.server_badge(share.server).map(badge);
+    let mut controls: Vec<View> = server.into_iter().collect();
+    controls.extend([
+        glyph("\u{E7B3}", 14.0)
+            .vertical_alignment(VerticalAlignment::Center)
+            .into(),
+        line(share.visit_count.to_string())
+            .vertical_alignment(VerticalAlignment::Center)
+            .into(),
+        icon_button(
+            "\u{E8C8}",
+            t("settings.shares.copy_link"),
+            send(emit, Message::Copy(share.url.clone())),
+        ),
+        icon_button(
+            "\u{E74D}",
+            t("settings.shares.delete"),
+            send(
+                emit,
+                Message::ShowDialog(Dialog::DeleteShare(share.server, share.id.clone())),
             ),
-            icon_button(
-                "\u{E74D}",
-                t("settings.shares.delete"),
-                send(
-                    emit,
-                    Message::ShowDialog(Dialog::DeleteShare(share.server, share.id.clone())),
-                ),
-            ),
-        ],
-    );
-    card(&share.title(), &facts.join(" • "), controls)
+        ),
+    ]);
+    card(&share.title(), &facts.join(" • "), row(8.0, controls))
 }
 
 pub fn shares(app: &VeloSonic, emit: &Emit) -> View {
@@ -149,7 +148,7 @@ pub fn shares(app: &VeloSonic, emit: &Emit) -> View {
                         .spacing(4.0)
                         .keyed_children(
                             own.iter()
-                                .map(|s| KeyedView::new(s.id.as_str(), share_row(s, emit))),
+                                .map(|s| KeyedView::new(s.id.as_str(), share_row(app, s, emit))),
                         )
                         .into(),
                 );

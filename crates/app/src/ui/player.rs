@@ -6,6 +6,7 @@ use velosonic_core::history::Origin;
 use velosonic_core::l10n::{t, tf};
 use velosonic_core::models::*;
 use velosonic_core::queue::Repeat;
+use velosonic_core::romaji;
 use windows_reactor::*;
 
 use super::cover::cover;
@@ -194,8 +195,8 @@ pub fn bar(app: &VeloSonic, emit: &Emit) -> View {
         }
         (None, Some(track)) => (
             app.cover(track.server, track.cover_art.as_deref()),
-            track.title.clone(),
-            track.artist.clone(),
+            romaji::title(track),
+            romaji::track_artist(track),
         ),
         (None, None) => (None, String::new(), String::new()),
     };
@@ -205,7 +206,14 @@ pub fn bar(app: &VeloSonic, emit: &Emit) -> View {
     } else {
         // Cover and title open the player; each artist leads to its own page.
         let second: View = match app.current() {
-            Some(track) => artist_links(emit, track.server, &track.artist_refs(), 13.0, 0.6, 34),
+            Some(track) => artist_links(
+                emit,
+                track.server,
+                &romaji::track_artists(track),
+                13.0,
+                0.6,
+                34,
+            ),
             None => line(detail).font_size(13.0).opacity(0.6).into(),
         };
         row(
@@ -329,7 +337,7 @@ pub fn queue(app: &VeloSonic, emit: &Emit) -> View {
         head,
         virtual_list(app, 0, len, move |i| {
             let track = &tracks[i];
-            let mut name = line(&track.title);
+            let mut name = line(romaji::title(track));
             if i == current {
                 name = name
                     .foreground(ThemeBrush::AccentText)

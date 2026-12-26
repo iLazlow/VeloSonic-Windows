@@ -17,6 +17,17 @@ fn pages<T>(mut fetch: impl FnMut(u32) -> Result<Vec<T>, ApiError>) -> Result<Ve
     }
 }
 
+/// Fetches the names in Latin letters. Whatever fails keeps those from last time: other servers
+/// than Navidrome have none, and are not sent the password.
+pub fn romaji(client: &Client, password: &str, db: &mut Db) {
+    let kind = client.ping().ok().and_then(|info| info.server_type);
+    if kind.is_some_and(|k| k.eq_ignore_ascii_case("navidrome"))
+        && let Ok(names) = client.romaji(password)
+    {
+        let _ = db.replace_romaji(client.server, &names);
+    }
+}
+
 /// `progress` receives the number of songs fetched and the number expected.
 pub fn sync(
     client: &Client,

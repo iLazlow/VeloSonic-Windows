@@ -90,6 +90,14 @@ pub struct Settings {
     pub download_kbps: Option<u32>,
     /// Stars in the now-playing view.
     pub player_rating: bool,
+    /// Japanese names in Latin letters where the server knows them.
+    pub romaji: bool,
+    pub animated_covers: bool,
+    /// Also in the album grids.
+    pub animated_grid: bool,
+    /// Ask `artwork_api_url` for animated covers the server does not have.
+    pub artwork_api: bool,
+    pub artwork_api_url: String,
     pub scrobble: bool,
     pub offline: bool,
     pub show_lyrics: bool,
@@ -126,6 +134,11 @@ impl Default for Settings {
             download_format: None,
             download_kbps: None,
             player_rating: false,
+            romaji: false,
+            animated_covers: true,
+            animated_grid: false,
+            artwork_api: true,
+            artwork_api_url: crate::artwork::DEFAULT_API.to_string(),
             scrobble: true,
             offline: false,
             show_lyrics: false,
@@ -205,6 +218,9 @@ mod tests {
         // Settings of an older version lack the new fields.
         let mut settings: Settings = serde_json::from_str(r#"{"volume":0.5}"#).unwrap();
         assert_eq!(settings.eq_preset(), Some(0));
+        assert!(settings.animated_covers && settings.artwork_api);
+        assert!(!settings.animated_grid && !settings.romaji);
+        assert_eq!(settings.artwork_api_url, crate::artwork::DEFAULT_API);
         settings.eq_gains[3] = 2.5;
         assert_eq!(settings.eq_preset(), None);
         settings.save_eq_preset("  ");

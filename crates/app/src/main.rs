@@ -7,6 +7,7 @@ mod dates;
 mod file_dialog;
 mod media;
 mod memo;
+mod motion;
 mod playlist_tools;
 mod server_tools;
 mod shell;

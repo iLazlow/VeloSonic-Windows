@@ -334,6 +334,12 @@ pub fn page(app: &VeloSonic, emit: &Emit) -> View {
             ),
             link(
                 emit,
+                "\u{E790}",
+                t("settings.appearance"),
+                Page::SettingsAppearance,
+            ),
+            link(
+                emit,
                 "\u{E768}",
                 t("settings.playback"),
                 Page::SettingsPlayback,
@@ -404,11 +410,6 @@ pub fn playback_page(app: &VeloSonic, emit: &Emit) -> View {
                 emit,
                 Message::StreamQuality,
             ),
-        ),
-        card(
-            t("settings.appearance.show_player_rating"),
-            "",
-            switch(settings.player_rating, emit, Message::ShowRating),
         ),
         card(
             t("settings.playback.replaygain"),
@@ -501,6 +502,91 @@ pub fn playback_page(app: &VeloSonic, emit: &Emit) -> View {
         );
     }
     settings_page(t("settings.playback"), rows)
+}
+
+pub fn appearance_page(app: &VeloSonic, emit: &Emit) -> View {
+    let settings = &app.settings;
+    let mut rows = vec![
+        section(t("settings.appearance.player")),
+        card(
+            t("settings.appearance.show_player_rating"),
+            "",
+            switch(settings.player_rating, emit, Message::ShowRating),
+        ),
+        section(t("settings.appearance.romaji")),
+        card(
+            t("settings.appearance.show_romaji_titles"),
+            t("settings.appearance.romaji_footer"),
+            switch(settings.romaji, emit, Message::Romaji),
+        ),
+        link(
+            emit,
+            "\u{E946}",
+            t("settings.appearance.romaji_learn_more"),
+            Page::RomajiInfo,
+        ),
+        section(t("settings.appearance.animated_artwork")),
+        card(
+            t("settings.appearance.animated_artworks"),
+            t("settings.appearance.animated_artwork_footer"),
+            switch(settings.animated_covers, emit, Message::AnimatedCovers),
+        ),
+    ];
+    if settings.animated_covers {
+        rows.push(card(
+            t("settings.appearance.animated_album_grid"),
+            "",
+            switch(settings.animated_grid, emit, Message::AnimatedGrid),
+        ));
+        rows.push(section(t("settings.appearance.artwork_api")));
+        rows.push(card(
+            t("settings.appearance.api_enabled"),
+            t("settings.appearance.api_url_footer"),
+            switch(settings.artwork_api, emit, Message::ArtworkApi),
+        ));
+        if settings.artwork_api {
+            let changed = emit.clone();
+            rows.push(card(
+                t("settings.appearance.api_url"),
+                "",
+                TextBox::new()
+                    .width(480.0)
+                    .text(settings.artwork_api_url.clone())
+                    .on_text_changed(move |v: Rc<str>| {
+                        changed.call(Message::ArtworkApiUrl(v.to_string()))
+                    }),
+            ));
+            rows.push(card(
+                t("settings.appearance.reset_to_default"),
+                "",
+                Button::new()
+                    .is_enabled(settings.artwork_api_url != velosonic_core::artwork::DEFAULT_API)
+                    .on_click(send(emit, Message::ShowDialog(Dialog::ResetArtworkApi)))
+                    .content(t("common.action.reset").to_string()),
+            ));
+        }
+    }
+    settings_page(t("settings.appearance"), rows)
+}
+
+pub fn romaji_page() -> View {
+    let mut rows: Vec<View> = [
+        (
+            "romaji_info.navidrome_only_title",
+            "romaji_info.navidrome_only_body",
+        ),
+        ("romaji_info.setup_title", "romaji_info.setup_body"),
+        ("romaji_info.tagging_title", "romaji_info.tagging_body"),
+    ]
+    .map(|(name, text)| card(t(name), t(text), StackPanel::new()))
+    .into();
+    rows.push(
+        dim(t("romaji_info.fallback_note"))
+            .text_wrapping(TextWrapping::Wrap)
+            .margin(Thickness::new(16.0, 8.0, 16.0, 0.0))
+            .into(),
+    );
+    settings_page(t("romaji_info.title"), rows)
 }
 
 pub fn lyrics_page(app: &VeloSonic, emit: &Emit) -> View {

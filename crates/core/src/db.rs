@@ -1,9 +1,12 @@
 //! Local copy of the library. Items are stored as JSON; columns exist only for lookups.
+use std::collections::HashMap;
+
 use rusqlite::{Connection, OptionalExtension, params};
 use serde::Serialize;
 use serde::de::DeserializeOwned;
 
 use crate::models::*;
+use crate::romaji::Names;
 
 pub type Result<T> = rusqlite::Result<T>;
 
@@ -33,6 +36,8 @@ CREATE TABLE IF NOT EXISTS tracks(
 CREATE INDEX IF NOT EXISTS tracks_album ON tracks(server, album_id);
 CREATE TABLE IF NOT EXISTS downloads(
     server INTEGER, id TEXT, path TEXT, PRIMARY KEY(server, id));
+CREATE TABLE IF NOT EXISTS romaji(
+    server INTEGER, id TEXT, json TEXT, PRIMARY KEY(server, id));
 ";
 
 const VISIBLE: &str = "server IN (SELECT id FROM servers WHERE visible = 1)";
@@ -113,7 +118,7 @@ impl Db {
     }
 
     pub fn delete_server(&self, id: i64) -> Result<()> {
-        for table in ["artists", "albums", "tracks", "downloads"] {
+        for table in ["artists", "albums", "tracks", "downloads", "romaji"] {
             self.0
                 .execute(&format!("DELETE FROM {table} WHERE server = ?1"), [id])?;
         }
@@ -180,6 +185,31 @@ impl Db {
             [server],
         )?;
         tx.commit()
+    }
+
+    /// Replaces the Latin names of one server's songs.
+    pub fn replace_romaji(&mut self, server: i64, names: &HashMap<String, Names>) -> Result<()> {
+        let tx = self.0.transaction()?;
+        tx.execute("DELETE FROM romaji WHERE server = ?1", [server])?;
+        {
+            let mut insert = tx.prepare("INSERT INTO romaji VALUES (?1, ?2, ?3)")?;
+            for (id, names) in names {
+                insert.execute(params![server, id, json(names)])?;
+            }
+        }
+        tx.commit()
+    }
+
+    pub fn romaji(&self) -> Result<HashMap<(i64, String), Names>> {
+        let mut statement = self.0.prepare(&format!(
+            "SELECT server, id, json FROM romaji WHERE {VISIBLE}"
+        ))?;
+        let rows =
+            statement.query_map([], |r| Ok(((r.get(0)?, r.get(1)?), r.get::<_, String>(2)?)))?;
+        Ok(rows
+            .filter_map(|r| r.ok())
+            .filter_map(|(key, j)| Some((key, serde_json::from_str(&j).ok()?)))
+            .collect())
     }
 
     fn items<T: DeserializeOwned>(&self, sql: &str, args: impl rusqlite::Params) -> Result<Vec<T>> {
@@ -337,6 +367,19 @@ mod tests {
         ];
         db.replace_library(server.id, &[], &[], &tracks).unwrap();
         db.set_download(&tracks[0], "x").unwrap();
+        // Latin names outlive a sync that could not fetch them again.
+        let names = Names {
+            title: Some("A".into()),
+            ..Names::default()
+        };
+        db.replace_romaji(server.id, &HashMap::from([("a".to_string(), names)]))
+            .unwrap();
+        db.replace_library(server.id, &[], &[], &tracks).unwrap();
+        let kept = db.romaji().unwrap();
+        assert_eq!(
+            kept[&(server.id, "a".to_string())].title.as_deref(),
+            Some("A")
+        );
         server.host = "http://new".into();
         db.update_server(&server).unwrap();
         assert_eq!(db.servers().unwrap()[0].host, "http://new");

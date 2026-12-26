@@ -249,12 +249,15 @@ fn component(source: Option<(String, PathBuf)>, size: f64, radius: f64) -> View 
 
 /// A square cover with the corner radius that suits its size.
 pub fn cover(source: Option<(String, PathBuf)>, size: f64) -> View {
-    let radius = match size {
+    component(source, size, radius(size))
+}
+
+pub fn radius(size: f64) -> f64 {
+    match size {
         s if s >= 300.0 => 16.0,
         s if s >= 100.0 => 12.0,
         _ => 6.0,
-    };
-    component(source, size, radius)
+    }
 }
 
 /// A round picture that falls back to the name's first letter.

@@ -6,9 +6,11 @@ use std::sync::Arc;
 use velosonic_core::l10n::{t, tf};
 use velosonic_core::models::*;
 use velosonic_core::playlist_sort::{self, PlaylistSort, SortField};
+use velosonic_core::romaji;
 use windows_reactor::*;
 
 use super::cover::{avatar, cover};
+use super::moving::Place;
 use super::widgets::*;
 use super::{Emit, send, sort_album};
 use crate::app::{Message, VeloSonic};
@@ -128,7 +130,7 @@ pub fn home(app: &VeloSonic, emit: &Emit) -> View {
     {
         blocks.push(home_card(
             t("home.up_next"),
-            &next.title,
+            &romaji::title(next),
             tf("album_detail.track_count", &[&upcoming.to_string()]),
             cover(app.cover(next.server, next.cover_art.as_deref()), 44.0),
             Page::Queue,
@@ -164,6 +166,8 @@ pub fn home(app: &VeloSonic, emit: &Emit) -> View {
                 name: p.name.clone(),
                 detail: String::new(),
                 explicit: false,
+                badge: None,
+                motion: None,
                 target: Message::Navigate(Page::Playlist(p.server, p.id.clone())),
             })
             .collect(),
@@ -243,7 +247,7 @@ pub fn artists(app: &VeloSonic, emit: &Emit) -> View {
                     14.0,
                     vec![
                         avatar(art, &a.name, 50.0),
-                        line(&a.name)
+                        line(romaji::artist(a.server, &a.id, &a.name))
                             .font_size(14.0)
                             .vertical_alignment(VerticalAlignment::Center)
                             .into(),
@@ -299,14 +303,19 @@ pub fn songs(app: &VeloSonic, emit: &Emit) -> View {
 }
 
 /// A card row with a title, a detail line and a chevron.
-fn link_row(name: &str, detail: String, target: Page, emit: &Emit) -> View {
+fn link_row(name: &str, detail: String, server: Option<String>, target: Page, emit: &Emit) -> View {
     clickable_row(
         Grid::new()
             .columns([GridLength::STAR, GridLength::Auto])
             .children((
-                StackPanel::new()
-                    .spacing(2.0)
-                    .children((line(name).font_size(14.0), dim(detail))),
+                StackPanel::new().spacing(2.0).children((
+                    line(name).font_size(14.0),
+                    dim(detail),
+                    match server {
+                        Some(name) => badge(name),
+                        None => StackPanel::new().into(),
+                    },
+                )),
                 glyph("\u{E76C}", 12.0)
                     .opacity(0.5)
                     .grid_column(1)
@@ -327,6 +336,7 @@ pub fn genres(app: &VeloSonic, emit: &Emit) -> View {
             link_row(
                 name,
                 tf("album_detail.track_count", &[&count.to_string()]),
+                None,
                 Page::Genre(name.clone()),
                 &emit,
             )
@@ -384,7 +394,14 @@ pub fn radio(app: &VeloSonic, emit: &Emit) -> View {
                                 .grid_column(1)
                                 .vertical_alignment(VerticalAlignment::Center)
                                 .spacing(2.0)
-                                .children((line(&s.name).font_size(14.0), dim(detail))),
+                                .children((
+                                    line(&s.name).font_size(14.0),
+                                    dim(detail),
+                                    match app.server_badge(s.server) {
+                                        Some(name) => badge(name),
+                                        None => StackPanel::new().into(),
+                                    },
+                                )),
                             action,
                         )),
                     send(emit, Message::PlayStation(s.server, s.id.clone())),
@@ -413,8 +430,9 @@ pub fn favorites(app: &VeloSonic, emit: &Emit) -> View {
         .iter()
         .map(|a| {
             link_row(
-                &a.name,
+                &romaji::artist(a.server, &a.id, &a.name),
                 t("common.label.artist").to_string(),
+                app.server_badge(a.server),
                 Page::Artist(a.server, a.id.clone()),
                 emit,
             )
@@ -481,6 +499,8 @@ pub fn playlists(app: &VeloSonic, emit: &Emit) -> View {
                 format_duration(p.duration)
             ),
             explicit: false,
+            badge: None,
+            motion: None,
             target: Message::Navigate(Page::Playlist(p.server, p.id.clone())),
         })
         .collect();
@@ -592,6 +612,8 @@ pub fn playlist(app: &VeloSonic, emit: &Emit, server: i64, id: &str) -> View {
         art: app.cover(server, playlist.cover_art.as_deref()),
         round: None,
         title: playlist.name.clone(),
+        motion: app.motion(server, playlist.cover_art.as_deref(), None, Place::Page),
+        badge: app.server_badge(server),
         artists: None,
         facts: format!(
             "{} • {}",
@@ -650,8 +672,8 @@ pub fn album(app: &VeloSonic, emit: &Emit, server: i64, id: &str) -> View {
         "\u{E946}",
         t("album.show_info"),
         Message::ShowDialog(Dialog::Info(
-            album.display_name().to_string(),
-            format!("{}\n{facts}", album.artist),
+            romaji::album(&album),
+            format!("{}\n{facts}", romaji::album_artist(&album)),
         )),
     ));
     actions.push(Action::icon(
@@ -674,8 +696,10 @@ pub fn album(app: &VeloSonic, emit: &Emit, server: i64, id: &str) -> View {
         backdrop: app.backdrop(server, album.cover_art.as_deref()),
         art: app.cover(server, album.cover_art.as_deref()),
         round: None,
-        title: album.display_name().to_string(),
-        artists: Some((server, album.artist_refs())),
+        motion: app.motion(server, album.cover_art.as_deref(), Some(id), Place::Page),
+        badge: app.server_badge(server),
+        title: romaji::album(&album),
+        artists: Some((server, romaji::album_artists(&album))),
         facts,
         actions,
     };
@@ -776,10 +800,13 @@ pub fn artist(app: &VeloSonic, emit: &Emit, server: i64, id: &str) -> View {
         id,
         &name,
     ));
+    let name = romaji::artist(server, id, &name);
     let head = Banner {
         backdrop: app.backdrop(server, cover_id),
         art: app.cover(server, cover_id),
         round: Some(name.clone()),
+        motion: None,
+        badge: app.server_badge(server),
         title: name,
         artists: None,
         facts: format!(
@@ -802,16 +829,18 @@ pub fn search(app: &VeloSonic, emit: &Emit) -> View {
         empty(t("search.find_prompt"))
     } else {
         let hit = |text: &str| text.to_lowercase().contains(&query);
+        let latin = app.settings.romaji;
         let artists = app
             .library
             .artists
             .iter()
-            .filter(|a| hit(&a.name))
+            .filter(|a| hit(&a.name) || latin && hit(&romaji::artist(a.server, &a.id, &a.name)))
             .take(8)
             .map(|a| {
                 link_row(
-                    &a.name,
+                    &romaji::artist(a.server, &a.id, &a.name),
                     t("common.label.artist").to_string(),
+                    app.server_badge(a.server),
                     Page::Artist(a.server, a.id.clone()),
                     emit,
                 )
@@ -821,7 +850,11 @@ pub fn search(app: &VeloSonic, emit: &Emit) -> View {
             .library
             .albums
             .iter()
-            .filter(|a| hit(a.display_name()) || hit(&a.artist))
+            .filter(|a| {
+                hit(a.display_name())
+                    || hit(&a.artist)
+                    || latin && (hit(&romaji::album(a)) || hit(&romaji::album_artist(a)))
+            })
             .take(12)
             .map(|a| album_tile(app, a))
             .collect();
@@ -830,7 +863,11 @@ pub fn search(app: &VeloSonic, emit: &Emit) -> View {
                 app.library
                     .tracks
                     .iter()
-                    .filter(|t| hit(&t.title) || hit(&t.artist))
+                    .filter(|t| {
+                        hit(&t.title)
+                            || hit(&t.artist)
+                            || latin && (hit(&romaji::title(t)) || hit(&romaji::track_artist(t)))
+                    })
                     .take(50)
                     .cloned()
                     .collect::<Vec<Track>>(),

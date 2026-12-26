@@ -6,10 +6,12 @@ use std::sync::Arc;
 
 use velosonic_core::l10n::t;
 use velosonic_core::models::*;
+use velosonic_core::romaji;
 use windows_reactor::*;
 
 use super::backdrop::{self, backdrop};
 use super::cover::cover;
+use super::moving::{self, Place, moving_cover};
 use super::status_icon::{Status, status_icon};
 use super::{Emit, send};
 use crate::app::{Message, VeloSonic};
@@ -487,13 +489,35 @@ pub fn play_actions(tracks: &Arc<Vec<Track>>) -> Vec<Action> {
 pub struct Banner {
     pub backdrop: Option<backdrop::Source>,
     pub art: CoverSource,
+    /// What the cover can show moving.
+    pub motion: Option<moving::Source>,
     /// The picture is a round avatar showing this name's initial.
     pub round: Option<String>,
     pub title: String,
     /// Artists under the title, with their server.
     pub artists: Option<(i64, Vec<ArtistRef>)>,
     pub facts: String,
+    /// The server's name, if there are several.
+    pub badge: Option<String>,
     pub actions: Vec<Action>,
+}
+
+/// Which server something is from, as a small capsule.
+pub fn badge(name: impl AsRef<str>) -> View {
+    Grid::new()
+        .horizontal_alignment(HorizontalAlignment::Left)
+        .vertical_alignment(VerticalAlignment::Center)
+        .children((
+            Border::new()
+                .corner_radius(9.0)
+                .background(ThemeBrush::Accent)
+                .opacity(0.15),
+            line(name)
+                .font_size(11.0)
+                .foreground(ThemeBrush::AccentText)
+                .margin(Thickness::new(8.0, 1.0, 8.0, 2.0)),
+        ))
+        .into()
 }
 
 pub const BANNER_HEIGHT: f64 = 236.0;
@@ -501,7 +525,7 @@ pub const BANNER_HEIGHT: f64 = 236.0;
 pub fn banner(data: &Banner, emit: &Emit) -> View {
     let art = match &data.round {
         Some(name) => super::cover::avatar(data.art.clone(), name, 180.0),
-        None => cover(data.art.clone(), 180.0),
+        None => moving_cover(data.art.clone(), data.motion.clone(), 180.0),
     };
     let mut text: Vec<View> = vec![
         TextBlock::new()
@@ -524,9 +548,18 @@ pub fn banner(data: &Banner, emit: &Emit) -> View {
             Some(ThemeBrush::AccentText),
         ));
     }
+    // One row, as the banner has no room for another.
+    let mut facts: Vec<View> = data.badge.iter().map(badge).collect();
     if !data.facts.is_empty() {
-        text.push(line(&data.facts).opacity(0.75).font_size(13.0).into());
+        facts.push(
+            line(&data.facts)
+                .opacity(0.75)
+                .font_size(13.0)
+                .vertical_alignment(VerticalAlignment::Center)
+                .into(),
+        );
     }
+    text.push(row(8.0, facts));
     text.push(
         Border::new()
             .margin(Thickness::new(0.0, 10.0, 0.0, 0.0))
@@ -796,7 +829,7 @@ pub fn track_row(
     let playing = cx.current.as_ref() == Some(&key);
     let starred = cx.starred.contains(&key);
 
-    let mut name = line(&track.title);
+    let mut name = line(romaji::title(track));
     if playing {
         name = name
             .foreground(ThemeBrush::AccentText)
@@ -808,7 +841,7 @@ pub fn track_row(
         artist_links(
             &cx.emit,
             track.server,
-            &track.artist_refs(),
+            &romaji::track_artists(track),
             size,
             opacity,
             length,
@@ -1002,19 +1035,29 @@ pub struct Tile {
     pub name: String,
     pub detail: String,
     pub explicit: bool,
+    pub badge: Option<String>,
+    pub motion: Option<moving::Source>,
     pub target: Message,
 }
 
 pub fn album_tile(app: &VeloSonic, album: &Album) -> Tile {
+    let artist = romaji::album_artist(album);
     let detail = match album.year {
-        Some(year) if year > 0 => format!("{} • {year}", album.artist),
-        _ => album.artist.clone(),
+        Some(year) if year > 0 => format!("{artist} • {year}"),
+        _ => artist,
     };
     Tile {
         cover: app.cover(album.server, album.cover_art.as_deref()),
-        name: album.display_name().to_string(),
+        name: romaji::album(album),
         detail,
         explicit: album.explicit_status.as_deref() == Some("explicit"),
+        badge: app.server_badge(album.server),
+        motion: app.motion(
+            album.server,
+            album.cover_art.as_deref(),
+            Some(&album.id),
+            Place::Grid,
+        ),
         target: Message::Navigate(Page::Album(album.server, album.id.clone())),
     }
 }
@@ -1028,7 +1071,7 @@ fn tile(emit: &Emit, tile: &Tile) -> View {
         .on_click(send(emit, tile.target.clone()))
         .content(
             StackPanel::new().width(TILE).spacing(2.0).children((
-                cover(tile.cover.clone(), TILE),
+                moving_cover(tile.cover.clone(), tile.motion.clone(), TILE),
                 badged(
                     line(&tile.name)
                         .font_size(15.0)
@@ -1036,6 +1079,10 @@ fn tile(emit: &Emit, tile: &Tile) -> View {
                     tile.explicit,
                 ),
                 line(&tile.detail).font_size(13.0).opacity(0.6),
+                match &tile.badge {
+                    Some(name) => badge(name),
+                    None => StackPanel::new().into(),
+                },
             )),
         )
         .into()

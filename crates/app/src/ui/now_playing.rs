@@ -2,12 +2,14 @@
 use velosonic_core::audio::State;
 use velosonic_core::l10n::t;
 use velosonic_core::models::*;
+use velosonic_core::romaji;
 use windows_reactor::*;
 
 use super::backdrop::backdrop;
 use super::cover::{avatar, cover};
 use super::lyrics::{LyricsInput, lyrics_pane};
 use super::marquee::{MarqueeInput, marquee};
+use super::moving::{Place, moving_cover};
 use super::player::{progress, transport};
 use super::widgets::*;
 use super::{Emit, send};
@@ -28,7 +30,16 @@ pub fn view(app: &VeloSonic, emit: &Emit) -> View {
         centered(column(
             16.0,
             vec![
-                middle(cover(app.station_art(station), 320.0)),
+                middle(moving_cover(
+                    app.station_art(station),
+                    app.motion(
+                        station.server,
+                        station.art_id().as_deref(),
+                        None,
+                        Place::Player,
+                    ),
+                    320.0,
+                )),
                 marquee(MarqueeInput {
                     text: name.to_string(),
                     size: 26.0,
@@ -184,7 +195,7 @@ fn player_column(app: &VeloSonic, emit: &Emit, track: &Track) -> View {
         .content(glyph("\u{E712}", 18.0))
         .menu(track_menu(&row_context(app, emit), track, 0, false));
 
-    let refs = track.artist_refs();
+    let refs = romaji::track_artists(track);
     let artists = column(
         2.0,
         artist_lines(&refs, 36)
@@ -205,13 +216,19 @@ fn player_column(app: &VeloSonic, emit: &Emit, track: &Track) -> View {
         Border::new()
             .horizontal_alignment(HorizontalAlignment::Center)
             .margin(Thickness::new(0.0, 0.0, 0.0, 20.0))
-            .content(cover(
+            .content(moving_cover(
                 app.cover(track.server, track.cover_art.as_deref()),
+                app.motion(
+                    track.server,
+                    track.cover_art.as_deref(),
+                    track.album_id.as_deref(),
+                    Place::Player,
+                ),
                 320.0,
             ))
             .into(),
         marquee(MarqueeInput {
-            text: track.title.clone(),
+            text: romaji::title(track),
             size: 26.0,
             weight: FontWeight::BOLD,
             width: 320.0,
@@ -323,7 +340,7 @@ fn info_row(label: &str, value: String) -> View {
 
 fn info_column(app: &VeloSonic, track: &Track) -> View {
     let rows: Vec<View> = [
-        ("player.about.album", track.album.clone()),
+        ("player.about.album", romaji::track_album(track)),
         (
             "player.about.year",
             track.year.filter(|y| *y > 0).map(|y| y.to_string()),
@@ -422,8 +439,8 @@ fn similar_column(app: &VeloSonic, emit: &Emit, track: &Track) -> View {
             .map(|song| {
                 small_tile(
                     cover(app.cover(song.server, song.cover_art.as_deref()), 82.0),
-                    &song.title,
-                    &song.artist,
+                    &romaji::title(song),
+                    &romaji::track_artist(song),
                     send(
                         emit,
                         Message::Play(std::sync::Arc::new(vec![song.clone()]), 0),

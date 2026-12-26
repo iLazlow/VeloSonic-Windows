@@ -1,10 +1,13 @@
 //! Blocking Subsonic client. Call it from background threads only.
 //!
 //! Request URLs carry the auth token, so neither errors nor logs may include them.
+use std::collections::HashMap;
+
 use serde::Deserialize;
 use serde::de::DeserializeOwned;
 
 use crate::models::*;
+use crate::romaji::Names;
 
 #[derive(Debug, thiserror::Error)]
 pub enum ApiError {
@@ -35,7 +38,7 @@ pub struct ServerInfo {
 }
 
 /// Percent-encodes a query value.
-fn encode(value: &str) -> String {
+pub(crate) fn encode(value: &str) -> String {
     value
         .bytes()
         .map(|b| match b {
@@ -277,6 +280,74 @@ impl Client {
         )?;
         let token = answer.get("token").and_then(|t| t.as_str());
         Ok(format!("Bearer {}", token.ok_or(ApiError::Format)?))
+    }
+
+    fn native<T: DeserializeOwned>(&self, token: &str, path: &str) -> Result<T> {
+        let text = read_text(
+            self.agent
+                .get(&format!("{}/api/{path}", self.host))
+                .header("x-nd-authorization", token)
+                .call(),
+        )?;
+        serde_json::from_str(&text).map_err(|_| ApiError::Format)
+    }
+
+    /// The names in Latin letters of all songs that carry them, by song id. Fails on servers
+    /// other than Navidrome.
+    pub fn romaji(&self, password: &str) -> Result<HashMap<String, Names>> {
+        #[derive(Deserialize)]
+        struct Tag {
+            id: String,
+        }
+        #[derive(Default, Deserialize)]
+        #[serde(default)]
+        struct Tags {
+            romaji_title: Vec<String>,
+            romaji_artist: Vec<String>,
+            romaji_album: Vec<String>,
+        }
+        #[derive(Deserialize)]
+        struct Song {
+            id: String,
+            #[serde(default)]
+            tags: Option<Tags>,
+        }
+        const PAGE: usize = 1000;
+        let token = self.native_token(password)?;
+        let mut all = HashMap::new();
+        // Asking for the songs by the values of the tags spares reading the whole library.
+        for name in ["romaji_title", "romaji_artist", "romaji_album"] {
+            let tags: Vec<Tag> =
+                self.native(&token, &format!("tag?tag_name={name}&_start=0&_end=100000"))?;
+            for some in tags.chunks(TAGS_PER_REQUEST) {
+                let wanted: String = some
+                    .iter()
+                    .map(|t| format!("&{name}={}", encode(&t.id)))
+                    .collect();
+                for start in (0..).step_by(PAGE) {
+                    let end = start + PAGE;
+                    let path = format!("song?_sort=id&_start={start}&_end={end}{wanted}");
+                    let songs: Vec<Song> = self.native(&token, &path)?;
+                    let last = songs.len() < PAGE;
+                    for song in songs {
+                        let tags = song.tags.unwrap_or_default();
+                        let first = |values: Vec<String>| values.into_iter().next();
+                        let names = Names {
+                            title: first(tags.romaji_title),
+                            artists: tags.romaji_artist,
+                            album: first(tags.romaji_album),
+                        };
+                        if names != Names::default() {
+                            all.insert(song.id, names);
+                        }
+                    }
+                    if last {
+                        break;
+                    }
+                }
+            }
+        }
+        Ok(all)
     }
 
     /// Creates a smart playlist and returns its id. Only Navidrome has them.
@@ -620,6 +691,9 @@ fn read_text(response: Response) -> Result<String> {
         .read_to_string()
         .map_err(|e| ApiError::Network(e.to_string()))
 }
+
+/// Keeps the address below the length servers accept.
+const TAGS_PER_REQUEST: usize = 150;
 
 /// Songs one request to change a playlist carries.
 const SONGS_PER_REQUEST: usize = 200;

@@ -22,12 +22,13 @@ use velosonic_core::scrobbles::{self, Scrobble};
 use velosonic_core::settings::{
     EQ_PRESETS, LyricsSource, MIX_LIMITS, MixMode, ReplayGainMode, Settings,
 };
-use velosonic_core::{cache, mix, net, paths, secrets, sync};
+use velosonic_core::{artwork, cache, mix, net, paths, romaji, secrets, sync};
 use windows_reactor::*;
 
 use crate::file_dialog;
 use crate::media::Media;
 use crate::memo::Memo;
+use crate::motion;
 use crate::playlist_tools::{
     ImportForm, ImportStep, SmartEdit, SmartEditor, SpotifyEdit, SpotifyForm,
 };
@@ -36,6 +37,7 @@ use crate::shell;
 use crate::state::*;
 use crate::ui;
 use crate::ui::backdrop;
+use crate::ui::moving::{self, Place};
 
 #[derive(Clone)]
 pub enum Message {
@@ -116,6 +118,17 @@ pub enum Message {
     StreamQuality(usize),
     DownloadQuality(usize),
     ShowRating(bool),
+    Romaji(bool),
+    /// The Latin names were fetched, or could not be.
+    RomajiLoaded,
+    AnimatedCovers(bool),
+    AnimatedGrid(bool),
+    ArtworkApi(bool),
+    ArtworkApiUrl(String),
+    /// A song has been playing for a moment: look for an animated cover.
+    FindMotion(Box<Track>),
+    /// Whether the web service has one for this album; `None` if it could not be asked.
+    MotionFound(String, Option<bool>),
     Offline(bool),
     Scrobble(bool),
     ServerVisible(i64, bool),
@@ -273,6 +286,12 @@ pub struct VeloSonic {
     /// Chosen order per playlist, keyed by `server:id`.
     playlist_sorts: HashMap<String, PlaylistSort>,
     pub window: usize,
+    /// Counts the animated covers that arrived.
+    motion_arrived: u64,
+    motion_pending: HashSet<String>,
+    /// Albums without an animated cover, and when that was found out.
+    motion_missing: HashMap<String, i64>,
+    motion_timer: Option<ComponentTimer>,
     loaded: bool,
     engine: Engine,
     media: Media,
@@ -407,6 +426,120 @@ impl VeloSonic {
         Some((url, path))
     }
 
+    /// What a cover can show moving. The web service only counts where one picture is the
+    /// subject, not in the grid, as on iOS.
+    pub fn motion(
+        &self,
+        server: i64,
+        cover: Option<&str>,
+        album: Option<&str>,
+        place: Place,
+    ) -> Option<moving::Source> {
+        let settings = &self.settings;
+        let grid = place == Place::Grid;
+        if !settings.animated_covers || grid && !settings.animated_grid {
+            return None;
+        }
+        Some(moving::Source {
+            cover: self.cover(server, cover)?.1,
+            video: album
+                .filter(|_| settings.artwork_api && !grid)
+                .map(|id| motion_file(server, id)),
+            window: self.window,
+            covered: place != Place::Player && *self.page() == Page::NowPlaying,
+            arrived: self.motion_arrived,
+        })
+    }
+
+    /// Asks the web service for an animated cover of the song's album, once.
+    fn find_motion(&mut self, context: &ComponentContext<Self>, track: &Track) {
+        let settings = &self.settings;
+        let Some(album) = track
+            .album_id
+            .clone()
+            .filter(|_| settings.animated_covers && settings.artwork_api && !settings.offline)
+        else {
+            return;
+        };
+        let Some(client) = self.client(track.server).cloned() else {
+            return;
+        };
+        let key = format!("{}:{album}", track.server);
+        let target = motion_file(track.server, &album);
+        let missing = self
+            .motion_missing
+            .get(&key)
+            .is_some_and(|&at| at + MOTION_RETRY > unix_now());
+        if missing || target.exists() || !self.motion_pending.insert(key.clone()) {
+            return;
+        }
+        let url = settings.artwork_api_url.clone();
+        let track = track.clone();
+        let still = self.cover(track.server, track.cover_art.as_deref());
+        background(context, move || {
+            // The server's own cover moves already.
+            if still.is_some_and(|(_, path)| motion::is_animated(&path)) {
+                return Message::MotionFound(key, None);
+            }
+            let artist = track.artist_refs().first().map(|a| a.name.clone());
+            let song = artwork::Song {
+                artist: artist.unwrap_or_default(),
+                isrc: client.isrc(&track.id).ok().flatten().unwrap_or_default(),
+                album: track.album.unwrap_or_default(),
+                title: track.title,
+            };
+            let found = match artwork::find(&url, &song) {
+                Ok(Some(video)) => artwork::download(&video, &target).ok().map(|()| true),
+                Ok(None) => Some(false),
+                Err(_) => None,
+            };
+            Message::MotionFound(key, found)
+        });
+    }
+
+    /// Uses the names in Latin letters, or the original ones.
+    fn show_romaji(&self) {
+        romaji::show(self.settings.romaji.then(|| {
+            romaji::Shown::new(self.db.romaji().unwrap_or_default(), &self.library.tracks)
+        }));
+    }
+
+    fn load_romaji(&self, context: &ComponentContext<Self>) {
+        let clients = self.romaji_clients();
+        if self.settings.offline || clients.is_empty() {
+            return;
+        }
+        background(context, move || {
+            if let Ok(mut db) = Db::open() {
+                for (client, password) in &clients {
+                    sync::romaji(client, password, &mut db);
+                }
+            }
+            Message::RomajiLoaded
+        });
+    }
+
+    /// Visible servers with their passwords, which Navidrome's own API wants.
+    fn romaji_clients(&self) -> Vec<(Client, String)> {
+        self.servers
+            .iter()
+            .filter(|s| s.visible && self.settings.romaji)
+            .filter_map(|s| {
+                let client = self.clients.get(&s.id)?.clone();
+                Some((client, secrets::load(&s.host, &s.username)?))
+            })
+            .collect()
+    }
+
+    /// The server's name for a badge; with only one there is nothing to tell apart.
+    pub fn server_badge(&self, server: i64) -> Option<String> {
+        if self.servers.len() < 2 {
+            return None;
+        }
+        let server = self.servers.iter().find(|s| s.id == server)?;
+        Some(server.display_name().to_string())
+    }
+
     pub fn is_starred(&self, server: i64, id: &str) -> bool {
         self.starred.contains(&(server, id.to_string()))
     }
@@ -456,6 +589,7 @@ impl VeloSonic {
             tracks: Arc::new(self.db.tracks().unwrap_or_default()),
             genres: self.db.genres().unwrap_or_default(),
         };
+        self.show_romaji();
         self.ratings = self
             .library
             .tracks
@@ -538,6 +672,7 @@ impl VeloSonic {
         }
         self.syncing = true;
         self.sync_progress = (0, 0);
+        let romaji = self.romaji_clients();
         let events = self.events_in.clone();
         background(context, move || {
             let result = Db::open().map_err(|e| e.to_string()).and_then(|mut db| {
@@ -546,7 +681,11 @@ impl VeloSonic {
                         let _ = events.send(External::SyncProgress(done, total));
                     })
                     .map(|_| ())
-                })
+                })?;
+                for (client, password) in &romaji {
+                    sync::romaji(client, password, &mut db);
+                }
+                Ok(())
             });
             Message::Synced(result)
         });
@@ -924,6 +1063,9 @@ impl VeloSonic {
         self.load_lyrics(context);
         self.load_about(context);
         self.fill_mix(context);
+        // Skipping through a queue must not ask for every song.
+        let find = Message::FindMotion(Box::new(track));
+        self.motion_timer = Some(context.set_timeout(Duration::from_secs(2), find));
     }
 
     // ---- continuous playback --------------------------------------------
@@ -1309,6 +1451,7 @@ impl VeloSonic {
             // Or it would fill up again right away.
             crate::ui::load_covers_ahead(Vec::new());
             cache::clear(&paths::artwork_dir());
+            self.forget_missing_motion();
         }
         if all || storage == Storage::Lyrics {
             providers::clear_radiant_cache();
@@ -1969,12 +2112,18 @@ impl VeloSonic {
                 | Dialog::ClearStorage(..)
                 | Dialog::SaveEqPreset(_)
                 | Dialog::Shared(_)
+                | Dialog::ResetArtworkApi
         );
         if !local && !self.online() {
             return;
         }
         match dialog {
             Dialog::Info(..) => {}
+            Dialog::ResetArtworkApi => {
+                self.settings.artwork_api_url = artwork::DEFAULT_API.to_string();
+                self.settings.save();
+                self.forget_missing_motion();
+            }
             Dialog::Share(form) => self.create_share(context, *form),
             Dialog::Shared(share) => self.copy(&share.url),
             Dialog::DeleteShare(server, id) => {
@@ -2061,6 +2210,20 @@ impl VeloSonic {
                 }
             }
         }
+    }
+
+    fn motion_setting_changed(&mut self, context: &ComponentContext<Self>) {
+        self.settings.save();
+        self.revision += 1;
+        if let Some(track) = self.current().cloned() {
+            self.find_motion(context, &track);
+        }
+    }
+
+    /// So that the web service is asked again.
+    fn forget_missing_motion(&mut self) {
+        self.motion_missing.clear();
+        write_json("no_motion.json", &self.motion_missing);
     }
 
     fn save_settings(&mut self) {
@@ -2163,6 +2326,10 @@ impl Component for VeloSonic {
             playlist_busy: false,
             playlist_sorts: read_json("playlist_sort.json").unwrap_or_default(),
             window: 0,
+            motion_arrived: 0,
+            motion_pending: HashSet::new(),
+            motion_missing: read_json("no_motion.json").unwrap_or_default(),
+            motion_timer: None,
             loaded: false,
             engine,
             media: Media::none(),
@@ -2365,6 +2532,7 @@ impl Component for VeloSonic {
                         let _ = self.db.set_download(&track, &path.to_string_lossy());
                         self.downloads.insert((track.server, track.id.clone()));
                         self.revision += 1;
+                        self.find_motion(context, &track);
                     }
                     Err(e) => self.notice = Some(format!("{}: {e}", track.title)),
                 }
@@ -2612,6 +2780,59 @@ impl Component for VeloSonic {
                     self.save_settings();
                 }
             }
+            Message::Romaji(on) => {
+                if self.settings.romaji != on {
+                    self.settings.romaji = on;
+                    self.settings.save();
+                    self.show_romaji();
+                    self.revision += 1;
+                    self.load_romaji(context);
+                }
+            }
+            Message::RomajiLoaded => {
+                self.show_romaji();
+                self.revision += 1;
+            }
+            Message::AnimatedCovers(on) => {
+                if self.settings.animated_covers != on {
+                    self.settings.animated_covers = on;
+                    self.motion_setting_changed(context);
+                }
+            }
+            Message::AnimatedGrid(on) => {
+                if self.settings.animated_grid != on {
+                    self.settings.animated_grid = on;
+                    self.motion_setting_changed(context);
+                }
+            }
+            Message::ArtworkApi(on) => {
+                if self.settings.artwork_api != on {
+                    self.settings.artwork_api = on;
+                    self.motion_setting_changed(context);
+                }
+            }
+            Message::ArtworkApiUrl(url) => {
+                if self.settings.artwork_api_url != url {
+                    self.settings.artwork_api_url = url;
+                    self.settings.save();
+                    self.forget_missing_motion();
+                }
+            }
+            Message::FindMotion(track) => self.find_motion(context, &track),
+            Message::MotionFound(key, found) => {
+                self.motion_pending.remove(&key);
+                match found {
+                    Some(true) => {
+                        self.motion_arrived += 1;
+                        self.revision += 1;
+                    }
+                    Some(false) => {
+                        self.motion_missing.insert(key, unix_now());
+                        write_json("no_motion.json", &self.motion_missing);
+                    }
+                    None => {}
+                }
+            }
             Message::StreamQuality(index) => {
                 let (_, format, kbps) = STREAM_QUALITIES[index.min(STREAM_QUALITIES.len() - 1)];
                 self.settings.stream_format = format.map(str::to_string);
@@ -2847,6 +3068,15 @@ fn plain_text(html: &str) -> String {
         .replace("&amp;", "&")
         .trim()
         .to_string()
+}
+
+/// Seconds after which an album without an animated cover is looked up again.
+const MOTION_RETRY: i64 = 14 * 24 * 3600;
+
+/// Where the web service's video for an album is kept, next to the covers.
+fn motion_file(server: i64, album: &str) -> PathBuf {
+    let key = paths::file_key(server, &format!("album:{album}"));
+    paths::artwork_dir().join(key).with_extension("mp4")
 }
 
 fn read_json<T: serde::de::DeserializeOwned>(name: &str) -> Option<T> {
