@@ -163,10 +163,16 @@ impl VeloSonic {
             return;
         }
         self.forget_playback();
-        // Server numbers may mean others now.
-        self.kept_playlists.clear();
-        self.save_kept();
-        self.settings = Settings::load();
+        self.kept_playlists = crate::kept::load();
+        self.kept_changes += 1;
+        // Their songs are looked for once the server has listed its playlists.
+        self.kept_checked = false;
+        self.kept_lyrics = None;
+        // Being offline is a state of this PC, not a preference.
+        self.settings = Settings {
+            offline: self.settings.offline,
+            ..Settings::load()
+        };
         self.engine.send(Command::Volume(self.settings.volume));
         self.save_settings();
         self.queue_origin = read_json("queue_origin.json").unwrap_or_default();

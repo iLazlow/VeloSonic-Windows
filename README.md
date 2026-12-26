@@ -163,9 +163,9 @@ unsichtbare `ScrollView` darüber nimmt die Eingaben an. Ein `SwapChainPanel` gi
 WinUI 3 dafür den Hintergrund ausstanzt. Neu gezeichnet wird nur, was sich ändert; dem Bildtakt
 folgt die Ansicht nur, solange sich etwas bewegt.
 
-**Backup:** Einstellungen → Backup & Wiederherstellen schreibt Bibliothek, Server, Einstellungen, Warteschlange und
-Verlauf in eine Datei; auf einem neuen PC lässt sie sich schon auf der Anmeldeseite einlesen. **Passwörter und
-heruntergeladene Musik sind nicht enthalten.** Der Import ersetzt die Bibliothek; Downloads auf diesem PC bleiben bei
+**Backup:** Einstellungen → Backup & Wiederherstellen schreibt Bibliothek, Server, Einstellungen, Warteschlange,
+Verlauf, Audioanalyse, Romaji-Namen, gespeicherte Radiant-Lyrics, geöffnete Playlists und die Liste der heruntergeladenen Playlists in eine Datei; auf einem neuen PC lässt sie sich schon auf der Anmeldeseite einlesen. **Passwörter, Spotify-Zugangsdaten,
+heruntergeladene Musik, Covers, Protokolle und noch nicht gemeldete Scrobbles sind nicht enthalten.** Der Import ersetzt die Bibliothek; Downloads auf diesem PC bleiben bei
 Servern erhalten, die auch im Backup stehen (gleiche Adresse, gleicher Benutzer). Server ohne hier gespeichertes Passwort bekommen es
 über „Server bearbeiten“. Downloads von Servern, die im Backup fehlen, gelten danach als verwaist; das Aufräumen löscht sie. Backups der iOS-App lassen sich nicht einlesen.
 
@@ -192,7 +192,7 @@ steht dort nur, was die Bibliothek kennt.
 
 **Heruntergeladene Playlists:** Wird eine Playlist über ihren Download-Knopf geladen oder liegen alle ihre Titel schon hier (das erkennt die App nur bei Playlists, die schon einmal geöffnet waren), bleibt sie vollständig:
 Einmal je App-Start lädt die App fehlende und neu hinzugekommene Titel nach, wie auf iOS. Von Hand geht es unter Einstellungen → Speicher.
-Wer einen Titel daraus vom PC entfernt oder alle Downloads löscht, beendet das. Beim Einlesen eines Backups wird die Liste geleert.
+Wer einen Titel daraus vom PC entfernt oder alle Downloads löscht, beendet das. Ein Backup bringt seine Liste mit: Nach dem Einlesen lädt die App die Titel dieser Playlists nach, die hier fehlen.
 
 **Aufräumen:** Einstellungen → Speicher → Verwaiste Dateien bereinigen löscht Dateien, die zu keinem Download und keinem
 eingerichteten Server gehören, sowie Reste abgebrochener Downloads. Dateien der letzten zehn Minuten bleiben liegen.
@@ -235,7 +235,7 @@ Auf dem Bildschirm durchgesehen: Debug-Seiten, Datenbank-Viewer, Audioanalyse (k
 Prüfung heruntergeladener Playlists und Aufräumen (beide ohne Funde), Server-Seite, Warteschlangen-Verlauf (Liste), Sterne im Player;
 Freigaben (leer), Smart Playlist, Import und Speichern einer EQ-Voreinstellung nur geöffnet, nicht ausgeführt.
 
-**Noch nicht geprüft:** Covers mit Navidrome 0.66.0 (der Testserver beantwortete zuletzt keine einzige Cover-Anfrage),
+**Noch nicht geprüft:** Covers mit Navidrome 0.66.0 auf dem Bildschirm (der Server liefert sie wieder),
 animierte Cover auf dem Bildschirm (geprüft sind Laden, Umwandeln und Dekodieren),
 ein langer Lauf der Audioanalyse, Prüfung und Aufräumen mit echten Funden in der App,
 Export und Import eines Backups sowie eine gefüllte Lyrics-Liste in der App (geprüft über den Kern),

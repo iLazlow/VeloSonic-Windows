@@ -661,6 +661,7 @@ impl VeloSonic {
 
     pub fn reload_servers(&mut self) {
         self.servers = self.db.servers().unwrap_or_default();
+        let before = std::mem::take(&mut self.clients);
         self.clients = self
             .servers
             .iter()
@@ -669,6 +670,10 @@ impl VeloSonic {
                 Some((s.id, Client::new(s, &password)))
             })
             .collect();
+        // Its downloaded playlists could not be checked without a password.
+        if self.clients.keys().any(|id| !before.contains_key(id)) {
+            self.kept_checked = false;
+        }
     }
 
     pub fn reload_library(&mut self) {

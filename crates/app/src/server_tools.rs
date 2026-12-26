@@ -350,6 +350,7 @@ impl VeloSonic {
         self.reload_servers();
         self.pages.retain(|p| *p != Page::Login);
         self.open(context, Page::Server(server.id));
+        self.load_remote(context);
         self.start_sync(context);
     }
 }

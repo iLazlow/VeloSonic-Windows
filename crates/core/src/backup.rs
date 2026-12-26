@@ -2,6 +2,7 @@
 use std::collections::{HashMap, HashSet};
 use std::fs;
 use std::path::Path;
+use std::time::{Duration, UNIX_EPOCH};
 
 use rusqlite::types::Value as Cell;
 use rusqlite::{Connection, OpenFlags, OptionalExtension, Transaction, params, params_from_iter};
@@ -15,7 +16,7 @@ const SETTINGS: &str = "settings.json";
 const PLAYLIST_SORT: &str = "playlist_sort.json";
 /// What else belongs into a backup. Waiting scrobbles do not: an older state would report
 /// listens a second time.
-const FILES: [&str; 7] = [
+const FILES: [&str; 8] = [
     SETTINGS,
     PLAYLIST_SORT,
     "queue.json",
@@ -23,19 +24,25 @@ const FILES: [&str; 7] = [
     "queue_history.json",
     "recent.json",
     "remote.json",
+    "kept_playlists.json",
 ];
+/// Where the word-timed lyrics are, and what the names of opened playlists begin with. Behind
+/// both follow the server, a dash and the item.
+const LYRICS: &str = "radiant/";
+const PLAYLIST: &str = "playlist-";
 
 /// The tables, their columns after `server`, and which of those holds JSON.
-const TABLES: [(&str, &[&str], usize); 5] = [
-    ("artists", &["id", "name", "json"], 2),
-    ("albums", &["id", "artist_id", "name", "json"], 3),
+const TABLES: [(&str, &[&str], Option<usize>); 6] = [
+    ("artists", &["id", "name", "json"], Some(2)),
+    ("albums", &["id", "artist_id", "name", "json"], Some(3)),
     (
         "tracks",
         &["id", "album_id", "artist_id", "title", "genre", "json"],
-        5,
+        Some(5),
     ),
-    ("romaji", &["id", "json"], 1),
-    ("analysis", &["id", "json"], 1),
+    ("romaji", &["id", "json"], Some(1)),
+    ("analysis", &["id", "json"], Some(1)),
+    ("analysis_skips", &["id", "reason"], None),
 ];
 
 #[derive(Clone, Debug, PartialEq)]
@@ -53,6 +60,31 @@ impl From<rusqlite::Error> for Error {
 
 type Result<T> = std::result::Result<T, Error>;
 
+/// The lyrics and playlists kept in `folder`, by their names in a backup.
+fn kept_files(folder: &Path) -> Vec<String> {
+    let names = |folder: &Path| {
+        let entries = fs::read_dir(folder).into_iter().flatten().flatten();
+        entries.filter_map(|entry| entry.file_name().into_string().ok())
+    };
+    let lyrics = names(&folder.join(LYRICS)).map(|name| format!("{LYRICS}{name}"));
+    names(folder)
+        .chain(lyrics)
+        .filter(|name| kept_name(name).is_some())
+        .collect()
+}
+
+/// Splits such a name into kind, server and the rest. Anything else is refused, so that no
+/// backup can write elsewhere.
+fn kept_name(name: &str) -> Option<(&'static str, i64, &str)> {
+    let kind = [LYRICS, PLAYLIST]
+        .into_iter()
+        .find(|kind| name.starts_with(kind))?;
+    let (server, rest) = name[kind.len()..].split_once('-')?;
+    let plain = |c: char| c.is_ascii_alphanumeric() || c == '_';
+    let fine = rest.strip_suffix(".json")?.chars().all(plain);
+    fine.then_some((kind, server.parse().ok()?, rest))
+}
+
 /// Writes everything to `target`; an existing file is only replaced by a complete one.
 pub fn export(db: &Db, folder: &Path, target: &Path) -> Result<()> {
     let failed = |e: std::io::Error| Error::Failed(e.to_string());
@@ -69,13 +101,26 @@ pub fn export(db: &Db, folder: &Path, target: &Path) -> Result<()> {
         copy.execute_batch(
             "CREATE TABLE velosonic_backup(version INTEGER);
              INSERT INTO velosonic_backup VALUES (1);
-             CREATE TABLE files(name TEXT PRIMARY KEY, data TEXT);",
+             CREATE TABLE files(name TEXT PRIMARY KEY, data TEXT, saved INTEGER);
+             BEGIN;",
         )?;
-        for name in FILES {
-            if let Ok(text) = fs::read_to_string(folder.join(name)) {
-                copy.execute("INSERT INTO files VALUES (?1, ?2)", params![name, text])?;
+        let kept = kept_files(folder);
+        for name in FILES.into_iter().chain(kept.iter().map(String::as_str)) {
+            let path = folder.join(name);
+            if let Ok(text) = fs::read_to_string(&path) {
+                // The list of lyrics is ordered by it.
+                let saved = fs::metadata(&path)
+                    .and_then(|m| m.modified())
+                    .ok()
+                    .and_then(|time| time.duration_since(UNIX_EPOCH).ok())
+                    .map(|age| age.as_secs() as i64);
+                copy.execute(
+                    "INSERT INTO files VALUES (?1, ?2, ?3)",
+                    params![name, text, saved],
+                )?;
             }
         }
+        copy.execute_batch("COMMIT")?;
         copy.close().map_err(|(_, e)| e)?;
         fs::rename(&temp, target).map_err(failed)
     };
@@ -199,11 +244,20 @@ pub fn import(db: &mut Db, folder: &Path, downloads: &Path, source: &Path) -> Re
 
     // Read before anything changes, so that a damaged file does no harm.
     let mut files: HashMap<String, Value> = HashMap::new();
-    let mut statement = backup.prepare("SELECT name, data FROM files")?;
-    let rows = statement.query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?)))?;
-    for row in rows {
-        let (name, text) = row?;
-        if let Ok(value) = serde_json::from_str(&text) {
+    let mut kept: Vec<(String, Value, Option<i64>)> = Vec::new();
+    let mut statement = backup.prepare("SELECT * FROM files")?;
+    // Backups of older versions do not tell when a file was saved.
+    let dated = statement.column_count() > 2;
+    let mut rows = statement.query([])?;
+    while let Some(row) = rows.next()? {
+        let (name, text): (String, String) = (row.get(0)?, row.get(1)?);
+        let Ok(value) = serde_json::from_str(&text) else {
+            continue;
+        };
+        if kept_name(&name).is_some() {
+            let saved = if dated { row.get(2)? } else { None };
+            kept.push((name, value, saved));
+        } else {
             files.insert(name, value);
         }
     }
@@ -252,7 +306,7 @@ pub fn import(db: &mut Db, folder: &Path, downloads: &Path, source: &Path) -> Re
             let mut cells = vec![Cell::Integer(server)];
             for i in 0..columns.len() {
                 let mut cell: Cell = row.get(i + 1)?;
-                if i == json
+                if Some(i) == json
                     && let Cell::Text(text) = &cell
                 {
                     let Ok(mut value) = serde_json::from_str(text) else {
@@ -266,8 +320,6 @@ pub fn import(db: &mut Db, folder: &Path, downloads: &Path, source: &Path) -> Re
             write.execute(params_from_iter(cells))?;
         }
     }
-    // They are about the servers of before.
-    tx.execute("DELETE FROM analysis_skips", [])?;
     // What is downloaded here counts, and from the backup only what is here as well. Paths
     // outside our folder are refused: the app would delete such a file some day.
     tx.execute(
@@ -307,6 +359,31 @@ pub fn import(db: &mut Db, folder: &Path, downloads: &Path, source: &Path) -> Re
                 let _ = fs::remove_file(path);
             }
             None => {}
+        }
+    }
+    // Servers known here keep their number, so what is here stays valid and is hardly older.
+    // The library is in place by now; one that cannot be written is fetched again.
+    let _ = fs::create_dir_all(folder.join(LYRICS));
+    for (name, mut value, saved) in kept {
+        let Some((kind, server, rest)) = kept_name(&name) else {
+            continue;
+        };
+        let Some(server) = ids.get(&server) else {
+            continue;
+        };
+        let path = folder.join(format!("{kind}{server}-{rest}"));
+        if path.exists() {
+            continue;
+        }
+        if kind == PLAYLIST {
+            renumber(&mut value, &ids);
+        }
+        if fs::write(&path, value.to_string()).is_ok()
+            && let Some(saved) = saved.and_then(|s| u64::try_from(s).ok())
+            && let Some(time) = UNIX_EPOCH.checked_add(Duration::from_secs(saved))
+            && let Ok(file) = fs::File::options().write(true).open(&path)
+        {
+            let _ = file.set_modified(time);
         }
     }
     Ok(())
@@ -379,10 +456,33 @@ mod tests {
             ..Report::default()
         })
         .unwrap();
+        fs::write(old.join("kept_playlists.json"), r#"[[1,"p"],[2,"q"]]"#).unwrap();
+        fs::write(
+            old.join("playlist-1-aa.json"),
+            r#"{"server":1,"entry":[{"server":1,"id":"s"}]}"#,
+        )
+        .unwrap();
+        fs::create_dir_all(old.join(LYRICS)).unwrap();
+        fs::create_dir_all(new.join(LYRICS)).unwrap();
+        for name in ["1-aa_plain", "2-bb_romanized_ai", "2-cc_plain"] {
+            let path = old.join(format!("{LYRICS}{name}.json"));
+            fs::write(&path, r#"{"title":"theirs"}"#).unwrap();
+            let file = fs::File::options().write(true).open(&path).unwrap();
+            file.set_modified(UNIX_EPOCH + Duration::from_secs(1_000_000))
+                .unwrap();
+        }
+        fs::write(new.join("radiant/1-cc_plain.json"), r#"{"title":"ours"}"#).unwrap();
         let target = folder.join("Sicherung ü.db");
         fs::write(&target, "older").unwrap();
         export(&db, &old, &target).unwrap();
         check(&target).unwrap();
+        let backup = Connection::open(&target).unwrap();
+        for name in ["radiant/1-../../evil.json", "playlist-1-/evil.json"] {
+            backup
+                .execute("INSERT INTO files VALUES (?1, '{}', 1)", [name])
+                .unwrap();
+        }
+        backup.close().unwrap();
 
         // Here B is 1, and 2 was a server that has been deleted.
         let mut db = Db::open_in_memory().unwrap();
@@ -437,12 +537,32 @@ mod tests {
             db.analysis().unwrap(),
             HashMap::from([(pair(1, "s"), sound)])
         );
-        assert!(db.analysis_skips().unwrap().is_empty());
+        assert_eq!(db.analysis_skips().unwrap(), HashSet::from([pair(1, "t")]));
+        assert_eq!(
+            read("kept_playlists.json"),
+            serde_json::json!([[3, "p"], [1, "q"]])
+        );
+        assert_eq!(
+            read("playlist-3-aa.json"),
+            serde_json::json!({"server":3,"entry":[{"server":3,"id":"s"}]})
+        );
+        assert_eq!(read("radiant/3-aa_plain.json")["title"], "theirs");
+        assert_eq!(read("radiant/1-bb_romanized_ai.json")["title"], "theirs");
+        assert_eq!(read("radiant/1-cc_plain.json")["title"], "ours");
+        let lyrics = new.join("radiant/3-aa_plain.json");
+        assert_eq!(
+            fs::metadata(lyrics).unwrap().modified().unwrap(),
+            UNIX_EPOCH + Duration::from_secs(1_000_000)
+        );
+        assert_eq!(fs::read_dir(new.join(LYRICS)).unwrap().count(), 3);
 
-        // Backups from before the analysis have no table for it.
+        // Backups from before the analysis have no table for it, and no dates.
         let backup = Connection::open(&target).unwrap();
         backup
-            .execute_batch("DROP TABLE analysis; DROP TABLE analysis_skips;")
+            .execute_batch(
+                "DROP TABLE analysis; DROP TABLE analysis_skips;
+                 ALTER TABLE files DROP COLUMN saved;",
+            )
             .unwrap();
         backup.close().unwrap();
         check(&target).unwrap();
