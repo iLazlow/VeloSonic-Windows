@@ -148,9 +148,14 @@ fn decode(bytes: &[u8], frames: &SyncSender<Frame>) -> Result<()> {
     }
 }
 
+/// The visible part of the pictures. Decoders pad them to multiples of 16.
 struct Format {
+    left: usize,
+    top: usize,
     width: u32,
     height: u32,
+    /// Of the padded picture.
+    rows: usize,
     /// Bytes per row; negative if the last row comes first.
     stride: i32,
 }
@@ -162,11 +167,36 @@ impl Format {
             let size = kind.GetUINT64(&MF_MT_FRAME_SIZE)?;
             let (width, height) = ((size >> 32) as u32, size as u32);
             let stride = kind.GetUINT32(&MF_MT_DEFAULT_STRIDE);
-            Ok(Self {
+            let mut full = Self {
+                left: 0,
+                top: 0,
                 width,
                 height,
+                rows: height as usize,
                 stride: stride.map_or(width as i32 * 4, |s| s as i32),
-            })
+            };
+            // An `MFVideoArea`: two offsets, each a fraction and a whole number, and the size.
+            let mut area = [0; 16];
+            if kind
+                .GetBlob(&MF_MT_MINIMUM_DISPLAY_APERTURE, &mut area, None)
+                .is_ok()
+            {
+                let offset = |at| u32::from(u16::from_le_bytes([area[at], area[at + 1]]));
+                let size =
+                    |at| u32::from_le_bytes([area[at], area[at + 1], area[at + 2], area[at + 3]]);
+                let (left, top) = (offset(2), offset(6));
+                let (inner, tall) = (size(8), size(12));
+                let fits = |from: u32, size: u32, all: u32| {
+                    size > 0 && from.checked_add(size).is_some_and(|end| end <= all)
+                };
+                if fits(left, inner, width) && fits(top, tall, height) {
+                    full.left = left as usize;
+                    full.top = top as usize;
+                    full.width = inner;
+                    full.height = tall;
+                }
+            }
+            Ok(full)
         }
     }
 
@@ -179,16 +209,24 @@ impl Format {
             buffer.Lock(&mut data, None, Some(&mut length))?;
             // SAFETY: the locked buffer holds `length` bytes until it is unlocked.
             let all = std::slice::from_raw_parts(data, length as usize);
-            let rows = all.chunks(stride.max(1)).take(self.height as usize);
-            let mut pixels = Vec::with_capacity(row * self.height as usize);
-            let fits = stride >= row && rows.clone().all(|r| r.len() >= row);
+            let height = self.height as usize;
+            let first = if self.stride > 0 {
+                self.top
+            } else {
+                self.rows - self.top - height
+            };
+            let from = self.left * 4;
+            let rows = all.chunks(stride.max(1)).skip(first).take(height);
+            let mut pixels = Vec::with_capacity(row * height);
+            let fits = rows.clone().all(|r| r.len() >= from + row);
             if fits && self.stride > 0 {
-                rows.for_each(|r| pixels.extend_from_slice(&r[..row]));
+                rows.for_each(|r| pixels.extend_from_slice(&r[from..from + row]));
             } else if fits {
-                rows.rev().for_each(|r| pixels.extend_from_slice(&r[..row]));
+                rows.rev()
+                    .for_each(|r| pixels.extend_from_slice(&r[from..from + row]));
             }
             buffer.Unlock()?;
-            if pixels.len() != row * self.height as usize {
+            if pixels.len() != row * height {
                 return Err(Error::empty());
             }
             Ok(pixels)
@@ -319,7 +357,8 @@ fn encode(cover: &Path, target: &Path) -> Result<()> {
 mod tests {
     use super::*;
 
-    /// A container of still pictures: red above blue, then green above blue.
+    /// A container of still pictures: red above blue, then green above blue. Their sides are
+    /// no multiple of 16, so the decoder pads them.
     fn animation() -> Vec<u8> {
         let chunk = |name: &[u8], body: &[u8]| {
             let mut out = name.to_vec();
@@ -330,20 +369,20 @@ mod tests {
         };
         let mut frames = Vec::new();
         for top in [[255, 0, 0], [0, 255, 0]].repeat(5) {
-            let picture = image::RgbImage::from_fn(64, 64, |_, y| {
+            let picture = image::RgbImage::from_fn(60, 60, |_, y| {
                 image::Rgb(if y < 32 { top } else { [0, 0, 255] })
             });
             let mut file = Vec::new();
             image::codecs::webp::WebPEncoder::new_lossless(&mut file)
-                .encode(&picture, 64, 64, image::ExtendedColorType::Rgb8)
+                .encode(&picture, 60, 60, image::ExtendedColorType::Rgb8)
                 .unwrap();
             // Offsets, sizes less one and the duration, three bytes each, and flags.
-            let mut body = vec![0, 0, 0, 0, 0, 0, 63, 0, 0, 63, 0, 0, 200, 0, 0, 0];
+            let mut body = vec![0, 0, 0, 0, 0, 0, 59, 0, 0, 59, 0, 0, 200, 0, 0, 0];
             body.extend(&file[12..]);
             frames.extend(chunk(b"ANMF", &body));
         }
         let mut body = b"WEBP".to_vec();
-        body.extend(chunk(b"VP8X", &[2, 0, 0, 0, 63, 0, 0, 63, 0, 0]));
+        body.extend(chunk(b"VP8X", &[2, 0, 0, 0, 59, 0, 0, 59, 0, 0]));
         body.extend(chunk(b"ANIM", &[0; 6]));
         body.extend(frames);
         chunk(b"RIFF", &body)
@@ -364,16 +403,16 @@ mod tests {
         fs::remove_dir_all(&folder).unwrap();
         assert_eq!(frames.len(), 13);
         let color = |frame: &Frame, y: usize| {
-            let at = (y * frame.width as usize + 32) * 4;
+            let at = (y * frame.width as usize + 59) * 4;
             let p = &frame.pixels[at..at + 3];
             (0..3).max_by_key(|&i| p[i]).unwrap()
         };
         for (i, frame) in frames.iter().enumerate() {
-            assert_eq!((frame.width, frame.height), (64, 64));
+            assert_eq!((frame.width, frame.height), (60, 60));
             let off = frame.at.as_millis() as i64 - i as i64 * 200;
             assert!(off.abs() < 40, "frame {i} at {:?}", frame.at);
             // Blue, green, red: the top changes, the bottom stays, also in the second round.
-            assert_eq!((color(frame, 8), color(frame, 56)), (2 - i % 2, 0));
+            assert_eq!((color(frame, 8), color(frame, 59)), (2 - i % 2, 0));
         }
     }
 

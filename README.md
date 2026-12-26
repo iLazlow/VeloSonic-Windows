@@ -233,12 +233,12 @@ Bewertung über die API; Smart Playlist anlegen/ändern/löschen und CSV-Import 
 Radiant Lyrics (auch offline aus dem Speicher) und LRCLIB.
 Auf dem Bildschirm durchgesehen: Debug-Seiten, Datenbank-Viewer, Audioanalyse (kurzer Lauf mit 28 Songs), Song-Infos,
 Prüfung heruntergeladener Playlists und Aufräumen (beide ohne Funde), Server-Seite, Warteschlangen-Verlauf (Liste), Sterne im Player;
+Covers mit Navidrome 0.66.0, ein animiertes Cover des Webdienstes, die gefüllte Lyrics-Liste, Export eines Backups und Import
+in eine leere App ohne Passwort samt Nachladen der heruntergeladenen Playlist;
 Freigaben (leer), Smart Playlist, Import und Speichern einer EQ-Voreinstellung nur geöffnet, nicht ausgeführt.
 
-**Noch nicht geprüft:** Covers mit Navidrome 0.66.0 auf dem Bildschirm (der Server liefert sie wieder),
-animierte Cover auf dem Bildschirm (geprüft sind Laden, Umwandeln und Dekodieren),
+**Noch nicht geprüft:** animierte Cover, die vom eigenen Server kommen, auf dem Bildschirm (geprüft sind Umwandeln und Dekodieren),
 ein langer Lauf der Audioanalyse, Prüfung und Aufräumen mit echten Funden in der App,
-Export und Import eines Backups sowie eine gefüllte Lyrics-Liste in der App (geprüft über den Kern),
 in der gespiegelten Oberfläche die Rechtsklick-Menüs und Klicks in die Lyrics,
 Server-Badges und Romaji auf dem Bildschirm (geprüft ist das Abrufen der Romaji-Namen),
 der Spotify-Import mit echten Zugangsdaten (nur gegen nachgestellte Antworten),
