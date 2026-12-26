@@ -26,7 +26,7 @@ const FILES: [&str; 7] = [
 ];
 
 /// The tables, their columns after `server`, and which of those holds JSON.
-const TABLES: [(&str, &[&str], usize); 4] = [
+const TABLES: [(&str, &[&str], usize); 5] = [
     ("artists", &["id", "name", "json"], 2),
     ("albums", &["id", "artist_id", "name", "json"], 3),
     (
@@ -35,6 +35,7 @@ const TABLES: [(&str, &[&str], usize); 4] = [
         5,
     ),
     ("romaji", &["id", "json"], 1),
+    ("analysis", &["id", "json"], 1),
 ];
 
 #[derive(Clone, Debug, PartialEq)]
@@ -228,6 +229,15 @@ pub fn import(db: &mut Db, folder: &Path, downloads: &Path, source: &Path) -> Re
     }
     for (table, columns, json) in TABLES {
         tx.execute(&format!("DELETE FROM {table}"), [])?;
+        // Backups of older versions do not have all of them.
+        let there: bool = backup.query_row(
+            "SELECT EXISTS(SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?1)",
+            [table],
+            |r| r.get(0),
+        )?;
+        if !there {
+            continue;
+        }
         let names = columns.join(", ");
         let places = "?, ".repeat(columns.len()) + "?";
         let mut read = backup.prepare(&format!("SELECT server, {names} FROM {table}"))?;
@@ -256,6 +266,8 @@ pub fn import(db: &mut Db, folder: &Path, downloads: &Path, source: &Path) -> Re
             write.execute(params_from_iter(cells))?;
         }
     }
+    // They are about the servers of before.
+    tx.execute("DELETE FROM analysis_skips", [])?;
     // What is downloaded here counts, and from the backup only what is here as well. Paths
     // outside our folder are refused: the app would delete such a file some day.
     tx.execute(
@@ -303,6 +315,7 @@ pub fn import(db: &mut Db, folder: &Path, downloads: &Path, source: &Path) -> Re
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::analysis::{Features, Report};
     use crate::models::Track;
 
     fn server(host: &str) -> Server {
@@ -355,6 +368,16 @@ mod tests {
             old.join("queue_history.json"),
             r#"[{"cover":[1,"c"],"index":1,"songs":[[2,"s"]]}]"#,
         )
+        .unwrap();
+        let sound = Features {
+            bpm: 120.5,
+            ..Features::default()
+        };
+        db.add_analysis(&Report {
+            done: vec![((2, "s".into()), sound)],
+            unusable: vec![((2, "t".into()), "odd".into())],
+            ..Report::default()
+        })
         .unwrap();
         let target = folder.join("Sicherung ü.db");
         fs::write(&target, "older").unwrap();
@@ -410,6 +433,21 @@ mod tests {
             serde_json::json!([{"cover":[3,"c"],"index":1,"songs":[[1,"s"]]}])
         );
         assert!(!new.join("recent.json").exists());
+        assert_eq!(
+            db.analysis().unwrap(),
+            HashMap::from([(pair(1, "s"), sound)])
+        );
+        assert!(db.analysis_skips().unwrap().is_empty());
+
+        // Backups from before the analysis have no table for it.
+        let backup = Connection::open(&target).unwrap();
+        backup
+            .execute_batch("DROP TABLE analysis; DROP TABLE analysis_skips;")
+            .unwrap();
+        backup.close().unwrap();
+        check(&target).unwrap();
+        import(&mut db, &new, &downloads, &target).unwrap();
+        assert_eq!(db.tracks().unwrap().len(), 4);
 
         // Anything else changes nothing.
         fs::write(&target, "no database").unwrap();

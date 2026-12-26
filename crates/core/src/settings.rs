@@ -109,6 +109,9 @@ pub struct Settings {
     pub show_lyrics: bool,
     /// Explicit songs are greyed out and never played.
     pub sfw: bool,
+    /// The audio analysis may fetch pieces of songs from the server.
+    pub analyze_remote: bool,
+    pub analyze_parallel: u32,
     /// Save the queue on the server, so another device can resume it.
     pub sync_queue: bool,
     pub cache_limit_mb: u32,
@@ -151,6 +154,8 @@ impl Default for Settings {
             offline: false,
             show_lyrics: false,
             sfw: false,
+            analyze_remote: true,
+            analyze_parallel: 4,
             sync_queue: false,
             cache_limit_mb: 500,
             precache: false,

@@ -1,10 +1,11 @@
 //! Local copy of the library. Items are stored as JSON; columns exist only for lookups.
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 use rusqlite::{Connection, OptionalExtension, params};
 use serde::Serialize;
 use serde::de::DeserializeOwned;
 
+use crate::analysis::{Features, Report};
 use crate::models::*;
 use crate::romaji::Names;
 
@@ -38,6 +39,10 @@ CREATE TABLE IF NOT EXISTS downloads(
     server INTEGER, id TEXT, path TEXT, PRIMARY KEY(server, id));
 CREATE TABLE IF NOT EXISTS romaji(
     server INTEGER, id TEXT, json TEXT, PRIMARY KEY(server, id));
+CREATE TABLE IF NOT EXISTS analysis(
+    server INTEGER, id TEXT, json TEXT, PRIMARY KEY(server, id));
+CREATE TABLE IF NOT EXISTS analysis_skips(
+    server INTEGER, id TEXT, reason TEXT, PRIMARY KEY(server, id));
 ";
 
 const VISIBLE: &str = "server IN (SELECT id FROM servers WHERE visible = 1)";
@@ -118,7 +123,15 @@ impl Db {
     }
 
     pub fn delete_server(&self, id: i64) -> Result<()> {
-        for table in ["artists", "albums", "tracks", "downloads", "romaji"] {
+        for table in [
+            "artists",
+            "albums",
+            "tracks",
+            "downloads",
+            "romaji",
+            "analysis",
+            "analysis_skips",
+        ] {
             self.0
                 .execute(&format!("DELETE FROM {table} WHERE server = ?1"), [id])?;
         }
@@ -185,6 +198,57 @@ impl Db {
             [server],
         )?;
         tx.commit()
+    }
+
+    /// Stores what an analysis found. Songs that worked are no longer skipped; those of a
+    /// server deleted meanwhile are left out.
+    pub fn add_analysis(&mut self, report: &Report) -> Result<()> {
+        let tx = self.0.transaction()?;
+        for ((server, id), features) in &report.done {
+            tx.execute(
+                "INSERT OR REPLACE INTO analysis SELECT ?1, ?2, ?3
+                 WHERE EXISTS(SELECT 1 FROM servers WHERE id = ?1)",
+                params![server, id, json(features)],
+            )?;
+            tx.execute(
+                "DELETE FROM analysis_skips WHERE server = ?1 AND id = ?2",
+                params![server, id],
+            )?;
+        }
+        for ((server, id), reason) in &report.unusable {
+            tx.execute(
+                "INSERT OR REPLACE INTO analysis_skips SELECT ?1, ?2, ?3
+                 WHERE EXISTS(SELECT 1 FROM servers WHERE id = ?1)",
+                params![server, id, reason],
+            )?;
+        }
+        tx.commit()
+    }
+
+    pub fn analysis(&self) -> Result<HashMap<(i64, String), Features>> {
+        let mut statement = self.0.prepare("SELECT server, id, json FROM analysis")?;
+        let rows =
+            statement.query_map([], |r| Ok(((r.get(0)?, r.get(1)?), r.get::<_, String>(2)?)))?;
+        Ok(rows
+            .filter_map(|r| r.ok())
+            .filter_map(|(key, j)| Some((key, serde_json::from_str(&j).ok()?)))
+            .collect())
+    }
+
+    /// Songs that could not be analyzed.
+    pub fn analysis_skips(&self) -> Result<HashSet<(i64, String)>> {
+        let mut statement = self.0.prepare("SELECT server, id FROM analysis_skips")?;
+        let rows = statement.query_map([], |r| Ok((r.get(0)?, r.get(1)?)))?;
+        rows.collect()
+    }
+
+    /// Forgets the failures, or everything the analysis found.
+    pub fn clear_analysis(&self, only_skips: bool) -> Result<()> {
+        self.0.execute("DELETE FROM analysis_skips", [])?;
+        if !only_skips {
+            self.0.execute("DELETE FROM analysis", [])?;
+        }
+        Ok(())
     }
 
     /// Replaces the Latin names of one server's songs.

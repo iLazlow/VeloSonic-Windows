@@ -7,6 +7,7 @@ use std::sync::Arc;
 use crate::server_tools::ShareForm;
 use serde::{Deserialize, Serialize};
 use souvlaki::MediaControlEvent;
+use velosonic_core::analysis::{End, Report};
 use velosonic_core::audio::Event;
 use velosonic_core::lyrics::Lyrics;
 use velosonic_core::models::*;
@@ -53,6 +54,9 @@ pub enum External {
     RadioTitle(usize, Option<String>),
     /// A song arrived in the cache ahead of its turn.
     Cached,
+    /// What an audio analysis found, with the number of its run.
+    Analyzed(u64, Report),
+    AnalysisEnded(u64, End),
     /// Time to try the waiting scrobbles again.
     Tick,
 }
@@ -91,6 +95,7 @@ pub enum Page {
     SettingsPlayback,
     SettingsLyrics,
     SettingsBackup,
+    SettingsAnalysis,
     KeptLyricsList,
     /// The name of the file.
     KeptLyrics(String),
@@ -212,6 +217,10 @@ pub enum Dialog {
     /// Replaces the library with this file.
     ImportBackup(std::path::PathBuf),
     DeleteKeptLyrics(String),
+    /// Everything the audio analysis found, or only its failures.
+    ClearAnalysis {
+        only_skips: bool,
+    },
     /// Title and question before files are deleted.
     ClearStorage(Storage, String, String),
     /// A title and a few lines of facts.

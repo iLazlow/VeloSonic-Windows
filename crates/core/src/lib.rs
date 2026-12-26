@@ -1,4 +1,5 @@
 //! UI-independent part of VeloSonic: server API, local library, settings and audio.
+pub mod analysis;
 pub mod api;
 pub mod artwork;
 pub mod audio;

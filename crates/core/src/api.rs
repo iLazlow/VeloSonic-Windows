@@ -129,6 +129,18 @@ impl Client {
         self.url("stream", &params)
     }
 
+    /// A small MP3 from `start` seconds on, or from the beginning if the server cannot do that.
+    pub fn excerpt_url(&self, id: &str, start: u32) -> String {
+        let start = start.to_string();
+        let params = [
+            ("id", id),
+            ("format", "mp3"),
+            ("maxBitRate", "128"),
+            ("timeOffset", &start),
+        ];
+        self.url("stream", &params)
+    }
+
     fn call(&self, endpoint: &str, params: &[(&str, &str)]) -> Result<serde_json::Value> {
         read_envelope(self.agent.get(&self.url(endpoint, params)).call())
     }

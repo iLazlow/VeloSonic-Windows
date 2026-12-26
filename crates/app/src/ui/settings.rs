@@ -175,7 +175,7 @@ pub fn settings_page(name: &str, rows: Vec<View>) -> View {
     )
 }
 
-fn switch(on: bool, emit: &Emit, message: fn(bool) -> Message) -> View {
+pub fn switch(on: bool, emit: &Emit, message: fn(bool) -> Message) -> View {
     let emit = emit.clone();
     ToggleSwitch::new()
         .is_on(on)
@@ -362,6 +362,12 @@ pub fn page(app: &VeloSonic, emit: &Emit) -> View {
                 "\u{E74E}",
                 t("settings.storage"),
                 Page::SettingsStorage,
+            ),
+            link(
+                emit,
+                "\u{E9D9}",
+                t("settings.audio_analysis"),
+                Page::SettingsAnalysis,
             ),
             link(emit, "\u{E8F7}", t("settings.backup"), Page::SettingsBackup),
             link(emit, "\u{E8D7}", t("settings.api"), Page::SettingsApi),

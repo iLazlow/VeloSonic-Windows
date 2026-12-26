@@ -139,7 +139,7 @@ Anders als auf iOS sind die eingebauten nicht änderbar.
 **Download-Qualität:** Original, MP3 oder AAC. Gilt für neue Downloads, vorhandene bleiben, wie sie sind.
 
 **Kontinuierliche Wiedergabe:** Läuft der letzte Titel der Warteschlange, werden weitere angehängt:
-ähnliche Songs (vom Server), Künstler-, Genre- oder globaler Mix. Offline kommen nur
+ähnliche Songs (nach Klang vom Server, sonst aus der Audioanalyse, sonst die Vorschläge des Servers), Künstler-, Genre- oder globaler Mix. Offline kommen nur
 heruntergeladene oder zwischengespeicherte Titel in Frage. Bei Wiederholen und Radio passiert nichts.
 
 **Crossfade:** 1 bis 15 Sekunden, nur wenn beide Titel vollständig vorliegen; sonst wird lückenlos
@@ -168,6 +168,16 @@ Verlauf in eine Datei; auf einem neuen PC lässt sie sich schon auf der Anmeldes
 heruntergeladene Musik sind nicht enthalten.** Der Import ersetzt die Bibliothek; Downloads auf diesem PC bleiben bei
 Servern erhalten, die auch im Backup stehen (gleiche Adresse, gleicher Benutzer). Server ohne hier gespeichertes Passwort bekommen es
 über „Server bearbeiten“. Downloads von Servern, die im Backup fehlen, gelten danach als verwaist; das Aufräumen löscht sie. Backups der iOS-App lassen sich nicht einlesen.
+
+**Audioanalyse:** Einstellungen → Audioanalyse berechnet auf diesem PC Tempo, Tonart, Energie, Lautstärke, Tanzbarkeit und
+Akustik; gestartet wird sie nur von Hand. Von heruntergeladenen und zwischengespeicherten Titeln werden 30 Sekunden gelesen, von
+allen anderen holt die App etwa 280 KB als MP3 (15 Sekunden) vom Server, der sie dafür umwandeln muss. Bei großen Bibliotheken
+dauert das Stunden; nach dem Stoppen geht es später dort weiter. Tempo und Tonart stehen in den Song-Infos des großen Players.
+Sind mindestens 20 Titel eines Servers analysiert, bestimmen die Werte auch „Ähnliche Musik“ und die kontinuierliche Wiedergabe.
+Geprüft an 20 bekannten Songs (Vergleichswerte aus dem Gedächtnis, nicht nachgeschlagen): Das Tempo stimmte 17-mal, dreimal war es
+halb oder doppelt so hoch. Die Tonart stimmte bei 8 der 14 Songs, an denen das Verfahren ausgewählt wurde, und bei 5 von 6 weiteren.
+Die Verfahren weichen dafür von der iOS-App ab. Stil, Instrumente, Gesang und Sprache
+fehlen, weil iOS dafür Modelle von Apple benutzt.
 
 **Aufräumen:** Einstellungen → Speicher → Verwaiste Dateien bereinigen löscht Dateien, die zu keinem Download und keinem
 eingerichteten Server gehören, sowie Reste abgebrochener Downloads. Dateien der letzten zehn Minuten bleiben liegen.
@@ -207,7 +217,7 @@ Playlist umbenennen, Cover hochladen, sortieren und Titel daraus entfernen in de
 Bewertung über die API; Smart Playlist anlegen/ändern/löschen und CSV-Import mit 450 Titeln samt Ersetzen (über den Kern); Freigaben anlegen und löschen (über den Kern); Downloads in allen Qualitäten (abspielen und springen);
 Radiant Lyrics (auch offline aus dem Speicher) und LRCLIB.
 
-**Noch nicht geprüft:** in der gespiegelten Oberfläche die Rechtsklick-Menüs und Klicks in die Lyrics, Backup, Aufräumen und Lyrics-Liste in der App (geprüft sind Export, Import und die Auswahl der Dateien über den Kern), animierte Cover, Server-Badges und Romaji auf dem Bildschirm (geprüft sind Laden, Umwandeln und
+**Noch nicht geprüft:** die Seite der Audioanalyse und ein langer Lauf in der App (geprüft sind Abruf und Berechnung an 20 Songs, Ablauf und Speichern über den Kern), in der gespiegelten Oberfläche die Rechtsklick-Menüs und Klicks in die Lyrics, Backup, Aufräumen und Lyrics-Liste in der App (geprüft sind Export, Import und die Auswahl der Dateien über den Kern), animierte Cover, Server-Badges und Romaji auf dem Bildschirm (geprüft sind Laden, Umwandeln und
 Dekodieren sowie das Abrufen der Romaji-Namen), der Spotify-Import mit echten Zugangsdaten (nur gegen nachgestellte Antworten),
 der Server-Scan und die Admin-Ansicht (das Testkonto ist kein Admin),
 die Oberfläche von Teilen, Server-Seite, Smart Playlists, Import, Bewertung, Warteschlangen-Verlauf und eigenen EQ-Voreinstellungen,
@@ -217,7 +227,8 @@ dahinter).
 
 **Fehlt noch:**
 
-- Audio-Analyse (BPM/Tonart)
+- Song-Infos-Fenster
+- „Heruntergeladene Playlists prüfen“
 - Debug-Ansicht
 
 **Nicht relevant unter Windows:** Apple Watch, Widgets, Live Activities, SharePlay, Haptik.

@@ -1,4 +1,5 @@
 //! Views. They read the state and emit [`Message`]s; they never change anything themselves.
+mod analysis;
 mod now_playing;
 mod pages;
 mod player;
@@ -21,7 +22,7 @@ use windows_reactor::*;
 
 use crate::app::{Message, VeloSonic};
 use crate::state::*;
-use velosonic_core::l10n::{right_to_left, t};
+use velosonic_core::l10n::{right_to_left, t, tf};
 use velosonic_core::models::Track;
 
 pub type Emit = Callback<Message>;
@@ -178,6 +179,7 @@ fn content(app: &VeloSonic, emit: &Emit) -> View {
         Page::SettingsPlayback => settings::playback_page(app, emit),
         Page::SettingsLyrics => settings::lyrics_page(app, emit),
         Page::SettingsBackup => upkeep::backup(app, emit),
+        Page::SettingsAnalysis => analysis::page(app, emit),
         Page::KeptLyricsList => upkeep::kept_list(app, emit),
         Page::KeptLyrics(file) => upkeep::kept(app, emit, file),
         Page::SettingsStorage => settings::storage_page(app, emit),
@@ -331,6 +333,19 @@ fn dialog(app: &VeloSonic, emit: &Emit) -> ContentDialog {
             .primary_button_text(t("common.action.delete"))
             .default_button(ContentDialogButton::Close)
             .content(t("settings.lyrics.cache_detail.delete_confirm_message")),
+        Some(Dialog::ClearAnalysis { only_skips: false }) => base
+            .title(t("analysis.action.delete_data"))
+            .primary_button_text(t("common.action.delete"))
+            .default_button(ContentDialogButton::Close)
+            .content(t("analysis.delete_confirm_message")),
+        Some(Dialog::ClearAnalysis { only_skips: true }) => base
+            .title(t("analysis.action.clear_skipped"))
+            .primary_button_text(t("common.action.clear"))
+            .default_button(ContentDialogButton::Close)
+            .content(tf(
+                "analysis.clear_skipped_confirm_message %lld",
+                &[&app.analysis.skipped.len().to_string()],
+            )),
         Some(Dialog::ResetArtworkApi) => base
             .title(t("settings.appearance.reset_to_default"))
             .primary_button_text(t("common.action.reset"))

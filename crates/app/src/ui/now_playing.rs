@@ -339,6 +339,7 @@ fn info_row(label: &str, value: String) -> View {
 }
 
 fn info_column(app: &VeloSonic, track: &Track) -> View {
+    let sound = app.features(track);
     let rows: Vec<View> = [
         ("player.about.album", romaji::track_album(track)),
         (
@@ -353,6 +354,16 @@ fn info_column(app: &VeloSonic, track: &Track) -> View {
         (
             "player.about.play_count",
             track.play_count.filter(|c| *c > 0).map(|c| c.to_string()),
+        ),
+        (
+            "song_info.field.bpm",
+            sound
+                .filter(|s| s.bpm > 0.0)
+                .map(|s| s.bpm.round().to_string()),
+        ),
+        (
+            "analysis.feature.key_mode",
+            sound.and_then(|s| s.key).map(|key| key.name()),
         ),
         ("player.about.comment", track.comment.clone()),
     ]

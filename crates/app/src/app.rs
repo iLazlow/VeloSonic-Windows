@@ -8,6 +8,7 @@ use std::time::{Duration, Instant};
 
 use image::ImageDecoder;
 use souvlaki::MediaControlEvent;
+use velosonic_core::analysis::{self, Features};
 use velosonic_core::api::{Client, normalize_host};
 use velosonic_core::audio::{Command, Engine, Event, Source, State, playable};
 use velosonic_core::db::Db;
@@ -25,6 +26,7 @@ use velosonic_core::settings::{
 use velosonic_core::{artwork, cache, mix, net, paths, romaji, secrets, sync};
 use windows_reactor::*;
 
+use crate::analysis::{Analysis, AnalysisStep};
 use crate::file_dialog;
 use crate::media::Media;
 use crate::memo::Memo;
@@ -173,6 +175,7 @@ pub enum Message {
     Server(ServerStep),
     Dismiss,
     Upkeep(UpkeepStep),
+    Analysis(AnalysisStep),
     CopyKeptLyrics(String),
 }
 
@@ -292,6 +295,7 @@ pub struct VeloSonic {
     pub window: usize,
     /// A backup or clean-up is running.
     pub upkeep: bool,
+    pub analysis: Analysis,
     /// Listed when their page opens.
     pub kept_lyrics: Option<Arc<Vec<KeptLyrics>>>,
     /// Counts the animated covers that arrived.
@@ -304,7 +308,34 @@ pub struct VeloSonic {
     pub engine: Engine,
     media: Media,
     events: Arc<Mutex<Receiver<External>>>,
-    events_in: Sender<External>,
+    pub events_in: Sender<External>,
+}
+
+/// By sound as the server knows it, else as the audio analysis does, else what the server
+/// suggests by artist.
+fn similar_songs(
+    seed: &Track,
+    client: Option<&Client>,
+    sonic: bool,
+    known: &HashMap<ItemKey, Features>,
+    pool: &[Track],
+    count: usize,
+) -> Vec<Track> {
+    let mut found = Vec::new();
+    if let Some(client) = client.filter(|_| sonic) {
+        found = client
+            .sonic_similar(&seed.id, count as u32)
+            .unwrap_or_default();
+    }
+    if found.is_empty() {
+        found = analysis::similar(seed, known, pool, count);
+    }
+    if let Some(client) = client.filter(|_| found.is_empty()) {
+        found = client
+            .similar_songs(&seed.id, count as u32)
+            .unwrap_or_default();
+    }
+    found
 }
 
 /// Radiant Lyrics if enabled, else the chosen source. `None` if the song was skipped meanwhile.
@@ -611,6 +642,7 @@ impl VeloSonic {
             .iter()
             .map(|t| (t.server, t.id.clone()))
             .collect();
+        self.count_analysis();
         self.revision += 1;
         self.load_covers_ahead();
     }
@@ -1127,23 +1159,10 @@ impl VeloSonic {
             .client(seed.server)
             .filter(|_| !self.settings.offline && mode == MixMode::Similar)
             .cloned();
+        let known = self.analysis.known.clone();
         let generation = self.mix_generation;
         self.mix_fetching = true;
         background(context, move || {
-            let mut similar = client.map_or_else(Vec::new, |client| {
-                let count = (limit as u32 * 2).max(20);
-                let sounding = if sonic {
-                    client.sonic_similar(&seed.id, count).unwrap_or_default()
-                } else {
-                    Vec::new()
-                };
-                if sounding.is_empty() {
-                    client.similar_songs(&seed.id, count).unwrap_or_default()
-                } else {
-                    sounding
-                }
-            });
-            similar.retain(|t| !(sfw && t.is_explicit()));
             let pool: Vec<Track> = library
                 .iter()
                 .filter(|t| t.server == seed.server && !(sfw && t.is_explicit()))
@@ -1155,6 +1174,12 @@ impl VeloSonic {
                 })
                 .cloned()
                 .collect();
+            let count = (limit * 2).max(20);
+            let mut similar = Vec::new();
+            if mode == MixMode::Similar {
+                similar = similar_songs(&seed, client.as_ref(), sonic, &known, &pool, count);
+            }
+            similar.retain(|t| !(sfw && t.is_explicit()));
             let queued: Vec<&str> = queued.iter().map(String::as_str).collect();
             Message::MixFetched(
                 generation,
@@ -1514,12 +1539,15 @@ impl VeloSonic {
         if self.about.as_ref().is_some_and(|a| a.key == key) {
             return;
         }
-        let artist = track.artist_id.clone();
+        let track = track.clone();
+        let (sonic, sfw) = (self.settings.sonic_similar, self.settings.sfw);
+        let (known, library) = (self.analysis.known.clone(), self.library.tracks.clone());
         if let Some(client) = self.client(key.0).cloned() {
             background(context, move || {
-                let mut songs = client.similar_songs(&key.1, 12).unwrap_or_default();
-                songs.retain(|s| s.id != key.1);
-                let info = artist
+                let mut songs = similar_songs(&track, Some(&client), sonic, &known, &library, 12);
+                songs.retain(|s| s.id != key.1 && !(sfw && s.is_explicit()));
+                let info = track
+                    .artist_id
                     .and_then(|id| client.artist_info(&id).ok())
                     .unwrap_or_default();
                 Message::AboutLoaded(Box::new(About {
@@ -2076,6 +2104,7 @@ impl VeloSonic {
                 self.load_remote(context)
             }
             Page::SettingsStorage => self.measure_storage(context),
+            Page::SettingsAnalysis => self.count_analysis(),
             Page::KeptLyricsList => {
                 self.kept_lyrics = None;
                 self.list_kept_lyrics(context);
@@ -2161,6 +2190,7 @@ impl VeloSonic {
                 | Dialog::ResetArtworkApi
                 | Dialog::ImportBackup(_)
                 | Dialog::DeleteKeptLyrics(_)
+                | Dialog::ClearAnalysis { .. }
         );
         if !local && !self.online() {
             return;
@@ -2169,6 +2199,7 @@ impl VeloSonic {
             Dialog::Info(..) => {}
             Dialog::ImportBackup(path) => self.import_backup(context, path),
             Dialog::DeleteKeptLyrics(file) => self.delete_kept_lyrics(&file),
+            Dialog::ClearAnalysis { only_skips } => self.clear_analysis(only_skips),
             Dialog::ResetArtworkApi => {
                 self.settings.artwork_api_url = artwork::DEFAULT_API.to_string();
                 self.settings.save();
@@ -2225,6 +2256,7 @@ impl VeloSonic {
                         let _ = std::fs::remove_file(path);
                     }
                 }
+                self.stop_analysis();
                 let _ = self.db.delete_server(id);
                 self.pages.retain(|p| *p != Page::Server(id));
                 self.playlist_sorts
@@ -2252,6 +2284,7 @@ impl VeloSonic {
                 write_json("queue_history.json", &self.queue_history);
                 self.reload_servers();
                 self.reload_library();
+                self.reload_analysis();
                 self.show_cached_remote();
                 if self.servers.is_empty() {
                     self.pages = vec![Page::Login];
@@ -2378,6 +2411,7 @@ impl Component for VeloSonic {
             window: 0,
             upkeep: false,
             kept_lyrics: None,
+            analysis: Analysis::default(),
             motion_arrived: 0,
             motion_pending: HashSet::new(),
             motion_missing: read_json("no_motion.json").unwrap_or_default(),
@@ -2390,6 +2424,7 @@ impl Component for VeloSonic {
         };
         app.reload_servers();
         app.reload_library();
+        app.reload_analysis();
         app.restore_queue();
         app.show_cached_remote();
         clear_stream_buffers();
@@ -2446,6 +2481,12 @@ impl Component for VeloSonic {
                             self.revision += 1;
                             self.announce_station();
                             self.media.playback(self.state, 0.0);
+                        }
+                        Some(External::Analyzed(generation, report)) => {
+                            self.analyzed(generation, report);
+                        }
+                        Some(External::AnalysisEnded(generation, end)) => {
+                            self.analysis_ended(generation, end);
                         }
                         Some(External::Tick) => self.flush_scrobbles(context),
                         Some(External::Cached) => {
@@ -2899,6 +2940,9 @@ impl Component for VeloSonic {
                 if self.settings.offline != on {
                     self.settings.offline = on;
                     self.save_settings();
+                    if on {
+                        self.stop_analysis();
+                    }
                     self.load_remote(context);
                     // Starts or stops with the connection.
                     self.load_covers_ahead();
@@ -3088,6 +3132,7 @@ impl Component for VeloSonic {
             Message::Server(step) => self.server_step(context, step),
             Message::Dismiss => self.notice = None,
             Message::Upkeep(step) => self.upkeep_step(context, step),
+            Message::Analysis(step) => self.analysis_step(step),
             Message::CopyKeptLyrics(file) => {
                 if let Some(text) = providers::kept_raw(&file) {
                     self.copy(&text);

@@ -1,5 +1,6 @@
 //! The playback thread. The UI only sends [`Command`]s and receives [`Event`]s.
 use std::collections::VecDeque;
+use std::path::Path;
 use std::sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering};
 use std::sync::mpsc::{self, Receiver, Sender};
 use std::sync::{Arc, Mutex};
@@ -191,6 +192,50 @@ impl Decoder {
         self.scratch.clear();
         Ok(())
     }
+}
+
+/// A piece of a song in mono, at about 22 kHz.
+pub struct Excerpt {
+    pub samples: Vec<f32>,
+    pub rate: u32,
+}
+
+/// Reads up to `seconds` of a file from `start` on, or from the beginning if it cannot jump.
+pub fn excerpt(path: &Path, start: f64, seconds: f64) -> Result<Excerpt, String> {
+    let source = Source::File(path.to_path_buf());
+    let pending = Arc::new(AtomicUsize::new(0));
+    let mut decoder = Decoder::open(&source, 1.0, &pending)?;
+    if start > 0.0 && decoder.seek(start).is_err() {
+        decoder = Decoder::open(&source, 1.0, &pending)?;
+    }
+    let (rate, channels) = (decoder.rate, decoder.channels.max(1));
+    let together = (f64::from(rate) / 22_050.0).round().max(1.0) as usize;
+    let wanted = (seconds * f64::from(rate)) as usize / together;
+    let mut samples = Vec::with_capacity(wanted);
+    let mut rest: Vec<f32> = Vec::new();
+    while samples.len() < wanted {
+        rest.append(&mut decoder.scratch);
+        let whole = rest.len() / (together * channels) * (together * channels);
+        samples.extend(
+            rest.drain(..whole)
+                .as_slice()
+                .chunks(together * channels)
+                .map(|c| c.iter().sum::<f32>() / c.len() as f32),
+        );
+        // A cut-off file ends with an error; what came before is good.
+        match decoder.decode() {
+            Ok(true) if (decoder.rate, decoder.channels) == (rate, channels) => {}
+            _ => break,
+        }
+    }
+    samples.truncate(wanted);
+    if samples.is_empty() {
+        return Err("no sound".into());
+    }
+    Ok(Excerpt {
+        samples,
+        rate: rate / together as u32,
+    })
 }
 
 /// What every output obeys, also the one that is fading out.

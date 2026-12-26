@@ -1,5 +1,6 @@
 #![windows_subsystem = "windows"]
 
+mod analysis;
 mod app;
 mod clipboard;
 mod composition;

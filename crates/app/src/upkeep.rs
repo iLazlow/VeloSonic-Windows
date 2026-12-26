@@ -50,7 +50,7 @@ fn clean_up() -> Result<usize, String> {
 impl VeloSonic {
     /// Whether the library may be replaced now.
     pub fn can_import(&self) -> bool {
-        !self.upkeep && !self.syncing && self.downloading == 0
+        !self.upkeep && !self.syncing && self.downloading == 0 && self.analysis.running.is_none()
     }
 
     pub fn upkeep_step(&mut self, context: &ComponentContext<Self>, step: UpkeepStep) {
@@ -172,6 +172,7 @@ impl VeloSonic {
             .retain(|s| self.servers.iter().any(|known| known.id == s.server));
         self.save_scrobbles();
         self.reload_library();
+        self.reload_analysis();
         self.show_cached_remote();
         self.cached = cache::keys();
         self.login = LoginForm::default();

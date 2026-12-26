@@ -6,10 +6,11 @@ use std::collections::BTreeMap;
 use std::sync::mpsc::Receiver;
 use std::time::{Duration, Instant};
 
+use velosonic_core::analysis::{Job, Outcome, analyze};
 use velosonic_core::api::Client;
 use velosonic_core::audio::{Command, Engine, Event, Source, playable};
 use velosonic_core::db::Db;
-use velosonic_core::models::Server;
+use velosonic_core::models::{Server, Track};
 use velosonic_core::sync;
 
 pub fn login() -> (Server, String) {
@@ -661,4 +662,51 @@ fn live_backup() {
     assert_eq!(other.tracks().unwrap(), db.tracks().unwrap());
     assert_eq!(other.albums().unwrap(), db.albums().unwrap());
     std::fs::remove_dir_all(&folder).unwrap();
+}
+
+/// Fetches pieces of a few well-known songs. Whether the numbers are right is for the reader.
+#[test]
+#[ignore = "needs a real server"]
+fn live_analysis() {
+    let (server, password) = login();
+    let client = Client::new(&server, &password);
+    let mut db = Db::open_in_memory().unwrap();
+    db.add_server(&server).unwrap();
+    sync::sync(&client, &mut db, &|_, _| {}).expect("sync");
+    let tracks = db.tracks().unwrap();
+    let mut found = Vec::new();
+    for (artist, title, facts) in [
+        ("Billie Eilish", "bad guy", "135, Gm"),
+        ("The Weeknd", "Blinding Lights", "171, Fm"),
+        ("Michael Jackson", "Billie Jean", "117, F#m"),
+        ("Adele", "Rolling in the Deep", "105, Cm"),
+        ("Adele", "Someone Like You", "68, A"),
+    ] {
+        let hit = tracks
+            .iter()
+            .find(|t| t.title.eq_ignore_ascii_case(title) && t.artist.contains(artist));
+        found.extend(hit.map(|track| (track.clone(), facts)));
+    }
+    let job = |track: Track| Job {
+        track,
+        local: None,
+        client: Some(client.clone()),
+    };
+    for (track, facts) in found {
+        let name = format!("{} – {}", track.artist, track.title);
+        let started = Instant::now();
+        let outcome = analyze(&job(track), || None);
+        println!("{name}: expected {facts}; {:?}", started.elapsed());
+        match outcome {
+            Outcome::Done(f) => println!("    {f:?} {:?}", f.key.map(|k| k.name())),
+            other => panic!("{other:?}"),
+        }
+    }
+    let nothing = Track {
+        id: "does-not-exist".into(),
+        ..Track::default()
+    };
+    let outcome = analyze(&job(nothing), || None);
+    println!("{outcome:?}");
+    assert!(matches!(outcome, Outcome::Unusable(_)));
 }

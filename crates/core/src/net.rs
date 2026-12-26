@@ -66,6 +66,56 @@ fn parse_stream_title(block: &[u8]) -> Option<String> {
     (!title.is_empty()).then(|| title.to_string())
 }
 
+#[derive(Clone, Debug, PartialEq)]
+pub enum FetchError {
+    /// No answer, or one that would be the same for every song.
+    Unreachable,
+    /// The server does not have this one.
+    Refused(String),
+}
+
+/// What an answer without sound means. Whoever is not let in may not blame the song.
+fn refusal(status: u16, kind: &str, body: &[u8]) -> Option<FetchError> {
+    let refused = |code: u64| Some(FetchError::Refused(format!("error {code}")));
+    match status {
+        404 | 410 | 415 => return refused(status.into()),
+        200..=299 => {}
+        _ => return Some(FetchError::Unreachable),
+    }
+    if kind.contains("json") || kind.contains("xml") {
+        let value: serde_json::Value = serde_json::from_slice(body).unwrap_or_default();
+        return match value["subsonic-response"]["error"]["code"].as_u64() {
+            // 0 is any trouble, 70 is not found; the others are about account and version.
+            Some(code @ (0 | 70)) => refused(code),
+            _ => Some(FetchError::Unreachable),
+        };
+    }
+    (body.is_empty() || kind.contains("html")).then_some(FetchError::Unreachable)
+}
+
+/// The first `limit` bytes of `url`; the rest is not waited for.
+pub fn fetch_part(url: &str, limit: u64) -> Result<Vec<u8>, FetchError> {
+    // Leftovers of a song must not end up in a connection that is used again.
+    let agent: ureq::Agent = ureq::Agent::config_builder()
+        .timeout_global(Some(Duration::from_secs(40)))
+        .timeout_connect(Some(Duration::from_secs(10)))
+        .max_idle_connections(0)
+        .http_status_as_error(false)
+        .tls_config(tls())
+        .build()
+        .into();
+    let response = agent.get(url).call().map_err(|_| FetchError::Unreachable)?;
+    let status = response.status().as_u16();
+    let kind = response.headers().get("content-type");
+    let kind = kind.and_then(|v| v.to_str().ok()).unwrap_or("").to_string();
+    let mut bytes = Vec::new();
+    let body = response.into_body().into_reader();
+    body.take(limit)
+        .read_to_end(&mut bytes)
+        .map_err(|_| FetchError::Unreachable)?;
+    refusal(status, &kind, &bytes).map_or(Ok(bytes), Err)
+}
+
 /// Writes `url` to `target`, going through a temporary file so a partial download never counts.
 pub fn download(url: &str, target: &Path) -> Result<(), String> {
     let response = downloader().get(url).call().map_err(|e| e.to_string())?;
@@ -100,6 +150,31 @@ pub fn download(url: &str, target: &Path) -> Result<(), String> {
 
 #[cfg(test)]
 mod tests {
+    use super::*;
+
+    #[test]
+    fn only_a_missing_song_is_blamed_on_the_song() {
+        let error = |code: u32| {
+            format!(r#"{{"subsonic-response":{{"status":"failed","error":{{"code":{code}}}}}}}"#)
+        };
+        let json = |code| refusal(200, "application/json", error(code).as_bytes());
+        for missing in [json(70), json(0), refusal(404, "text/plain", b"x")] {
+            assert!(matches!(missing, Some(FetchError::Refused(_))));
+        }
+        for closed in [
+            json(40),
+            json(50),
+            refusal(200, "application/json", b"odd"),
+            refusal(200, "text/html", b"<html>"),
+            refusal(200, "audio/mpeg", b""),
+            refusal(401, "text/plain", b"x"),
+            refusal(429, "text/plain", b"x"),
+            refusal(502, "text/plain", b"x"),
+        ] {
+            assert_eq!(closed, Some(FetchError::Unreachable));
+        }
+        assert_eq!(refusal(200, "audio/mpeg", b"ID3"), None);
+    }
     #[test]
     fn stream_titles_may_contain_quotes() {
         assert_eq!(
