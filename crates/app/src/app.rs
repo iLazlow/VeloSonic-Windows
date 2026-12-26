@@ -1,6 +1,6 @@
 //! Application state and everything that changes it.
 use std::cell::{Cell, RefCell};
-use std::collections::{HashMap, HashSet, VecDeque};
+use std::collections::{HashMap, HashSet};
 use std::path::PathBuf;
 use std::rc::Rc;
 use std::sync::atomic::{AtomicUsize, Ordering};
@@ -20,7 +20,7 @@ use velosonic_core::l10n::t;
 use velosonic_core::log;
 use velosonic_core::lyrics::Lyrics;
 use velosonic_core::models::*;
-use velosonic_core::playlist_sort::{self, PlaylistSort};
+use velosonic_core::playlist_sort::{self, LikedSort, PlaylistSort};
 use velosonic_core::providers::{self, KeptLyrics, RadiantOptions};
 use velosonic_core::queue::{Queue, Repeat, without_explicit};
 use velosonic_core::scrobbles::{self, Scrobble};
@@ -31,6 +31,8 @@ use velosonic_core::{artwork, cache, mix, net, paths, romaji, secrets, sync};
 use windows_reactor::*;
 
 use crate::analysis::{Analysis, AnalysisStep};
+use crate::collections::{self, Collection, CollectionAction};
+use crate::dates;
 use crate::debug::{Debug, DebugStep};
 use crate::file_dialog;
 use crate::kept::SongDetails;
@@ -43,6 +45,7 @@ use crate::playlist_tools::{
 use crate::server_tools::{ServerDetail, ServerStep, ShareEdit, ShareForm, ShareKind};
 use crate::shell;
 use crate::state::*;
+use crate::transfers::{TransferStep, Transfers};
 use crate::ui;
 use crate::ui::backdrop;
 use crate::ui::moving::{self, Place};
@@ -78,7 +81,14 @@ pub enum Message {
     /// The server refused a rating; holds the one before.
     RateFailed(ItemKey, u8, String),
     DownloadAll(Arc<Vec<Track>>),
-    Downloaded(Box<Track>, Result<PathBuf, String>),
+    Transfer(TransferStep),
+    /// An entry of an album's or playlist's context menu.
+    Collection(Collection, CollectionAction),
+    /// The songs it needs have been fetched.
+    Collected(Collection, CollectionAction, Result<Vec<Track>, String>),
+    SortLiked(LikedSort),
+    /// Leaves a server's songs out of the liked ones, or shows them again.
+    HideLiked(i64),
 
     TogglePlay,
     Next,
@@ -103,6 +113,8 @@ pub enum Message {
     RadiantSparkles(bool),
     LyricsSource(usize),
     ToggleLyrics,
+    /// Shows the player with the lyrics.
+    OpenLyrics,
 
     Search(String),
     ScrollShelf(&'static str, f64),
@@ -116,8 +128,9 @@ pub enum Message {
     PickCover,
     CoverPicked(Option<PathBuf>),
     SortPlaylist(i64, String, PlaylistSort),
-    /// The playlist and whether the server took the changes.
-    PlaylistSaved(i64, String, Result<(), String>),
+    /// The playlist and whether the server took the changes; with a new cover its id and a
+    /// copy of the picture.
+    PlaylistSaved(i64, String, Result<Option<(String, PathBuf)>, String>),
     DialogClosed(ContentDialogResult),
 
     ReplayGain(usize),
@@ -233,9 +246,15 @@ pub struct VeloSonic {
     pub starred: HashSet<ItemKey>,
     pub playlist: Option<Playlist>,
     pub downloads: HashSet<ItemKey>,
-    pub downloading: usize,
-    pub download_queue: VecDeque<Track>,
-    pub active_download: Option<ItemKey>,
+    pub transfers: Transfers,
+    /// Covers chosen here since the start. The server may keep the id, and needs a while.
+    fresh_covers: HashMap<ItemKey, PathBuf>,
+    pub pinned: HashSet<ItemKey>,
+    pub liked_sort: LikedSort,
+    /// Servers left out of the liked songs.
+    pub liked_hidden: HashSet<i64>,
+    /// Whether music is sounding, for the bars in the lists.
+    pub sounding: Rc<Cell<bool>>,
     /// File keys of the songs in the stream cache.
     pub cached: HashSet<String>,
     /// What the playing web radio announces.
@@ -303,6 +322,8 @@ pub struct VeloSonic {
     /// Bumped when a mix still being fetched no longer belongs to the queue.
     mix_generation: u64,
     mix_fetching: bool,
+    /// The queue began as an instant mix.
+    instant_mix: bool,
     /// The queue ran out: play on as soon as the mix is there.
     mix_wanted: bool,
     /// An index-based playlist edit is on its way; another one would hit the wrong song.
@@ -512,8 +533,26 @@ impl VeloSonic {
         } else {
             client.cover_url(id, 320)
         };
+        if !self.fresh_covers.is_empty()
+            && let Some(path) = self.fresh_covers.get(&(server, id.to_string()))
+        {
+            return Some((url, path.clone()));
+        }
         let path = paths::artwork_dir().join(paths::file_key(server, id));
         Some((url, path))
+    }
+
+    pub fn known_album(&self, server: i64, id: &str) -> Option<&Album> {
+        let home = &self.remote.home;
+        self.library
+            .albums
+            .iter()
+            .chain(&home.newest)
+            .chain(&home.recent)
+            .chain(&home.frequent)
+            .chain(&home.random)
+            .chain(&self.remote.starred.albums)
+            .find(|a| a.server == server && a.id == id)
     }
 
     /// What a cover can show moving. The web service only counts where one picture is the
@@ -542,7 +581,7 @@ impl VeloSonic {
     }
 
     /// Asks the web service for an animated cover of the song's album, once.
-    fn find_motion(&mut self, context: &ComponentContext<Self>, track: &Track) {
+    pub fn find_motion(&mut self, context: &ComponentContext<Self>, track: &Track) {
         let settings = &self.settings;
         let Some(album) = track
             .album_id
@@ -933,15 +972,32 @@ impl VeloSonic {
                 .update_playlist(&id, &name, public)
                 .map_err(|e| e.to_string())
                 .and_then(|()| {
-                    let Some(image) = image else { return Ok(()) };
+                    let Some(image) = image else {
+                        return Ok(None);
+                    };
                     let jpeg = cover_jpeg(&image)?;
                     let password = account
                         .and_then(|(host, user)| secrets::load(&host, &user))
                         .ok_or("no password stored")?;
                     client
                         .upload_playlist_image(&id, &password, &jpeg)
-                        .map_err(|e| e.to_string())
+                        .map_err(|e| e.to_string())?;
+                    // Shown from here at once: the server takes a while to prepare it. A new
+                    // file name, as pictures are remembered by theirs.
+                    let playlists = client.playlists().unwrap_or_default();
+                    let now = playlists.into_iter().find(|p| p.id == id);
+                    let Some(cover) = now.and_then(|p| p.cover_art) else {
+                        return Ok(None);
+                    };
+                    let key = paths::file_key(server, &cover);
+                    let _ = std::fs::write(paths::artwork_dir().join(&key), &jpeg);
+                    let copy = paths::stream_dir().join(format!("{key}-{}", dates::now_millis()));
+                    let written = std::fs::write(&copy, &jpeg).is_ok();
+                    Ok(written.then_some((cover, copy)))
                 });
+            if let Err(e) = &result {
+                log::write(|| format!("[Playlist] could not be saved: {e}"));
+            }
             Message::PlaylistSaved(server, id, result)
         });
     }
@@ -1178,7 +1234,9 @@ impl VeloSonic {
     // ---- continuous playback --------------------------------------------
 
     fn continues(&self) -> bool {
-        self.settings.continuous && self.queue.repeat == Repeat::Off && self.radio.is_none()
+        (self.settings.continuous || self.instant_mix)
+            && self.queue.repeat == Repeat::Off
+            && self.radio.is_none()
     }
 
     /// The queue changed under a mix that may still be on its way.
@@ -1211,7 +1269,10 @@ impl VeloSonic {
         let Some(seed) = self.queue.current().cloned() else {
             return;
         };
-        let mode = self.settings.continuous_mode;
+        let mode = match self.instant_mix {
+            true => MixMode::Similar,
+            false => self.settings.continuous_mode,
+        };
         let limit = self.settings.mix_limit as usize;
         let sonic = self.settings.sonic_similar;
         let sfw = self.settings.sfw;
@@ -1476,6 +1537,7 @@ impl VeloSonic {
             self.remember_queue();
         }
         self.drop_mix();
+        self.instant_mix = false;
         self.queue.replace(tracks, index);
         self.queue_origin = origin;
         write_json("queue_origin.json", &self.queue_origin);
@@ -1497,18 +1559,52 @@ impl VeloSonic {
     fn origin(&self) -> Option<Origin> {
         match self.page() {
             Page::Album(server, id) => self
-                .library
-                .albums
-                .iter()
-                .find(|a| a.server == *server && a.id == *id)
+                .known_album(*server, id)
                 .map(|a| Origin::Album(a.display_name().to_string())),
             Page::Playlist(server, id) => self
                 .playlist
                 .as_ref()
                 .filter(|p| p.server == *server && p.id == *id)
                 .map(|p| Origin::Playlist(p.name.clone())),
+            Page::Liked => Some(Origin::Playlist(t("playlists.liked_songs").to_string())),
             _ => None,
         }
+    }
+
+    /// Plays these songs, all of them from the first or in random order.
+    pub fn play_list(
+        &mut self,
+        context: &ComponentContext<Self>,
+        tracks: Vec<Track>,
+        shuffled: bool,
+        origin: Option<Origin>,
+    ) {
+        let (tracks, _) = self.playable(tracks, 0);
+        if tracks.is_empty() {
+            return;
+        }
+        let start = if shuffled {
+            self.queue.shuffle = true;
+            rand_index(tracks.len())
+        } else {
+            0
+        };
+        self.replace_queue(tracks, start, origin);
+        self.start_current(context, true);
+    }
+
+    pub fn add_to_queue(&mut self, tracks: Vec<Track>, next: bool) {
+        if next {
+            // Each goes right behind the current song.
+            for track in tracks.into_iter().rev() {
+                self.queue.play_next(track);
+            }
+        } else {
+            tracks.into_iter().for_each(|t| self.queue.append(t));
+        }
+        self.prepare_next();
+        self.save_queue();
+        self.revision += 1;
     }
 
     fn restore_from_history(&mut self, context: &ComponentContext<Self>, index: usize) {
@@ -1529,17 +1625,18 @@ impl VeloSonic {
     }
 
     /// Notes the playlist whose page the music was started from.
-    fn remember_playlist(&mut self) {
-        let Page::Playlist(server, id) = self.page() else {
+    fn remember_open_playlist(&mut self) {
+        let Page::Playlist(server, id) = self.page().clone() else {
             return;
         };
-        let Some(playlist) = self
-            .playlist
-            .as_ref()
-            .filter(|p| p.server == *server && p.id == *id)
-        else {
-            return;
-        };
+        let open = self.playlist.take_if(|p| p.server == server && p.id == id);
+        if let Some(playlist) = open {
+            self.remember_playlist(&playlist);
+            self.playlist = Some(playlist);
+        }
+    }
+
+    pub fn remember_playlist(&mut self, playlist: &Playlist) {
         let entry = RecentPlaylist {
             server: playlist.server,
             id: playlist.id.clone(),
@@ -1888,6 +1985,7 @@ impl VeloSonic {
                     log::write(|| format!("[Player] {state:?} at {:.1} s", self.position));
                 }
                 self.state = state;
+                self.sounding.set(state == State::Playing);
                 if paused {
                     self.save_queue_to_server();
                 }
@@ -1973,50 +2071,6 @@ impl VeloSonic {
 
     // ---- downloads ------------------------------------------------------
 
-    pub fn enqueue_download(&mut self, context: &ComponentContext<Self>, track: Track) {
-        let key = (track.server, track.id.clone());
-        let waiting = |t: &Track| t.id == track.id && t.server == track.server;
-        if self.downloads.contains(&key)
-            || self.active_download.as_ref() == Some(&key)
-            || self.download_queue.iter().any(waiting)
-        {
-            return;
-        }
-        self.download_queue.push_back(track);
-        self.downloading = self.download_queue.len() + usize::from(self.active_download.is_some());
-        self.revision += 1;
-        self.next_download(context);
-    }
-
-    fn next_download(&mut self, context: &ComponentContext<Self>) {
-        if self.active_download.is_some() || self.settings.offline {
-            return;
-        }
-        let Some(track) = self.download_queue.pop_front() else {
-            return;
-        };
-        let Some(client) = self.client(track.server) else {
-            return;
-        };
-        let (format, suffix, kbps) = match self.settings.download_format.as_deref() {
-            Some(format) => (format, format, self.settings.download_kbps),
-            None if playable(track.suffix.as_deref()) => {
-                ("raw", track.suffix.as_deref().unwrap_or("audio"), None)
-            }
-            None => ("mp3", "mp3", None),
-        };
-        let url = client.stream_url(&track.id, Some(format), kbps);
-        let file = paths::downloads_dir().join(format!(
-            "{}.{suffix}",
-            paths::file_key(track.server, &track.id)
-        ));
-        self.active_download = Some((track.server, track.id.clone()));
-        background(context, move || {
-            let result = net::download(&url, &file).map(|()| file);
-            Message::Downloaded(Box::new(track), result)
-        });
-    }
-
     fn track_menu(&mut self, context: &ComponentContext<Self>, track: Track, action: TrackAction) {
         match action {
             TrackAction::PlayNext | TrackAction::Enqueue if self.blocked(&track) => {}
@@ -2034,13 +2088,14 @@ impl VeloSonic {
                 self.toggle_star(context, StarKind::Track, track.server, track.id)
             }
             TrackAction::Rate(stars) => self.rate(context, (track.server, track.id), stars),
-            TrackAction::Download => self.enqueue_download(context, track),
+            TrackAction::Download => self.enqueue_downloads(context, [track]),
+            TrackAction::Mix => self.instant_mix(context, track),
             TrackAction::RemoveDownload => {
                 if let Ok(Some(path)) = self.db.download_path(&track) {
                     let _ = std::fs::remove_file(path);
                 }
                 let _ = self.db.remove_download(&track);
-                self.release_playlists_with(track.server, &track.id);
+                self.release_playlists_with(&HashSet::from([(track.server, track.id.clone())]));
                 self.downloads.remove(&(track.server, track.id));
                 self.revision += 1;
             }
@@ -2067,7 +2122,7 @@ impl VeloSonic {
                 }
                 let id = track.id;
                 self.server_call(context, track.server, move |c| {
-                    c.add_to_playlist(&playlist, &id)
+                    c.add_to_playlist(&playlist, &[&id])
                 });
             }
             TrackAction::RemoveFromPlaylist(index) => {
@@ -2097,7 +2152,7 @@ impl VeloSonic {
         }
     }
 
-    fn toggle_star(
+    pub fn toggle_star(
         &mut self,
         context: &ComponentContext<Self>,
         kind: StarKind,
@@ -2114,6 +2169,7 @@ impl VeloSonic {
         } else {
             self.starred.remove(&key);
         }
+        self.show_star(kind, server, &id, on);
         self.revision += 1;
         let param = match kind {
             StarKind::Track => "id",
@@ -2121,6 +2177,53 @@ impl VeloSonic {
             StarKind::Artist => "artistId",
         };
         self.server_call(context, server, move |c| c.set_star(param, &id, on));
+    }
+
+    /// Brings the lists of favourites up to date without asking the server.
+    fn show_star(&mut self, kind: StarKind, server: i64, id: &str, on: bool) {
+        let lists = &mut self.remote.starred;
+        match kind {
+            StarKind::Track => lists.tracks.retain(|t| !(t.server == server && t.id == id)),
+            StarKind::Album => lists.albums.retain(|a| !(a.server == server && a.id == id)),
+            StarKind::Artist => lists
+                .artists
+                .retain(|a| !(a.server == server && a.id == id)),
+        }
+        if on {
+            match kind {
+                StarKind::Track => {
+                    let same = |t: &&Track| t.server == server && t.id == id;
+                    let known = self.library.tracks.iter().find(same);
+                    if let Some(track) = known.or_else(|| self.queue.tracks().find(same)) {
+                        lists.tracks.push(Track {
+                            starred: Some(dates::now_utc()),
+                            ..track.clone()
+                        });
+                    }
+                }
+                StarKind::Album => {
+                    let album = self.known_album(server, id).cloned();
+                    self.remote.starred.albums.extend(album);
+                }
+                StarKind::Artist => {
+                    let same = |a: &&Artist| a.server == server && a.id == id;
+                    let artist = self.library.artists.iter().find(same).cloned();
+                    lists.artists.extend(artist);
+                }
+            }
+        }
+        write_json("remote.json", &self.remote);
+    }
+
+    /// Plays a song and then others like it, whether or not music otherwise goes on by itself.
+    fn instant_mix(&mut self, context: &ComponentContext<Self>, seed: Track) {
+        if self.blocked(&seed) {
+            return;
+        }
+        self.replace_queue(vec![seed], 0, None);
+        self.instant_mix = true;
+        self.start_current(context, true);
+        self.fill_mix(context);
     }
 
     fn rate(&mut self, context: &ComponentContext<Self>, key: ItemKey, stars: u8) {
@@ -2180,7 +2283,7 @@ impl VeloSonic {
                 self.playlist = None;
                 self.load_playlist(context, *server, id.clone());
             }
-            Page::Home | Page::Favorites | Page::Playlists | Page::Radio => {
+            Page::Home | Page::Favorites | Page::Liked | Page::Playlists | Page::Radio => {
                 self.load_remote(context)
             }
             Page::SettingsStorage => self.measure_storage(context),
@@ -2278,6 +2381,7 @@ impl VeloSonic {
                 | Dialog::DeleteKeptLyrics(_)
                 | Dialog::ClearAnalysis { .. }
                 | Dialog::ClearLogs
+                | Dialog::CancelDownloads
                 | Dialog::EditRow
                 | Dialog::SaveRow
                 | Dialog::Song(_)
@@ -2326,6 +2430,23 @@ impl VeloSonic {
                 public,
                 image,
             } => self.save_playlist(context, server, id, name, public, image),
+            Dialog::CancelDownloads => self.transfer_step(context, TransferStep::Cancel),
+            Dialog::AddToPlaylist {
+                server,
+                songs,
+                chosen,
+            } => {
+                let playlist = self
+                    .open_playlists(server)
+                    .get(chosen)
+                    .map(|p| p.id.clone());
+                if let Some(playlist) = playlist {
+                    self.server_call(context, server, move |c| {
+                        let songs: Vec<&str> = songs.iter().map(String::as_str).collect();
+                        c.add_to_playlist(&playlist, &songs)
+                    });
+                }
+            }
             Dialog::DeletePlaylist(server, id, _) => {
                 self.playlist_sorts.remove(&format!("{server}:{id}"));
                 self.kept_changes += 1;
@@ -2339,7 +2460,14 @@ impl VeloSonic {
                 self.recent_playlists
                     .retain(|p| !(p.server == server && p.id == id));
                 write_json("recent.json", &self.recent_playlists);
-                self.open(context, Page::Playlists);
+                if self.pinned.remove(&(server, id.clone())) {
+                    self.save_pins();
+                }
+                self.revision += 1;
+                // Its own page has nothing left to show.
+                if *self.page() == Page::Playlist(server, id.clone()) {
+                    self.open(context, Page::Playlists);
+                }
                 self.server_call(context, server, move |c| c.delete_playlist(&id));
             }
             Dialog::DeleteServer(id, _) => {
@@ -2455,9 +2583,12 @@ impl Component for VeloSonic {
             starred: HashSet::new(),
             playlist: None,
             downloads: HashSet::new(),
-            downloading: 0,
-            download_queue: VecDeque::new(),
-            active_download: None,
+            transfers: Transfers::default(),
+            fresh_covers: HashMap::new(),
+            pinned: collections::pins(),
+            liked_sort: LikedSort::default(),
+            liked_hidden: HashSet::new(),
+            sounding: Rc::default(),
             cached: cache::keys(),
             radio_title: None,
             radio_generation: Arc::default(),
@@ -2509,6 +2640,7 @@ impl Component for VeloSonic {
             scrobbled: false,
             mix_generation: 0,
             mix_fetching: false,
+            instant_mix: false,
             mix_wanted: false,
             playlist_busy: false,
             playlist_sorts: read_json("playlist_sort.json").unwrap_or_default(),
@@ -2590,6 +2722,9 @@ impl Component for VeloSonic {
                         Some(External::Media(event)) => self.media_event(context, event),
                         Some(External::SyncProgress(done, total)) => {
                             self.sync_progress = (done, total);
+                        }
+                        Some(External::DownloadProgress(number, done, total)) => {
+                            self.transfers.progress(number, done, total);
                         }
                         Some(External::RadioTitle(generation, title))
                             if generation == self.radio_generation.load(Ordering::Relaxed)
@@ -2726,7 +2861,7 @@ impl Component for VeloSonic {
             Message::Play(tracks, index) => {
                 let (tracks, index) = self.playable(tracks.to_vec(), index);
                 if !tracks.is_empty() {
-                    self.remember_playlist();
+                    self.remember_open_playlist();
                     self.replace_queue(tracks, index, self.origin());
                     self.start_current(context, true);
                 }
@@ -2734,7 +2869,7 @@ impl Component for VeloSonic {
             Message::PlayShuffled(tracks) => {
                 let (tracks, _) = self.playable(tracks.to_vec(), 0);
                 if !tracks.is_empty() {
-                    self.remember_playlist();
+                    self.remember_open_playlist();
                     let start = rand_index(tracks.len());
                     self.queue.shuffle = true;
                     self.replace_queue(tracks, start, self.origin());
@@ -2751,28 +2886,28 @@ impl Component for VeloSonic {
             }
             Message::DownloadAll(tracks) => {
                 self.keep_open_playlist();
-                for track in tracks.iter() {
-                    self.enqueue_download(context, track.clone());
-                }
+                self.enqueue_downloads(context, tracks.iter().cloned());
             }
-            Message::Downloaded(track, result) => {
-                self.active_download = None;
+            Message::Transfer(step) => self.transfer_step(context, step),
+            Message::Collection(item, action) => self.collection(context, item, action),
+            Message::Collected(item, action, tracks) => match tracks {
+                Ok(tracks) => self.collected(context, item, action, tracks),
+                Err(e) => self.notice = Some(e),
+            },
+            Message::SortLiked(sort) => {
+                self.liked_sort = sort;
                 self.revision += 1;
-                log::write(|| {
-                    let outcome = result.as_ref().map_or_else(|e| e.as_str(), |_| "done");
-                    format!("[Download] {}: {outcome}", track.title)
-                });
-                match result {
-                    Ok(path) => {
-                        let _ = self.db.set_download(&track, &path.to_string_lossy());
-                        self.downloads.insert((track.server, track.id.clone()));
-                        self.revision += 1;
-                        self.find_motion(context, &track);
-                    }
-                    Err(e) => self.notice = Some(format!("{}: {e}", track.title)),
+            }
+            Message::HideLiked(server) => {
+                if !self.liked_hidden.remove(&server) {
+                    self.liked_hidden.insert(server);
                 }
-                self.downloading = self.download_queue.len();
-                self.next_download(context);
+                self.revision += 1;
+            }
+            Message::OpenLyrics => {
+                self.settings.show_lyrics = true;
+                self.settings.save();
+                self.open(context, Page::NowPlaying);
             }
 
             Message::TogglePlay => self.toggle_play(context),
@@ -2941,8 +3076,13 @@ impl Component for VeloSonic {
                 self.revision += 1;
             }
             Message::PlaylistSaved(server, id, result) => {
-                if result.is_err() {
-                    self.notice = Some(t("playlists.edit_failed").into());
+                match result {
+                    Ok(Some((cover, file))) => {
+                        self.fresh_covers.insert((server, cover), file);
+                        self.revision += 1;
+                    }
+                    Ok(None) => {}
+                    Err(e) => self.notice = Some(format!("{} ({e})", t("playlists.edit_failed"))),
                 }
                 // Brings the new cover, or the old name if the server refused.
                 self.load_remote(context);
@@ -2951,7 +3091,9 @@ impl Component for VeloSonic {
                 }
             }
             Message::DialogServer(index) => {
-                if let Some(Dialog::NewPlaylist { server, .. }) = &mut self.dialog
+                if let Some(Dialog::AddToPlaylist { chosen, .. }) = &mut self.dialog {
+                    *chosen = index;
+                } else if let Some(Dialog::NewPlaylist { server, .. }) = &mut self.dialog
                     && let Some(chosen) = self.servers.get(index)
                 {
                     *server = chosen.id;

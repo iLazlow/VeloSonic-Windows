@@ -5,7 +5,7 @@ use serde_json::Value;
 use velosonic_core::db::Db;
 use velosonic_core::kept::{self, Checked};
 use velosonic_core::l10n::{t, tf};
-use velosonic_core::models::Track;
+use velosonic_core::models::{Playlist, Track};
 use velosonic_core::{cache, log};
 use windows_reactor::ComponentContext;
 
@@ -43,21 +43,27 @@ impl VeloSonic {
 
     /// The open playlist is downloaded as a whole from now on.
     pub fn keep_open_playlist(&mut self) {
-        if let Page::Playlist(server, id) = self.page().clone()
-            && self.kept_playlists.insert((server, id))
-        {
+        if let Page::Playlist(server, id) = self.page().clone() {
+            self.keep_playlist((server, id));
+        }
+    }
+
+    pub fn keep_playlist(&mut self, playlist: ItemKey) {
+        if self.kept_playlists.insert(playlist) {
             self.save_kept();
         }
     }
 
     /// Whoever removes a song from this PC does not want it to come back with its playlist.
-    pub fn release_playlists_with(&mut self, server: i64, song: &str) {
+    pub fn release_playlists_with(&mut self, songs: &HashSet<ItemKey>) {
         self.kept_changes += 1;
         let before = self.kept_playlists.len();
         self.kept_playlists.retain(|key| {
-            key.0 != server
-                || read_json::<velosonic_core::models::Playlist>(&playlist_file(key.0, &key.1))
-                    .is_none_or(|p| p.entry.iter().all(|t| t.id != song))
+            !songs.iter().any(|song| song.0 == key.0)
+                || read_json::<Playlist>(&playlist_file(key.0, &key.1)).is_none_or(|p| {
+                    let mut entries = p.entry.into_iter();
+                    entries.all(|t| !songs.contains(&(key.0, t.id)))
+                })
         });
         if self.kept_playlists.len() != before {
             self.save_kept();
@@ -142,9 +148,7 @@ impl VeloSonic {
             write_json(&playlist_file(playlist.server, &playlist.id), &playlist);
         }
         let missing = found.missing.len();
-        for track in found.missing {
-            self.enqueue_download(context, track);
-        }
+        self.enqueue_downloads(context, found.missing);
         self.revision += 1;
         if !asked {
             return;

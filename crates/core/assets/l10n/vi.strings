@@ -870,3 +870,4 @@
 "windows.eq.vocal_boost" = "Tăng giọng hát";
 "windows.open_folder" = "Mở thư mục";
 "windows.enter_password" = "Nhập mật khẩu";
+"windows.lyrics_hint" = "Hiển thị lời bài hát chạy theo nhạc trong trình phát lớn. Bong bóng thoại trên thanh phát sẽ mở trực tiếp.";

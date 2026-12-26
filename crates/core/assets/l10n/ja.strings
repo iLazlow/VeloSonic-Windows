@@ -870,3 +870,4 @@
 "windows.eq.vocal_boost" = "ボーカル強調";
 "windows.open_folder" = "フォルダを開く";
 "windows.enter_password" = "パスワードを入力";
+"windows.lyrics_hint" = "大きなプレーヤーに、音楽に合わせて進む歌詞を表示します。再生バーの吹き出しからすぐに開けます。";

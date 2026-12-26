@@ -870,3 +870,4 @@
 "windows.eq.vocal_boost" = "Pojačani vokal";
 "windows.open_folder" = "Otvori mapu";
 "windows.enter_password" = "Unesi lozinku";
+"windows.lyrics_hint" = "Prikazuje u velikom playeru tekst koji prati glazbu. Oblačić u traci za reprodukciju otvara ga izravno.";

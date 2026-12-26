@@ -395,7 +395,7 @@ pub fn page(app: &VeloSonic, emit: &Emit) -> View {
                 t("settings.playback"),
                 Page::SettingsPlayback,
             ),
-            link(emit, "\u{E8D2}", t("settings.lyrics"), Page::SettingsLyrics),
+            link(emit, "\u{E90A}", t("settings.lyrics"), Page::SettingsLyrics),
             link(
                 emit,
                 "\u{E74E}",
@@ -659,7 +659,7 @@ pub fn lyrics_page(app: &VeloSonic, emit: &Emit) -> View {
     let mut rows = vec![
         card(
             t("settings.lyrics"),
-            "",
+            t("windows.lyrics_hint"),
             switch(settings.show_lyrics, emit, Message::ShowLyrics),
         ),
         section(t("settings.lyrics.radiant_lyrics")),

@@ -1,7 +1,7 @@
 //! Days as `yyyy-MM-dd`, in local time, and what the date picker makes of them.
 use velosonic_core::smart::parse_date;
 use windows::Win32::Foundation::{FILETIME, SYSTEMTIME};
-use windows::Win32::System::SystemInformation::GetLocalTime;
+use windows::Win32::System::SystemInformation::{GetLocalTime, GetSystemTime};
 use windows::Win32::System::Time::{
     FileTimeToSystemTime, SystemTimeToFileTime, SystemTimeToTzSpecificLocalTime,
     TzSpecificLocalTimeToSystemTime,
@@ -10,6 +10,16 @@ use windows_reactor::DateTime;
 
 fn text(time: &SYSTEMTIME) -> String {
     format!("{:04}-{:02}-{:02}", time.wYear, time.wMonth, time.wDay)
+}
+
+/// The time as servers write it, in UTC.
+pub fn now_utc() -> String {
+    let time = unsafe { GetSystemTime() };
+    let day = text(&time);
+    format!(
+        "{day}T{:02}:{:02}:{:02}Z",
+        time.wHour, time.wMinute, time.wSecond
+    )
 }
 
 pub fn today() -> String {

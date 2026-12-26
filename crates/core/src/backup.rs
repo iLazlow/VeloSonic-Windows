@@ -16,7 +16,7 @@ const SETTINGS: &str = "settings.json";
 const PLAYLIST_SORT: &str = "playlist_sort.json";
 /// What else belongs into a backup. Waiting scrobbles do not: an older state would report
 /// listens a second time.
-const FILES: [&str; 8] = [
+const FILES: [&str; 9] = [
     SETTINGS,
     PLAYLIST_SORT,
     "queue.json",
@@ -25,6 +25,7 @@ const FILES: [&str; 8] = [
     "recent.json",
     "remote.json",
     "kept_playlists.json",
+    "pinned_playlists.json",
 ];
 /// Where the word-timed lyrics are, and what the names of opened playlists begin with. Behind
 /// both follow the server, a dash and the item.
@@ -457,6 +458,7 @@ mod tests {
         })
         .unwrap();
         fs::write(old.join("kept_playlists.json"), r#"[[1,"p"],[2,"q"]]"#).unwrap();
+        fs::write(old.join("pinned_playlists.json"), r#"[[1,"p"]]"#).unwrap();
         fs::write(
             old.join("playlist-1-aa.json"),
             r#"{"server":1,"entry":[{"server":1,"id":"s"}]}"#,
@@ -542,6 +544,7 @@ mod tests {
             read("kept_playlists.json"),
             serde_json::json!([[3, "p"], [1, "q"]])
         );
+        assert_eq!(read("pinned_playlists.json"), serde_json::json!([[3, "p"]]));
         assert_eq!(
             read("playlist-3-aa.json"),
             serde_json::json!({"server":3,"entry":[{"server":3,"id":"s"}]})

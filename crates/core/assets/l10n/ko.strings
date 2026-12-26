@@ -870,3 +870,4 @@
 "windows.eq.vocal_boost" = "보컬 강조";
 "windows.open_folder" = "폴더 열기";
 "windows.enter_password" = "비밀번호 입력";
+"windows.lyrics_hint" = "큰 플레이어에 음악을 따라가는 가사를 표시합니다. 재생 막대의 말풍선으로 바로 열 수 있습니다.";

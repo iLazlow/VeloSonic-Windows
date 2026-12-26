@@ -86,7 +86,12 @@ Mediensteuerung beim Namen nennt.
 
 **Playlists:** Eigene Playlists lassen sich umbenennen, öffentlich schalten und mit einem Coverbild
 versehen (das Cover geht über die Navidrome-API). Die Sortierung nach Titel oder Länge gilt nur für
-die Ansicht; auf dem Server bleibt die Reihenfolge.
+die Ansicht; auf dem Server bleibt die Reihenfolge. Ein neues Cover zeigt die App sofort, auch wenn der Server es noch nicht ausliefert.
+Ganz vorne stehen die **Lieblingssongs**: alle favorisierten Titel wie eine Playlist, nach Datum, Titel, Künstler oder Länge sortierbar.
+Angeheftete Playlists folgen direkt danach. Das Anheften gilt für diesen PC und ist im Backup enthalten.
+
+**Rechtsklick-Menüs:** Titel, Alben und Playlists lassen sich darüber abspielen, einreihen, herunterladen und teilen. Bei Titeln startet
+„Instant Mix“ den Titel und spielt danach ähnliche weiter; bei Playlists gibt es Anheften, Bearbeiten und Löschen.
 
 **Smart Playlists** (nur Navidrome): Playlists → „Smart Playlist“, oder „Bearbeiten“ bei einer eigenen.
 Regeln, die der Editor nicht darstellen kann (etwa verschachtelte Gruppen), zeigt er als Text an und
@@ -197,6 +202,10 @@ steht dort nur, was die Bibliothek kennt.
 Einmal je App-Start lädt die App fehlende und neu hinzugekommene Titel nach, wie auf iOS. Von Hand geht es unter Einstellungen → Speicher.
 Wer einen Titel daraus vom PC entfernt oder alle Downloads löscht, beendet das. Ein Backup bringt seine Liste mit: Nach dem Einlesen lädt die App die Titel dieser Playlists nach, die hier fehlen.
 
+**Download-Warteschlange:** Die Karte auf der Startseite zeigt den Fortschritt und die geschätzte Restzeit. Ein Klick darauf (oder der Knopf unter
+„Downloads“) öffnet die Liste mit laufendem, wartenden, fehlgeschlagenen und fertigen Titeln; Fehlgeschlagene lassen sich erneut versuchen.
+Beim Abbrechen lädt die App die betroffenen Playlists auch später nicht von selbst nach. Nach einem Neustart ist die Liste leer.
+
 **Aufräumen:** Einstellungen → Speicher → Verwaiste Dateien bereinigen löscht Dateien, die zu keinem Download und keinem
 eingerichteten Server gehören, sowie Reste abgebrochener Downloads. Dateien der letzten zehn Minuten bleiben liegen.
 
@@ -249,11 +258,11 @@ Server-Badges und Romaji auf dem Bildschirm (geprüft ist das Abrufen der Romaji
 der Spotify-Import mit echten Zugangsdaten (nur gegen nachgestellte Antworten),
 der Server-Scan und die Admin-Ansicht (das Testkonto ist kein Admin),
 Anlegen von Freigaben, Smart Playlists und EQ-Voreinstellungen sowie Bewerten über die Oberfläche,
-die meisten Einträge der Rechtsklick-Menüs an Titeln,
+fehlgeschlagene Downloads samt „Erneut versuchen“, Bearbeiten/Löschen einer Playlist und „Zur Playlist hinzufügen“ eines Albums über das Rechtsklick-Menü, das sofort gezeigte Playlist-Cover,
 Wechsel des Ausgabegeräts, die physischen Medientasten (geprüft ist die Windows-Schnittstelle
 dahinter).
 
-**Fehlt noch:** Bearbeiten und Tabellensuche im Datenbank-Viewer, Protokoll auf der Anmeldeseite.
+**Fehlt noch:** Suche innerhalb der Lieblingssongs, „App-Link kopieren“ (iOS).
 
 **Nicht relevant unter Windows:** Apple Watch, Widgets, Live Activities, SharePlay, Haptik.
 

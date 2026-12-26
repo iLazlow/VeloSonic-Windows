@@ -456,9 +456,7 @@ impl Client {
             None => object::<Playlist>(&body, "playlist")?.id,
         };
         for batch in batches {
-            let mut form = vec![("playlistId", id.as_str())];
-            form.extend(batch.iter().map(|s| ("songIdToAdd", *s)));
-            self.post("updatePlaylist", form)?;
+            self.add_to_playlist(&id, batch)?;
         }
         Ok(id)
     }
@@ -496,11 +494,12 @@ impl Client {
         Ok(())
     }
 
-    pub fn add_to_playlist(&self, playlist: &str, track: &str) -> Result<()> {
-        self.call(
-            "updatePlaylist",
-            &[("playlistId", playlist), ("songIdToAdd", track)],
-        )?;
+    pub fn add_to_playlist(&self, playlist: &str, songs: &[&str]) -> Result<()> {
+        for batch in songs.chunks(SONGS_PER_REQUEST) {
+            let mut form = vec![("playlistId", playlist)];
+            form.extend(batch.iter().map(|s| ("songIdToAdd", *s)));
+            self.post("updatePlaylist", form)?;
+        }
         Ok(())
     }
 

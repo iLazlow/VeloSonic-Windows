@@ -9,6 +9,7 @@ use velosonic_core::queue::Repeat;
 use velosonic_core::romaji;
 use windows_reactor::*;
 
+use super::bars::bars;
 use super::cover::cover;
 use super::marquee::{MarqueeInput, marquee};
 use super::widgets::*;
@@ -275,6 +276,11 @@ pub fn bar(app: &VeloSonic, emit: &Emit) -> View {
         vec![
             volume(app, emit),
             icon_button(
+                "\u{E90A}",
+                t("settings.lyrics"),
+                send(emit, Message::OpenLyrics),
+            ),
+            icon_button(
                 "\u{E740}",
                 t("windows.now_playing"),
                 send(emit, Message::Navigate(Page::NowPlaying)),
@@ -348,7 +354,14 @@ pub fn queue(app: &VeloSonic, emit: &Emit) -> View {
                     .font_weight(FontWeight::SEMI_BOLD);
             }
             let remove: View = if i == current {
-                StackPanel::new().width(36.0).into()
+                Border::new()
+                    .width(36.0)
+                    .content(
+                        Border::new()
+                            .horizontal_alignment(HorizontalAlignment::Center)
+                            .content(bars(&cx.sounding)),
+                    )
+                    .into()
             } else {
                 icon_button(
                     "\u{E711}",
@@ -356,7 +369,7 @@ pub fn queue(app: &VeloSonic, emit: &Emit) -> View {
                     send(&emit, Message::RemoveQueued(i)),
                 )
             };
-            card_row(
+            let row = card_row(
                 Grid::new()
                     .columns([GridLength::STAR, GridLength::Auto, GridLength::Auto])
                     .column_spacing(10.0)
@@ -388,8 +401,10 @@ pub fn queue(app: &VeloSonic, emit: &Emit) -> View {
                             .padding(Thickness::new(0.0, 0.0, 8.0, 0.0))
                             .content(remove),
                     )),
-            )
-            .into()
+            );
+            Border::new()
+                .content(row)
+                .menu(track_menu(&cx, track, i, false))
         }),
     )
 }

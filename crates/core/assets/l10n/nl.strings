@@ -870,3 +870,4 @@
 "windows.eq.vocal_boost" = "Meer zang";
 "windows.open_folder" = "Map openen";
 "windows.enter_password" = "Wachtwoord invoeren";
+"windows.lyrics_hint" = "Toont in de grote speler songteksten die met de muziek meelopen. De tekstballon in de afspeelbalk opent ze direct.";

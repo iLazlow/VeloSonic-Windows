@@ -52,7 +52,7 @@ impl VeloSonic {
     pub fn can_import(&self) -> bool {
         !self.upkeep
             && !self.syncing
-            && self.downloading == 0
+            && self.transfers.left() == 0
             && self.analysis.running.is_none()
             && !self.checking_kept
     }
@@ -164,6 +164,7 @@ impl VeloSonic {
         }
         self.forget_playback();
         self.kept_playlists = crate::kept::load();
+        self.pinned = crate::collections::pins();
         self.kept_changes += 1;
         // Their songs are looked for once the server has listed its playlists.
         self.kept_checked = false;

@@ -870,3 +870,4 @@
 "windows.eq.vocal_boost" = "Zesílení zpěvu";
 "windows.open_folder" = "Otevřít složku";
 "windows.enter_password" = "Zadat heslo";
+"windows.lyrics_hint" = "Zobrazí ve velkém přehrávači text, který běží s hudbou. Přímo ho otevře bublina v panelu přehrávání.";

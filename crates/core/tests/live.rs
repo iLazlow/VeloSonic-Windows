@@ -150,8 +150,8 @@ fn live_server() {
         .find(|p| p.name == name && p.owner.as_deref() == Some(server.username.as_str()))
         .expect("new playlist is listed");
     let added = client
-        .add_to_playlist(&created.id, &tracks[0].id)
-        .and_then(|()| client.add_to_playlist(&created.id, &tracks[1].id))
+        .add_to_playlist(&created.id, &[&tracks[0].id])
+        .and_then(|()| client.add_to_playlist(&created.id, &[&tracks[1].id]))
         .and_then(|()| client.remove_from_playlist(&created.id, 0))
         .and_then(|()| client.playlist(&created.id));
     client
@@ -803,4 +803,52 @@ fn live_song_and_kept_playlists() {
     assert_eq!(found.missing.len(), 1);
     assert_eq!(found.missing[0].id, playlist.entry[0].id);
     assert_eq!(found.gone.len(), 1);
+}
+
+#[test]
+#[ignore = "needs a real server"]
+fn live_playlist_cover() {
+    let (server, password) = login();
+    let client = Client::new(&server, &password);
+    let songs = client.all_songs(40, 0).expect("songs");
+    let song = &songs[0];
+    let folder = std::env::temp_dir().join("velosonic-cover-test");
+    std::fs::create_dir_all(&folder).unwrap();
+    let mut jpeg = std::io::Cursor::new(Vec::new());
+    image::RgbImage::from_fn(600, 600, |x, y| image::Rgb([x as u8, y as u8, 90]))
+        .write_to(&mut jpeg, image::ImageFormat::Jpeg)
+        .unwrap();
+    let jpeg = jpeg.into_inner();
+
+    let id = client
+        .write_playlist(None, "VeloSonic cover test", &[&song.id])
+        .expect("playlist");
+    let cover = || {
+        let playlists = client.playlists().expect("playlists");
+        let found = playlists.into_iter().find(|p| p.id == id);
+        found.and_then(|p| p.cover_art).unwrap_or_default()
+    };
+    let before = cover();
+    let load = |id: &str, name: &str| {
+        let path = folder.join(name);
+        velosonic_core::net::download(&client.cover_url(id, 320), &path)
+            .map(|()| std::fs::read(&path).unwrap())
+    };
+    let old = load(&before, "old");
+    let sent = client.upload_playlist_image(&id, &password, &jpeg);
+    let after = cover();
+    let new = load(&after, "new");
+    client.delete_playlist(&id).expect("delete");
+    let _ = std::fs::remove_dir_all(&folder);
+    println!("upload: {sent:?}\ncover id: {before} -> {after}");
+    println!(
+        "sizes: {:?} -> {:?}",
+        old.as_ref().map(Vec::len),
+        new.as_ref().map(Vec::len)
+    );
+    sent.expect("upload");
+    // The server may be too busy to deliver pictures; that says nothing about the upload.
+    if let (Ok(old), Ok(new)) = (old, new) {
+        assert_ne!(old, new, "the cover stays the same");
+    }
 }

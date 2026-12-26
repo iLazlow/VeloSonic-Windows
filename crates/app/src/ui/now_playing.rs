@@ -182,9 +182,9 @@ fn player_column(app: &VeloSonic, emit: &Emit, track: &Track) -> View {
         } else {
             "track.like"
         }));
-    let mut lyrics_icon = glyph("\u{E8D2}", 18.0);
-    if !app.settings.show_lyrics {
-        lyrics_icon = lyrics_icon.opacity(0.4);
+    let mut lyrics_icon = glyph("\u{E90A}", 18.0);
+    if app.settings.show_lyrics {
+        lyrics_icon = lyrics_icon.foreground(ThemeBrush::AccentText);
     }
     let words = Button::new()
         .style(ButtonStyle::Subtle)

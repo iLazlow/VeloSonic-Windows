@@ -3,6 +3,7 @@
 mod analysis;
 mod app;
 mod clipboard;
+mod collections;
 mod composition;
 mod dates;
 mod debug;
@@ -15,6 +16,7 @@ mod playlist_tools;
 mod server_tools;
 mod shell;
 mod state;
+mod transfers;
 mod ui;
 mod upkeep;
 

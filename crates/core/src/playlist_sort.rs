@@ -33,9 +33,60 @@ pub fn order(tracks: &[Track], sort: PlaylistSort) -> Vec<usize> {
     order
 }
 
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub enum LikedField {
+    #[default]
+    Added,
+    Title,
+    Artist,
+    Duration,
+}
+
+/// How the liked songs are shown: the newest first unless asked otherwise.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct LikedSort {
+    pub field: LikedField,
+    pub ascending: bool,
+}
+
+pub fn sort_liked(tracks: &mut [Track], sort: LikedSort) {
+    match sort.field {
+        LikedField::Added => tracks.sort_by(|a, b| a.starred.cmp(&b.starred)),
+        LikedField::Title => tracks.sort_by_cached_key(|t| t.title.to_lowercase()),
+        LikedField::Artist => tracks.sort_by_cached_key(|t| t.artist.to_lowercase()),
+        LikedField::Duration => tracks.sort_by_key(|t| t.duration),
+    }
+    if !sort.ascending {
+        tracks.reverse();
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_latest_liked_song_comes_first() {
+        let mut tracks: Vec<Track> = [
+            ("b", "2026-01-02"),
+            ("C", "2026-03-01"),
+            ("a", "2025-12-31"),
+        ]
+        .iter()
+        .map(|(title, starred)| Track {
+            title: title.to_string(),
+            starred: Some(starred.to_string()),
+            ..Default::default()
+        })
+        .collect();
+        let mut by = |field, ascending| {
+            sort_liked(&mut tracks, LikedSort { field, ascending });
+            tracks.iter().map(|t| t.title.clone()).collect::<String>()
+        };
+        assert_eq!(by(LikedField::Added, false), "Cba");
+        assert_eq!(by(LikedField::Added, true), "abC");
+        assert_eq!(by(LikedField::Title, true), "abC");
+    }
 
     #[test]
     fn rows_know_their_playlist_position() {

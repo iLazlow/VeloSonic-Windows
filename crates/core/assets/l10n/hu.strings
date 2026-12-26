@@ -870,3 +870,4 @@
 "windows.eq.vocal_boost" = "Énekkiemelés";
 "windows.open_folder" = "Mappa megnyitása";
 "windows.enter_password" = "Jelszó megadása";
+"windows.lyrics_hint" = "A nagy lejátszóban a zenével együtt futó dalszöveget jeleníti meg. A lejátszósáv szövegbuboréka közvetlenül megnyitja.";

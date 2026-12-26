@@ -2,6 +2,7 @@
 use std::io::Read;
 use std::path::Path;
 use std::sync::OnceLock;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
 use ureq::tls::{RootCerts, TlsConfig};
@@ -119,6 +120,17 @@ pub fn fetch_part(url: &str, limit: u64) -> Result<Vec<u8>, FetchError> {
 
 /// Writes `url` to `target`, going through a temporary file so a partial download never counts.
 pub fn download(url: &str, target: &Path) -> Result<(), String> {
+    download_with(url, target, &AtomicBool::new(false), &mut |_, _| {})
+}
+
+/// Reports the bytes so far and, if the server said so, how many there will be. Ends with an
+/// error soon after `cancel` is set, and then leaves nothing behind.
+pub fn download_with(
+    url: &str,
+    target: &Path,
+    cancel: &AtomicBool,
+    progress: &mut dyn FnMut(u64, Option<u64>),
+) -> Result<(), String> {
     let response = downloader().get(url).call().map_err(|e| e.to_string())?;
     // Errors arrive as a successful response holding XML or JSON.
     let kind = response
@@ -129,6 +141,11 @@ pub fn download(url: &str, target: &Path) -> Result<(), String> {
     if kind.contains("json") || kind.contains("xml") {
         return Err("server refused the request".into());
     }
+    let total = response
+        .headers()
+        .get("content-length")
+        .and_then(|v| v.to_str().ok()?.parse().ok())
+        .filter(|n| *n > 0);
     let temp = target.with_extension(format!("part{:?}", std::thread::current().id()));
     let copy = || -> std::io::Result<()> {
         let mut reader = response.into_body().into_reader();
@@ -137,11 +154,18 @@ pub fn download(url: &str, target: &Path) -> Result<(), String> {
         }
         let mut file = std::fs::File::create(&temp)?;
         let mut chunk = vec![0; 64 * 1024];
+        let mut done = 0;
         loop {
-            match reader.read(&mut chunk)? {
-                0 => break,
-                n => std::io::Write::write_all(&mut file, &chunk[..n])?,
+            let read = reader.read(&mut chunk)?;
+            if cancel.load(Ordering::Relaxed) {
+                return Err(std::io::Error::other("cancelled"));
             }
+            if read == 0 {
+                break;
+            }
+            std::io::Write::write_all(&mut file, &chunk[..read])?;
+            done += read as u64;
+            progress(done, total);
         }
         drop(file);
         std::fs::rename(&temp, target)

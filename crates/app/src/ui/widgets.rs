@@ -1,4 +1,5 @@
 //! Lists, grids and headers shared by the pages, styled like the C# version.
+use std::cell::Cell;
 use std::collections::{HashMap, HashSet};
 use std::path::PathBuf;
 use std::rc::Rc;
@@ -10,12 +11,14 @@ use velosonic_core::romaji;
 use windows_reactor::*;
 
 use super::backdrop::{self, backdrop};
+use super::bars::bars;
 use super::cover::cover;
 use super::moving::{self, Place, moving_cover};
 use super::scroller::scroller;
 use super::status_icon::{Status, status_icon};
 use super::{Emit, send};
 use crate::app::{Message, VeloSonic};
+use crate::collections::{Collection, CollectionAction};
 use crate::server_tools::{ShareForm, ShareKind};
 use crate::state::*;
 
@@ -641,6 +644,13 @@ pub struct RowContext {
     playlists: Rc<Vec<Playlist>>,
     ratings: Rc<HashMap<ItemKey, u8>>,
     sfw: bool,
+    pub sounding: Rc<Cell<bool>>,
+}
+
+impl RowContext {
+    pub fn cover(&self, track: &Track) -> CoverSource {
+        (self.covers)(track)
+    }
 }
 
 pub fn row_context(app: &VeloSonic, emit: &Emit) -> RowContext {
@@ -671,15 +681,17 @@ fn build_row_context(app: &VeloSonic, emit: &Emit) -> RowContext {
         starred: Rc::new(app.starred.clone()),
         downloads: Rc::new(app.downloads.clone()),
         downloading: Rc::new(
-            app.download_queue
+            app.transfers
+                .waiting
                 .iter()
-                .map(|t| (t.server, t.id.clone()))
-                .chain(app.active_download.clone())
+                .chain(app.transfers.active.iter().map(|a| &a.track))
+                .map(crate::transfers::key)
                 .collect(),
         ),
         cached: Rc::new(app.cached.clone()),
         ratings: Rc::new(app.ratings.clone()),
         sfw: app.settings.sfw,
+        sounding: app.sounding.clone(),
         playlists: Rc::new(
             app.remote
                 .playlists
@@ -697,7 +709,7 @@ pub fn storage_mark(cx: &RowContext, track: &Track) -> View {
     if cx.downloading.contains(&key) {
         status_icon(Status::Downloading, t("home.downloading"))
     } else if cx.downloads.contains(&key) {
-        status_icon(Status::Downloaded, t("downloads.title"))
+        status_icon(Status::Downloaded, t("library.downloads"))
     } else if cx
         .cached
         .contains(&velosonic_core::paths::file_key(track.server, &track.id))
@@ -724,6 +736,7 @@ pub fn track_menu(cx: &RowContext, track: &Track, index: usize, removable: bool)
     let mut items = vec![
         MenuItem::item("next", t("track.play_next")),
         MenuItem::item("queue", t("windows.add_to_queue")),
+        MenuItem::item("mix", t("track.instant_mix")),
         MenuItem::separator("s1"),
         MenuItem::item(
             "star",
@@ -766,8 +779,8 @@ pub fn track_menu(cx: &RowContext, track: &Track, index: usize, removable: bool)
         items.push(MenuItem::item("remove", t("common.action.remove")));
     }
     items.push(MenuItem::separator("s2"));
-    items.push(MenuItem::item("album", t("common.label.album")));
-    items.push(MenuItem::item("artist", t("common.label.artist")));
+    items.push(MenuItem::item("album", t("player.menu.go_to_album")));
+    items.push(MenuItem::item("artist", t("player.menu.go_to_artist")));
     items.push(MenuItem::separator("s3"));
     items.push(MenuItem::item("share", t("track.share_song")));
     items.push(MenuItem::item("info", t("song_info.title")));
@@ -776,6 +789,7 @@ pub fn track_menu(cx: &RowContext, track: &Track, index: usize, removable: bool)
     let mut actions: Vec<(Key, TrackAction)> = vec![
         ("next".into(), TrackAction::PlayNext),
         ("queue".into(), TrackAction::Enqueue),
+        ("mix".into(), TrackAction::Mix),
         ("star".into(), TrackAction::ToggleStar),
         ("dl".into(), TrackAction::Download),
         ("undl".into(), TrackAction::RemoveDownload),
@@ -813,26 +827,6 @@ pub enum RowStyle {
     /// The album page's table; `wide` adds year and genre columns, `artists` is the width
     /// of the artist column.
     Table { wide: bool, artists: u16 },
-}
-
-/// Three static bars marking the playing track.
-fn playing_bars() -> View {
-    let bar = |height: f64| {
-        View::from(
-            Border::new()
-                .width(3.0)
-                .height(height)
-                .corner_radius(1.0)
-                .background(ThemeBrush::AccentText)
-                .vertical_alignment(VerticalAlignment::Bottom),
-        )
-    };
-    StackPanel::new()
-        .orientation(Orientation::Horizontal)
-        .spacing(2.0)
-        .height(14.0)
-        .keyed_children(keyed_list([bar(8.0), bar(14.0), bar(11.0)]))
-        .into()
 }
 
 fn cell(column: i32, text: impl AsRef<str>, opacity: f64) -> View {
@@ -919,7 +913,7 @@ pub fn track_row(
                         Border::new()
                             .horizontal_alignment(HorizontalAlignment::Center)
                             .vertical_alignment(VerticalAlignment::Center)
-                            .content(playing_bars()),
+                            .content(bars(&cx.sounding)),
                     )
                     .into()
             } else {
@@ -953,7 +947,7 @@ pub fn track_row(
             artists: width,
         } => {
             let number: View = if playing {
-                playing_bars()
+                bars(&cx.sounding)
             } else {
                 TextBlock::new()
                     .text(track.track.map(|n| n.to_string()).unwrap_or_default())
@@ -1077,6 +1071,93 @@ pub struct Tile {
     pub badge: Option<String>,
     pub motion: Option<moving::Source>,
     pub target: Message,
+    pub menu: Option<TileMenu>,
+}
+
+/// What the context menu of an album or playlist offers beyond playing it.
+#[derive(Clone)]
+pub struct TileMenu {
+    item: Collection,
+    starred: bool,
+    pub pinned: bool,
+    edit: bool,
+    delete: bool,
+}
+
+impl TileMenu {
+    fn view(&self, emit: &Emit) -> Menu {
+        use CollectionAction as A;
+        let playlist = matches!(self.item, Collection::Playlist(..));
+        let mut groups = vec![
+            vec![
+                (A::Play, t("common.action.play")),
+                (A::Shuffle, t("windows.shuffle")),
+                (A::PlayNext, t("album.play_next")),
+                (A::Enqueue, t("windows.add_to_queue")),
+            ],
+            vec![(A::Download, t("common.action.download"))],
+        ];
+        if playlist {
+            let pin = if self.pinned {
+                "playlists.unpin"
+            } else {
+                "playlists.pin"
+            };
+            groups[1].insert(0, (A::Pin, t(pin)));
+            groups[1].push((A::Share, t("playlists.share")));
+            let mut own = Vec::new();
+            if self.edit {
+                own.push((A::Edit, t("common.action.edit")));
+            }
+            if self.delete {
+                own.push((A::Delete, t("common.action.delete")));
+            }
+            groups.push(own);
+        } else {
+            let star = if self.starred {
+                "album.unlike"
+            } else {
+                "album.like"
+            };
+            groups[1].insert(0, (A::Star, t(star)));
+            groups[1].push((A::AddToPlaylist, t("album.add_to_playlist")));
+            groups.push(vec![
+                (A::Artist, t("player.menu.go_to_artist")),
+                (A::Share, t("album.share")),
+                (A::Info, t("album.show_info")),
+            ]);
+        }
+        let mut items = Vec::new();
+        for (i, group) in groups.iter().filter(|g| !g.is_empty()).enumerate() {
+            if i > 0 {
+                items.push(MenuItem::separator(format!("s{i}").as_str()));
+            }
+            items.extend(
+                group
+                    .iter()
+                    .map(|(action, name)| MenuItem::item(format!("{action:?}").as_str(), *name)),
+            );
+        }
+        let (emit, item) = (emit.clone(), self.item.clone());
+        Menu::new(items, move |key: Key| {
+            let mut all = groups.iter().flatten();
+            if let Some((action, _)) = all.find(|a| Key::from(format!("{:?}", a.0).as_str()) == key)
+            {
+                emit.call(Message::Collection(item.clone(), *action));
+            }
+        })
+    }
+}
+
+pub fn playlist_menu(app: &VeloSonic, playlist: &Playlist) -> TileMenu {
+    let item = Collection::Playlist(playlist.server, playlist.id.clone());
+    TileMenu {
+        starred: false,
+        pinned: app.pinned.contains(&item.key()),
+        edit: app.owns(playlist) || app.owns_smart(playlist),
+        delete: app.may_delete(playlist),
+        item,
+    }
 }
 
 pub fn album_tile(app: &VeloSonic, album: &Album) -> Tile {
@@ -1098,31 +1179,76 @@ pub fn album_tile(app: &VeloSonic, album: &Album) -> Tile {
             Place::Grid,
         ),
         target: Message::Navigate(Page::Album(album.server, album.id.clone())),
+        menu: Some(TileMenu {
+            item: Collection::Album(album.server, album.id.clone()),
+            starred: app.is_starred(album.server, &album.id),
+            pinned: false,
+            edit: false,
+            delete: false,
+        }),
     }
 }
 
 fn tile(emit: &Emit, tile: &Tile) -> View {
-    Button::new()
+    let pinned = tile.menu.as_ref().is_some_and(|m| m.pinned);
+    let name = badged(
+        line(&tile.name)
+            .font_size(15.0)
+            .font_weight(FontWeight::SEMI_BOLD),
+        tile.explicit,
+    );
+    let name = if pinned {
+        Grid::new()
+            .columns([GridLength::Auto, GridLength::STAR])
+            .column_spacing(6.0)
+            .children((
+                glyph("\u{E718}", 12.0)
+                    .foreground(ThemeBrush::AccentText)
+                    .vertical_alignment(VerticalAlignment::Center),
+                Border::new().grid_column(1).content(name),
+            ))
+            .into()
+    } else {
+        name
+    };
+    let button = Button::new()
         .style(ButtonStyle::Subtle)
         .padding(8.0)
+        .on_click(send(emit, tile.target.clone()))
+        .content(StackPanel::new().width(TILE).spacing(2.0).children((
+            moving_cover(tile.cover.clone(), tile.motion.clone(), TILE),
+            name,
+            line(&tile.detail).font_size(13.0).opacity(0.6),
+            match &tile.badge {
+                Some(name) => badge(name),
+                None => StackPanel::new().into(),
+            },
+        )));
+    // A button would open its menu with the left click.
+    let frame = Border::new()
         .margin(Thickness::new(0.0, 0.0, 14.0, 8.0))
         .vertical_alignment(VerticalAlignment::Top)
-        .on_click(send(emit, tile.target.clone()))
+        .content(button);
+    match &tile.menu {
+        Some(menu) => frame.menu(menu.view(emit)),
+        None => frame.into(),
+    }
+}
+
+/// A large button on a card of its own.
+pub fn card_button(body: impl Into<View>, on_click: impl Fn() + 'static) -> View {
+    Border::new()
+        .background(ThemeBrush::CardBackground)
+        .corner_radius(12.0)
+        .margin(Thickness::new(0.0, 0.0, 0.0, 20.0))
         .content(
-            StackPanel::new().width(TILE).spacing(2.0).children((
-                moving_cover(tile.cover.clone(), tile.motion.clone(), TILE),
-                badged(
-                    line(&tile.name)
-                        .font_size(15.0)
-                        .font_weight(FontWeight::SEMI_BOLD),
-                    tile.explicit,
-                ),
-                line(&tile.detail).font_size(13.0).opacity(0.6),
-                match &tile.badge {
-                    Some(name) => badge(name),
-                    None => StackPanel::new().into(),
-                },
-            )),
+            Button::new()
+                .style(ButtonStyle::Subtle)
+                .padding(14.0)
+                .horizontal_alignment(HorizontalAlignment::Stretch)
+                .horizontal_content_alignment(HorizontalAlignment::Stretch)
+                .on_click(on_click)
+                .content(body),
         )
         .into()
 }

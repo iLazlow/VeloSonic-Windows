@@ -17,3 +17,6 @@ sys-locale = "0.3.2"
 thiserror = "2.0.22"
 unicode-normalization = "0.1"
 ureq = { version = "3", features = ["platform-verifier"] }
+
+[dev-dependencies]
+image = { version = "0.25", default-features = false, features = ["jpeg"] }

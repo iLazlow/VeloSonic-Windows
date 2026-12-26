@@ -49,6 +49,8 @@ pub enum External {
     Audio(Event),
     /// Songs fetched and expected by the running sync.
     SyncProgress(usize, usize),
+    /// Number of a download, its bytes so far and how many there will be.
+    DownloadProgress(u64, u64, Option<u64>),
     Media(MediaControlEvent),
     /// The text a web radio announces, for the station started as number `0`.
     RadioTitle(usize, Option<String>),
@@ -73,6 +75,8 @@ pub enum Page {
     Radio,
     Favorites,
     Downloads,
+    DownloadQueue,
+    Liked,
     Playlists,
     Playlist(i64, String),
     /// Creates or changes the smart playlist in `VeloSonic::smart`.
@@ -214,6 +218,13 @@ pub enum Dialog {
     /// The name for the current equalizer setting.
     SaveEqPreset(String),
     DeletePlaylist(i64, String, String),
+    CancelDownloads,
+    /// Songs of a server, and which of its playlists they go into.
+    AddToPlaylist {
+        server: i64,
+        songs: Arc<Vec<String>>,
+        chosen: usize,
+    },
     DeleteServer(i64, String),
     Share(Box<ShareForm>),
     /// A finished link.
@@ -318,6 +329,7 @@ pub enum TrackAction {
     Rate(u8),
     Download,
     RemoveDownload,
+    Mix,
     GoToAlbum,
     GoToArtist,
     Share,

@@ -5,7 +5,7 @@ use std::sync::Arc;
 
 use velosonic_core::l10n::{joined, right_to_left, t, tf};
 use velosonic_core::models::*;
-use velosonic_core::playlist_sort::{self, PlaylistSort, SortField};
+use velosonic_core::playlist_sort::{self, LikedField, LikedSort, PlaylistSort, SortField};
 use velosonic_core::romaji;
 use windows_reactor::*;
 
@@ -97,20 +97,7 @@ fn home_card(label: &str, name: &str, detail: String, art: View, page: Page, emi
                 .grid_column(2)
                 .vertical_alignment(VerticalAlignment::Center),
         ));
-    Border::new()
-        .background(ThemeBrush::CardBackground)
-        .corner_radius(12.0)
-        .margin(Thickness::new(0.0, 0.0, 0.0, 20.0))
-        .content(
-            Button::new()
-                .style(ButtonStyle::Subtle)
-                .padding(14.0)
-                .horizontal_alignment(HorizontalAlignment::Stretch)
-                .horizontal_content_alignment(HorizontalAlignment::Stretch)
-                .on_click(send(emit, Message::Navigate(page)))
-                .content(body),
-        )
-        .into()
+    card_button(body, send(emit, Message::Navigate(page)))
 }
 
 pub fn home(app: &VeloSonic, emit: &Emit) -> View {
@@ -137,19 +124,8 @@ pub fn home(app: &VeloSonic, emit: &Emit) -> View {
             emit,
         ));
     }
-    if app.downloading > 0 {
-        blocks.push(home_card(
-            t("home.downloading"),
-            t("library.downloads"),
-            tf("album_detail.track_count", &[&app.downloading.to_string()]),
-            ProgressRing::new()
-                .is_active(true)
-                .width(24.0)
-                .height(24.0)
-                .into(),
-            Page::Downloads,
-            emit,
-        ));
+    if app.transfers.left() > 0 {
+        blocks.push(super::transfers::home_card(app, emit));
     }
     let visible = |id: i64| app.servers.iter().any(|s| s.id == id && s.visible);
     blocks.push(shelf(
@@ -169,6 +145,12 @@ pub fn home(app: &VeloSonic, emit: &Emit) -> View {
                 badge: None,
                 motion: None,
                 target: Message::Navigate(Page::Playlist(p.server, p.id.clone())),
+                menu: app
+                    .remote
+                    .playlists
+                    .iter()
+                    .find(|known| known.server == p.server && known.id == p.id)
+                    .map(|known| playlist_menu(app, known)),
             })
             .collect(),
     ));
@@ -457,13 +439,19 @@ pub fn downloads(app: &VeloSonic, emit: &Emit) -> View {
     let tracks = app.memo.get(app.revision, "downloads", || {
         Arc::new(app.db.downloaded_tracks().unwrap_or_default())
     });
-    if tracks.is_empty() {
-        return page(
-            header(t("library.downloads"), Vec::new()),
-            empty(t("library.downloads.no_songs_desc")),
-        );
-    }
-    track_page(app, emit, t("library.downloads"), Arc::clone(&tracks))
+    let mut actions = play_actions(&tracks);
+    actions.push(Action::labeled(
+        "\u{E896}",
+        t("downloads.queue_title"),
+        Message::Navigate(Page::DownloadQueue),
+    ));
+    let actions = actions.iter().map(|a| a.view(emit)).collect();
+    let body = if tracks.is_empty() {
+        empty(t("library.downloads.no_songs_desc"))
+    } else {
+        track_list(app, emit, Arc::clone(&tracks))
+    };
+    page(header(t("library.downloads"), actions), body)
 }
 
 pub fn playlists(app: &VeloSonic, emit: &Emit) -> View {
@@ -486,30 +474,136 @@ pub fn playlists(app: &VeloSonic, emit: &Emit) -> View {
         t("playlists.import_playlist"),
         Message::Import(ImportStep::Open),
     );
-    let all: Vec<Tile> = app
-        .remote
-        .playlists
-        .iter()
-        .map(|p| Tile {
-            cover: app.cover(p.server, p.cover_art.as_deref()),
-            name: p.name.clone(),
-            detail: format!(
-                "{} • {}",
-                tf("album_detail.track_count", &[&p.song_count.to_string()]),
-                format_duration(p.duration)
-            ),
-            explicit: false,
-            badge: None,
-            motion: None,
-            target: Message::Navigate(Page::Playlist(p.server, p.id.clone())),
-        })
-        .collect();
+    let liked = liked_tracks(app);
+    let summary = |count: usize, seconds: u32| {
+        format!(
+            "{} • {}",
+            tf("album_detail.track_count", &[&count.to_string()]),
+            format_duration(seconds)
+        )
+    };
+    let mut all = vec![Tile {
+        cover: liked_cover(),
+        name: t("playlists.liked_songs").to_string(),
+        detail: summary(liked.len(), liked.iter().map(|t| t.duration).sum()),
+        explicit: false,
+        badge: None,
+        motion: None,
+        target: Message::Navigate(Page::Liked),
+        menu: None,
+    }];
+    let mut playlists: Vec<&Playlist> = app.remote.playlists.iter().collect();
+    // Stable, so both parts keep the order of the server.
+    playlists.sort_by_key(|p| !app.pinned.contains(&(p.server, p.id.clone())));
+    all.extend(playlists.into_iter().map(|p| Tile {
+        cover: app.cover(p.server, p.cover_art.as_deref()),
+        name: p.name.clone(),
+        detail: summary(p.song_count as usize, p.duration),
+        explicit: false,
+        badge: None,
+        motion: None,
+        target: Message::Navigate(Page::Playlist(p.server, p.id.clone())),
+        menu: Some(playlist_menu(app, p)),
+    }));
     page(
         header(
             t("tab.playlists"),
             vec![new.view(emit), smart.view(emit), import.view(emit)],
         ),
         scroll(tiles(app, emit, all)),
+    )
+}
+
+/// The white heart the liked songs have on iOS, too.
+fn liked_cover() -> CoverSource {
+    let path = velosonic_core::paths::data_dir().join("liked.png");
+    if !path.exists() {
+        std::fs::write(&path, include_bytes!("../../assets/liked.png")).ok()?;
+    }
+    Some((String::new(), path))
+}
+
+fn liked_tracks(app: &VeloSonic) -> Arc<Vec<Track>> {
+    let sorted = app.memo.get(app.revision, "liked", || {
+        let shown = |id: i64| app.servers.iter().any(|s| s.id == id && s.visible);
+        let mut tracks = app.remote.starred.tracks.clone();
+        tracks.retain(|t| shown(t.server) && !app.liked_hidden.contains(&t.server));
+        playlist_sort::sort_liked(&mut tracks, app.liked_sort);
+        Arc::new(tracks)
+    });
+    Arc::clone(&sorted)
+}
+
+/// All liked songs as if they were a playlist.
+pub fn liked(app: &VeloSonic, emit: &Emit) -> View {
+    let tracks = liked_tracks(app);
+    let mut actions = play_actions(&tracks);
+    actions.push(Action::icon(
+        "\u{E896}",
+        t("common.action.download"),
+        Message::DownloadAll(tracks.clone()),
+    ));
+    let sort = app.liked_sort;
+    let mut order = Action::icon("\u{E8CB}", t("playlist_detail.sort"), Message::Dismiss);
+    order.menu = [
+        (LikedField::Added, "liked_songs.sort.date_added"),
+        (LikedField::Title, "playlist_detail.sort.title"),
+        (LikedField::Artist, "liked_songs.sort.artist"),
+        (LikedField::Duration, "playlist_detail.sort.duration"),
+    ]
+    .map(|(field, name)| {
+        (
+            checked(t(name), sort.field == field),
+            Message::SortLiked(LikedSort { field, ..sort }),
+        )
+    })
+    .into();
+    for (name, ascending) in [
+        ("playlists.smart.ascending", true),
+        ("playlists.smart.descending", false),
+    ] {
+        order.menu.push((
+            checked(t(name), sort.ascending == ascending),
+            Message::SortLiked(LikedSort { ascending, ..sort }),
+        ));
+    }
+    actions.push(order);
+    let servers: Vec<&Server> = app.servers.iter().filter(|s| s.visible).collect();
+    if servers.len() > 1 {
+        let mut filter = Action::icon("\u{E71C}", t("playlists.server_picker"), Message::Dismiss);
+        filter.menu = servers
+            .iter()
+            .map(|s| {
+                let shown = !app.liked_hidden.contains(&s.id);
+                (checked(s.display_name(), shown), Message::HideLiked(s.id))
+            })
+            .collect();
+        actions.push(filter);
+    }
+    let total: u32 = tracks.iter().map(|t| t.duration).sum();
+    let head = Banner {
+        backdrop: None,
+        art: liked_cover(),
+        round: None,
+        title: t("playlists.liked_songs").to_string(),
+        motion: None,
+        badge: None,
+        artists: None,
+        facts: format!(
+            "{} • {}",
+            tf("album_detail.track_count", &[&tracks.len().to_string()]),
+            format_duration(total)
+        ),
+        actions,
+    };
+    banner_list(
+        app,
+        emit,
+        head,
+        tracks,
+        RowStyle::List,
+        false,
+        t("playlists.liked_songs.empty_description"),
     )
 }
 
@@ -566,29 +660,11 @@ pub fn playlist(app: &VeloSonic, emit: &Emit, server: i64, id: &str) -> View {
     let mut order = Action::icon("\u{E8CB}", t("playlist_detail.sort"), Message::Dismiss);
     order.menu = choices;
     actions.push(order);
-    if app.owns(playlist) {
-        actions.push(Action::icon(
-            "\u{E70F}",
-            t("common.action.edit"),
-            Message::ShowDialog(Dialog::EditPlaylist {
-                server,
-                id: id.to_string(),
-                name: playlist.name.clone(),
-                public: playlist.is_public == Some(true),
-                image: None,
-            }),
-        ));
-    }
-    let smart = app.owns_smart(playlist);
-    if smart {
-        actions.push(Action::icon(
-            "\u{E70F}",
-            t("common.action.edit"),
-            Message::Smart(SmartEdit::Open(server, id.to_string())),
-        ));
+    if let Some(edit) = app.edit_message(playlist) {
+        actions.push(Action::icon("\u{E70F}", t("common.action.edit"), edit));
     }
     let editable = playlist.readonly != Some(true);
-    if editable || smart {
+    if app.may_delete(playlist) {
         actions.push(Action::icon(
             "\u{E74D}",
             t("playlists.delete"),
@@ -634,15 +710,7 @@ pub fn playlist(app: &VeloSonic, emit: &Emit, server: i64, id: &str) -> View {
 }
 
 pub fn album(app: &VeloSonic, emit: &Emit, server: i64, id: &str) -> View {
-    let album = app
-        .library
-        .albums
-        .iter()
-        .chain(&app.remote.home.newest)
-        .chain(&app.remote.home.random)
-        .find(|a| a.server == server && a.id == id)
-        .cloned()
-        .unwrap_or_default();
+    let album = app.known_album(server, id).cloned().unwrap_or_default();
     let tracks = Arc::clone(
         &app.memo
             .get(app.revision, &format!("album:{server}:{id}"), || {

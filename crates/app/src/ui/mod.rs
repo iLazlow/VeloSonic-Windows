@@ -1,5 +1,6 @@
 //! Views. They read the state and emit [`Message`]s; they never change anything themselves.
 mod analysis;
+mod bars;
 mod debug;
 mod now_playing;
 mod pages;
@@ -10,6 +11,7 @@ mod server_tools;
 mod settings;
 mod song_info;
 mod status_icon;
+mod transfers;
 mod upkeep;
 
 pub mod backdrop;
@@ -20,6 +22,8 @@ mod lyrics_paint;
 mod marquee;
 pub mod moving;
 pub mod widgets;
+
+pub use pages::album_tracks;
 
 use windows_reactor::*;
 
@@ -165,6 +169,8 @@ fn content(app: &VeloSonic, emit: &Emit) -> View {
         Page::Radio => pages::radio(app, emit),
         Page::Favorites => pages::favorites(app, emit),
         Page::Downloads => pages::downloads(app, emit),
+        Page::DownloadQueue => transfers::queue(app, emit),
+        Page::Liked => pages::liked(app, emit),
         Page::Playlists => pages::playlists(app, emit),
         Page::Playlist(server, id) => pages::playlist(app, emit, *server, id),
         Page::SmartPlaylist => playlist_tools::smart(app, emit),
@@ -201,11 +207,16 @@ fn content(app: &VeloSonic, emit: &Emit) -> View {
             .margin(Thickness::new(0.0, 16.0, 0.0, 0.0))
             .content(widgets::sync_card(done, total))
             .into()
-    } else if app.downloading > 0 {
+    } else if app.transfers.left() > 0
+        && !matches!(app.base_page(), Page::Home | Page::DownloadQueue)
+    {
         InfoBar::new()
             .is_open(true)
             .is_closable(false)
-            .message(format!("{} · {}", t("home.downloading"), app.downloading))
+            .message({
+                let (done, total) = app.transfers.batch();
+                format!("{} · {done} / {total}", t("home.downloading"))
+            })
             .into()
     } else {
         StackPanel::new().into()
@@ -323,6 +334,33 @@ fn dialog(app: &VeloSonic, emit: &Emit) -> ContentDialog {
             .primary_button_text(t("common.action.clear"))
             .default_button(ContentDialogButton::Close)
             .content(widgets::wrapped(question.clone())),
+        Some(Dialog::CancelDownloads) => base
+            .title(t("downloads.cancel_queue"))
+            .primary_button_text(t("downloads.cancel_queue"))
+            // "Cancel" next to it could mean either.
+            .close_button_text(t("windows.back"))
+            .default_button(ContentDialogButton::Close)
+            .content(widgets::wrapped(t("downloads.cancel_queue_confirm"))),
+        Some(Dialog::AddToPlaylist { server, chosen, .. }) => {
+            let base = base.title(t("album.add_to_playlist"));
+            let playlists = app.open_playlists(*server);
+            if playlists.is_empty() {
+                base.content(widgets::wrapped(t("track.create_playlist_first")))
+            } else {
+                let picked = emit.clone();
+                base.primary_button_text(t("common.action.save")).content(
+                    ComboBox::new()
+                        .horizontal_alignment(HorizontalAlignment::Stretch)
+                        .items_source(playlists.iter().map(|p| p.name.clone()))
+                        .selected_index(Some(*chosen))
+                        .on_selection_changed(move |i: Option<usize>| {
+                            if let Some(i) = i {
+                                picked.call(Message::DialogServer(i))
+                            }
+                        }),
+                )
+            }
+        }
         Some(Dialog::DeletePlaylist(_, _, name) | Dialog::DeleteServer(_, name)) => base
             .title(t("common.action.delete"))
             .primary_button_text(t("common.action.delete"))
