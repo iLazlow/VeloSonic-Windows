@@ -1,7 +1,9 @@
 //! The log files and a look into the database.
+use std::collections::BTreeMap;
 use std::sync::Arc;
 
 use velosonic_core::db::{Db, Row};
+use velosonic_core::l10n::t;
 use velosonic_core::log::{self, Session};
 use windows::Win32::UI::Shell::ShellExecuteW;
 use windows::Win32::UI::WindowsAndMessaging::SW_SHOWNORMAL;
@@ -35,6 +37,10 @@ pub enum DebugStep {
     CopySession(String),
     Copied(Arc<String>),
     OpenFolder,
+    FilterTables(String),
+    /// The column by its place, and its new value.
+    Cell(usize, String),
+    StopEditing,
     TablesRead(Result<Arc<Vec<(String, i64)>>, String>),
     MoreRows,
     /// Table, the row they follow, and the rows.
@@ -54,10 +60,18 @@ pub struct Debug {
     /// The lines that match the filter.
     pub shown: Arc<Vec<String>>,
     pub tables: Option<Arc<Vec<(String, i64)>>>,
+    pub table_filter: String,
     pub table: String,
     pub rows: Arc<Vec<Row>>,
+    /// Changed values of the open row, by the place of their columns, while it can be edited.
+    pub edit: Option<BTreeMap<usize, String>>,
     pub more_rows: bool,
     loading: bool,
+}
+
+/// Text boxes turn every line break into a carriage return.
+fn plain_breaks(text: &str) -> String {
+    text.replace("\r\n", "\n").replace('\r', "\n")
 }
 
 fn matching(lines: &Arc<Vec<String>>, filter: &str) -> Arc<Vec<String>> {
@@ -129,6 +143,23 @@ impl VeloSonic {
                     ShellExecuteW(None, w!("open"), &folder, None, None, SW_SHOWNORMAL);
                 }
             }
+            DebugStep::FilterTables(text) => self.debug.table_filter = text,
+            DebugStep::Cell(place, value) => {
+                let before = self.open_row().and_then(|row| row.cells.get(place));
+                let Some((_, before)) = before.cloned() else {
+                    return;
+                };
+                let same =
+                    plain_breaks(before.as_deref().unwrap_or_default()) == plain_breaks(&value);
+                if let Some(edit) = &mut self.debug.edit {
+                    if same {
+                        edit.remove(&place);
+                    } else {
+                        edit.insert(place, value);
+                    }
+                }
+            }
+            DebugStep::StopEditing => self.debug.edit = None,
             DebugStep::TablesRead(Ok(tables)) => {
                 self.debug.tables = Some(tables);
                 self.revision += 1;
@@ -214,6 +245,7 @@ impl VeloSonic {
 
     pub fn read_tables(&mut self, context: &ComponentContext<Self>) {
         self.debug.tables = None;
+        self.debug.table_filter.clear();
         background(context, || {
             let tables = Db::open().and_then(|db| db.tables());
             Message::Debug(DebugStep::TablesRead(
@@ -228,6 +260,61 @@ impl VeloSonic {
         self.debug.more_rows = false;
         self.debug.loading = false;
         self.read_rows(context);
+    }
+
+    /// The row whose page is open.
+    fn open_row(&self) -> Option<&Row> {
+        let Page::TableRow(table, id) = self.page() else {
+            return None;
+        };
+        let rows = self.debug.rows.iter();
+        rows.filter(|_| self.debug.table == *table)
+            .find(|r| r.id == *id)
+    }
+
+    pub fn edit_row(&mut self) {
+        if self.open_row().is_some() {
+            self.debug.edit = Some(BTreeMap::new());
+        }
+    }
+
+    /// Writes the changed values. Runs on the UI thread, so that nothing else changes the
+    /// library meanwhile.
+    pub fn save_row(&mut self, context: &ComponentContext<Self>) {
+        if !self.can_import() {
+            self.notice = Some(t("sync.live_activity.title").into());
+            return;
+        }
+        let (Some(row), Some(edit)) = (self.open_row(), &self.debug.edit) else {
+            return;
+        };
+        let id = row.id;
+        let changes: Vec<(String, String)> = edit
+            .iter()
+            .filter_map(|(place, value)| Some((row.cells.get(*place)?.0.clone(), value)))
+            .map(|(column, value)| (column, plain_breaks(value)))
+            .collect();
+        let table = self.debug.table.clone();
+        if let Err(e) = self.db.change_row(&table, id, &changes) {
+            self.notice = Some(e);
+            return;
+        }
+        log::write(|| format!("[Database] changed {} values in {table}", changes.len()));
+        self.debug.edit = None;
+        self.notice = None;
+        let fresh = self.db.rows(&table, id - 1, 1).unwrap_or_default();
+        for new in fresh.into_iter().filter(|r| r.id == id) {
+            let rows = Arc::make_mut(&mut self.debug.rows);
+            if let Some(old) = rows.iter_mut().find(|r| r.id == id) {
+                *old = new;
+            }
+        }
+        self.reload_servers();
+        self.reload_library();
+        self.reload_analysis();
+        self.show_cached_remote();
+        self.load_remote(context);
+        self.revision += 1;
     }
 
     fn read_rows(&mut self, context: &ComponentContext<Self>) {

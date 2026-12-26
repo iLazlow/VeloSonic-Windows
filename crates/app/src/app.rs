@@ -61,7 +61,8 @@ pub enum Message {
 
     Field(Field, String),
     Login,
-    LoggedIn(Result<Server, String>),
+    LoggedIn(Result<Server, (String, Vec<String>)>),
+    LoginTrace(bool),
 
     Sync,
     Synced(Result<(), String>),
@@ -2187,6 +2188,7 @@ impl VeloSonic {
             Page::SettingsDebug => self.open_log(context, None),
             Page::Log(name) => self.open_log(context, Some(name.clone())),
             Page::Tables => self.read_tables(context),
+            Page::TableRow(..) => self.debug.edit = None,
             Page::Table(name) => self.open_table(context, name.clone()),
             Page::KeptLyricsList => {
                 self.kept_lyrics = None;
@@ -2227,7 +2229,7 @@ impl VeloSonic {
             match secrets::load(&old.host, &old.username) {
                 Some(password) => form.password = password,
                 None => {
-                    form.error = Some(t("login.password").to_string());
+                    form.error = Some(t("windows.enter_password").to_string());
                     return;
                 }
             }
@@ -2252,14 +2254,15 @@ impl VeloSonic {
         }
         form.busy = true;
         form.error = None;
+        form.trace.clear();
         let password = form.password.clone();
         background(context, move || {
-            let result = Client::new(&server, &password)
-                .ping()
+            let (result, trace) = Client::new(&server, &password).ping_traced();
+            let result = result
                 .map_err(|e| e.to_string())
                 .and_then(|_| secrets::save(&server.host, &server.username, &password))
                 .map(|()| server);
-            Message::LoggedIn(result)
+            Message::LoggedIn(result.map_err(|e| (e, trace)))
         });
     }
 
@@ -2275,6 +2278,8 @@ impl VeloSonic {
                 | Dialog::DeleteKeptLyrics(_)
                 | Dialog::ClearAnalysis { .. }
                 | Dialog::ClearLogs
+                | Dialog::EditRow
+                | Dialog::SaveRow
                 | Dialog::Song(_)
         );
         if !local && !self.online() {
@@ -2285,6 +2290,8 @@ impl VeloSonic {
             Dialog::ImportBackup(path) => self.import_backup(context, path),
             Dialog::DeleteKeptLyrics(file) => self.delete_kept_lyrics(&file),
             Dialog::ClearLogs => self.clear_logs(context),
+            Dialog::EditRow => self.edit_row(),
+            Dialog::SaveRow => self.save_row(context),
             Dialog::ClearAnalysis { only_skips } => self.clear_analysis(only_skips),
             Dialog::ResetArtworkApi => {
                 self.settings.artwork_api_url = artwork::DEFAULT_API.to_string();
@@ -2668,8 +2675,10 @@ impl Component for VeloSonic {
                 self.open(context, Page::Home);
                 self.start_sync(context);
             }
-            Message::LoggedIn(Err(e)) => {
+            Message::LoginTrace(shown) => self.login.show_trace = shown,
+            Message::LoggedIn(Err((e, trace))) => {
                 self.login.busy = false;
+                self.login.trace = trace;
                 self.login.error = Some(e);
             }
 

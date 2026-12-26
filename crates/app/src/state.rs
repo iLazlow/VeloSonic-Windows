@@ -225,6 +225,9 @@ pub enum Dialog {
     ImportBackup(std::path::PathBuf),
     DeleteKeptLyrics(String),
     ClearLogs,
+    /// Before values in the database may be changed, and before they are written.
+    EditRow,
+    SaveRow,
     /// All about a song.
     Song(Box<Track>),
     /// Everything the audio analysis found, or only its failures.
@@ -267,6 +270,9 @@ pub struct LoginForm {
     pub password: String,
     pub busy: bool,
     pub error: Option<String>,
+    /// What happened at the last attempt, and whether that is shown.
+    pub trace: Vec<String>,
+    pub show_trace: bool,
 }
 
 #[derive(Clone, Copy)]

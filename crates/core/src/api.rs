@@ -146,13 +146,34 @@ impl Client {
         read_envelope(self.agent.get(&self.url(endpoint, params)).call())
     }
 
+    /// A ping that also tells what happened, for the login page. The password is not in it.
+    pub fn ping_traced(&self) -> (Result<ServerInfo>, Vec<String>) {
+        let mut trace = Vec::new();
+        let mut note = |text: String| trace.push(format!("[{}] {text}", crate::log::clock()));
+        note(format!("Host: {}, user: {}", self.host, self.username));
+        let url = self.url("ping", &[]);
+        let hidden = url
+            .replace(&format!("t={}", self.token), "t=***")
+            .replace(&format!("s={}", self.salt), "s=***");
+        note(format!("GET {hidden}"));
+        let response = self.agent.get(&url).call();
+        if let Ok(response) = &response {
+            note(format!("HTTP {}", response.status()));
+        }
+        let result = read_text(response).and_then(|text| {
+            let start: String = text.chars().take(200).collect();
+            note(format!("Response: {start}"));
+            server_info(&parse_envelope(&text)?)
+        });
+        match &result {
+            Ok(_) => note("OK".into()),
+            Err(e) => note(format!("Error: {e}")),
+        }
+        (result, trace)
+    }
+
     pub fn ping(&self) -> Result<ServerInfo> {
-        let body = self.call("ping", &[])?;
-        let text = |key: &str| body.get(key).and_then(|v| v.as_str()).map(str::to_string);
-        Ok(ServerInfo {
-            server_type: text("type"),
-            version: text("serverVersion"),
-        })
+        server_info(&self.call("ping", &[])?)
     }
 
     pub fn artists(&self) -> Result<Vec<Artist>> {
@@ -712,6 +733,14 @@ fn read_text(response: Response) -> Result<String> {
         .map_err(|e| ApiError::Network(e.to_string()))
 }
 
+fn server_info(body: &serde_json::Value) -> Result<ServerInfo> {
+    let text = |key: &str| body.get(key).and_then(|v| v.as_str()).map(str::to_string);
+    Ok(ServerInfo {
+        server_type: text("type"),
+        version: text("serverVersion"),
+    })
+}
+
 /// Keeps the address below the length servers accept.
 const TAGS_PER_REQUEST: usize = 150;
 
@@ -771,6 +800,23 @@ fn parse_envelope(text: &str) -> Result<serde_json::Value> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_trace_of_a_failed_login_keeps_the_secrets() {
+        let server = Server {
+            host: "http://127.0.0.1:1".into(),
+            username: "me".into(),
+            ..Server::default()
+        };
+        let client = Client::new(&server, "hush-hush");
+        let (result, trace) = client.ping_traced();
+        assert!(result.is_err());
+        let trace = trace.join("\n");
+        assert!(trace.contains("t=***&s=***") && trace.contains("Error: "));
+        for secret in ["hush-hush", &client.token, &client.salt] {
+            assert!(!trace.contains(secret));
+        }
+    }
 
     #[test]
     fn envelope_errors_are_reported() {

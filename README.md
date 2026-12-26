@@ -167,7 +167,7 @@ folgt die Ansicht nur, solange sich etwas bewegt.
 Verlauf, Audioanalyse, Romaji-Namen, gespeicherte Radiant-Lyrics, geöffnete Playlists und die Liste der heruntergeladenen Playlists in eine Datei; auf einem neuen PC lässt sie sich schon auf der Anmeldeseite einlesen. **Passwörter, Spotify-Zugangsdaten,
 heruntergeladene Musik, Covers, Protokolle und noch nicht gemeldete Scrobbles sind nicht enthalten.** Der Import ersetzt die Bibliothek; Downloads auf diesem PC bleiben bei
 Servern erhalten, die auch im Backup stehen (gleiche Adresse, gleicher Benutzer). Server ohne hier gespeichertes Passwort bekommen es
-über „Server bearbeiten“. Downloads von Servern, die im Backup fehlen, gelten danach als verwaist; das Aufräumen löscht sie. Backups der iOS-App lassen sich nicht einlesen.
+über „Passwort eingeben“ in der Serverliste. Downloads von Servern, die im Backup fehlen, gelten danach als verwaist; das Aufräumen löscht sie. Backups der iOS-App lassen sich nicht einlesen.
 
 **Audioanalyse:** Einstellungen → Audioanalyse berechnet auf diesem PC Tempo, Tonart, Energie, Lautstärke, Tanzbarkeit und
 Akustik; gestartet wird sie nur von Hand. Von heruntergeladenen und zwischengespeicherten Titeln werden 30 Sekunden gelesen, von
@@ -184,8 +184,11 @@ Anfragen mit Status und Dauer, Fehlermeldungen des Servers und der App, Titelwec
 Serveradresse und Zugangsdaten sind darin geschwärzt, solange man das nicht abschaltet; Kopfzeilen und Inhalte von Anfragen werden nie
 geschrieben. Songtitel und die Adressen anderer Dienste stehen offen darin. Neueste Einträge stehen oben. Alte Protokolle löscht nur „Alle Protokolle löschen“.
 
-**Datenbank-Viewer:** Einstellungen → Backup & Wiederherstellen → Datenbank-Viewer zeigt alle Tabellen und Zeilen. Anders als auf iOS lassen sich Werte
-nicht ändern.
+**Datenbank-Viewer:** Einstellungen → Backup & Wiederherstellen → Datenbank-Viewer zeigt alle Tabellen (mit Suche) und Zeilen. Nach einer Warnung lassen
+sich die Werte einer Zeile ändern. Die App lehnt ab, was sie danach nicht mehr lesen könnte (falsche Art von Wert, ungültiges JSON, andere Server-Nummer).
+Die nächste Synchronisierung kann Änderungen an der Bibliothek wieder überschreiben.
+
+**Anmeldung:** Schlägt sie fehl, zeigt „Debug-Protokoll anzeigen“ den Ablauf: Adresse, HTTP-Status und den Anfang der Antwort, ohne Passwort.
 
 **Song-Infos:** Rechtsklick auf einen Titel oder der Knopf im großen Player zeigt alle Angaben des Servers und die lokale Datei. Offline
 steht dort nur, was die Bibliothek kennt.
@@ -235,9 +238,11 @@ Auf dem Bildschirm durchgesehen: Debug-Seiten, Datenbank-Viewer, Audioanalyse (k
 Prüfung heruntergeladener Playlists und Aufräumen (beide ohne Funde), Server-Seite, Warteschlangen-Verlauf (Liste), Sterne im Player;
 Covers mit Navidrome 0.66.0, ein animiertes Cover des Webdienstes, die gefüllte Lyrics-Liste, Export eines Backups und Import
 in eine leere App ohne Passwort samt Nachladen der heruntergeladenen Playlist;
+Tabellensuche und Ändern von Werten im Datenbank-Viewer, das Protokoll auf der Anmeldeseite, „Passwort eingeben“;
 Freigaben (leer), Smart Playlist, Import und Speichern einer EQ-Voreinstellung nur geöffnet, nicht ausgeführt.
 
-**Noch nicht geprüft:** animierte Cover, die vom eigenen Server kommen, auf dem Bildschirm (geprüft sind Umwandeln und Dekodieren),
+**Noch nicht geprüft:** die Sperre beim Ändern von Datenbankwerten während einer Synchronisierung,
+animierte Cover, die vom eigenen Server kommen, auf dem Bildschirm (geprüft sind Umwandeln und Dekodieren),
 ein langer Lauf der Audioanalyse, Prüfung und Aufräumen mit echten Funden in der App,
 in der gespiegelten Oberfläche die Rechtsklick-Menüs und Klicks in die Lyrics,
 Server-Badges und Romaji auf dem Bildschirm (geprüft ist das Abrufen der Romaji-Namen),

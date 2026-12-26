@@ -243,6 +243,17 @@ pub fn session(app: &VeloSonic, emit: &Emit, name: &str) -> View {
     page(head, body)
 }
 
+/// Changing values by hand is at one's own risk.
+fn danger() -> View {
+    InfoBar::new()
+        .is_open(true)
+        .is_closable(false)
+        .severity(InfoBarSeverity::Warning)
+        .title(t("settings.db_viewer.danger_zone"))
+        .message(t("settings.db_viewer.danger_warning"))
+        .into()
+}
+
 pub fn tables(app: &VeloSonic, emit: &Emit) -> View {
     let Some(tables) = &app.debug.tables else {
         return page(
@@ -250,8 +261,19 @@ pub fn tables(app: &VeloSonic, emit: &Emit) -> View {
             ProgressRing::new().is_active(true),
         );
     };
-    let mut rows = vec![section(t("settings.db_viewer.tables"))];
-    rows.extend(tables.iter().map(|(name, count)| {
+    let changed = emit.clone();
+    let search = TextBox::new()
+        .placeholder_text(t("settings.db_viewer.search_tables"))
+        .text(app.debug.table_filter.clone())
+        .on_text_changed(move |v: std::rc::Rc<str>| {
+            changed.call(Message::Debug(DebugStep::FilterTables(v.to_string())));
+        });
+    let wanted = app.debug.table_filter.trim().to_lowercase();
+    let found = tables
+        .iter()
+        .filter(|(name, _)| name.to_lowercase().contains(&wanted));
+    let mut rows = vec![search.into(), section(t("settings.db_viewer.tables"))];
+    rows.extend(found.map(|(name, count)| {
         let content = Grid::new()
             .columns([GridLength::STAR, GridLength::Auto])
             .children((
@@ -263,6 +285,8 @@ pub fn tables(app: &VeloSonic, emit: &Emit) -> View {
             send(emit, Message::Navigate(Page::Table(name.clone()))),
         )
     }));
+    rows.push(Border::new().height(12.0).into());
+    rows.push(danger());
     settings_page(t("settings.db_viewer"), rows)
 }
 
@@ -308,7 +332,7 @@ pub fn table(app: &VeloSonic, emit: &Emit, name: &str) -> View {
     )
 }
 
-pub fn row(app: &VeloSonic, table: &str, id: i64) -> View {
+pub fn row(app: &VeloSonic, emit: &Emit, table: &str, id: i64) -> View {
     let found = app.debug.rows.iter().find(|r| r.id == id);
     let Some(row) = found.filter(|_| app.debug.table == table) else {
         return page(
@@ -316,25 +340,60 @@ pub fn row(app: &VeloSonic, table: &str, id: i64) -> View {
             empty(t("common.status.not_found")),
         );
     };
-    let cells = row.cells.iter().map(|(name, value)| {
+    let edit = app.debug.edit.as_ref();
+    let cells = row.cells.iter().enumerate().map(|(place, (name, value))| {
         let value = value.as_deref();
         let shown = value.unwrap_or(t("settings.db_viewer.null_value"));
+        let content: View = if let Some(edit) = edit {
+            let emit = emit.clone();
+            let text = edit.get(&place).map_or(value.unwrap_or_default(), |v| v);
+            TextBox::new()
+                .placeholder_text(t("settings.db_viewer.null_value"))
+                // Otherwise the box would cut off everything behind a line break.
+                .accepts_return(true)
+                .text_wrapping(TextWrapping::Wrap)
+                .text(text)
+                .on_text_changed(move |v: std::rc::Rc<str>| {
+                    emit.call(Message::Debug(DebugStep::Cell(place, v.to_string())));
+                })
+                .into()
+        } else {
+            mono(shown)
+                .opacity(if value.is_some() { 1.0 } else { 0.5 })
+                .is_text_selection_enabled(true)
+                .text_wrapping(TextWrapping::Wrap)
+                .into()
+        };
         card_row(
             Border::new()
                 .padding(Thickness::new(16.0, 10.0, 16.0, 10.0))
-                .content(column(
-                    4.0,
-                    vec![
-                        dim(name.clone()).into(),
-                        mono(shown)
-                            .opacity(if value.is_some() { 1.0 } else { 0.5 })
-                            .is_text_selection_enabled(true)
-                            .text_wrapping(TextWrapping::Wrap)
-                            .into(),
-                    ],
-                )),
+                .content(column(4.0, vec![dim(name.clone()).into(), content])),
         )
         .into()
     });
-    settings_page(&format!("{table} • rowid {id}"), cells.collect())
+    let mut rows: Vec<View> = cells.collect();
+    rows.push(Border::new().height(12.0).into());
+    rows.push(danger());
+    let actions = match edit {
+        Some(edit) => vec![
+            Button::new()
+                .style(ButtonStyle::Accent)
+                .is_enabled(!edit.is_empty())
+                .on_click(send(emit, Message::ShowDialog(Dialog::SaveRow)))
+                .content(t("settings.db_viewer.save_changes").to_string())
+                .into(),
+            button(
+                emit,
+                t("settings.db_viewer.disable_editing"),
+                Message::Debug(DebugStep::StopEditing),
+            ),
+        ],
+        None => vec![button(
+            emit,
+            t("settings.db_viewer.enable_editing"),
+            Message::ShowDialog(Dialog::EditRow),
+        )],
+    };
+    rows.push(super::widgets::row(8.0, actions));
+    settings_page(&format!("{table} • rowid {id}"), rows)
 }

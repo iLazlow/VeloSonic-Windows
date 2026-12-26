@@ -188,7 +188,7 @@ fn content(app: &VeloSonic, emit: &Emit) -> View {
         Page::Log(name) => debug::session(app, emit, name),
         Page::Tables => debug::tables(app, emit),
         Page::Table(name) => debug::table(app, emit, name),
-        Page::TableRow(table, id) => debug::row(app, table, *id),
+        Page::TableRow(table, id) => debug::row(app, emit, table, *id),
         Page::KeptLyricsList => upkeep::kept_list(app, emit),
         Page::KeptLyrics(file) => upkeep::kept(app, emit, file),
         Page::SettingsStorage => settings::storage_page(app, emit),
@@ -370,6 +370,20 @@ fn dialog(app: &VeloSonic, emit: &Emit) -> ContentDialog {
             .primary_button_text(t("common.action.clear"))
             .default_button(ContentDialogButton::Close)
             .content(widgets::wrapped(t("settings.debug.clear_logs_confirm"))),
+        Some(Dialog::EditRow) => base
+            .title(t("settings.db_viewer.enable_editing_title"))
+            .primary_button_text(t("settings.db_viewer.enable_editing_confirm"))
+            .default_button(ContentDialogButton::Close)
+            .content(widgets::wrapped(t(
+                "settings.db_viewer.enable_editing_message",
+            ))),
+        Some(Dialog::SaveRow) => base
+            .title(t("settings.db_viewer.save_confirm_title"))
+            .primary_button_text(t("settings.db_viewer.save_confirm_action"))
+            .default_button(ContentDialogButton::Close)
+            .content(widgets::wrapped(t(
+                "settings.db_viewer.save_confirm_message",
+            ))),
         Some(Dialog::ResetArtworkApi) => base
             .title(t("settings.appearance.reset_to_default"))
             .primary_button_text(t("common.action.reset"))

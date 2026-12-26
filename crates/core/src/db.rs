@@ -81,8 +81,11 @@ impl Db {
     }
 
     pub fn servers(&self) -> Result<Vec<Server>> {
-        self.0
-            .prepare("SELECT id, name, host, username, visible FROM servers ORDER BY id")?
+        Self::server_list(&self.0)
+    }
+
+    fn server_list(db: &Connection) -> Result<Vec<Server>> {
+        db.prepare("SELECT id, name, host, username, visible FROM servers ORDER BY id")?
             .query_map([], |r| {
                 Ok(Server {
                     id: r.get(0)?,
@@ -269,6 +272,49 @@ impl Db {
                 Ok((name, count))
             })
             .collect()
+    }
+
+    /// Overwrites values of one row: columns and what to write into them. An empty value is NULL
+    /// except where a text was. Refuses what the app could not read afterwards.
+    pub fn change_row(
+        &mut self,
+        table: &str,
+        id: i64,
+        changes: &[(String, String)],
+    ) -> std::result::Result<(), String> {
+        let failed = |e: rusqlite::Error| e.to_string();
+        let tx = self.0.transaction().map_err(failed)?;
+        let table = quoted(table);
+        for (column, value) in changes {
+            if column == "json"
+                && let Err(e) = serde_json::from_str::<serde_json::Value>(value)
+            {
+                return Err(format!("{column}: {e}"));
+            }
+            let name = quoted(column);
+            let kind = || -> Result<String> {
+                let sql = format!("SELECT typeof({name}) FROM {table} WHERE rowid = ?1");
+                tx.query_row(&sql, [id], |r| r.get(0))
+            };
+            let before = kind().map_err(failed)?;
+            let value = (before == "text" || !value.is_empty()).then_some(value);
+            let sql = format!("UPDATE {table} SET {name} = ?1 WHERE rowid = ?2");
+            tx.execute(&sql, params![value, id]).map_err(failed)?;
+            // The number of a server is the number of its row, which may be another one now.
+            let after = match kind() {
+                Ok(after) => after,
+                Err(rusqlite::Error::QueryReturnedNoRows) => {
+                    return Err(format!("{column}: this number cannot be changed"));
+                }
+                Err(e) => return Err(failed(e)),
+            };
+            if before == "blob" || (before != "null" && after != "null" && before != after) {
+                return Err(format!("{column}: {before} expected"));
+            }
+        }
+        let changed = Self::server_list(&tx).map(|_| ());
+        changed.map_err(failed)?;
+        tx.commit().map_err(failed)
     }
 
     /// Up to `limit` rows of any table behind the one numbered `after`.
@@ -499,6 +545,50 @@ mod tests {
         assert_eq!(rest.len(), 1);
         assert_eq!(cell(&rest[0], "id").as_deref(), Some("3"));
         assert!(db.rows("no\" such", 0, 1).is_err());
+    }
+
+    #[test]
+    fn a_row_can_be_changed_but_not_broken() {
+        let mut db = Db::open_in_memory().unwrap();
+        let id = db.add_server(&Server::default()).unwrap();
+        let track = Track {
+            server: id,
+            id: "t".into(),
+            ..Track::default()
+        };
+        db.replace_library(id, &[], &[], &[track]).unwrap();
+        let mut change = |table: &str, id, all: &[(&str, &str)]| {
+            let all: Vec<_> = all.iter().map(|c| (c.0.into(), c.1.into())).collect();
+            db.change_row(table, id, &all)
+        };
+        change("servers", id, &[("name", "Home's"), ("synced_at", "5")]).unwrap();
+        change("servers", id, &[("synced_at", "")]).unwrap();
+        change("tracks", 1, &[("genre", "Rock")]).unwrap();
+        // All or nothing.
+        for (table, row, bad) in [
+            ("servers", id, ("visible", "yes")),
+            ("servers", id, ("visible", "")),
+            ("servers", id, ("id", "7")),
+            ("servers", id, ("nothing", "x")),
+            ("servers", 99, ("name", "x")),
+            ("tracks", 1, ("json", "{")),
+        ] {
+            let all = [("server", "1"), bad];
+            let all = if table == "tracks" {
+                &all[..]
+            } else {
+                &all[1..]
+            };
+            assert!(change(table, row, all).is_err(), "{bad:?}");
+        }
+        assert!(change("servers", id, &[("name", "lost"), ("visible", "x")]).is_err());
+        let server = &db.servers().unwrap()[0];
+        assert_eq!((server.name.as_str(), server.visible), ("Home's", true));
+        assert_eq!(db.tracks().unwrap().len(), 1);
+        // A text stays one.
+        db.change_row("servers", id, &[("name".into(), String::new())])
+            .unwrap();
+        assert_eq!(db.servers().unwrap()[0].name, "");
     }
 
     #[test]

@@ -241,6 +241,7 @@ pub fn server(app: &VeloSonic, emit: &Emit, id: i64) -> View {
     let offline = app.settings.offline;
     let state = match detail.online {
         _ if offline => t("server_detail.offline"),
+        _ if app.client(id).is_none() => "⚠",
         Some(true) => t("server_detail.online"),
         Some(false) => t("server_detail.offline"),
         None => "…",

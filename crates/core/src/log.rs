@@ -180,6 +180,15 @@ fn local_time() -> LocalTime {
     time
 }
 
+/// The time of day as in the log.
+pub fn clock() -> String {
+    let t = local_time();
+    format!(
+        "{:02}:{:02}:{:02}.{:03}",
+        t.hour, t.minute, t.second, t.milli
+    )
+}
+
 impl Log {
     fn begin(&mut self) {
         let t = local_time();

@@ -12,6 +12,7 @@ use crate::app::{
     CACHE_LIMITS, LYRICS_SOURCES, MAX_CROSSFADE, MIX_MODES, Message, PRECACHE_COUNTS,
     STREAM_QUALITIES, VeloSonic,
 };
+use crate::server_tools::ServerStep;
 use crate::state::*;
 use crate::upkeep::UpkeepStep;
 
@@ -51,7 +52,34 @@ pub fn login(app: &VeloSonic, emit: &Emit) -> View {
             .content(t("common.action.cancel").to_string())
             .into()
     };
-    StackPanel::new()
+    let trace: View = if form.trace.is_empty() {
+        StackPanel::new().into()
+    } else {
+        let name = if form.show_trace {
+            t("login.hide_logs")
+        } else {
+            t("login.show_logs")
+        };
+        let mut views = vec![
+            Button::new()
+                .style(ButtonStyle::Subtle)
+                .horizontal_alignment(HorizontalAlignment::Center)
+                .on_click(send(emit, Message::LoginTrace(!form.show_trace)))
+                .content(name.to_string())
+                .into(),
+        ];
+        if form.show_trace {
+            let text = dim(form.trace.join("\n"))
+                .font_family("Consolas")
+                .is_text_selection_enabled(true)
+                .text_wrapping(TextWrapping::Wrap)
+                .margin(Thickness::new(12.0, 8.0, 16.0, 8.0));
+            let lines = ScrollViewer::new().max_height(200.0).content(text);
+            views.push(card_row(lines).into());
+        }
+        column(4.0, views)
+    };
+    let form = StackPanel::new()
         .width(360.0)
         .spacing(12.0)
         .horizontal_alignment(HorizontalAlignment::Center)
@@ -105,9 +133,11 @@ pub fn login(app: &VeloSonic, emit: &Emit) -> View {
                 .is_enabled(!form.busy)
                 .on_click(send(emit, Message::Login))
                 .content(t("login.connect").to_string()),
+            trace,
             back,
-        ))
-        .into()
+        ));
+    // With the trace open it may be higher than the window.
+    ScrollViewer::new().content(form).into()
 }
 
 /// One setting: a name, perhaps an explanation, and its control on the right.
@@ -281,7 +311,7 @@ fn servers(app: &VeloSonic, emit: &Emit) -> View {
         let detail = if app.client(id).is_some() {
             format!("{} · {}", server.username, server.host)
         } else {
-            format!("{} · {}", t("common.status.error"), server.host)
+            format!("⚠ {} · {}", server.username, server.host)
         };
         let visible = ToggleSwitch::new()
             .is_on(server.visible)
@@ -303,7 +333,16 @@ fn servers(app: &VeloSonic, emit: &Emit) -> View {
             t("server_detail.section.info"),
             send(emit, Message::Navigate(Page::Server(id))),
         );
-        let controls = row(16.0, vec![visible.into(), open, delete.into()]);
+        let mut controls = vec![visible.into(), open, delete.into()];
+        // Backups come without passwords.
+        if app.client(id).is_none() {
+            let enter = Button::new()
+                .style(ButtonStyle::Accent)
+                .on_click(send(emit, Message::Server(ServerStep::Edit(id))))
+                .content(t("windows.enter_password").to_string());
+            controls.insert(0, enter.into());
+        }
+        let controls = row(16.0, controls);
         let row = card(server.display_name(), &detail, controls);
         KeyedView::new(id as u64, row)
     });
