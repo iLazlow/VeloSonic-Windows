@@ -868,3 +868,4 @@
 "windows.eq.classical" = "クラシック";
 "windows.eq.electronic" = "エレクトロニック";
 "windows.eq.vocal_boost" = "ボーカル強調";
+"windows.open_folder" = "フォルダを開く";

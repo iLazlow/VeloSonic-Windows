@@ -868,3 +868,4 @@
 "windows.eq.classical" = "Classique";
 "windows.eq.electronic" = "Électronique";
 "windows.eq.vocal_boost" = "Plus de voix";
+"windows.open_folder" = "Ouvrir le dossier";

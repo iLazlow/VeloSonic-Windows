@@ -5,6 +5,7 @@ mod app;
 mod clipboard;
 mod composition;
 mod dates;
+mod debug;
 mod file_dialog;
 mod media;
 mod memo;
@@ -19,6 +20,8 @@ mod upkeep;
 use windows_reactor::{App, WindowPolicy};
 
 fn main() {
+    velosonic_core::log::watch_panics();
+    velosonic_core::log::watch_memory();
     shell::register_app();
     windows_reactor::set_right_to_left(velosonic_core::l10n::right_to_left());
     let policy = WindowPolicy::new()

@@ -9,7 +9,7 @@ use velosonic_core::analysis::{self, End, Features, Job, Report};
 use velosonic_core::db::Db;
 use velosonic_core::l10n::t;
 use velosonic_core::models::Track;
-use velosonic_core::{cache, paths};
+use velosonic_core::{cache, log, paths};
 use windows::Win32::System::Threading::{
     GetCurrentThread, SetThreadPriority, THREAD_PRIORITY_LOWEST,
 };
@@ -144,6 +144,7 @@ impl VeloSonic {
         if songs.is_empty() {
             return;
         }
+        log::write(|| format!("[Analysis] started for {} songs", songs.len()));
         self.analysis.generation += 1;
         let generation = self.analysis.generation;
         let stop = Arc::new(AtomicBool::new(false));
@@ -239,6 +240,7 @@ impl VeloSonic {
             .as_ref()
             .is_some_and(|r| r.generation == generation)
         {
+            log::write(|| format!("[Analysis] {end:?}"));
             self.analysis.running = None;
             // Songs may have come or gone meanwhile.
             self.reload_analysis();

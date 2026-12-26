@@ -112,6 +112,14 @@ pub struct Settings {
     /// The audio analysis may fetch pieces of songs from the server.
     pub analyze_remote: bool,
     pub analyze_parallel: u32,
+    /// Keep a log file of every session.
+    pub log: bool,
+    pub log_hide_host: bool,
+    pub log_hide_user: bool,
+    pub log_memory: bool,
+    pub log_radiant: bool,
+    /// Every sung word as well.
+    pub log_radiant_timing: bool,
     /// Save the queue on the server, so another device can resume it.
     pub sync_queue: bool,
     pub cache_limit_mb: u32,
@@ -156,6 +164,12 @@ impl Default for Settings {
             sfw: false,
             analyze_remote: true,
             analyze_parallel: 4,
+            log: false,
+            log_hide_host: true,
+            log_hide_user: true,
+            log_memory: false,
+            log_radiant: false,
+            log_radiant_timing: false,
             sync_queue: false,
             cache_limit_mb: 500,
             precache: false,

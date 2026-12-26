@@ -1,13 +1,13 @@
 //! Lyrics from outside the music server: Radiant Lyrics (word timing) and LRCLIB.
 //! Blocking; call them from background threads only.
 use std::path::{Path, PathBuf};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use serde::{Deserialize, Serialize};
 
 use crate::lyrics::{Line, Lyrics, Word, parse_lrc, plain};
 use crate::models::Track;
-use crate::{net, paths};
+use crate::{log, net, paths};
 
 /// Radiant Lyrics identifies each app by platform and token.
 const RADIANT_URL: &str = "https://api.radiant-lyrics.org/rl-api";
@@ -267,8 +267,38 @@ pub fn radiant(track: &Track, isrc: Option<&str>, options: RadiantOptions) -> Op
     if options.synthesize {
         request = request.query("synthesize", "true");
     }
-    let text = request.call().ok()?.body_mut().read_to_string().ok()?;
-    let lyrics = convert(serde_json::from_str(&text).ok()?, options.romanize);
+    let started = Instant::now();
+    let note = |outcome: String| {
+        if log::radiant() {
+            log::write(|| {
+                format!(
+                    "[Radiant] GET {RADIANT_URL} title={:?} artist={:?} isrc={} romanize={} \
+                     synthesize={} -> {outcome} ({} ms)",
+                    track.title,
+                    first_artist(&track.artist),
+                    isrc.unwrap_or("-"),
+                    options.romanize,
+                    options.synthesize,
+                    started.elapsed().as_millis()
+                )
+            });
+        }
+    };
+    let text = request
+        .call()
+        .and_then(|mut response| response.body_mut().read_to_string())
+        .map_err(|e| note(format!("failed: {e}")))
+        .ok()?;
+    let response = serde_json::from_str(&text)
+        .map_err(|e| note(format!("unreadable: {e}")))
+        .ok()?;
+    let lyrics = convert(response, options.romanize);
+    note(format!(
+        "{} lines, words timed: {}, synthesized: {}",
+        lyrics.lines.len(),
+        lyrics.lines.iter().any(|l| !l.words.is_empty()),
+        lyrics.synthesized
+    ));
     if lyrics.lines.is_empty() {
         return None;
     }

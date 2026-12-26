@@ -6,7 +6,6 @@ use std::time::Duration;
 
 use ureq::tls::{RootCerts, TlsConfig};
 
-/// Certificates are checked against the Windows store, so private CAs work.
 /// Certificates are checked the way Windows does it.
 pub(crate) fn tls() -> TlsConfig {
     TlsConfig::builder()
@@ -21,6 +20,7 @@ pub fn agent() -> ureq::Agent {
         // A screen full of covers wants many connections, and soon the next screen.
         .max_idle_connections(24)
         .max_idle_connections_per_host(24)
+        .middleware(crate::log::request)
         .tls_config(tls())
         .build()
         .into()
@@ -101,6 +101,7 @@ pub fn fetch_part(url: &str, limit: u64) -> Result<Vec<u8>, FetchError> {
         .timeout_connect(Some(Duration::from_secs(10)))
         .max_idle_connections(0)
         .http_status_as_error(false)
+        .middleware(crate::log::request)
         .tls_config(tls())
         .build()
         .into();

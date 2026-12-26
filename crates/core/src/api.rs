@@ -82,6 +82,7 @@ impl Client {
             .map(|_| char::from(b'a' + rand::random_range(0..26u8)))
             .collect();
         let token = format!("{:x}", md5::compute(format!("{password}{salt}")));
+        crate::log::keep_secret(&normalize_host(&server.host), &server.username, password);
         Self {
             server: server.id,
             host: normalize_host(&server.host),
@@ -745,6 +746,8 @@ fn parse_envelope(text: &str) -> Result<serde_json::Value> {
         return Ok(body);
     }
     let error = body.get("error");
+    // The request itself counts as answered.
+    crate::log::write(|| format!("[Server] refused: {}", error.unwrap_or(&body)));
     Err(ApiError::Server {
         code: error
             .and_then(|e| e.get("code"))

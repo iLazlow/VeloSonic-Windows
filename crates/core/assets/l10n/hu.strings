@@ -868,3 +868,4 @@
 "windows.eq.classical" = "Klasszikus";
 "windows.eq.electronic" = "Elektronikus";
 "windows.eq.vocal_boost" = "Énekkiemelés";
+"windows.open_folder" = "Mappa megnyitása";

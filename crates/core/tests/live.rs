@@ -11,7 +11,8 @@ use velosonic_core::api::Client;
 use velosonic_core::audio::{Command, Engine, Event, Source, playable};
 use velosonic_core::db::Db;
 use velosonic_core::models::{Server, Track};
-use velosonic_core::sync;
+use velosonic_core::settings::Settings;
+use velosonic_core::{log, sync};
 
 pub fn login() -> (Server, String) {
     let path = std::env::var("VELOSONIC_TEST_LOGIN").expect("VELOSONIC_TEST_LOGIN");
@@ -709,4 +710,59 @@ fn live_analysis() {
     let outcome = analyze(&job(nothing), || None);
     println!("{outcome:?}");
     assert!(matches!(outcome, Outcome::Unusable(_)));
+}
+
+/// What a log of real requests gives away. Needs `VELOSONIC_DATA_DIR`, where it writes.
+#[test]
+#[ignore = "needs a real server"]
+fn live_log() {
+    std::env::var("VELOSONIC_DATA_DIR").expect("VELOSONIC_DATA_DIR");
+    let settings = Settings {
+        log: true,
+        log_radiant: true,
+        ..Settings::default()
+    };
+    log::configure(&settings);
+    let (server, password) = login();
+    let client = Client::new(&server, &password);
+    client.ping().unwrap();
+    let song = client.all_songs(1, 0).unwrap().remove(0);
+    let stream = client.stream_url(&song.id, Some("mp3"), Some(128));
+    velosonic_core::net::fetch_part(&stream, 1000).unwrap();
+    let _ = Client::new(&server, "wrong password").ping();
+    let _ = velosonic_core::providers::radiant(&song, None, Default::default());
+    let gone = Server {
+        host: "https://nowhere.invalid:1234".into(),
+        ..server.clone()
+    };
+    let error = Client::new(&gone, &password).ping().unwrap_err();
+    log::write(|| format!("[Notice] {error}"));
+    // The hooks see it as well.
+    log::watch_panics();
+    let _ = std::thread::spawn(|| panic!("on purpose")).join();
+    log::configure(&Settings::default());
+    log::write(|| "after the end".into());
+
+    let sessions = log::sessions();
+    let lines = log::read(&sessions[0].name);
+    let host = server.host.split("://").last().unwrap();
+    let name = host.split([':', '/']).next().unwrap();
+    let token = stream
+        .split("t=")
+        .nth(1)
+        .unwrap()
+        .split('&')
+        .next()
+        .unwrap();
+    for line in &lines {
+        for secret in [name, &server.username, &password, token, "nowhere.invalid"] {
+            assert!(!line.contains(secret), "a secret got into the log");
+        }
+        println!("{line}");
+    }
+    let count = |what: &str| lines.iter().filter(|l| l.contains(what)).count();
+    assert!(count("[HTTP]") >= 5 && count("[Radiant]") == 1);
+    assert_eq!((count("[Panic]"), count("after the end")), (1, 0));
+    log::clear();
+    assert!(log::sessions().is_empty());
 }

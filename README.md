@@ -179,6 +179,14 @@ halb oder doppelt so hoch. Die Tonart stimmte bei 8 der 14 Songs, an denen das V
 Die Verfahren weichen dafür von der iOS-App ab. Stil, Instrumente, Gesang und Sprache
 fehlen, weil iOS dafür Modelle von Apple benutzt.
 
+**Debug:** Einstellungen → Debug schreibt auf Wunsch (Vorgabe: aus) ein Protokoll je Sitzung nach `%LOCALAPPDATA%\VeloSonicRust\logs`:
+Anfragen mit Status und Dauer, Fehlermeldungen des Servers und der App, Titelwechsel, Sync, Downloads, Audioanalyse und Abstürze.
+Serveradresse und Zugangsdaten sind darin geschwärzt, solange man das nicht abschaltet; Kopfzeilen und Inhalte von Anfragen werden nie
+geschrieben. Songtitel und die Adressen anderer Dienste stehen offen darin. Neueste Einträge stehen oben. Alte Protokolle löscht nur „Alle Protokolle löschen“.
+
+**Datenbank-Viewer:** Einstellungen → Backup & Wiederherstellen → Datenbank-Viewer zeigt alle Tabellen und Zeilen. Anders als auf iOS lassen sich Werte
+nicht ändern.
+
 **Aufräumen:** Einstellungen → Speicher → Verwaiste Dateien bereinigen löscht Dateien, die zu keinem Download und keinem
 eingerichteten Server gehören, sowie Reste abgebrochener Downloads. Dateien der letzten zehn Minuten bleiben liegen.
 
@@ -217,7 +225,7 @@ Playlist umbenennen, Cover hochladen, sortieren und Titel daraus entfernen in de
 Bewertung über die API; Smart Playlist anlegen/ändern/löschen und CSV-Import mit 450 Titeln samt Ersetzen (über den Kern); Freigaben anlegen und löschen (über den Kern); Downloads in allen Qualitäten (abspielen und springen);
 Radiant Lyrics (auch offline aus dem Speicher) und LRCLIB.
 
-**Noch nicht geprüft:** die Seite der Audioanalyse und ein langer Lauf in der App (geprüft sind Abruf und Berechnung an 20 Songs, Ablauf und Speichern über den Kern), in der gespiegelten Oberfläche die Rechtsklick-Menüs und Klicks in die Lyrics, Backup, Aufräumen und Lyrics-Liste in der App (geprüft sind Export, Import und die Auswahl der Dateien über den Kern), animierte Cover, Server-Badges und Romaji auf dem Bildschirm (geprüft sind Laden, Umwandeln und
+**Noch nicht geprüft:** die Debug-Seiten und der Datenbank-Viewer auf dem Bildschirm (geprüft sind Schreiben, Schwärzen und Lesen über den Kern), die Seite der Audioanalyse und ein langer Lauf in der App (geprüft sind Abruf und Berechnung an 20 Songs, Ablauf und Speichern über den Kern), in der gespiegelten Oberfläche die Rechtsklick-Menüs und Klicks in die Lyrics, Backup, Aufräumen und Lyrics-Liste in der App (geprüft sind Export, Import und die Auswahl der Dateien über den Kern), animierte Cover, Server-Badges und Romaji auf dem Bildschirm (geprüft sind Laden, Umwandeln und
 Dekodieren sowie das Abrufen der Romaji-Namen), der Spotify-Import mit echten Zugangsdaten (nur gegen nachgestellte Antworten),
 der Server-Scan und die Admin-Ansicht (das Testkonto ist kein Admin),
 die Oberfläche von Teilen, Server-Seite, Smart Playlists, Import, Bewertung, Warteschlangen-Verlauf und eigenen EQ-Voreinstellungen,
@@ -229,7 +237,6 @@ dahinter).
 
 - Song-Infos-Fenster
 - „Heruntergeladene Playlists prüfen“
-- Debug-Ansicht
 
 **Nicht relevant unter Windows:** Apple Watch, Widgets, Live Activities, SharePlay, Haptik.
 

@@ -6,6 +6,7 @@ use std::ops::Range;
 use std::time::{Duration, Instant};
 
 use velosonic_core::l10n::t;
+use velosonic_core::log;
 use velosonic_core::lyrics::{Line, Lyrics};
 use windows::UI::ViewManagement::UISettings;
 use windows::Win32::Foundation::HMODULE;
@@ -740,6 +741,8 @@ pub struct Scene {
     moved: bool,
     /// How far the line being sung was filled when last drawn.
     fill: u32,
+    /// Line and word last written to the log.
+    logged: Option<(usize, usize)>,
     /// What the last tick asked for.
     next: Next,
     /// The content height the component knows.
@@ -781,6 +784,7 @@ impl Scene {
             glinting: false,
             moved: false,
             fill: 0,
+            logged: None,
             next: Next::Idle,
             shown: 0.0,
         }
@@ -1033,6 +1037,22 @@ impl Scene {
         let singing = self
             .active
             .filter(|&i| i < self.rows.len() && !self.input.lyrics.lines[i].words.is_empty());
+        if self.input.origin == Some(LyricsOrigin::Radiant) && log::radiant_timing() {
+            let word = singing.and_then(|i| {
+                let words = &self.input.lyrics.lines[i].words;
+                Some((i, words.iter().rposition(|w| w.start_ms <= position)?))
+            });
+            if word != self.logged
+                && let Some((i, k)) = word
+            {
+                let word = &self.input.lyrics.lines[i].words[k];
+                log::write(|| {
+                    let (at, text) = (word.start_ms, &word.text);
+                    format!("[Radiant] {position} ms: line {i}, word {k} {text:?} (from {at} ms)")
+                });
+            }
+            self.logged = word;
+        }
         let fill = singing.map_or(0, |i| {
             let words = &self.input.lyrics.lines[i].words;
             (words.iter().map(|w| w.sung(position)).sum::<f64>() * 2000.0) as u32

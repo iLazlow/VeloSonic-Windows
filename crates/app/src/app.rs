@@ -14,6 +14,7 @@ use velosonic_core::audio::{Command, Engine, Event, Source, State, playable};
 use velosonic_core::db::Db;
 use velosonic_core::history::{self, Origin, SavedQueue};
 use velosonic_core::l10n::t;
+use velosonic_core::log;
 use velosonic_core::lyrics::Lyrics;
 use velosonic_core::models::*;
 use velosonic_core::playlist_sort::{self, PlaylistSort};
@@ -27,6 +28,7 @@ use velosonic_core::{artwork, cache, mix, net, paths, romaji, secrets, sync};
 use windows_reactor::*;
 
 use crate::analysis::{Analysis, AnalysisStep};
+use crate::debug::{Debug, DebugStep};
 use crate::file_dialog;
 use crate::media::Media;
 use crate::memo::Memo;
@@ -176,6 +178,7 @@ pub enum Message {
     Dismiss,
     Upkeep(UpkeepStep),
     Analysis(AnalysisStep),
+    Debug(DebugStep),
     CopyKeptLyrics(String),
 }
 
@@ -296,6 +299,9 @@ pub struct VeloSonic {
     /// A backup or clean-up is running.
     pub upkeep: bool,
     pub analysis: Analysis,
+    pub debug: Debug,
+    /// The notice last written to the log.
+    logged_notice: Option<String>,
     /// Listed when their page opens.
     pub kept_lyrics: Option<Arc<Vec<KeptLyrics>>>,
     /// Counts the animated covers that arrived.
@@ -712,6 +718,7 @@ impl VeloSonic {
         }
         self.syncing = true;
         self.sync_progress = (0, 0);
+        log::write(|| format!("[Sync] started for {} servers", clients.len()));
         let romaji = self.romaji_clients();
         let events = self.events_in.clone();
         background(context, move || {
@@ -1088,6 +1095,16 @@ impl VeloSonic {
         let Some(track) = self.queue.current().cloned() else {
             return;
         };
+        log::write(|| {
+            format!(
+                "[Player] {} – {} (server {}, id {}, {})",
+                track.artist,
+                track.title,
+                track.server,
+                track.id,
+                track.suffix.as_deref().unwrap_or("?")
+            )
+        });
         let cover = self.cover(track.server, track.cover_art.as_deref());
         self.media
             .track(&track, cover.as_ref().map(|c| c.1.as_path()));
@@ -1814,6 +1831,9 @@ impl VeloSonic {
         match event {
             Event::State(state) => {
                 let paused = self.state == State::Playing && state == State::Paused;
+                if self.state != state {
+                    log::write(|| format!("[Player] {state:?} at {:.1} s", self.position));
+                }
                 self.state = state;
                 if paused {
                     self.save_queue_to_server();
@@ -2105,6 +2125,10 @@ impl VeloSonic {
             }
             Page::SettingsStorage => self.measure_storage(context),
             Page::SettingsAnalysis => self.count_analysis(),
+            Page::SettingsDebug => self.open_log(context, None),
+            Page::Log(name) => self.open_log(context, Some(name.clone())),
+            Page::Tables => self.read_tables(context),
+            Page::Table(name) => self.open_table(context, name.clone()),
             Page::KeptLyricsList => {
                 self.kept_lyrics = None;
                 self.list_kept_lyrics(context);
@@ -2191,6 +2215,7 @@ impl VeloSonic {
                 | Dialog::ImportBackup(_)
                 | Dialog::DeleteKeptLyrics(_)
                 | Dialog::ClearAnalysis { .. }
+                | Dialog::ClearLogs
         );
         if !local && !self.online() {
             return;
@@ -2199,6 +2224,7 @@ impl VeloSonic {
             Dialog::Info(..) => {}
             Dialog::ImportBackup(path) => self.import_backup(context, path),
             Dialog::DeleteKeptLyrics(file) => self.delete_kept_lyrics(&file),
+            Dialog::ClearLogs => self.clear_logs(context),
             Dialog::ClearAnalysis { only_skips } => self.clear_analysis(only_skips),
             Dialog::ResetArtworkApi => {
                 self.settings.artwork_api_url = artwork::DEFAULT_API.to_string();
@@ -2311,6 +2337,7 @@ impl VeloSonic {
 
     pub fn save_settings(&mut self) {
         self.settings.save();
+        log::configure(&self.settings);
         self.engine.send(Command::Equalizer {
             enabled: self.settings.eq_enabled,
             gains: self.settings.eq_gains,
@@ -2323,8 +2350,10 @@ impl Component for VeloSonic {
     type Message = Message;
 
     fn create(_: &(), context: &ComponentContext<Self>) -> Self {
-        let db = Db::open().expect("cannot open the library database");
+        // First of all, so that a crash from here on is noted.
         let settings = Settings::load();
+        log::configure(&settings);
+        let db = Db::open().expect("cannot open the library database");
         cache::set_limit(settings.cache_limit_mb);
         let (engine, audio) = Engine::start();
         let (events_in, events) = mpsc::channel();
@@ -2412,6 +2441,8 @@ impl Component for VeloSonic {
             upkeep: false,
             kept_lyrics: None,
             analysis: Analysis::default(),
+            debug: Debug::default(),
+            logged_notice: None,
             motion_arrived: 0,
             motion_pending: HashSet::new(),
             motion_missing: read_json("no_motion.json").unwrap_or_default(),
@@ -2425,6 +2456,7 @@ impl Component for VeloSonic {
         app.reload_servers();
         app.reload_library();
         app.reload_analysis();
+        app.note_start();
         app.restore_queue();
         app.show_cached_remote();
         clear_stream_buffers();
@@ -2450,6 +2482,12 @@ impl Component for VeloSonic {
     }
 
     fn update(&mut self, message: Message, context: &ComponentContext<Self>) {
+        if self.notice != self.logged_notice {
+            self.logged_notice = self.notice.clone();
+            if let Some(notice) = &self.notice {
+                log::write(|| format!("[Notice] {notice}"));
+            }
+        }
         match message {
             Message::WindowReady(hwnd) => {
                 if !self.loaded {
@@ -2516,6 +2554,12 @@ impl Component for VeloSonic {
                         Page::Playlist(server, id) => self.load_playlist(context, server, id),
                         Page::Server(id) => self.visit_server(context, id),
                         Page::Shares => self.load_shares(context),
+                        // They share the place for the lines.
+                        Page::SettingsDebug => self.open_log(context, None),
+                        Page::Log(name) => self.open_log(context, Some(name)),
+                        Page::Table(name) if self.debug.table != name => {
+                            self.open_table(context, name);
+                        }
                         _ => {}
                     }
                 }
@@ -2562,6 +2606,10 @@ impl Component for VeloSonic {
             }
             Message::Synced(result) => {
                 self.syncing = false;
+                log::write(|| match &result {
+                    Ok(()) => "[Sync] finished".into(),
+                    Err(e) => format!("[Sync] failed: {e}"),
+                });
                 if let Err(e) = result {
                     self.request_failed(e, context);
                 }
@@ -2624,6 +2672,10 @@ impl Component for VeloSonic {
             Message::Downloaded(track, result) => {
                 self.active_download = None;
                 self.revision += 1;
+                log::write(|| {
+                    let outcome = result.as_ref().map_or_else(|e| e.as_str(), |_| "done");
+                    format!("[Download] {}: {outcome}", track.title)
+                });
                 match result {
                     Ok(path) => {
                         let _ = self.db.set_download(&track, &path.to_string_lossy());
@@ -3133,6 +3185,7 @@ impl Component for VeloSonic {
             Message::Dismiss => self.notice = None,
             Message::Upkeep(step) => self.upkeep_step(context, step),
             Message::Analysis(step) => self.analysis_step(step),
+            Message::Debug(step) => self.debug_step(context, step),
             Message::CopyKeptLyrics(file) => {
                 if let Some(text) = providers::kept_raw(&file) {
                     self.copy(&text);

@@ -1,6 +1,7 @@
 //! Local copy of the library. Items are stored as JSON; columns exist only for lookups.
 use std::collections::{HashMap, HashSet};
 
+use rusqlite::types::ValueRef;
 use rusqlite::{Connection, OptionalExtension, params};
 use serde::Serialize;
 use serde::de::DeserializeOwned;
@@ -21,6 +22,17 @@ pub struct Counts {
     pub tracks: i64,
     pub genres: i64,
     pub downloads: i64,
+}
+
+/// A row as the database viewer shows it: columns with their values, `None` for NULL.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Row {
+    pub id: i64,
+    pub cells: Vec<(String, Option<String>)>,
+}
+
+fn quoted(name: &str) -> String {
+    format!("\"{}\"", name.replace('"', "\"\""))
 }
 
 const SCHEMA: &str = "
@@ -242,6 +254,53 @@ impl Db {
         rows.collect()
     }
 
+    /// The names of all tables and how many rows they have.
+    pub fn tables(&self) -> Result<Vec<(String, i64)>> {
+        let names: Vec<String> = self
+            .0
+            .prepare("SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name")?
+            .query_map([], |r| r.get(0))?
+            .collect::<Result<_>>()?;
+        names
+            .into_iter()
+            .map(|name| {
+                let count = format!("SELECT COUNT(*) FROM {}", quoted(&name));
+                let count = self.0.query_row(&count, [], |r| r.get(0))?;
+                Ok((name, count))
+            })
+            .collect()
+    }
+
+    /// Up to `limit` rows of any table behind the one numbered `after`.
+    pub fn rows(&self, table: &str, after: i64, limit: usize) -> Result<Vec<Row>> {
+        let mut statement = self.0.prepare(&format!(
+            "SELECT rowid, * FROM {} WHERE rowid > ?1 ORDER BY rowid LIMIT ?2",
+            quoted(table)
+        ))?;
+        let columns: Vec<String> = statement
+            .column_names()
+            .skip(1)
+            .map(str::to_string)
+            .collect();
+        let rows = statement.query_map(params![after, limit as i64], |r| {
+            let cells = columns.iter().enumerate().map(|(i, column)| {
+                let value = match r.get_ref(i + 1)? {
+                    ValueRef::Null => None,
+                    ValueRef::Integer(n) => Some(n.to_string()),
+                    ValueRef::Real(n) => Some(n.to_string()),
+                    ValueRef::Text(text) => Some(String::from_utf8_lossy(text).into_owned()),
+                    ValueRef::Blob(bytes) => Some(format!("<{} bytes>", bytes.len())),
+                };
+                Ok((column.clone(), value))
+            });
+            Ok(Row {
+                id: r.get(0)?,
+                cells: cells.collect::<Result<_>>()?,
+            })
+        })?;
+        rows.collect()
+    }
+
     /// Forgets the failures, or everything the analysis found.
     pub fn clear_analysis(&self, only_skips: bool) -> Result<()> {
         self.0.execute("DELETE FROM analysis_skips", [])?;
@@ -403,6 +462,36 @@ fn json<T: Serialize>(value: &T) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn every_table_can_be_looked_at() {
+        let db = Db::open_in_memory().unwrap();
+        for host in ["http://a", "http://b", "http://c"] {
+            let host = host.to_string();
+            db.add_server(&Server {
+                host,
+                ..Server::default()
+            })
+            .unwrap();
+        }
+        let tables = db.tables().unwrap();
+        assert!(tables.contains(&("servers".into(), 3)));
+        for (name, _) in &tables {
+            db.rows(name, 0, 10).unwrap();
+        }
+        let first = db.rows("servers", 0, 2).unwrap();
+        assert_eq!(first.len(), 2);
+        let cell = |row: &Row, name: &str| {
+            let found = row.cells.iter().find(|c| c.0 == name).unwrap();
+            found.1.clone()
+        };
+        assert_eq!(cell(&first[0], "host").as_deref(), Some("http://a"));
+        assert_eq!(cell(&first[0], "synced_at"), None);
+        let rest = db.rows("servers", first[1].id, 2).unwrap();
+        assert_eq!(rest.len(), 1);
+        assert_eq!(cell(&rest[0], "id").as_deref(), Some("3"));
+        assert!(db.rows("no\" such", 0, 1).is_err());
+    }
 
     #[test]
     fn library_round_trip_and_visibility() {

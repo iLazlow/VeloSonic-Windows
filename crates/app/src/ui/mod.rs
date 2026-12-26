@@ -1,5 +1,6 @@
 //! Views. They read the state and emit [`Message`]s; they never change anything themselves.
 mod analysis;
+mod debug;
 mod now_playing;
 mod pages;
 mod player;
@@ -180,6 +181,11 @@ fn content(app: &VeloSonic, emit: &Emit) -> View {
         Page::SettingsLyrics => settings::lyrics_page(app, emit),
         Page::SettingsBackup => upkeep::backup(app, emit),
         Page::SettingsAnalysis => analysis::page(app, emit),
+        Page::SettingsDebug => debug::settings(app, emit),
+        Page::Log(name) => debug::session(app, emit, name),
+        Page::Tables => debug::tables(app, emit),
+        Page::Table(name) => debug::table(app, emit, name),
+        Page::TableRow(table, id) => debug::row(app, table, *id),
         Page::KeptLyricsList => upkeep::kept_list(app, emit),
         Page::KeptLyrics(file) => upkeep::kept(app, emit, file),
         Page::SettingsStorage => settings::storage_page(app, emit),
@@ -346,6 +352,11 @@ fn dialog(app: &VeloSonic, emit: &Emit) -> ContentDialog {
                 "analysis.clear_skipped_confirm_message %lld",
                 &[&app.analysis.skipped.len().to_string()],
             )),
+        Some(Dialog::ClearLogs) => base
+            .title(t("settings.debug.clear_logs"))
+            .primary_button_text(t("common.action.clear"))
+            .default_button(ContentDialogButton::Close)
+            .content(t("settings.debug.clear_logs_confirm")),
         Some(Dialog::ResetArtworkApi) => base
             .title(t("settings.appearance.reset_to_default"))
             .primary_button_text(t("common.action.reset"))

@@ -137,7 +137,7 @@ pub fn card(name: &str, description: &str, control: impl Into<View>) -> View {
 }
 
 /// A row that leads to a settings page of its own.
-fn link(emit: &Emit, icon: &str, name: &str, target: Page) -> View {
+pub fn link(emit: &Emit, icon: &str, name: &str, target: Page) -> View {
     let content = Grid::new()
         .columns([GridLength::Auto, GridLength::STAR, GridLength::Auto])
         .column_spacing(16.0)
@@ -371,6 +371,7 @@ pub fn page(app: &VeloSonic, emit: &Emit) -> View {
             ),
             link(emit, "\u{E8F7}", t("settings.backup"), Page::SettingsBackup),
             link(emit, "\u{E8D7}", t("settings.api"), Page::SettingsApi),
+            link(emit, "\u{EBE8}", t("settings.debug"), Page::SettingsDebug),
             dim(format!("VeloSonic {}", env!("CARGO_PKG_VERSION")))
                 .horizontal_alignment(HorizontalAlignment::Center)
                 .margin(Thickness::new(0.0, 20.0, 0.0, 0.0))

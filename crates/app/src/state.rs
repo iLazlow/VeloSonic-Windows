@@ -96,6 +96,13 @@ pub enum Page {
     SettingsLyrics,
     SettingsBackup,
     SettingsAnalysis,
+    SettingsDebug,
+    /// The name of the session's file.
+    Log(String),
+    Tables,
+    Table(String),
+    /// Table and number of the row.
+    TableRow(String, i64),
     KeptLyricsList,
     /// The name of the file.
     KeptLyrics(String),
@@ -217,6 +224,7 @@ pub enum Dialog {
     /// Replaces the library with this file.
     ImportBackup(std::path::PathBuf),
     DeleteKeptLyrics(String),
+    ClearLogs,
     /// Everything the audio analysis found, or only its failures.
     ClearAnalysis {
         only_skips: bool,

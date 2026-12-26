@@ -6,7 +6,7 @@ use velosonic_core::models::format_duration;
 use velosonic_core::providers::KeptLyrics;
 use windows_reactor::*;
 
-use super::settings::{card, section, settings_page, size_text};
+use super::settings::{card, link, section, settings_page, size_text};
 use super::widgets::*;
 use super::{Emit, send};
 use crate::app::{Message, VeloSonic};
@@ -53,6 +53,8 @@ pub fn backup(app: &VeloSonic, emit: &Emit) -> View {
                     UpkeepStep::PickBackup,
                 ),
             ),
+            Border::new().height(12.0).into(),
+            link(emit, "\u{E80A}", t("settings.db_viewer"), Page::Tables),
         ],
     )
 }

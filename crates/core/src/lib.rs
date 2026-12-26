@@ -10,6 +10,7 @@ pub mod db;
 pub mod history;
 pub mod import;
 pub mod l10n;
+pub mod log;
 pub mod lyrics;
 pub mod mix;
 pub mod models;
