@@ -624,3 +624,41 @@ fn live_animated_cover() {
     };
     assert_eq!(find(DEFAULT_API, &nothing).unwrap(), None);
 }
+
+#[test]
+#[ignore = "needs a real server"]
+fn live_backup() {
+    use velosonic_core::backup;
+    let (server, password) = login();
+    let client = Client::new(&server, &password);
+    let folder = std::env::temp_dir().join(format!("velosonic-live-{}", std::process::id()));
+    let downloads = folder.join("downloads");
+    std::fs::create_dir_all(&downloads).unwrap();
+    let mut db = Db::open_in_memory().unwrap();
+    db.add_server(&server).unwrap();
+    sync::sync(&client, &mut db, &|_, _| {}).unwrap();
+    let file = folder.join("backup.db");
+    let start = Instant::now();
+    backup::export(&db, &folder, &file).unwrap();
+    println!(
+        "exported {} bytes in {:?}",
+        std::fs::metadata(&file).unwrap().len(),
+        start.elapsed()
+    );
+    // Holds the account name, but never the password.
+    let bytes = std::fs::read(&file).unwrap();
+    assert!(
+        !bytes
+            .windows(password.len())
+            .any(|w| w == password.as_bytes())
+    );
+    let mut other = Db::open_in_memory().unwrap();
+    // The same account, so everything keeps its number.
+    other.add_server(&server).unwrap();
+    let start = Instant::now();
+    backup::import(&mut other, &folder, &downloads, &file).unwrap();
+    println!("imported in {:?}", start.elapsed());
+    assert_eq!(other.tracks().unwrap(), db.tracks().unwrap());
+    assert_eq!(other.albums().unwrap(), db.albums().unwrap());
+    std::fs::remove_dir_all(&folder).unwrap();
+}

@@ -2,7 +2,9 @@
 pub mod api;
 pub mod artwork;
 pub mod audio;
+pub mod backup;
 pub mod cache;
+pub mod cleanup;
 pub mod db;
 pub mod history;
 pub mod import;

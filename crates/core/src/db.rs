@@ -10,7 +10,7 @@ use crate::romaji::Names;
 
 pub type Result<T> = rusqlite::Result<T>;
 
-pub struct Db(Connection);
+pub struct Db(pub(crate) Connection);
 
 /// How much of a server is stored here.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
@@ -301,6 +301,26 @@ impl Db {
                 |r| r.get(0),
             )
             .optional()
+    }
+
+    /// The files of all entered downloads, whatever their server.
+    pub fn download_paths(&self) -> Result<Vec<String>> {
+        self.0
+            .prepare("SELECT path FROM downloads")?
+            .query_map([], |r| r.get(0))?
+            .collect()
+    }
+
+    /// Takes out downloads whose file is gone.
+    pub fn forget_lost_downloads(&self) -> Result<()> {
+        for path in self.download_paths()? {
+            // Only if it is certain: a drive may be away for a moment.
+            if let Ok(false) = std::path::Path::new(&path).try_exists() {
+                self.0
+                    .execute("DELETE FROM downloads WHERE path = ?1", [path])?;
+            }
+        }
+        Ok(())
     }
 
     pub fn downloaded_tracks(&self) -> Result<Vec<Track>> {

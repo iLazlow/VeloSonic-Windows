@@ -13,6 +13,7 @@ mod server_tools;
 mod shell;
 mod state;
 mod ui;
+mod upkeep;
 
 use windows_reactor::{App, WindowPolicy};
 

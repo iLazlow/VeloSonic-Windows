@@ -90,6 +90,10 @@ pub enum Page {
     RomajiInfo,
     SettingsPlayback,
     SettingsLyrics,
+    SettingsBackup,
+    KeptLyricsList,
+    /// The name of the file.
+    KeptLyrics(String),
     SettingsStorage,
     SettingsApi,
 }
@@ -205,6 +209,9 @@ pub enum Dialog {
     DeleteShare(i64, String),
     /// Back to the web service for animated covers the app comes with.
     ResetArtworkApi,
+    /// Replaces the library with this file.
+    ImportBackup(std::path::PathBuf),
+    DeleteKeptLyrics(String),
     /// Title and question before files are deleted.
     ClearStorage(Storage, String, String),
     /// A title and a few lines of facts.

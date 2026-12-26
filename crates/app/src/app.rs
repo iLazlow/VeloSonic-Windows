@@ -16,7 +16,7 @@ use velosonic_core::l10n::t;
 use velosonic_core::lyrics::Lyrics;
 use velosonic_core::models::*;
 use velosonic_core::playlist_sort::{self, PlaylistSort};
-use velosonic_core::providers::{self, RadiantOptions};
+use velosonic_core::providers::{self, KeptLyrics, RadiantOptions};
 use velosonic_core::queue::{Queue, Repeat};
 use velosonic_core::scrobbles::{self, Scrobble};
 use velosonic_core::settings::{
@@ -38,6 +38,7 @@ use crate::state::*;
 use crate::ui;
 use crate::ui::backdrop;
 use crate::ui::moving::{self, Place};
+use crate::upkeep::UpkeepStep;
 
 #[derive(Clone)]
 pub enum Message {
@@ -170,6 +171,8 @@ pub enum Message {
     Copy(String),
     Server(ServerStep),
     Dismiss,
+    Upkeep(UpkeepStep),
+    CopyKeptLyrics(String),
 }
 
 pub const STREAM_QUALITIES: [(&str, Option<&str>, Option<u32>); 5] = [
@@ -222,7 +225,7 @@ pub struct VeloSonic {
     radio_generation: Arc<AtomicUsize>,
     pub queue: Queue,
     /// Where the songs in the queue came from.
-    queue_origin: Option<Origin>,
+    pub queue_origin: Option<Origin>,
     pub queue_history: Vec<SavedQueue>,
     /// Stars of all rated songs in the library, and 0 where they were taken away.
     pub ratings: HashMap<ItemKey, u8>,
@@ -284,8 +287,12 @@ pub struct VeloSonic {
     /// An index-based playlist edit is on its way; another one would hit the wrong song.
     playlist_busy: bool,
     /// Chosen order per playlist, keyed by `server:id`.
-    playlist_sorts: HashMap<String, PlaylistSort>,
+    pub playlist_sorts: HashMap<String, PlaylistSort>,
     pub window: usize,
+    /// A backup or clean-up is running.
+    pub upkeep: bool,
+    /// Listed when their page opens.
+    pub kept_lyrics: Option<Arc<Vec<KeptLyrics>>>,
     /// Counts the animated covers that arrived.
     motion_arrived: u64,
     motion_pending: HashSet<String>,
@@ -293,7 +300,7 @@ pub struct VeloSonic {
     motion_missing: HashMap<String, i64>,
     motion_timer: Option<ComponentTimer>,
     loaded: bool,
-    engine: Engine,
+    pub engine: Engine,
     media: Media,
     events: Arc<Mutex<Receiver<External>>>,
     events_in: Sender<External>,
@@ -582,7 +589,7 @@ impl VeloSonic {
             .collect();
     }
 
-    fn reload_library(&mut self) {
+    pub fn reload_library(&mut self) {
         self.library = Library {
             artists: Arc::new(self.db.artists().unwrap_or_default()),
             albums: Arc::new(self.db.albums().unwrap_or_default()),
@@ -651,7 +658,7 @@ impl VeloSonic {
         remote
     }
 
-    fn show_cached_remote(&mut self) {
+    pub fn show_cached_remote(&mut self) {
         self.remote = self.cached_remote();
         self.starred = starred_keys(&self.remote.starred);
         self.revision += 1;
@@ -1075,6 +1082,21 @@ impl VeloSonic {
     }
 
     /// The queue changed under a mix that may still be on its way.
+    /// Stops and empties the queue, before another library takes over.
+    pub fn forget_playback(&mut self) {
+        self.stop_radio();
+        self.engine.send(Command::Stop);
+        self.drop_mix();
+        self.queue.replace(Vec::new(), 0);
+        self.position = 0.0;
+        self.lyrics = None;
+        self.about = None;
+        self.section = None;
+        self.playlist = None;
+        self.shares = None;
+        self.fresh_ratings.clear();
+    }
+
     fn drop_mix(&mut self) {
         self.mix_generation += 1;
         self.mix_fetching = false;
@@ -1420,7 +1442,7 @@ impl VeloSonic {
 
     // ---- storage --------------------------------------------------------
 
-    fn measure_storage(&self, context: &ComponentContext<Self>) {
+    pub fn measure_storage(&self, context: &ComponentContext<Self>) {
         background(context, || {
             Message::StorageMeasured(Box::new(StorageUse {
                 cache: cache::usage(&cache::dir()),
@@ -1456,6 +1478,7 @@ impl VeloSonic {
         if all || storage == Storage::Lyrics {
             providers::clear_radiant_cache();
             self.lyrics = None;
+            self.kept_lyrics = Some(Arc::default());
         }
         // The prepared song may have been one of the deleted files.
         self.prepare_next();
@@ -1562,7 +1585,7 @@ impl VeloSonic {
         }
     }
 
-    fn restore_queue(&mut self) {
+    pub fn restore_queue(&mut self) {
         let Ok(bytes) = std::fs::read(paths::data_dir().join("queue.json")) else {
             return;
         };
@@ -1598,7 +1621,7 @@ impl VeloSonic {
         }
     }
 
-    fn save_scrobbles(&self) {
+    pub fn save_scrobbles(&self) {
         write_json("scrobbles.json", &self.waiting_scrobbles);
     }
 
@@ -2034,6 +2057,10 @@ impl VeloSonic {
                 self.load_remote(context)
             }
             Page::SettingsStorage => self.measure_storage(context),
+            Page::KeptLyricsList => {
+                self.kept_lyrics = None;
+                self.list_kept_lyrics(context);
+            }
             Page::SettingsApi => self.spotify = SpotifyForm::stored(),
             Page::Server(id) => self.visit_server(context, *id),
             Page::Shares => {
@@ -2113,12 +2140,16 @@ impl VeloSonic {
                 | Dialog::SaveEqPreset(_)
                 | Dialog::Shared(_)
                 | Dialog::ResetArtworkApi
+                | Dialog::ImportBackup(_)
+                | Dialog::DeleteKeptLyrics(_)
         );
         if !local && !self.online() {
             return;
         }
         match dialog {
             Dialog::Info(..) => {}
+            Dialog::ImportBackup(path) => self.import_backup(context, path),
+            Dialog::DeleteKeptLyrics(file) => self.delete_kept_lyrics(&file),
             Dialog::ResetArtworkApi => {
                 self.settings.artwork_api_url = artwork::DEFAULT_API.to_string();
                 self.settings.save();
@@ -2226,7 +2257,7 @@ impl VeloSonic {
         write_json("no_motion.json", &self.motion_missing);
     }
 
-    fn save_settings(&mut self) {
+    pub fn save_settings(&mut self) {
         self.settings.save();
         self.engine.send(Command::Equalizer {
             enabled: self.settings.eq_enabled,
@@ -2326,6 +2357,8 @@ impl Component for VeloSonic {
             playlist_busy: false,
             playlist_sorts: read_json("playlist_sort.json").unwrap_or_default(),
             window: 0,
+            upkeep: false,
+            kept_lyrics: None,
             motion_arrived: 0,
             motion_pending: HashSet::new(),
             motion_missing: read_json("no_motion.json").unwrap_or_default(),
@@ -3024,6 +3057,12 @@ impl Component for VeloSonic {
             Message::Copy(text) => self.copy(&text),
             Message::Server(step) => self.server_step(context, step),
             Message::Dismiss => self.notice = None,
+            Message::Upkeep(step) => self.upkeep_step(context, step),
+            Message::CopyKeptLyrics(file) => {
+                if let Some(text) = providers::kept_raw(&file) {
+                    self.copy(&text);
+                }
+            }
         }
     }
 
@@ -3079,7 +3118,7 @@ fn motion_file(server: i64, album: &str) -> PathBuf {
     paths::artwork_dir().join(key).with_extension("mp4")
 }
 
-fn read_json<T: serde::de::DeserializeOwned>(name: &str) -> Option<T> {
+pub fn read_json<T: serde::de::DeserializeOwned>(name: &str) -> Option<T> {
     serde_json::from_slice(&std::fs::read(paths::data_dir().join(name)).ok()?).ok()
 }
 

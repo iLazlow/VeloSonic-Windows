@@ -5,6 +5,7 @@ use velosonic_core::l10n::{t, tf};
 use velosonic_core::settings::*;
 use windows_reactor::*;
 
+use super::upkeep::job;
 use super::widgets::*;
 use super::{Emit, send};
 use crate::app::{
@@ -12,6 +13,7 @@ use crate::app::{
     STREAM_QUALITIES, VeloSonic,
 };
 use crate::state::*;
+use crate::upkeep::UpkeepStep;
 
 fn field(emit: &Emit, field: Field, label: &str, value: &str, hint: &str) -> View {
     let emit = emit.clone();
@@ -31,7 +33,17 @@ pub fn login(app: &VeloSonic, emit: &Emit) -> View {
     let form = &app.login;
     let password = emit.clone();
     let back: View = if app.servers.is_empty() {
-        StackPanel::new().into()
+        StackPanel::new()
+            .spacing(4.0)
+            .children((
+                Button::new()
+                    .horizontal_alignment(HorizontalAlignment::Stretch)
+                    .is_enabled(!form.busy && !app.upkeep)
+                    .on_click(send(emit, Message::Upkeep(UpkeepStep::PickBackup)))
+                    .content(t("login.restore_from_backup").to_string()),
+                dim(t("login.restore_from_backup_footer")).text_wrapping(TextWrapping::Wrap),
+            ))
+            .into()
     } else {
         Button::new()
             .horizontal_alignment(HorizontalAlignment::Stretch)
@@ -351,6 +363,7 @@ pub fn page(app: &VeloSonic, emit: &Emit) -> View {
                 t("settings.storage"),
                 Page::SettingsStorage,
             ),
+            link(emit, "\u{E8F7}", t("settings.backup"), Page::SettingsBackup),
             link(emit, "\u{E8D7}", t("settings.api"), Page::SettingsApi),
             dim(format!("VeloSonic {}", env!("CARGO_PKG_VERSION")))
                 .horizontal_alignment(HorizontalAlignment::Center)
@@ -625,6 +638,12 @@ pub fn lyrics_page(app: &VeloSonic, emit: &Emit) -> View {
             ),
         ));
     }
+    rows.push(link(
+        emit,
+        "\u{E8FD}",
+        t("settings.lyrics.cache_list.title"),
+        Page::KeptLyricsList,
+    ));
     rows.push(card(
         t("settings.lyrics.radiant_lyrics_clear_cache"),
         "",
@@ -662,7 +681,7 @@ pub fn lyrics_page(app: &VeloSonic, emit: &Emit) -> View {
     settings_page(t("settings.lyrics"), rows)
 }
 
-fn size_text(bytes: u64) -> String {
+pub fn size_text(bytes: u64) -> String {
     let megabytes = bytes as f64 / (1024.0 * 1024.0);
     if megabytes >= 1024.0 {
         format!("{:.1} GB", megabytes / 1024.0)
@@ -732,6 +751,17 @@ pub fn storage_page(app: &VeloSonic, emit: &Emit) -> View {
                 Storage::All,
                 t("settings.storage.clear_all"),
                 t("settings.storage.confirm_clear_all"),
+            ),
+        ),
+        section(t("settings.storage.maintenance")),
+        card(
+            t("settings.storage.cleanup_orphans"),
+            t("settings.storage.maintenance_footer"),
+            job(
+                emit,
+                t("settings.storage.cleanup_orphans"),
+                !app.upkeep,
+                UpkeepStep::CleanUp,
             ),
         ),
         section(t("settings.storage.cache_limit")),

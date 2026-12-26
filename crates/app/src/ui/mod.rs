@@ -6,6 +6,7 @@ mod playlist_tools;
 mod server_tools;
 mod settings;
 mod status_icon;
+mod upkeep;
 
 pub mod backdrop;
 pub mod cover;
@@ -164,6 +165,9 @@ fn content(app: &VeloSonic, emit: &Emit) -> View {
         Page::RomajiInfo => settings::romaji_page(),
         Page::SettingsPlayback => settings::playback_page(app, emit),
         Page::SettingsLyrics => settings::lyrics_page(app, emit),
+        Page::SettingsBackup => upkeep::backup(app, emit),
+        Page::KeptLyricsList => upkeep::kept_list(app, emit),
+        Page::KeptLyrics(file) => upkeep::kept(app, emit, file),
         Page::SettingsStorage => settings::storage_page(app, emit),
         Page::SettingsApi => playlist_tools::api_settings(app, emit),
     };
@@ -305,6 +309,16 @@ fn dialog(app: &VeloSonic, emit: &Emit) -> ContentDialog {
             .primary_button_text(t("common.action.delete"))
             .default_button(ContentDialogButton::Close)
             .content(t("settings.shares.delete_confirm")),
+        Some(Dialog::ImportBackup(_)) => base
+            .title(t("settings.backup.import_confirm_title"))
+            .primary_button_text(t("settings.backup.import_confirm_action"))
+            .default_button(ContentDialogButton::Close)
+            .content(t("settings.backup.import_confirm_message")),
+        Some(Dialog::DeleteKeptLyrics(_)) => base
+            .title(t("settings.lyrics.cache_detail.delete_confirm_title"))
+            .primary_button_text(t("common.action.delete"))
+            .default_button(ContentDialogButton::Close)
+            .content(t("settings.lyrics.cache_detail.delete_confirm_message")),
         Some(Dialog::ResetArtworkApi) => base
             .title(t("settings.appearance.reset_to_default"))
             .primary_button_text(t("common.action.reset"))

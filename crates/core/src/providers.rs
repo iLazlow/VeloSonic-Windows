@@ -3,7 +3,7 @@
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
 use crate::lyrics::{Line, Lyrics, Word, parse_lrc, plain};
 use crate::models::Track;
@@ -158,8 +158,89 @@ pub fn forget_server(server: i64) {
     }
 }
 
-fn keep(path: &Path, lyrics: &Lyrics) {
-    if let Ok(json) = serde_json::to_vec(lyrics) {
+/// A file of the lyrics cache. The names are for the list; older files lack them.
+#[derive(Default, Deserialize, Serialize)]
+struct Kept<T: Default> {
+    #[serde(default)]
+    title: String,
+    #[serde(default)]
+    artist: String,
+    #[serde(flatten)]
+    lyrics: T,
+}
+
+/// Radiant Lyrics kept on this PC.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct KeptLyrics {
+    pub file: String,
+    pub title: String,
+    pub artist: String,
+    pub lyrics: std::sync::Arc<Lyrics>,
+    pub romanized: bool,
+    /// Milliseconds since 1970.
+    pub saved_at: i64,
+}
+
+/// All kept lyrics, the newest first. The library names those of older versions.
+pub fn kept_lyrics(library: &[Track]) -> Vec<KeptLyrics> {
+    list_kept(&cache_dir(), library)
+}
+
+fn list_kept(folder: &Path, library: &[Track]) -> Vec<KeptLyrics> {
+    let mut all: Vec<KeptLyrics> = std::fs::read_dir(folder)
+        .into_iter()
+        .flatten()
+        .flatten()
+        .filter_map(|entry| {
+            let file = entry.file_name().into_string().ok()?;
+            let saved_at = entry.metadata().and_then(|m| m.modified()).ok()?;
+            let kept: Kept<Lyrics> =
+                serde_json::from_slice(&std::fs::read(entry.path()).ok()?).ok()?;
+            Some(KeptLyrics {
+                romanized: file.contains("_romanized"),
+                file,
+                title: kept.title,
+                artist: kept.artist,
+                lyrics: kept.lyrics.into(),
+                saved_at: saved_at
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .map_or(0, |d| d.as_millis() as i64),
+            })
+        })
+        .collect();
+    if all.iter().any(|l| l.title.is_empty()) {
+        let names: std::collections::HashMap<String, &Track> = library
+            .iter()
+            .map(|t| (paths::file_key(t.server, &t.id), t))
+            .collect();
+        for lyrics in all.iter_mut().filter(|l| l.title.is_empty()) {
+            let key = lyrics.file.split('_').next().unwrap_or_default();
+            if let Some(track) = names.get(key) {
+                lyrics.title = track.title.clone();
+                lyrics.artist = track.artist.clone();
+            }
+        }
+    }
+    all.sort_by_key(|l| std::cmp::Reverse(l.saved_at));
+    all
+}
+
+/// The content of a kept file as it is.
+pub fn kept_raw(file: &str) -> Option<String> {
+    std::fs::read_to_string(cache_dir().join(file)).ok()
+}
+
+pub fn delete_kept(file: &str) {
+    let _ = std::fs::remove_file(cache_dir().join(file));
+}
+
+fn keep(path: &Path, track: &Track, lyrics: &Lyrics) {
+    let kept = Kept {
+        title: track.title.clone(),
+        artist: track.artist.clone(),
+        lyrics: lyrics.clone(),
+    };
+    if let Ok(json) = serde_json::to_vec(&kept) {
         let _ = std::fs::create_dir_all(cache_dir());
         let _ = std::fs::write(path, json);
     }
@@ -192,7 +273,7 @@ pub fn radiant(track: &Track, isrc: Option<&str>, options: RadiantOptions) -> Op
         return None;
     }
     if lyrics.lines.iter().any(|l| !l.words.is_empty()) {
-        keep(&cache_file(track, options), &lyrics);
+        keep(&cache_file(track, options), track, &lyrics);
     }
     Some(lyrics)
 }
@@ -226,6 +307,48 @@ pub fn lrclib(track: &Track) -> Option<Lyrics> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn kept_lyrics_know_their_song() {
+        let folder = std::env::temp_dir().join(format!("velosonic-kept-{}", std::process::id()));
+        std::fs::create_dir_all(&folder).unwrap();
+        let track = |id: &str| Track {
+            server: 1,
+            id: id.into(),
+            title: format!("title {id}"),
+            artist: "artist".into(),
+            ..Track::default()
+        };
+        let lyrics = Lyrics {
+            synced: true,
+            ..Lyrics::default()
+        };
+        let name = |id: &str| folder.join(format!("{}_romanized.json", paths::file_key(1, id)));
+        // Written by an older version, then by this one.
+        std::fs::write(name("old"), serde_json::to_vec(&lyrics).unwrap()).unwrap();
+        let json = serde_json::to_vec(&Kept {
+            title: "new".to_string(),
+            artist: String::new(),
+            lyrics: lyrics.clone(),
+        });
+        std::fs::write(name("new"), json.unwrap()).unwrap();
+        // The new form still reads as lyrics alone.
+        let read: Lyrics = serde_json::from_slice(&std::fs::read(name("new")).unwrap()).unwrap();
+        assert_eq!(read, lyrics);
+        let mut titles: Vec<(String, bool, bool)> = list_kept(&folder, &[track("old")])
+            .into_iter()
+            .map(|l| (l.title, l.romanized, l.lyrics.synced))
+            .collect();
+        titles.sort();
+        std::fs::remove_dir_all(&folder).unwrap();
+        assert_eq!(
+            titles,
+            [
+                ("new".to_string(), true, true),
+                ("title old".to_string(), true, true)
+            ]
+        );
+    }
 
     #[test]
     fn syllables_keep_their_timing_and_spacing() {

@@ -156,6 +156,15 @@ unsichtbare `ScrollView` darüber nimmt die Eingaben an. Ein `SwapChainPanel` gi
 WinUI 3 dafür den Hintergrund ausstanzt. Neu gezeichnet wird nur, was sich ändert; dem Bildtakt
 folgt die Ansicht nur, solange sich etwas bewegt.
 
+**Backup:** Einstellungen → Backup & Wiederherstellen schreibt Bibliothek, Server, Einstellungen, Warteschlange und
+Verlauf in eine Datei; auf einem neuen PC lässt sie sich schon auf der Anmeldeseite einlesen. **Passwörter und
+heruntergeladene Musik sind nicht enthalten.** Der Import ersetzt die Bibliothek; Downloads auf diesem PC bleiben bei
+Servern erhalten, die auch im Backup stehen (gleiche Adresse, gleicher Benutzer). Server ohne hier gespeichertes Passwort bekommen es
+über „Server bearbeiten“. Downloads von Servern, die im Backup fehlen, gelten danach als verwaist; das Aufräumen löscht sie. Backups der iOS-App lassen sich nicht einlesen.
+
+**Aufräumen:** Einstellungen → Speicher → Verwaiste Dateien bereinigen löscht Dateien, die zu keinem Download und keinem
+eingerichteten Server gehören, sowie Reste abgebrochener Downloads. Dateien der letzten zehn Minuten bleiben liegen.
+
 **Darstellung:** Einstellungen → Darstellung, mit denselben Voreinstellungen wie auf iOS (animierte Cover und
 Artwork-API an; Sternebewertung, Romaji und animiertes Album-Grid aus).
 
@@ -191,7 +200,7 @@ Playlist umbenennen, Cover hochladen, sortieren und Titel daraus entfernen in de
 Bewertung über die API; Smart Playlist anlegen/ändern/löschen und CSV-Import mit 450 Titeln samt Ersetzen (über den Kern); Freigaben anlegen und löschen (über den Kern); Downloads in allen Qualitäten (abspielen und springen);
 Radiant Lyrics (auch offline aus dem Speicher) und LRCLIB.
 
-**Noch nicht geprüft:** animierte Cover, Server-Badges und Romaji auf dem Bildschirm (geprüft sind Laden, Umwandeln und
+**Noch nicht geprüft:** Backup, Aufräumen und Lyrics-Liste in der App (geprüft sind Export, Import und die Auswahl der Dateien über den Kern), animierte Cover, Server-Badges und Romaji auf dem Bildschirm (geprüft sind Laden, Umwandeln und
 Dekodieren sowie das Abrufen der Romaji-Namen), der Spotify-Import mit echten Zugangsdaten (nur gegen nachgestellte Antworten),
 der Server-Scan und die Admin-Ansicht (das Testkonto ist kein Admin),
 die Oberfläche von Teilen, Server-Seite, Smart Playlists, Import, Bewertung, Warteschlangen-Verlauf und eigenen EQ-Voreinstellungen,
@@ -201,10 +210,8 @@ dahinter).
 
 **Fehlt noch:**
 
-- Liste der gespeicherten Lyrics (Radiant Lyrics)
 - Audio-Analyse (BPM/Tonart), SFW-Modus
-- Datenbank-Backup, Debug-Ansicht
-- Aufräumen verwaister Dateien
+- Debug-Ansicht
 - RTL-Spiegelung für Arabisch und Jiddisch, lokalisierte Namen der EQ-Presets
 
 **Nicht relevant unter Windows:** Apple Watch, Widgets, Live Activities, SharePlay, Haptik.
