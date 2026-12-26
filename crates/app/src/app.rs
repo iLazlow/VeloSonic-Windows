@@ -1,6 +1,8 @@
 //! Application state and everything that changes it.
+use std::cell::{Cell, RefCell};
 use std::collections::{HashMap, HashSet, VecDeque};
 use std::path::PathBuf;
+use std::rc::Rc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::mpsc::{self, Receiver, Sender};
 use std::sync::{Arc, Mutex};
@@ -217,6 +219,8 @@ pub const MAX_CROSSFADE: u32 = 15;
 
 pub const PRECACHE_COUNTS: [u32; 5] = [1, 3, 5, 10, 20];
 
+type Scrolls = HashMap<(usize, String), Rc<Cell<f64>>>;
+
 pub struct VeloSonic {
     pub db: Db,
     pub settings: Settings,
@@ -280,6 +284,8 @@ pub struct VeloSonic {
     /// Bumped whenever something that list rows show has changed.
     pub revision: u64,
     pub memo: Memo,
+    /// Scroll position of each visited list, by its depth in the history and name.
+    scrolls: RefCell<Scrolls>,
     pub recent_playlists: Vec<RecentPlaylist>,
     pub fetching_queue: bool,
     /// Listens the server has not heard of yet.
@@ -437,6 +443,29 @@ impl VeloSonic {
             .rev()
             .find(|p| **p != Page::NowPlaying)
             .unwrap_or(&Page::Home)
+    }
+
+    fn depth(&self) -> usize {
+        let base = self.pages.iter().rposition(|p| *p != Page::NowPlaying);
+        base.unwrap_or(0)
+    }
+
+    /// Names one stop in the history, so the same page visited twice counts as two.
+    pub fn visit(&self) -> String {
+        format!("{} {:?}", self.depth(), self.base_page())
+    }
+
+    /// Where the list of the page on screen was scrolled to.
+    pub fn scrolled(&self) -> Rc<Cell<f64>> {
+        let mut scrolls = self.scrolls.borrow_mut();
+        let entry = scrolls.entry((self.depth(), self.visit()));
+        entry.or_default().clone()
+    }
+
+    /// Drops the positions of pages that were left by going back.
+    pub fn forget_scrolls(&self) {
+        let depth = self.depth();
+        self.scrolls.borrow_mut().retain(|(at, _), _| *at <= depth);
     }
 
     /// Room for all columns of the track table.
@@ -2456,6 +2485,7 @@ impl Component for VeloSonic {
             dark: true,
             revision: 0,
             memo: Memo::default(),
+            scrolls: RefCell::default(),
             recent_playlists: read_json("recent.json").unwrap_or_default(),
             fetching_queue: false,
             waiting_scrobbles: read_json("scrobbles.json").unwrap_or_default(),

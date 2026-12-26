@@ -5,6 +5,7 @@ mod now_playing;
 mod pages;
 mod player;
 mod playlist_tools;
+mod scroller;
 mod server_tools;
 mod settings;
 mod song_info;
@@ -151,6 +152,7 @@ fn navigation(app: &VeloSonic, emit: &Emit) -> View {
 }
 
 fn content(app: &VeloSonic, emit: &Emit) -> View {
+    app.forget_scrolls();
     let page = match app.base_page() {
         Page::Login | Page::NowPlaying => StackPanel::new().into(),
         Page::Home => pages::home(app, emit),
@@ -224,7 +226,9 @@ fn content(app: &VeloSonic, emit: &Emit) -> View {
             Border::new()
                 .grid_row(2)
                 .padding(Thickness::new(24.0, 20.0, 0.0, 0.0))
-                .content(page),
+                // Each page gets its own elements; shared ones would keep the scroll position
+                // of the page before.
+                .content(Grid::new().keyed_children([KeyedView::new(app.visit(), page)])),
         ))
         .into()
 }
@@ -318,41 +322,45 @@ fn dialog(app: &VeloSonic, emit: &Emit) -> ContentDialog {
             .title(title.as_str())
             .primary_button_text(t("common.action.clear"))
             .default_button(ContentDialogButton::Close)
-            .content(question.clone()),
+            .content(widgets::wrapped(question.clone())),
         Some(Dialog::DeletePlaylist(_, _, name) | Dialog::DeleteServer(_, name)) => base
             .title(t("common.action.delete"))
             .primary_button_text(t("common.action.delete"))
-            .content(name.clone()),
+            .content(widgets::wrapped(name.clone())),
         Some(Dialog::Share(form)) => server_tools::share_dialog(base, form, emit),
         Some(Dialog::Shared(share)) => server_tools::shared_dialog(base, share),
         Some(Dialog::DeleteShare(..)) => base
             .title(t("settings.shares.delete"))
             .primary_button_text(t("common.action.delete"))
             .default_button(ContentDialogButton::Close)
-            .content(t("settings.shares.delete_confirm")),
+            .content(widgets::wrapped(t("settings.shares.delete_confirm"))),
         Some(Dialog::ImportBackup(_)) => base
             .title(t("settings.backup.import_confirm_title"))
             .primary_button_text(t("settings.backup.import_confirm_action"))
             .default_button(ContentDialogButton::Close)
-            .content(t("settings.backup.import_confirm_message")),
+            .content(widgets::wrapped(t(
+                "settings.backup.import_confirm_message",
+            ))),
         Some(Dialog::DeleteKeptLyrics(_)) => base
             .title(t("settings.lyrics.cache_detail.delete_confirm_title"))
             .primary_button_text(t("common.action.delete"))
             .default_button(ContentDialogButton::Close)
-            .content(t("settings.lyrics.cache_detail.delete_confirm_message")),
+            .content(widgets::wrapped(t(
+                "settings.lyrics.cache_detail.delete_confirm_message",
+            ))),
         Some(Dialog::ClearAnalysis { only_skips: false }) => base
             .title(t("analysis.action.delete_data"))
             .primary_button_text(t("common.action.delete"))
             .default_button(ContentDialogButton::Close)
-            .content(t("analysis.delete_confirm_message")),
+            .content(widgets::wrapped(t("analysis.delete_confirm_message"))),
         Some(Dialog::ClearAnalysis { only_skips: true }) => base
             .title(t("analysis.action.clear_skipped"))
             .primary_button_text(t("common.action.clear"))
             .default_button(ContentDialogButton::Close)
-            .content(tf(
+            .content(widgets::wrapped(tf(
                 "analysis.clear_skipped_confirm_message %lld",
                 &[&app.analysis.skipped.len().to_string()],
-            )),
+            ))),
         Some(Dialog::Song(track)) => base
             .title(t("song_info.title"))
             .close_button_text(t("common.action.done"))
@@ -361,16 +369,16 @@ fn dialog(app: &VeloSonic, emit: &Emit) -> ContentDialog {
             .title(t("settings.debug.clear_logs"))
             .primary_button_text(t("common.action.clear"))
             .default_button(ContentDialogButton::Close)
-            .content(t("settings.debug.clear_logs_confirm")),
+            .content(widgets::wrapped(t("settings.debug.clear_logs_confirm"))),
         Some(Dialog::ResetArtworkApi) => base
             .title(t("settings.appearance.reset_to_default"))
             .primary_button_text(t("common.action.reset"))
             .default_button(ContentDialogButton::Close)
-            .content(t("settings.appearance.reset_confirm")),
+            .content(widgets::wrapped(t("settings.appearance.reset_confirm"))),
         Some(Dialog::Info(title, text)) => base
             .title(title.as_str())
             .close_button_text(t("common.action.done"))
-            .content(text.clone()),
+            .content(widgets::wrapped(text.clone())),
     }
 }
 

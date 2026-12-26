@@ -1,4 +1,6 @@
+use std::collections::HashSet;
 use std::path::PathBuf;
+use std::sync::{LazyLock, Mutex};
 
 /// Separate from the C# app's `%LOCALAPPDATA%\VeloSonic` so the two never touch each other's data.
 pub fn data_dir() -> PathBuf {
@@ -23,8 +25,13 @@ pub fn downloads_dir() -> PathBuf {
     ensure(data_dir().join("downloads"))
 }
 
+/// Creates the folder at the first call only: long lists ask for thousands of paths at once.
 fn ensure(path: PathBuf) -> PathBuf {
-    let _ = std::fs::create_dir_all(&path);
+    static KNOWN: LazyLock<Mutex<HashSet<PathBuf>>> = LazyLock::new(Mutex::default);
+    let mut known = KNOWN.lock().unwrap_or_else(|e| e.into_inner());
+    if !known.contains(&path) && std::fs::create_dir_all(&path).is_ok() {
+        known.insert(path.clone());
+    }
     path
 }
 

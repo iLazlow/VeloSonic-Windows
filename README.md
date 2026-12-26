@@ -224,18 +224,26 @@ beim ersten Mal erst verkleinern muss.
 **Offline:** Bibliothek, Downloads, zwischengespeicherte Titel, zuletzt geladene Startseite/Favoriten und schon einmal
 geöffnete Playlists sind sichtbar; Änderungen am Server sind gesperrt.
 
-**Gegen einen echten Server geprüft** (Navidrome 0.64.2, ca. 38.000 Titel): Anmelden, Sync
+**Gegen einen echten Server geprüft** (Navidrome 0.64.2 und 0.66.0, ca. 38.000 Titel): Anmelden, Sync
 (rund 20 s), Bibliotheksseiten samt Album- und Künstleransicht, Suche, Download, Wiedergabe (FLAC, MP3, M4A, WAV, WMA), Radio, Lyrics,
 Windows-Mediensteuerung, Stream-Cache, Vorab-Caching, Queue-Sync, nachgereichte Scrobbles, kontinuierliche Wiedergabe (ähnliche Songs),
 Crossfade, Taskleisten-Knöpfe (über die Fensternachricht); Favorit und eigene Playlist anlegen/ändern/löschen über die API;
 Playlist umbenennen, Cover hochladen, sortieren und Titel daraus entfernen in der App;
 Bewertung über die API; Smart Playlist anlegen/ändern/löschen und CSV-Import mit 450 Titeln samt Ersetzen (über den Kern); Freigaben anlegen und löschen (über den Kern); Downloads in allen Qualitäten (abspielen und springen);
 Radiant Lyrics (auch offline aus dem Speicher) und LRCLIB.
+Auf dem Bildschirm durchgesehen: Debug-Seiten, Datenbank-Viewer, Audioanalyse (kurzer Lauf mit 28 Songs), Song-Infos,
+Prüfung heruntergeladener Playlists und Aufräumen (beide ohne Funde), Server-Seite, Warteschlangen-Verlauf (Liste), Sterne im Player;
+Freigaben (leer), Smart Playlist, Import und Speichern einer EQ-Voreinstellung nur geöffnet, nicht ausgeführt.
 
-**Noch nicht geprüft:** Song-Infos und die Prüfung heruntergeladener Playlists in der App (geprüft sind Abruf und Vergleich über den Kern), die Debug-Seiten und der Datenbank-Viewer auf dem Bildschirm (geprüft sind Schreiben, Schwärzen und Lesen über den Kern), die Seite der Audioanalyse und ein langer Lauf in der App (geprüft sind Abruf und Berechnung an 20 Songs, Ablauf und Speichern über den Kern), in der gespiegelten Oberfläche die Rechtsklick-Menüs und Klicks in die Lyrics, Backup, Aufräumen und Lyrics-Liste in der App (geprüft sind Export, Import und die Auswahl der Dateien über den Kern), animierte Cover, Server-Badges und Romaji auf dem Bildschirm (geprüft sind Laden, Umwandeln und
-Dekodieren sowie das Abrufen der Romaji-Namen), der Spotify-Import mit echten Zugangsdaten (nur gegen nachgestellte Antworten),
+**Noch nicht geprüft:** Covers mit Navidrome 0.66.0 (der Testserver beantwortete zuletzt keine einzige Cover-Anfrage),
+animierte Cover auf dem Bildschirm (geprüft sind Laden, Umwandeln und Dekodieren),
+ein langer Lauf der Audioanalyse, Prüfung und Aufräumen mit echten Funden in der App,
+Export und Import eines Backups sowie eine gefüllte Lyrics-Liste in der App (geprüft über den Kern),
+in der gespiegelten Oberfläche die Rechtsklick-Menüs und Klicks in die Lyrics,
+Server-Badges und Romaji auf dem Bildschirm (geprüft ist das Abrufen der Romaji-Namen),
+der Spotify-Import mit echten Zugangsdaten (nur gegen nachgestellte Antworten),
 der Server-Scan und die Admin-Ansicht (das Testkonto ist kein Admin),
-die Oberfläche von Teilen, Server-Seite, Smart Playlists, Import, Bewertung, Warteschlangen-Verlauf und eigenen EQ-Voreinstellungen,
+Anlegen von Freigaben, Smart Playlists und EQ-Voreinstellungen sowie Bewerten über die Oberfläche,
 die meisten Einträge der Rechtsklick-Menüs an Titeln,
 Wechsel des Ausgabegeräts, die physischen Medientasten (geprüft ist die Windows-Schnittstelle
 dahinter).

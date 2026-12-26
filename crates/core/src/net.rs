@@ -132,6 +132,9 @@ pub fn download(url: &str, target: &Path) -> Result<(), String> {
     let temp = target.with_extension(format!("part{:?}", std::thread::current().id()));
     let copy = || -> std::io::Result<()> {
         let mut reader = response.into_body().into_reader();
+        if let Some(folder) = target.parent() {
+            std::fs::create_dir_all(folder)?;
+        }
         let mut file = std::fs::File::create(&temp)?;
         let mut chunk = vec![0; 64 * 1024];
         loop {

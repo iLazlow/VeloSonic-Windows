@@ -12,6 +12,7 @@ use windows_reactor::*;
 use super::backdrop::{self, backdrop};
 use super::cover::cover;
 use super::moving::{self, Place, moving_cover};
+use super::scroller::scroller;
 use super::status_icon::{Status, status_icon};
 use super::{Emit, send};
 use crate::app::{Message, VeloSonic};
@@ -89,6 +90,13 @@ pub fn line(text: impl AsRef<str>) -> TextBlock {
     TextBlock::new()
         .text(text)
         .text_trimming(TextTrimming::CharacterEllipsis)
+}
+
+/// A longer text over as many lines as it needs.
+pub fn wrapped(text: impl AsRef<str>) -> TextBlock {
+    TextBlock::new()
+        .text(text)
+        .text_wrapping(TextWrapping::Wrap)
 }
 
 pub fn dim(text: impl AsRef<str>) -> TextBlock {
@@ -243,18 +251,17 @@ pub fn virtual_list(
     len: usize,
     row: impl Fn(usize) -> View + 'static,
 ) -> View {
-    let key = format!("list {:?} {layout} {len}", app.page());
+    let key = format!("list {:?} {layout} {len}", app.base_page());
     let source = app.memo.get(app.revision, &key, || {
         VirtualSource::new(app.revision, len, |i| i as u64, row)
     });
     let source = VirtualSource::clone(&source);
-    ScrollViewer::new()
-        .content(
-            ItemsRepeater::new()
-                .margin(Thickness::new(0.0, 0.0, 24.0, 24.0))
-                .virtual_source(source),
-        )
-        .into()
+    scroller(
+        ItemsRepeater::new()
+            .margin(Thickness::new(0.0, 0.0, 24.0, 24.0))
+            .virtual_source(source),
+        app.scrolled(),
+    )
 }
 
 /// The rounded card every list row sits on.

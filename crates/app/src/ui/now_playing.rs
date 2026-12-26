@@ -329,10 +329,10 @@ fn card(title: &str, rows: Vec<View>) -> View {
 
 fn info_row(label: &str, value: String) -> View {
     Grid::new()
-        .columns([GridLength::Pixel(90.0), GridLength::STAR])
-        .column_spacing(16.0)
+        .columns([GridLength::Pixel(100.0), GridLength::STAR])
+        .column_spacing(12.0)
         .children((
-            line(label).font_size(13.0).opacity(0.55),
+            wrapped(label).font_size(13.0).opacity(0.55),
             TextBlock::new()
                 .grid_column(1)
                 .text(value)

@@ -6,7 +6,7 @@
 use std::collections::{HashMap, VecDeque};
 use std::path::PathBuf;
 use std::sync::{Arc, Condvar, LazyLock, Mutex, Weak};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use velosonic_core::net::download;
 use windows_reactor::*;
@@ -14,6 +14,10 @@ use windows_reactor::*;
 const WORKERS: usize = 12;
 /// Of these, how many may load ahead; the others stay free for what comes on screen.
 const AHEAD: usize = 4;
+
+/// A request that failed after this long was not refused: the server is stuck. Asking again
+/// right away would only add to its load.
+const STUCK: Duration = Duration::from_secs(8);
 
 /// One picture someone on screen waits for.
 struct Waiter {
@@ -60,6 +64,19 @@ impl Queue {
         }
     }
 
+    fn loaded_ahead(&mut self, ok: bool, took: Duration) {
+        self.ahead -= 1;
+        self.failed = match ok {
+            true => 0,
+            false if took >= STUCK => self.failed + 5,
+            false => self.failed + 1,
+        };
+        // Probably no connection: do not run through the whole list failing.
+        if self.failed >= 10 {
+            self.later.clear();
+        }
+    }
+
     fn next(&mut self) -> Option<Job> {
         while let Some(path) = self.order.pop_front() {
             let Some(mut wanted) = self.wanted.remove(&path) else {
@@ -103,7 +120,8 @@ fn work((queue, more): &(Mutex<Queue>, Condvar)) {
         };
         match job {
             Job::Shown(path, url, waiters) => {
-                if !path.exists() && download(&url, &path).is_err() {
+                let start = Instant::now();
+                if !path.exists() && download(&url, &path).is_err() && start.elapsed() < STUCK {
                     // Networks and servers hiccup; one more try.
                     std::thread::sleep(Duration::from_millis(800));
                     let _ = download(&url, &path);
@@ -113,15 +131,9 @@ fn work((queue, more): &(Mutex<Queue>, Condvar)) {
                 }
             }
             Job::Ahead(url, path) => {
+                let start = Instant::now();
                 let ok = path.exists() || download(&url, &path).is_ok();
-                let mut queue = lock();
-                queue.ahead -= 1;
-                queue.failed = if ok { 0 } else { queue.failed + 1 };
-                // Probably no connection: do not run through the whole list failing.
-                if queue.failed >= 10 {
-                    queue.later.clear();
-                }
-                drop(queue);
+                lock().loaded_ahead(ok, start.elapsed());
                 more.notify_one();
             }
         }
@@ -294,5 +306,25 @@ mod tests {
         assert_eq!((path, waiters.len()), (PathBuf::from("shown"), 2));
         assert!(matches!(queue.next(), Some(Job::Ahead(..))));
         assert!(queue.next().is_none());
+    }
+
+    #[test]
+    fn loading_ahead_soon_leaves_a_stuck_server_alone() {
+        let list = || VecDeque::from(vec![("a".to_string(), PathBuf::from("a")); 50]);
+        let fail = |times: usize, took: Duration| {
+            let mut queue = Queue {
+                later: list(),
+                ahead: times,
+                ..Default::default()
+            };
+            for _ in 0..times {
+                queue.loaded_ahead(false, took);
+            }
+            queue.later.is_empty()
+        };
+        assert!(!fail(9, Duration::from_millis(50)));
+        assert!(fail(10, Duration::from_millis(50)));
+        assert!(!fail(1, Duration::from_secs(30)));
+        assert!(fail(2, Duration::from_secs(30)));
     }
 }
