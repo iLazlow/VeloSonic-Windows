@@ -32,6 +32,8 @@ pub struct Transfers {
     pub active: Option<ActiveDownload>,
     /// With the reason.
     pub failed: Vec<(Track, String)>,
+    /// The failed song the user was last told about, and in which words.
+    told: Option<(ItemKey, String)>,
     /// Since the app started or the list was cleared.
     pub completed: Vec<Track>,
     /// Counts downloads; the answer of a cancelled one is outdated.
@@ -88,6 +90,15 @@ impl Transfers {
             .map(|a| &a.track)
             .chain(&self.waiting)
             .any(|t| t.server == key.0 && t.id == key.1)
+    }
+
+    /// The message about a failed song, once that song is no longer among the failed ones.
+    fn settled(&mut self) -> Option<String> {
+        let failed = &self.failed;
+        let told = self
+            .told
+            .take_if(|told| !failed.iter().any(|f| key(&f.0) == told.0))?;
+        Some(told.1)
     }
 
     pub fn progress(&mut self, number: u64, done: u64, total: Option<u64>) {
@@ -216,7 +227,9 @@ impl VeloSonic {
                         self.transfers.completed.push(*track);
                     }
                     Err(e) => {
-                        self.notice = Some(format!("{}: {e}", track.title));
+                        let text = format!("{}: {e}", track.title);
+                        self.notice = Some(text.clone());
+                        self.transfers.told = Some((key(&track), text));
                         self.transfers.failed.push((*track, e));
                     }
                 }
@@ -251,6 +264,11 @@ impl VeloSonic {
                 self.revision += 1;
             }
         }
+        if let Some(text) = self.transfers.settled()
+            && self.notice.as_ref() == Some(&text)
+        {
+            self.notice = None;
+        }
     }
 }
 
@@ -281,6 +299,24 @@ mod tests {
         transfers.progress(5, 50, None);
         assert_eq!(transfers.part(), 0.0);
         assert_eq!(transfers.eta(), None);
+    }
+
+    #[test]
+    fn a_message_is_settled_once_its_song_is_tried_again() {
+        let song = |id: &str| Track {
+            id: id.into(),
+            ..Track::default()
+        };
+        let mut transfers = Transfers {
+            failed: vec![(song("a"), "e".into()), (song("b"), "e".into())],
+            told: Some((key(&song("b")), "b: e".into())),
+            ..Default::default()
+        };
+        transfers.failed.remove(0);
+        assert_eq!(transfers.settled(), None);
+        transfers.failed.clear();
+        assert_eq!(transfers.settled().as_deref(), Some("b: e"));
+        assert_eq!(transfers.settled(), None);
     }
 
     #[test]

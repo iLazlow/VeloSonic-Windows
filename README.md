@@ -273,8 +273,8 @@ in der gespiegelten Oberfläche die Rechtsklick-Menüs und Klicks in die Lyrics,
 Server-Badges und Romaji auf dem Bildschirm (geprüft ist das Abrufen der Romaji-Namen),
 der Spotify-Import mit echten Zugangsdaten (nur gegen nachgestellte Antworten),
 der Server-Scan und die Admin-Ansicht (das Testkonto ist kein Admin),
-Anlegen von Freigaben, Smart Playlists und EQ-Voreinstellungen sowie Bewerten über die Oberfläche,
-fehlgeschlagene Downloads samt „Erneut versuchen“, „Zur Playlist hinzufügen“ eines Albums über das Rechtsklick-Menü, das sofort gezeigte Playlist-Cover,
+die Namenseingabe beim Anlegen von Smart Playlists und EQ-Voreinstellungen (geprüft sind Ändern, Auswählen und Löschen), Bewerten über die Oberfläche,
+das sofort gezeigte Playlist-Cover,
 Wechsel des Ausgabegeräts, die physischen Medientasten (geprüft ist die Windows-Schnittstelle
 dahinter).
 

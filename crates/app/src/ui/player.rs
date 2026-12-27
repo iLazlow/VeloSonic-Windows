@@ -31,6 +31,7 @@ fn transport_button(
     Button::new()
         .style(ButtonStyle::Subtle)
         .padding(8.0)
+        .automation_name(tip)
         .on_click(on_click)
         .content(icon)
         .tooltip(tip)
@@ -62,6 +63,7 @@ fn play_button(app: &VeloSonic, emit: &Emit, size: f64) -> View {
                 .set("ButtonBackgroundPointerOver", gray)
                 .set("ButtonBackgroundPressed", gray),
         )
+        .automation_name(t("windows.play_pause"))
         .on_click(send(emit, Message::TogglePlay))
         .content(content)
         .tooltip(t("windows.play_pause"));
@@ -227,6 +229,7 @@ pub fn bar(app: &VeloSonic, emit: &Emit) -> View {
                 Button::new()
                     .style(ButtonStyle::Subtle)
                     .padding(0.0)
+                    .automation_name(t("windows.now_playing"))
                     .on_click(open())
                     .content(cover(art, 52.0))
                     .tooltip(t("windows.now_playing")),
@@ -264,10 +267,12 @@ pub fn bar(app: &VeloSonic, emit: &Emit) -> View {
     };
     let more: View = match app.current() {
         Some(track) => small_button()
+            .automation_name(t("windows.more"))
             .content(glyph("\u{E712}", 14.0))
             .menu(track_menu(&row_context(app, emit), track, 0, false)),
         None => small_button()
             .is_enabled(false)
+            .automation_name(t("windows.more"))
             .content(glyph("\u{E712}", 14.0))
             .into(),
     };

@@ -227,6 +227,7 @@ fn combo(
     ComboBox::new()
         .width(200.0)
         .items_source(items)
+        .placeholder_text(t("settings.eq.preset_none"))
         .selected_index(selected)
         .on_selection_changed(move |i: Option<usize>| {
             if let Some(i) = i {

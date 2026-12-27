@@ -201,6 +201,7 @@ pub fn icon_button(code: &str, tip: &str, on_click: impl Fn() + 'static) -> View
     Button::new()
         .style(ButtonStyle::Subtle)
         .padding(8.0)
+        .automation_name(tip)
         .on_click(on_click)
         .content(glyph(code, 16.0))
         .tooltip(tip)
@@ -452,6 +453,10 @@ impl Action {
         }
         if self.accent {
             button = button.style(ButtonStyle::Accent);
+        }
+        if self.label.is_empty() {
+            // A symbol alone tells a screen reader nothing.
+            button = button.automation_name(&self.tip);
         }
         let button = button.content(content);
         let button: View = if self.menu.is_empty() {

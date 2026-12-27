@@ -63,6 +63,7 @@ fn title_bar(app: &VeloSonic, emit: &Emit) -> View {
                 .style(ButtonStyle::Subtle)
                 .padding(Thickness::new(12.0, 8.0, 12.0, 8.0))
                 .is_enabled(app.pages.len() > 1)
+                .automation_name(t("windows.back"))
                 .on_click(send(emit, Message::Back))
                 .content(FontIcon::new().glyph("\u{E72A}").font_size(14.0))
                 .tooltip(t("windows.back")),

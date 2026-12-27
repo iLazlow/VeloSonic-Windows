@@ -169,19 +169,21 @@ fn player_column(app: &VeloSonic, emit: &Emit, track: &Track) -> View {
     if starred {
         heart = heart.foreground(ThemeBrush::AccentText);
     }
+    let like_name = t(if starred {
+        "track.unlike"
+    } else {
+        "track.like"
+    });
     let like = Button::new()
         .style(ButtonStyle::Subtle)
+        .automation_name(like_name)
         .padding(8.0)
         .on_click(send(
             emit,
             Message::ToggleStar(StarKind::Track, track.server, track.id.clone()),
         ))
         .content(heart)
-        .tooltip(t(if starred {
-            "track.unlike"
-        } else {
-            "track.like"
-        }));
+        .tooltip(like_name);
     let mut lyrics_icon = glyph("\u{E90A}", 18.0);
     if app.settings.show_lyrics {
         lyrics_icon = lyrics_icon.foreground(ThemeBrush::AccentText);
@@ -189,12 +191,14 @@ fn player_column(app: &VeloSonic, emit: &Emit, track: &Track) -> View {
     let words = Button::new()
         .style(ButtonStyle::Subtle)
         .padding(8.0)
+        .automation_name(t("settings.lyrics"))
         .on_click(send(emit, Message::ToggleLyrics))
         .content(lyrics_icon)
         .tooltip(t("settings.lyrics"));
     let more = Button::new()
         .style(ButtonStyle::Subtle)
         .padding(8.0)
+        .automation_name(t("windows.more"))
         .content(glyph("\u{E712}", 18.0))
         .menu(track_menu(&row_context(app, emit), track, 0, false));
 
@@ -278,7 +282,9 @@ fn rating(app: &VeloSonic, emit: &Emit, track: &Track) -> View {
             icon.opacity(0.4)
         };
         let chosen = if n == stars { 0 } else { n };
+        let name = format!("{}: {n}", t("song_info.field.user_rating"));
         Button::new()
+            .automation_name(&name)
             .style(ButtonStyle::Subtle)
             .padding(6.0)
             .on_click(send(
@@ -286,7 +292,7 @@ fn rating(app: &VeloSonic, emit: &Emit, track: &Track) -> View {
                 Message::Rate((track.server, track.id.clone()), chosen),
             ))
             .content(icon)
-            .tooltip(format!("{}: {n}", t("song_info.field.user_rating")))
+            .tooltip(name)
     };
     row(2.0, (1..=5).map(star).collect())
 }
