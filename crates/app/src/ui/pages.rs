@@ -14,7 +14,6 @@ use super::widgets::*;
 use super::{Emit, send, sort_album};
 use crate::app::{Message, VeloSonic};
 use crate::collections::{Collection, CollectionAction};
-use crate::playlist_tools::{ImportStep, SmartEdit};
 use crate::server_tools::ShareKind;
 use crate::state::*;
 
@@ -341,61 +340,60 @@ pub fn radio(app: &VeloSonic, emit: &Emit) -> View {
     let body: View = if stations.is_empty() {
         empty(t("library.radio.empty"))
     } else {
-        let rows = stations
-            .iter()
-            .map(|s| {
-                let playing = app
-                    .radio
-                    .as_ref()
-                    .is_some_and(|r| r.server == s.server && r.id == s.id);
-                let logo: View = match app.station_art(s) {
-                    Some(art) => cover(Some(art), 48.0),
-                    None => Border::new()
-                        .width(48.0)
-                        .height(48.0)
-                        .corner_radius(8.0)
-                        .background(ThemeBrush::Accent)
-                        .content(glyph("\u{E7F3}", 18.0).foreground(ThemeBrush::SolidBackground))
-                        .into(),
-                };
-                let detail = match (&app.radio_title, &s.home_page_url) {
-                    (Some(title), _) if playing => title.as_str(),
-                    (_, Some(home)) if !home.is_empty() => home.as_str(),
-                    _ => t("library.radio.live_stream"),
-                };
-                let mut action = glyph(if playing { "\u{E769}" } else { "\u{E768}" }, 18.0)
-                    .grid_column(2)
-                    .vertical_alignment(VerticalAlignment::Center);
-                if playing {
-                    action = action.foreground(ThemeBrush::AccentText);
-                }
-                clickable_row(
-                    Grid::new()
-                        .columns([GridLength::Auto, GridLength::STAR, GridLength::Auto])
-                        .column_spacing(14.0)
-                        .children((
-                            logo,
-                            StackPanel::new()
-                                .grid_column(1)
-                                .vertical_alignment(VerticalAlignment::Center)
-                                .spacing(2.0)
-                                .children((
-                                    line(&s.name).font_size(14.0),
-                                    dim(detail),
-                                    match app.server_badge(s.server) {
-                                        Some(name) => badge(name),
-                                        None => StackPanel::new().into(),
-                                    },
-                                )),
-                            action,
-                        )),
-                    send(emit, Message::PlayStation(s.server, s.id.clone())),
-                )
-            })
-            .collect();
+        let rows = stations.iter().map(|s| station_row(app, emit, s)).collect();
         scroll(column(0.0, rows))
     };
     page(header(t("library.radio"), Vec::new()), body)
+}
+
+pub fn station_row(app: &VeloSonic, emit: &Emit, s: &RadioStation) -> View {
+    let playing = app
+        .radio
+        .as_ref()
+        .is_some_and(|r| r.server == s.server && r.id == s.id);
+    let logo: View = match app.station_art(s) {
+        Some(art) => cover(Some(art), 48.0),
+        None => Border::new()
+            .width(48.0)
+            .height(48.0)
+            .corner_radius(8.0)
+            .background(ThemeBrush::Accent)
+            .content(glyph("\u{E7F3}", 18.0).foreground(ThemeBrush::SolidBackground))
+            .into(),
+    };
+    let detail = match (&app.radio_title, &s.home_page_url) {
+        (Some(title), _) if playing => title.as_str(),
+        (_, Some(home)) if !home.is_empty() => home.as_str(),
+        _ => t("library.radio.live_stream"),
+    };
+    let mut action = glyph(if playing { "\u{E769}" } else { "\u{E768}" }, 18.0)
+        .grid_column(2)
+        .vertical_alignment(VerticalAlignment::Center);
+    if playing {
+        action = action.foreground(ThemeBrush::AccentText);
+    }
+    clickable_row(
+        Grid::new()
+            .columns([GridLength::Auto, GridLength::STAR, GridLength::Auto])
+            .column_spacing(14.0)
+            .children((
+                logo,
+                StackPanel::new()
+                    .grid_column(1)
+                    .vertical_alignment(VerticalAlignment::Center)
+                    .spacing(2.0)
+                    .children((
+                        line(&s.name).font_size(14.0),
+                        dim(detail),
+                        match app.server_badge(s.server) {
+                            Some(name) => badge(name),
+                            None => StackPanel::new().into(),
+                        },
+                    )),
+                action,
+            )),
+        send(emit, Message::PlayStation(s.server, s.id.clone())),
+    )
 }
 
 pub fn favorites(app: &VeloSonic, emit: &Emit) -> View {
@@ -457,68 +455,8 @@ pub fn downloads(app: &VeloSonic, emit: &Emit) -> View {
     page(header(t("library.downloads"), actions), body)
 }
 
-pub fn playlists(app: &VeloSonic, emit: &Emit) -> View {
-    let server = app.servers.iter().find(|s| s.visible).map_or(0, |s| s.id);
-    let new = Action::labeled(
-        "\u{E710}",
-        t("playlists.new_playlist"),
-        Message::ShowDialog(Dialog::NewPlaylist {
-            name: String::new(),
-            server,
-        }),
-    );
-    let smart = Action::labeled(
-        "\u{E945}",
-        t("playlists.smart.type_toggle"),
-        Message::Smart(SmartEdit::New),
-    );
-    let import = Action::labeled(
-        "\u{E8B5}",
-        t("playlists.import_playlist"),
-        Message::Import(ImportStep::Open),
-    );
-    let liked = liked_tracks(app);
-    let summary = |count: usize, seconds: u32| {
-        format!(
-            "{} • {}",
-            tf("album_detail.track_count", &[&count.to_string()]),
-            format_duration(seconds)
-        )
-    };
-    let mut all = vec![Tile {
-        cover: liked_cover(),
-        name: t("playlists.liked_songs").to_string(),
-        detail: summary(liked.len(), liked.iter().map(|t| t.duration).sum()),
-        explicit: false,
-        badge: None,
-        motion: None,
-        target: Message::Navigate(Page::Liked),
-        menu: None,
-    }];
-    let mut playlists: Vec<&Playlist> = app.remote.playlists.iter().collect();
-    // Stable, so both parts keep the order of the server.
-    playlists.sort_by_key(|p| !app.pinned.contains(&(p.server, p.id.clone())));
-    all.extend(playlists.into_iter().map(|p| Tile {
-        cover: app.cover(p.server, p.cover_art.as_deref()),
-        name: p.name.clone(),
-        detail: summary(p.song_count as usize, p.duration),
-        explicit: false,
-        badge: None,
-        motion: None,
-        target: Message::Navigate(Page::Playlist(p.server, p.id.clone())),
-        menu: Some(playlist_menu(app, p)),
-    }));
-    page(
-        header(
-            t("tab.playlists"),
-            vec![new.view(emit), smart.view(emit), import.view(emit)],
-        ),
-        scroll(tiles(app, emit, all)),
-    )
-}
-
 /// The white heart the liked songs have on iOS, too.
-fn liked_cover() -> CoverSource {
+pub fn liked_cover() -> CoverSource {
     let path = velosonic_core::paths::data_dir().join("liked.png");
     if !path.exists() {
         std::fs::write(&path, include_bytes!("../../assets/liked.png")).ok()?;
@@ -526,7 +464,7 @@ fn liked_cover() -> CoverSource {
     Some((String::new(), path))
 }
 
-fn liked_tracks(app: &VeloSonic) -> Arc<Vec<Track>> {
+pub fn liked_tracks(app: &VeloSonic) -> Arc<Vec<Track>> {
     let sorted = app.memo.get(app.revision, "liked", || {
         let shown = |id: i64| app.servers.iter().any(|s| s.id == id && s.visible);
         let mut tracks = app.remote.starred.tracks.clone();
@@ -616,7 +554,7 @@ pub fn liked(app: &VeloSonic, emit: &Emit) -> View {
 }
 
 /// A menu entry with a tick if it is the chosen one.
-fn checked(name: &str, on: bool) -> String {
+pub fn checked(name: &str, on: bool) -> String {
     format!("{} {name}", if on { "✓" } else { "\u{2003}" })
 }
 
@@ -839,80 +777,4 @@ pub fn album(app: &VeloSonic, emit: &Emit, server: i64, id: &str) -> View {
         false,
         t("playlist_detail.no_tracks"),
     )
-}
-
-pub fn search(app: &VeloSonic, emit: &Emit) -> View {
-    let query = app.search.trim().to_lowercase();
-    let body: View = if query.is_empty() {
-        empty(t("search.find_prompt"))
-    } else {
-        let hit = |text: &str| text.to_lowercase().contains(&query);
-        let latin = app.settings.romaji;
-        let artists = app
-            .library
-            .artists
-            .iter()
-            .filter(|a| hit(&a.name) || latin && hit(&romaji::artist(a.server, &a.id, &a.name)))
-            .take(8)
-            .map(|a| {
-                link_row(
-                    &romaji::artist(a.server, &a.id, &a.name),
-                    t("common.label.artist").to_string(),
-                    app.server_badge(a.server),
-                    Page::Artist(a.server, a.id.clone()),
-                    emit,
-                )
-            })
-            .collect::<Vec<_>>();
-        let albums: Vec<Tile> = app
-            .library
-            .albums
-            .iter()
-            .filter(|a| {
-                hit(a.display_name())
-                    || hit(&a.artist)
-                    || latin && (hit(&romaji::album(a)) || hit(&romaji::album_artist(a)))
-            })
-            .take(12)
-            .map(|a| album_tile(app, a))
-            .collect();
-        let found = app.memo.get(app.revision, "search", || {
-            Arc::new(
-                app.library
-                    .tracks
-                    .iter()
-                    .filter(|t| {
-                        hit(&t.title)
-                            || hit(&t.artist)
-                            || latin && (hit(&romaji::title(t)) || hit(&romaji::track_artist(t)))
-                    })
-                    .take(50)
-                    .cloned()
-                    .collect::<Vec<Track>>(),
-            )
-        });
-        let tracks = Arc::clone(&found);
-        let section = |name: &str, content: View, shown: bool| -> View {
-            if shown {
-                column(8.0, vec![heading(name).into(), content])
-            } else {
-                StackPanel::new().into()
-            }
-        };
-        let (some_artists, some_albums, some_tracks) =
-            (!artists.is_empty(), !albums.is_empty(), !tracks.is_empty());
-        scroll(column(
-            20.0,
-            vec![
-                section(t("library.artists"), column(0.0, artists), some_artists),
-                section(t("library.albums"), tiles(app, emit, albums), some_albums),
-                section(
-                    t("library.songs"),
-                    track_column(app, emit, tracks, usize::MAX),
-                    some_tracks,
-                ),
-            ],
-        ))
-    };
-    page(header(t("tab.search"), Vec::new()), body)
 }

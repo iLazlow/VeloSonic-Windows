@@ -18,6 +18,7 @@ mod motion;
 mod playlist_adds;
 mod playlist_tools;
 mod resume;
+mod search;
 mod server_tools;
 mod shell;
 mod state;

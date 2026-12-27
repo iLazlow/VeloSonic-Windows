@@ -13,6 +13,9 @@ use ureq::unversioned::transport::{DefaultConnector, NextTimeout};
 
 use crate::l10n::t;
 
+/// What servers see in their logs.
+pub const USER_AGENT: &str = "VeloSonic-Windows";
+
 /// Certificates are checked the way Windows does it.
 pub(crate) fn tls() -> TlsConfig {
     TlsConfig::builder()
@@ -93,6 +96,7 @@ pub fn readable(error: &str) -> String {
 
 pub fn agent() -> ureq::Agent {
     let config = ureq::Agent::config_builder()
+        .user_agent(USER_AGENT)
         .timeout_connect(Some(Duration::from_secs(10)))
         .timeout_recv_response(Some(Duration::from_secs(30)))
         // A screen full of covers wants many connections, and soon the next screen.
@@ -176,6 +180,7 @@ fn refusal(status: u16, kind: &str, body: &[u8]) -> Option<FetchError> {
 pub fn fetch_part(url: &str, limit: u64) -> Result<Vec<u8>, FetchError> {
     // Leftovers of a song must not end up in a connection that is used again.
     let agent: ureq::Agent = ureq::Agent::config_builder()
+        .user_agent(USER_AGENT)
         .timeout_global(Some(Duration::from_secs(40)))
         .timeout_connect(Some(Duration::from_secs(10)))
         .max_idle_connections(0)
@@ -256,6 +261,36 @@ pub fn download_with(
 
 #[cfg(test)]
 mod tests {
+    /// Answers one request and gives its head.
+    fn heard(ask: impl FnOnce(&str)) -> String {
+        use std::io::{Read, Write};
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let url = format!("http://{}/", listener.local_addr().unwrap());
+        let server = std::thread::spawn(move || {
+            let (mut stream, _) = listener.accept().unwrap();
+            let mut head = Vec::new();
+            let mut byte = [0];
+            while !head.ends_with(b"\r\n\r\n") && stream.read(&mut byte).unwrap() > 0 {
+                head.push(byte[0]);
+            }
+            stream
+                .write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\nConnection: close\r\n\r\nok")
+                .unwrap();
+            String::from_utf8(head).unwrap().to_lowercase()
+        });
+        ask(&url);
+        server.join().unwrap()
+    }
+
+    #[test]
+    fn servers_are_told_which_app_asks() {
+        let expected = "user-agent: velosonic-windows\r\n";
+        let plain = heard(|url| drop(super::agent().get(url).call()));
+        assert!(plain.contains(expected), "{plain}");
+        let part = heard(|url| drop(super::fetch_part(url, 2)));
+        assert!(part.contains(expected), "{part}");
+    }
+
     use super::*;
 
     #[test]

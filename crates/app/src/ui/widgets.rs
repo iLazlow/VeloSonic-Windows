@@ -432,7 +432,8 @@ pub struct Action {
     pub accent: bool,
     pub enabled: bool,
     pub message: Message,
-    /// If set, the button opens these choices instead of sending `message`.
+    /// If set, the button opens these choices instead of sending `message`. One without a
+    /// name is a line between others.
     pub menu: Vec<(String, Message)>,
 }
 
@@ -487,7 +488,10 @@ impl Action {
                 .menu
                 .iter()
                 .enumerate()
-                .map(|(i, choice)| MenuItem::item(i.to_string().as_str(), choice.0.as_str()))
+                .map(|(i, choice)| match choice.0.as_str() {
+                    "" => MenuItem::separator(i.to_string().as_str()),
+                    name => MenuItem::item(i.to_string().as_str(), name),
+                })
                 .collect();
             let choices = self.menu.clone();
             let emit = emit.clone();
@@ -1191,7 +1195,7 @@ pub struct TileMenu {
 }
 
 impl TileMenu {
-    fn view(&self, emit: &Emit) -> Menu {
+    pub fn view(&self, emit: &Emit) -> Menu {
         use CollectionAction as A;
         let playlist = matches!(self.item, Collection::Playlist(..));
         let mut groups = vec![
@@ -1295,6 +1299,19 @@ pub fn album_tile(app: &VeloSonic, album: &Album) -> Tile {
     }
 }
 
+pub fn pinned_name(name: View) -> View {
+    Grid::new()
+        .columns([GridLength::Auto, GridLength::STAR])
+        .column_spacing(6.0)
+        .children((
+            glyph("\u{E718}", 12.0)
+                .foreground(ThemeBrush::AccentText)
+                .vertical_alignment(VerticalAlignment::Center),
+            Border::new().grid_column(1).content(name),
+        ))
+        .into()
+}
+
 fn tile(emit: &Emit, tile: &Tile) -> View {
     let pinned = tile.menu.as_ref().is_some_and(|m| m.pinned);
     let name = badged(
@@ -1303,20 +1320,7 @@ fn tile(emit: &Emit, tile: &Tile) -> View {
             .font_weight(FontWeight::SEMI_BOLD),
         tile.explicit,
     );
-    let name = if pinned {
-        Grid::new()
-            .columns([GridLength::Auto, GridLength::STAR])
-            .column_spacing(6.0)
-            .children((
-                glyph("\u{E718}", 12.0)
-                    .foreground(ThemeBrush::AccentText)
-                    .vertical_alignment(VerticalAlignment::Center),
-                Border::new().grid_column(1).content(name),
-            ))
-            .into()
-    } else {
-        name
-    };
+    let name = if pinned { pinned_name(name) } else { name };
     let button = Button::new()
         .style(ButtonStyle::Subtle)
         .padding(8.0)
@@ -1359,7 +1363,7 @@ pub fn card_button(body: impl Into<View>, on_click: impl Fn() + 'static) -> View
         .into()
 }
 
-fn row_of<'a>(emit: &Emit, tiles: impl Iterator<Item = &'a Tile>) -> View {
+pub fn row_of<'a>(emit: &Emit, tiles: impl Iterator<Item = &'a Tile>) -> View {
     row(0.0, tiles.map(|t| tile(emit, t)).collect())
 }
 

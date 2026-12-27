@@ -6,7 +6,7 @@ use std::rc::Rc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::mpsc::{self, Receiver, Sender};
 use std::sync::{Arc, Mutex};
-use std::time::{Duration, Instant};
+use std::time::{Duration, Instant, SystemTime};
 
 use image::ImageDecoder;
 use souvlaki::MediaControlEvent;
@@ -21,7 +21,7 @@ use velosonic_core::log;
 use velosonic_core::lyrics::Lyrics;
 use velosonic_core::models::*;
 use velosonic_core::playlist_adds::{Flushed, PlaylistAdd};
-use velosonic_core::playlist_sort::{self, LikedSort, PlaylistSort};
+use velosonic_core::playlist_sort::{self, LikedSort, Overview, PlaylistSort};
 use velosonic_core::providers::{self, KeptLyrics, RadiantOptions};
 use velosonic_core::queue::{Queue, Repeat, without_explicit};
 use velosonic_core::scrobbles::{self, Scrobble};
@@ -47,6 +47,7 @@ use crate::playlist_tools::{
     ImportForm, ImportStep, SmartEdit, SmartEditor, SpotifyEdit, SpotifyForm,
 };
 use crate::resume;
+use crate::search::{FindStep, Finder};
 use crate::server_tools::{ServerDetail, ServerStep, ShareEdit, ShareForm, ShareKind};
 use crate::shell;
 use crate::state::*;
@@ -98,6 +99,9 @@ pub enum Message {
     SortLiked(LikedSort),
     /// Looks for songs in the open playlist.
     SearchPage(String),
+    SearchPlaylists(String),
+    Overview(Box<Overview>),
+    Find(FindStep),
     /// Songs for a playlist whose server cannot be reached.
     PlaylistAddsWait(Vec<PlaylistAdd>),
     PlaylistAddsFlushed(Flushed),
@@ -354,6 +358,11 @@ pub struct VeloSonic {
     pub flushing_adds: bool,
     /// What is looked for in the open playlist or the liked songs.
     pub page_search: String,
+    /// The same for the names of the playlists.
+    pub playlist_search: String,
+    pub finder: Finder,
+    /// The songs of playlists that were opened before, and how old the file about them is.
+    pub playlist_songs: RefCell<HashMap<ItemKey, (SystemTime, Vec<String>)>>,
     flushing_scrobbles: bool,
     /// Measured when the storage settings open.
     pub storage: Option<StorageUse>,
@@ -608,6 +617,7 @@ impl VeloSonic {
             .chain(&home.frequent)
             .chain(&home.random)
             .chain(&self.remote.starred.albums)
+            .chain(self.found_albums())
             .find(|a| a.server == server && a.id == id)
     }
 
@@ -796,31 +806,6 @@ impl VeloSonic {
         self.count_analysis();
         self.count_lyrics();
         self.revision += 1;
-        self.load_covers_ahead();
-    }
-
-    /// So that albums and artists have their pictures by the time they are opened.
-    fn load_covers_ahead(&self) {
-        if self.settings.offline {
-            crate::ui::load_covers_ahead(Vec::new());
-            return;
-        }
-        let albums = self
-            .library
-            .albums
-            .iter()
-            .map(|a| (a.server, a.cover_art.as_deref()));
-        let artists = self
-            .library
-            .artists
-            .iter()
-            .map(|a| (a.server, a.cover_art.as_deref()));
-        crate::ui::load_covers_ahead(
-            albums
-                .chain(artists)
-                .filter_map(|(server, id)| self.cover(server, id))
-                .collect(),
-        );
     }
 
     /// Server data saved by the last successful load, limited to visible servers.
@@ -1009,7 +994,7 @@ impl VeloSonic {
             .unwrap_or_default()
     }
 
-    fn is_mine(&self, playlist: &Playlist) -> bool {
+    pub fn is_mine(&self, playlist: &Playlist) -> bool {
         self.servers.iter().any(|s| {
             s.id == playlist.server
                 && playlist
@@ -1772,8 +1757,6 @@ impl VeloSonic {
             self.save_kept_liked();
         }
         if all || storage == Storage::Artwork {
-            // Or it would fill up again right away.
-            crate::ui::load_covers_ahead(Vec::new());
             cache::clear(&paths::artwork_dir());
             self.forget_missing_motion();
         }
@@ -2216,7 +2199,7 @@ impl VeloSonic {
             }
             TrackAction::GoToAlbum => {
                 if let Some(id) = track.album_id {
-                    self.open(context, Page::Album(track.server, id));
+                    self.open_album(context, track.server, id);
                 }
             }
             TrackAction::GoToArtist => {
@@ -2394,7 +2377,11 @@ impl VeloSonic {
         if matches!(page, Page::Playlist(..) | Page::Liked) {
             self.page_search.clear();
         }
+        if page == Page::Playlists {
+            self.playlist_search.clear();
+        }
         match &page {
+            Page::Search => self.renew_search(context),
             Page::Artist(..) => {
                 self.more.filter = ReleaseFilter::All;
                 self.more.whole_biography = false;
@@ -2647,6 +2634,7 @@ impl VeloSonic {
                 self.reload_analysis();
                 self.reload_lyrics_sync();
                 self.more = More::default();
+                self.forget_answers();
                 self.show_cached_remote();
                 if self.servers.is_empty() {
                     self.pages = vec![Page::Login];
@@ -2780,6 +2768,9 @@ impl Component for VeloSonic {
             waiting_adds: crate::playlist_adds::load(),
             flushing_adds: false,
             page_search: String::new(),
+            playlist_search: String::new(),
+            finder: Finder::default(),
+            playlist_songs: RefCell::default(),
             flushing_scrobbles: false,
             storage: None,
             queue_saved: None,
@@ -2855,6 +2846,17 @@ impl Component for VeloSonic {
                 log::write(|| format!("[Notice] {notice}"));
             }
         }
+        // Using a hit makes the search one to remember.
+        if *self.page() == Page::Search
+            && matches!(
+                message,
+                Message::Navigate(Page::Album(..) | Page::Artist(..))
+                    | Message::Play(..)
+                    | Message::PlayStation(..)
+            )
+        {
+            self.remember_search();
+        }
         match message {
             Message::WindowReady(hwnd) => {
                 if !self.loaded {
@@ -2921,6 +2923,7 @@ impl Component for VeloSonic {
                 self.pump(context);
             }
 
+            Message::Navigate(Page::Album(server, id)) => self.open_album(context, server, id),
             Message::Navigate(page) => self.open(context, page),
             Message::NavSelected(tag) => {
                 if let Some(page) = tag.as_deref().and_then(Page::from_nav_tag)
@@ -2938,6 +2941,7 @@ impl Component for VeloSonic {
                         Page::Playlist(server, id) => self.load_playlist(context, server, id),
                         Page::Server(id) => self.visit_server(context, id),
                         Page::Shares => self.load_shares(context),
+                        Page::Search => self.renew_search(context),
                         // They share the place for the lines.
                         Page::SettingsDebug => self.open_log(context, None),
                         Page::Log(name) => self.open_log(context, Some(name)),
@@ -3106,6 +3110,17 @@ impl Component for VeloSonic {
                     self.revision += 1;
                 }
             }
+            Message::SearchPlaylists(text) => {
+                if self.playlist_search != text {
+                    self.playlist_search = text;
+                    self.revision += 1;
+                }
+            }
+            Message::Overview(view) => {
+                self.settings.playlists = *view;
+                self.settings.save();
+                self.revision += 1;
+            }
             Message::PlaylistGrew(key) => self.playlist_grew(context, key),
             Message::PlaylistAddsWait(adds) => self.playlist_adds_wait(context, adds),
             Message::PlaylistAddsFlushed(flushed) => self.playlist_adds_flushed(context, flushed),
@@ -3228,17 +3243,8 @@ impl Component for VeloSonic {
                 self.load_lyrics(context);
             }
 
-            Message::Search(text) => {
-                // The box also reports the text we set ourselves.
-                if text == self.search {
-                    return;
-                }
-                self.search = text;
-                self.revision += 1;
-                if !self.search.is_empty() && *self.page() != Page::Search {
-                    self.open(context, Page::Search);
-                }
-            }
+            Message::Search(text) => self.search_for(context, text),
+            Message::Find(step) => self.find_step(context, step),
             Message::ScrollShelf(kind, direction) => {
                 if let Some(shelf) = self.shelves.get(kind) {
                     let m = shelf.metrics.get();
@@ -3437,9 +3443,9 @@ impl Component for VeloSonic {
                         self.stop_lyrics_sync();
                         self.stop_analysis();
                     }
+                    self.forget_answers();
                     self.load_remote(context);
                     // Starts or stops with the connection.
-                    self.load_covers_ahead();
                     self.next_download(context);
                     self.flush_scrobbles(context);
                 }
@@ -3458,6 +3464,7 @@ impl Component for VeloSonic {
                     self.reload_servers();
                     self.reload_library();
                     self.show_cached_remote();
+                    self.forget_answers();
                     self.load_remote(context);
                 }
             }

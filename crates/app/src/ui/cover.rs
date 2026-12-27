@@ -1,8 +1,7 @@
 //! Cover art with a disk cache.
 //!
 //! The server takes a while to scale a picture for the first time, so covers are fetched by a
-//! few threads of their own: those on screen first, and when none is waiting, the rest of the
-//! library ahead of time.
+//! few threads of their own. Only what is on screen is asked for.
 use std::collections::{HashMap, VecDeque};
 use std::path::PathBuf;
 use std::sync::{Arc, Condvar, LazyLock, Mutex, Weak};
@@ -12,8 +11,6 @@ use velosonic_core::net::download;
 use windows_reactor::*;
 
 const WORKERS: usize = 12;
-/// Of these, how many may load ahead; the others stay free for what comes on screen.
-const AHEAD: usize = 4;
 
 /// A request that failed after this long was not refused: the server is stuck. Asking again
 /// right away would only add to its load.
@@ -36,15 +33,6 @@ struct Queue {
     /// The covers on screen, in the order they appeared.
     order: VecDeque<PathBuf>,
     wanted: HashMap<PathBuf, Wanted>,
-    later: VecDeque<(String, PathBuf)>,
-    ahead: usize,
-    /// Failures in a row while loading ahead.
-    failed: usize,
-}
-
-enum Job {
-    Shown(PathBuf, String, Vec<Waiter>),
-    Ahead(String, PathBuf),
 }
 
 impl Queue {
@@ -64,20 +52,7 @@ impl Queue {
         }
     }
 
-    fn loaded_ahead(&mut self, ok: bool, took: Duration) {
-        self.ahead -= 1;
-        self.failed = match ok {
-            true => 0,
-            false if took >= STUCK => self.failed + 5,
-            false => self.failed + 1,
-        };
-        // Probably no connection: do not run through the whole list failing.
-        if self.failed >= 10 {
-            self.later.clear();
-        }
-    }
-
-    fn next(&mut self) -> Option<Job> {
+    fn next(&mut self) -> Option<(PathBuf, String, Vec<Waiter>)> {
         while let Some(path) = self.order.pop_front() {
             let Some(mut wanted) = self.wanted.remove(&path) else {
                 continue;
@@ -85,15 +60,10 @@ impl Queue {
             // Rows that were scrolled past need no picture anymore.
             wanted.waiters.retain(|w| w.alive.strong_count() > 0);
             if !wanted.waiters.is_empty() {
-                return Some(Job::Shown(path, wanted.url, wanted.waiters));
+                return Some((path, wanted.url, wanted.waiters));
             }
         }
-        if self.ahead >= AHEAD {
-            return None;
-        }
-        let (url, path) = self.later.pop_front()?;
-        self.ahead += 1;
-        Some(Job::Ahead(url, path))
+        None
     }
 }
 
@@ -109,7 +79,7 @@ static QUEUE: LazyLock<Arc<(Mutex<Queue>, Condvar)>> = LazyLock::new(|| {
 fn work((queue, more): &(Mutex<Queue>, Condvar)) {
     let lock = || queue.lock().unwrap_or_else(|e| e.into_inner());
     loop {
-        let job = {
+        let (path, url, waiters) = {
             let mut queue = lock();
             loop {
                 if let Some(job) = queue.next() {
@@ -118,37 +88,16 @@ fn work((queue, more): &(Mutex<Queue>, Condvar)) {
                 queue = more.wait(queue).unwrap_or_else(|e| e.into_inner());
             }
         };
-        match job {
-            Job::Shown(path, url, waiters) => {
-                let start = Instant::now();
-                if !path.exists() && download(&url, &path).is_err() && start.elapsed() < STUCK {
-                    // Networks and servers hiccup; one more try.
-                    std::thread::sleep(Duration::from_millis(800));
-                    let _ = download(&url, &path);
-                }
-                for waiter in waiters {
-                    (waiter.done)();
-                }
-            }
-            Job::Ahead(url, path) => {
-                let start = Instant::now();
-                let ok = path.exists() || download(&url, &path).is_ok();
-                lock().loaded_ahead(ok, start.elapsed());
-                more.notify_one();
-            }
+        let start = Instant::now();
+        if !path.exists() && download(&url, &path).is_err() && start.elapsed() < STUCK {
+            // Networks and servers hiccup; one more try.
+            std::thread::sleep(Duration::from_millis(800));
+            let _ = download(&url, &path);
+        }
+        for waiter in waiters {
+            (waiter.done)();
         }
     }
-}
-
-/// Fetches these `(url, path)` pictures when there is nothing else to do; replaces the list
-/// given before.
-pub fn load_ahead(pictures: Vec<(String, PathBuf)>) {
-    let (queue, more) = &**QUEUE;
-    let mut waiting = queue.lock().unwrap_or_else(|e| e.into_inner());
-    waiting.later = pictures.into();
-    waiting.failed = 0;
-    drop(waiting);
-    more.notify_all();
 }
 
 #[derive(Clone, PartialEq)]
@@ -288,43 +237,21 @@ mod tests {
     use super::*;
 
     #[test]
-    fn what_is_on_screen_comes_first_and_only_once() {
+    fn only_what_is_on_screen_is_loaded_and_once() {
         let mut queue = Queue::default();
         let waiter = |alive: &Arc<()>| Waiter {
             alive: Arc::downgrade(alive),
             done: Box::new(|| {}),
         };
         let (here, gone) = (Arc::new(()), Arc::new(()));
-        queue.later = [("l".into(), "later".into())].into();
         queue.want("a".into(), "scrolled-past".into(), waiter(&gone));
         queue.want("b".into(), "shown".into(), waiter(&here));
         queue.want("b".into(), "shown".into(), waiter(&here));
         drop(gone);
-        let Some(Job::Shown(path, _, waiters)) = queue.next() else {
+        let Some((path, _, waiters)) = queue.next() else {
             panic!("nothing shown");
         };
         assert_eq!((path, waiters.len()), (PathBuf::from("shown"), 2));
-        assert!(matches!(queue.next(), Some(Job::Ahead(..))));
         assert!(queue.next().is_none());
-    }
-
-    #[test]
-    fn loading_ahead_soon_leaves_a_stuck_server_alone() {
-        let list = || VecDeque::from(vec![("a".to_string(), PathBuf::from("a")); 50]);
-        let fail = |times: usize, took: Duration| {
-            let mut queue = Queue {
-                later: list(),
-                ahead: times,
-                ..Default::default()
-            };
-            for _ in 0..times {
-                queue.loaded_ahead(false, took);
-            }
-            queue.later.is_empty()
-        };
-        assert!(!fail(9, Duration::from_millis(50)));
-        assert!(fail(10, Duration::from_millis(50)));
-        assert!(!fail(1, Duration::from_secs(30)));
-        assert!(fail(2, Duration::from_secs(30)));
     }
 }

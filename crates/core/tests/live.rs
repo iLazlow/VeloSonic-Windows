@@ -961,6 +961,27 @@ fn live_lyrics_sync() {
     assert_eq!(found.len(), songs.len() + 1);
 }
 
+#[test]
+#[ignore = "needs a server login"]
+fn live_search() {
+    let (server, password) = login();
+    let client = Client::new(&server, &password);
+    let found = client.search("adele").expect("search");
+    println!(
+        "{} artists, {} albums, {} songs",
+        found.artists.len(),
+        found.albums.len(),
+        found.tracks.len()
+    );
+    assert!(found.artists.iter().any(|a| a.name == "Adele"));
+    assert!(found.tracks.iter().all(|t| t.server == client.server));
+    let nothing = client.search("qzxqzxqzxqzx").expect("search");
+    assert!(nothing.artists.is_empty() && nothing.tracks.is_empty());
+    let playlists = client.playlists().expect("playlists");
+    let dated = playlists.iter().filter(|p| p.created.is_some()).count();
+    println!("{} playlists, {dated} with a date", playlists.len());
+}
+
 /// What the pages of an artist and an album ask for.
 #[test]
 #[ignore = "needs a server login"]

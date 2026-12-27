@@ -149,7 +149,8 @@ impl VeloSonic {
             .find(|a| a.server == server && a.id == id)
             .map(|a| a.name.clone())
             .or_else(|| {
-                let tracks = self.library.tracks.iter().filter(|t| t.server == server);
+                let tracks = self.library.tracks.iter().chain(self.found_tracks());
+                let tracks = tracks.filter(|t| t.server == server);
                 let mut all = tracks.flat_map(|t| t.artist_refs());
                 all.find(|a| a.id == id).map(|a| a.name)
             })

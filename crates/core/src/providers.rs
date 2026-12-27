@@ -13,7 +13,6 @@ use crate::{log, net, paths};
 const RADIANT_URL: &str = "https://api.radiant-lyrics.org/rl-api";
 const RADIANT_ID: &str = env!("VELOSONIC_RL_ID");
 const RADIANT_KEY: &str = env!("VELOSONIC_RL_KEY");
-const PLATFORM: &str = "VeloSonic-Windows";
 
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct RadiantOptions {
@@ -249,6 +248,7 @@ fn keep(path: &Path, track: &Track, lyrics: &Lyrics) {
 /// `None` if Radiant has nothing or cannot be reached. A first lookup may take 40 seconds.
 pub fn radiant(track: &Track, isrc: Option<&str>, options: RadiantOptions) -> Option<Lyrics> {
     let agent: ureq::Agent = ureq::Agent::config_builder()
+        .user_agent(net::USER_AGENT)
         .timeout_global(Some(Duration::from_secs(60)))
         .tls_config(net::tls())
         .build()
@@ -260,7 +260,7 @@ pub fn radiant(track: &Track, isrc: Option<&str>, options: RadiantOptions) -> Op
         .query("title", &track.title)
         .query("artist", first_artist(&track.artist))
         .query("romanize", if options.romanize { "true" } else { "false" })
-        .query("platform", PLATFORM);
+        .query("platform", net::USER_AGENT);
     if let Some(isrc) = isrc {
         request = request.query("isrc", isrc);
     }
@@ -318,7 +318,6 @@ struct Lrclib {
 pub fn lrclib(track: &Track) -> Option<Lyrics> {
     let mut request = net::agent()
         .get("https://lrclib.net/api/get")
-        .header("User-Agent", "VeloSonic")
         .query("artist_name", &track.artist)
         .query("track_name", &track.title)
         .query("duration", track.duration.to_string());

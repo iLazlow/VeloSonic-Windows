@@ -1,5 +1,7 @@
 use serde::{Deserialize, Serialize};
 
+use crate::playlist_sort::Overview;
+
 pub const EQ_FREQUENCIES: [f32; 10] = [
     32.0, 64.0, 125.0, 250.0, 500.0, 1000.0, 2000.0, 4000.0, 8000.0, 16000.0,
 ];
@@ -142,7 +144,14 @@ pub struct Settings {
     pub radiant_synthesize: bool,
     /// Sparks where the singing has got to.
     pub radiant_sparkles: bool,
+    /// How the playlists are listed.
+    pub playlists: Overview,
+    /// The latest first.
+    pub recent_searches: Vec<String>,
 }
+
+/// How many searches are remembered, as on iOS.
+const RECENT_SEARCHES: usize = 10;
 
 impl Default for Settings {
     fn default() -> Self {
@@ -191,6 +200,8 @@ impl Default for Settings {
             radiant_romanize: false,
             radiant_synthesize: false,
             radiant_sparkles: true,
+            playlists: Overview::default(),
+            recent_searches: Vec::new(),
         }
     }
 }
@@ -233,6 +244,19 @@ impl Settings {
         }
     }
 
+    /// Whether the list is another one now.
+    pub fn remember_search(&mut self, text: &str) -> bool {
+        let text = text.trim();
+        if text.is_empty() || self.recent_searches.first().is_some_and(|s| s == text) {
+            return false;
+        }
+        let lower = text.to_lowercase();
+        self.recent_searches.retain(|s| s.to_lowercase() != lower);
+        self.recent_searches.insert(0, text.to_string());
+        self.recent_searches.truncate(RECENT_SEARCHES);
+        true
+    }
+
     pub fn save(&self) {
         if let Ok(json) = serde_json::to_vec_pretty(self) {
             let temp = Self::path().with_extension("tmp");
@@ -246,6 +270,20 @@ impl Settings {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_search_is_remembered_once() {
+        let mut settings = Settings::default();
+        assert!(settings.playlists.ascending);
+        for i in 0..12 {
+            assert!(settings.remember_search(&format!("Search {i}")));
+        }
+        assert_eq!(settings.recent_searches.len(), RECENT_SEARCHES);
+        assert!(settings.remember_search(" search 5 "));
+        assert!(!settings.remember_search("search 5") && !settings.remember_search("  "));
+        assert_eq!(settings.recent_searches[..2], ["search 5", "Search 11"]);
+        assert_eq!(settings.recent_searches.len(), RECENT_SEARCHES);
+    }
 
     #[test]
     fn own_presets_follow_the_built_in_ones() {

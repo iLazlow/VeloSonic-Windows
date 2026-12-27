@@ -75,6 +75,18 @@ impl VeloSonic {
         }
     }
 
+    /// Opens an album that the library may not know yet.
+    pub fn open_album(&mut self, context: &ComponentContext<Self>, server: i64, id: String) {
+        let client = self.client(server).filter(|_| !self.settings.offline);
+        match client.cloned() {
+            Some(client) if !self.has(server, Kind::Album, &id) => background(context, move || {
+                let answer = ask(&client, Kind::Album, &id).map_err(Arc::new);
+                Message::Linked(Kind::Album, Box::new(answer))
+            }),
+            _ => self.open(context, Page::Album(server, id)),
+        }
+    }
+
     /// The server of that name. The same server may be known by another address here, so the
     /// one that has the item is next, and then the first.
     fn linked_server(&self, host: &str, kind: Kind, id: &str) -> Option<i64> {

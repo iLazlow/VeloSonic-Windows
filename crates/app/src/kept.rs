@@ -26,6 +26,19 @@ struct KeptLiked {
     server: i64,
 }
 
+/// The part of a kept playlist that tells its songs apart.
+#[derive(Default, Deserialize)]
+#[serde(default)]
+struct Songs {
+    entry: Vec<Song>,
+}
+
+#[derive(Default, Deserialize)]
+#[serde(default)]
+struct Song {
+    id: String,
+}
+
 /// A song's file on this PC.
 #[derive(Clone)]
 pub struct SongFile {
@@ -162,6 +175,35 @@ impl VeloSonic {
             log::write(|| format!("[Albums] {count} songs missing from downloaded albums"));
             self.enqueue_downloads(context, missing);
         }
+    }
+
+    /// The playlists whose songs are all here. Only those opened or downloaded before are
+    /// known well enough.
+    pub fn downloaded_playlists(&self) -> HashSet<ItemKey> {
+        let mut here = HashSet::new();
+        if self.downloads.is_empty() {
+            return here;
+        }
+        let mut read = self.playlist_songs.borrow_mut();
+        for p in self.remote.playlists.iter().filter(|p| p.song_count > 0) {
+            let key = (p.server, p.id.clone());
+            let name = playlist_file(p.server, &p.id);
+            let file = std::fs::metadata(paths::data_dir().join(&name));
+            let Ok(changed) = file.and_then(|f| f.modified()) else {
+                continue;
+            };
+            if read.get(&key).is_none_or(|(at, _)| *at != changed) {
+                let songs = read_json::<Songs>(&name).unwrap_or_default().entry;
+                let songs = songs.into_iter().map(|s| s.id).collect();
+                read.insert(key.clone(), (changed, songs));
+            }
+            let songs = &read[&key].1;
+            let has = |id: &String| self.downloads.contains(&(p.server, id.clone()));
+            if songs.len() == p.song_count as usize && songs.iter().all(has) {
+                here.insert(key);
+            }
+        }
+        here
     }
 
     /// Whether the server lists a downloaded playlist differently than at the last check.

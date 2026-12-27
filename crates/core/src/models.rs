@@ -155,6 +155,7 @@ pub struct Playlist {
     #[serde(rename = "public")]
     pub is_public: Option<bool>,
     pub readonly: Option<bool>,
+    pub created: Option<String>,
     /// When the server last changed it.
     pub changed: Option<String>,
     pub entry: Vec<Track>,
@@ -184,6 +185,14 @@ impl RadioStation {
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Starred {
+    pub artists: Vec<Artist>,
+    pub albums: Vec<Album>,
+    pub tracks: Vec<Track>,
+}
+
+/// What a server found, the best first.
+#[derive(Clone, Debug, Default)]
+pub struct Found {
     pub artists: Vec<Artist>,
     pub albums: Vec<Album>,
     pub tracks: Vec<Track>,

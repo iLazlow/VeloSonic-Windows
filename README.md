@@ -69,7 +69,7 @@ Umgebungsvariablen zum Testen: `VELOSONIC_DATA_DIR`, `VELOSONIC_LANG` (z. B. `de
 Radio, Favoriten, Downloads, Playlists (anzeigen, anlegen, löschen, Titel hinzufügen/entfernen),
 Smart Playlists, Playlist-Import aus Exportify-CSV und Spotify, öffentliche Links zum Teilen,
 Server bearbeiten und scannen,
-lokale Suche, Warteschlange, einzeln anklickbare Künstler, Stream-Cache mit einstellbarer Größe
+Suche, Warteschlange, einzeln anklickbare Künstler, Stream-Cache mit einstellbarer Größe
 (250 MB bis 10 GB, Vorgabe 500 MB), Vorab-Caching, Anzeige für zwischengespeicherte und
 heruntergeladene Titel, Queue-Sync, „Zuletzt abgespielte Playlists“, Laufschrift bei langen Titeln,
 Einstellungen nach Kategorien (Server, Wiedergabe, Songtexte, Speicher, API), Radio mit Senderlogo und Live-Titel,
@@ -88,7 +88,16 @@ Mediensteuerung beim Namen nennt.
 versehen (das Cover geht über die Navidrome-API). Die Sortierung nach Titel oder Länge gilt nur für
 die Ansicht; auf dem Server bleibt die Reihenfolge. Ein neues Cover zeigt die App sofort, auch wenn der Server es noch nicht ausliefert.
 Ganz vorne stehen die **Lieblingssongs**: alle favorisierten Titel wie eine Playlist, nach Datum, Titel, Künstler oder Länge sortierbar.
-Angeheftete Playlists folgen direkt danach. Das Anheften gilt für diesen PC und ist im Backup enthalten.
+Die Übersicht zeigt sie als Liste (getrennt nach eigenen und geteilten, bei mehreren Servern auch nach Server) oder als Raster und lässt sich
+nach Name, Erstellungsdatum, letzter Änderung, Dauer oder Anzahl der Songs sortieren; dasselbe Feld noch einmal gewählt dreht die Richtung um.
+Filtern lässt sie sich nach Namen, Besitzer und „Heruntergeladen“. Das findet nur Playlists, die auf diesem PC schon einmal geöffnet oder heruntergeladen wurden,
+denn erst dann kennt die App ihre Titel. Ansicht, Sortierung und Filter bleiben gespeichert.
+Angeheftete Playlists stehen in jeder Sortierung vorne. Das Anheften gilt für diesen PC und ist im Backup enthalten.
+
+**Suche:** Kurz nach dem Tippen erscheinen Treffer aus der eigenen Bibliothek, dann die der Server in deren Reihenfolge. Antwortet
+ein Server nicht oder ist der Offline-Modus an, bleiben die eigenen. „Top-Treffer“ zeigt das Beste von allem, daneben gibt es Künstler, Alben, Songs und
+Radio einzeln. Ein gefundenes Album, das noch nicht synchronisiert ist, holt die App beim Öffnen. Die letzten zehn Suchen stehen auf der leeren Suchseite;
+gemerkt wird eine mit der Eingabetaste oder sobald ein Treffer geöffnet oder abgespielt wird. Anders als auf iOS spielt ein Song die ganze Trefferliste weiter.
 
 **Rechtsklick-Menüs:** Titel, Alben und Playlists lassen sich darüber abspielen, einreihen, herunterladen und teilen. Bei Titeln startet
 „Instant Mix“ den Titel und spielt danach ähnliche weiter; bei Playlists gibt es Anheften, Bearbeiten und Löschen.
@@ -257,9 +266,10 @@ Windows-Mediensteuerung behalten die Originalnamen. Bei mehreren Künstlern wird
 
 **Server-Badges:** Ab zwei Servern steht der Servername an Alben, Künstlern, Playlists, Radiosendern und Freigaben.
 
-**Cover:** Sichtbare Cover werden zuerst geladen. Ist nichts Sichtbares offen, lädt die App die
-übrigen Album- und Künstlerbilder im Hintergrund vor (außer im Offline-Modus), weil der Server sie
-beim ersten Mal erst verkleinern muss.
+**Cover:** Die App lädt nur Cover, die gerade angezeigt werden, und behält sie auf der Platte. Beim ersten Anzeigen dauert es
+einen Moment, weil der Server sie erst verkleinern muss.
+
+**Kennung:** Alle Anfragen tragen den User-Agent `VeloSonic-Windows`, damit sie in Server-Protokollen zu erkennen sind.
 
 **Weiterhören:** Nach einem Neustart steht der letzte Titel pausiert an der Stelle, an der die App geschlossen wurde; Abspielen setzt dort fort.
 

@@ -8,7 +8,9 @@ mod now_playing;
 mod pages;
 mod player;
 mod playlist_tools;
+mod playlists;
 mod scroller;
+mod search;
 mod server_tools;
 mod settings;
 mod song_info;
@@ -18,7 +20,6 @@ mod upkeep;
 
 pub mod backdrop;
 pub mod cover;
-pub use cover::load_ahead as load_covers_ahead;
 mod lyrics;
 mod lyrics_paint;
 mod lyrics_sync;
@@ -31,6 +32,7 @@ pub use pages::album_tracks;
 use windows_reactor::*;
 
 use crate::app::{Message, VeloSonic};
+use crate::search::FindStep;
 use crate::state::*;
 use velosonic_core::l10n::{right_to_left, t, tf};
 use velosonic_core::models::Track;
@@ -74,16 +76,28 @@ fn title_bar(app: &VeloSonic, emit: &Emit) -> View {
     }
     if *app.page() != Page::Login {
         let changed = emit.clone();
+        let entered = emit.clone();
+        let keys = RoutedCallback::new(move |key: KeyEventInfo| {
+            if key.key == VirtualKey::ENTER {
+                entered.call(Message::Find(FindStep::Entered));
+            }
+            false
+        });
         bar = bar.content(
-            AutoSuggestBox::new()
+            // As small as the box: the window is moved by what lies around it.
+            Border::new()
                 .width(380.0)
                 .vertical_alignment(VerticalAlignment::Center)
-                .placeholder_text(t("tab.search"))
-                .query_icon(Symbol::Find)
-                .text(app.search.clone())
-                .on_text_changed(move |v: std::rc::Rc<str>| {
-                    changed.call(Message::Search(v.to_string()))
-                }),
+                .on_preview_key_down(keys)
+                .content(
+                    AutoSuggestBox::new()
+                        .placeholder_text(t("tab.search"))
+                        .query_icon(Symbol::Find)
+                        .text(app.search.clone())
+                        .on_text_changed(move |v: std::rc::Rc<str>| {
+                            changed.call(Message::Search(v.to_string()))
+                        }),
+                ),
         );
     }
     bar.into()
@@ -176,13 +190,13 @@ fn content(app: &VeloSonic, emit: &Emit) -> View {
         Page::Downloads => pages::downloads(app, emit),
         Page::DownloadQueue => transfers::queue(app, emit),
         Page::Liked => pages::liked(app, emit),
-        Page::Playlists => pages::playlists(app, emit),
+        Page::Playlists => playlists::page(app, emit),
         Page::Playlist(server, id) => pages::playlist(app, emit, *server, id),
         Page::SmartPlaylist => playlist_tools::smart(app, emit),
         Page::ImportPlaylist => playlist_tools::import(app, emit),
         Page::Album(server, id) => pages::album(app, emit, *server, id),
         Page::Artist(server, id) => artist::page(app, emit, *server, id),
-        Page::Search => pages::search(app, emit),
+        Page::Search => search::page(app, emit),
         Page::Queue => player::queue(app, emit),
         Page::QueueHistory => player::history(app, emit),
         Page::Settings => settings::page(app, emit),

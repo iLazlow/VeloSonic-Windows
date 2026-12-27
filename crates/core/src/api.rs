@@ -60,6 +60,11 @@ pub fn normalize_host(input: &str) -> String {
     }
 }
 
+/// How many of a kind a search asks for, as on iOS.
+pub const FOUND_ARTISTS: usize = 40;
+pub const FOUND_ALBUMS: usize = 40;
+pub const FOUND_SONGS: usize = 100;
+
 fn list<T: DeserializeOwned>(value: &serde_json::Value, path: &[&str]) -> Result<Vec<T>> {
     let mut node = value;
     for key in path {
@@ -229,6 +234,25 @@ impl Client {
             ],
         )?;
         Ok(self.tag_tracks(list(&body, &["searchResult3", "song"])?))
+    }
+
+    pub fn search(&self, text: &str) -> Result<Found> {
+        let body = self.call(
+            "search3",
+            &[
+                ("query", text),
+                ("artistCount", &FOUND_ARTISTS.to_string()),
+                ("albumCount", &FOUND_ALBUMS.to_string()),
+                ("songCount", &FOUND_SONGS.to_string()),
+            ],
+        )?;
+        let mut artists: Vec<Artist> = list(&body, &["searchResult3", "artist"])?;
+        artists.iter_mut().for_each(|a| a.server = self.server);
+        Ok(Found {
+            artists,
+            albums: self.tag_albums(list(&body, &["searchResult3", "album"])?),
+            tracks: self.tag_tracks(list(&body, &["searchResult3", "song"])?),
+        })
     }
 
     pub fn all_albums(&self, count: u32, offset: u32) -> Result<Vec<Album>> {
