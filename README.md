@@ -92,7 +92,7 @@ You need [Rust](https://rustup.rs) with the MSVC toolchain, the Visual Studio Bu
 cargo run --release
 ```
 
-Radiant Lyrics needs API credentials of your own in a `secrets.env` file next to this README. Without them everything else works.
+Radiant Lyrics needs API credentials of your own in a `secrets.env` file next to this README. You can ask [meowarex](https://github.com/meowarex) for some, he is a really nice guy. Without them everything else works.
 
 ```
 RL_API_ID=...
