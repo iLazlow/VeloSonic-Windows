@@ -12,7 +12,7 @@ use velosonic_core::settings::Settings;
 use velosonic_core::{cache, cleanup, paths};
 use windows_reactor::ComponentContext;
 
-use crate::app::{Message, VeloSonic, background, read_json};
+use crate::app::{Message, SyncKind, VeloSonic, background, read_json};
 use crate::state::{Dialog, LoginForm, Page};
 use crate::{dates, file_dialog};
 
@@ -157,6 +157,8 @@ impl VeloSonic {
             self.notice = Some(t("sync.live_activity.title").into());
             return;
         }
+        // Its servers may get other numbers.
+        self.halt_lyrics_sync();
         let (data, downloads) = (paths::data_dir(), paths::downloads_dir());
         if let Err(e) = backup::import(&mut self.db, &data, &downloads, &source) {
             self.backup_failed(e);
@@ -195,6 +197,8 @@ impl VeloSonic {
         self.keep_complete_albums();
         self.save_kept_albums();
         self.reload_analysis();
+        self.lyrics_sync.running = None;
+        self.reload_lyrics_sync();
         self.show_cached_remote();
         self.cached = cache::keys();
         self.login = LoginForm::default();
@@ -207,8 +211,11 @@ impl VeloSonic {
             vec![Page::Home]
         };
         self.load_remote(context);
-        // The backup may be old.
-        self.start_sync(context);
+        // The backup may be old, and so may be what it knows about single songs.
+        for server in &self.servers {
+            let _ = self.db.forget_sync(server.id);
+        }
+        self.start_sync(context, SyncKind::Asked);
     }
 
     pub fn list_kept_lyrics(&self, context: &ComponentContext<Self>) {

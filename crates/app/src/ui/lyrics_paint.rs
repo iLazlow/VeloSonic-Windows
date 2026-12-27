@@ -625,6 +625,7 @@ impl Text {
             Some(LyricsOrigin::Radiant) => (Icon::Sparkle, t("player.lyrics.badge.radiant")),
             Some(LyricsOrigin::Server) => (Icon::Server, t("player.lyrics.badge.source_server")),
             Some(LyricsOrigin::Lrclib) => (Icon::Note, t("player.lyrics.badge.source_lrclib")),
+            Some(LyricsOrigin::Local) => (Icon::Page, t("player.lyrics.badge.source_local")),
             None => return Vec::new(),
         };
         let mode = if lyrics.lines.iter().any(|l| !l.words.is_empty()) {

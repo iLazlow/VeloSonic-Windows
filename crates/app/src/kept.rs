@@ -8,10 +8,10 @@ use velosonic_core::db::Db;
 use velosonic_core::kept::{self, Checked};
 use velosonic_core::l10n::{t, tf};
 use velosonic_core::models::{Playlist, Starred, Track};
-use velosonic_core::{cache, log, paths, sync};
+use velosonic_core::{cache, log, paths};
 use windows_reactor::ComponentContext;
 
-use crate::app::{Message, VeloSonic, background, playlist_file, read_json, write_json};
+use crate::app::{Message, SyncKind, VeloSonic, background, playlist_file, read_json, write_json};
 use crate::state::{Dialog, ItemKey, Page, starred_keys};
 
 const FILE: &str = "kept_playlists.json";
@@ -192,20 +192,8 @@ impl VeloSonic {
             self.check_kept(context, false);
         }
         self.look_at_liked(context);
-        self.keep_complete_albums();
-        if self.kept_albums.is_empty() || self.syncing {
-            return;
-        }
-        let mut clients = self.visible_clients();
-        clients.retain(|c| self.kept_albums.iter().any(|album| album.0 == c.server));
-        let kept = self.kept_albums.clone();
-        let before = self.library.albums.clone();
-        background(context, move || {
-            let grown = clients.iter().any(|client| {
-                sync::all_albums(client).is_ok_and(|now| kept::albums_changed(&kept, &before, &now))
-            });
-            Message::AlbumsLookedAt(grown)
-        });
+        // Brings the new songs of downloaded albums, too.
+        self.start_sync(context, SyncKind::Quiet);
     }
 
     pub fn save_kept(&self) {

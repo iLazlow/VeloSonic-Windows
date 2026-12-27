@@ -34,7 +34,7 @@ const LYRICS: &str = "radiant/";
 const PLAYLIST: &str = "playlist-";
 
 /// The tables, their columns after `server`, and which of those holds JSON.
-const TABLES: [(&str, &[&str], Option<usize>); 6] = [
+const TABLES: [(&str, &[&str], Option<usize>); 7] = [
     ("artists", &["id", "name", "json"], Some(2)),
     ("albums", &["id", "artist_id", "name", "json"], Some(3)),
     (
@@ -45,6 +45,7 @@ const TABLES: [(&str, &[&str], Option<usize>); 6] = [
     ("romaji", &["id", "json"], Some(1)),
     ("analysis", &["id", "json"], Some(1)),
     ("analysis_skips", &["id", "reason"], None),
+    ("lyrics", &["id", "checked", "json"], Some(2)),
 ];
 
 #[derive(Clone, Debug, PartialEq)]
@@ -458,6 +459,9 @@ mod tests {
             ..Report::default()
         })
         .unwrap();
+        let words = crate::lyrics::plain("la la");
+        db.add_lyrics(&[(2, "s", Some(&words)), (2, "t", None)])
+            .unwrap();
         fs::write(old.join("kept_playlists.json"), r#"[[1,"p"],[2,"q"]]"#).unwrap();
         fs::write(old.join("kept_liked.json"), r#"[{"server":1}]"#).unwrap();
         fs::write(old.join("pinned_playlists.json"), r#"[[1,"p"]]"#).unwrap();
@@ -542,6 +546,9 @@ mod tests {
             HashMap::from([(pair(1, "s"), sound)])
         );
         assert_eq!(db.analysis_skips().unwrap(), HashSet::from([pair(1, "t")]));
+        let checked = db.lyrics_checked().unwrap();
+        assert_eq!(checked, HashSet::from([pair(1, "s"), pair(1, "t")]));
+        assert_eq!(db.lyrics(1, "s").unwrap(), Some(words));
         assert_eq!(
             read("kept_playlists.json"),
             serde_json::json!([[3, "p"], [1, "q"]])

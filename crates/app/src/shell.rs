@@ -1,12 +1,15 @@
 //! Taskbar thumbnail buttons and the identity Windows shows next to the media controls.
 use std::cell::RefCell;
 use std::sync::mpsc::Sender;
+use std::time::{Duration, Instant};
 
 use souvlaki::MediaControlEvent;
 use velosonic_core::l10n::{right_to_left, t};
 use velosonic_core::{links, paths};
 use windows::Media::SystemMediaTransportControls;
-use windows::Win32::Foundation::{HANDLE, HWND, LPARAM, LRESULT, PROPERTYKEY, WPARAM};
+use windows::Win32::Foundation::{
+    HANDLE, HWND, LPARAM, LRESULT, PROPERTYKEY, WAIT_TIMEOUT, WPARAM,
+};
 use windows::Win32::System::Com::StructuredStorage::PROPVARIANT;
 use windows::Win32::System::Com::{
     CLSCTX_INPROC_SERVER, CoCreateInstance, IPersistFile, STGM_READ,
@@ -14,6 +17,7 @@ use windows::Win32::System::Com::{
 use windows::Win32::System::DataExchange::COPYDATASTRUCT;
 use windows::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows::Win32::System::Registry::{HKEY_CURRENT_USER, REG_SZ, RegSetKeyValueW};
+use windows::Win32::System::Threading::{CreateMutexW, WaitForSingleObject};
 use windows::Win32::System::WinRT::ISystemMediaTransportControlsInterop;
 use windows::Win32::UI::HiDpi::{GetDpiForWindow, GetSystemMetricsForDpi};
 use windows::Win32::UI::Shell::PropertiesSystem::IPropertyStore;
@@ -72,8 +76,31 @@ fn mark() -> HSTRING {
     HSTRING::from(format!("VeloSonic.{}", paths::file_key(0, &folder)))
 }
 
-/// Brings a running app to the front and lets it open the link. `false` if none runs.
-pub fn hand_over(link: &str) -> bool {
+/// Whether an app with the same data runs; it then comes to the front and opens the link.
+/// Otherwise this one counts as running until it ends.
+pub fn runs_already(link: Option<&str>) -> bool {
+    let link = link.unwrap_or_default();
+    // Never closed: Windows frees it with the process, however that ends.
+    let running = unsafe { CreateMutexW(None, false, &mark()) };
+    let start = Instant::now();
+    loop {
+        if hand_over(link) {
+            return true;
+        }
+        let Ok(running) = running else {
+            return false;
+        };
+        // Without a window the other one is just starting or ending.
+        let turn = unsafe { WaitForSingleObject(running, 100) };
+        // One that hangs must not keep the user from the music.
+        if turn != WAIT_TIMEOUT || start.elapsed() > Duration::from_secs(10) {
+            return false;
+        }
+    }
+}
+
+/// `false` if there is no window or it does not answer. The link may be empty.
+fn hand_over(link: &str) -> bool {
     struct Search {
         mark: HSTRING,
         found: HWND,
@@ -121,11 +148,19 @@ pub fn hand_over(link: &str) -> bool {
     }
 }
 
-/// The link in a `WM_COPYDATA` message, which any program may send.
+/// The link in a `WM_COPYDATA` message, which any program may send. Empty if the app was only
+/// started once more.
 unsafe fn received_link(lparam: LPARAM) -> Option<String> {
     let data = unsafe { (lparam.0 as *const COPYDATASTRUCT).as_ref() }?;
     let length = data.cbData as usize;
-    if data.dwData != LINK || data.lpData.is_null() || length > links::MAX_LENGTH {
+    if data.dwData != LINK || length > links::MAX_LENGTH {
+        return None;
+    }
+    // Windows passes no address along if there is nothing to pass.
+    if length == 0 {
+        return Some(String::new());
+    }
+    if data.lpData.is_null() {
         return None;
     }
     let bytes = unsafe { std::slice::from_raw_parts(data.lpData.cast::<u8>(), length) };
@@ -353,7 +388,9 @@ unsafe extern "system" fn procedure(
         if message == WM_COPYDATA
             && let Some(link) = unsafe { received_link(lparam) }
         {
-            let _ = events.send(External::Link(link));
+            if !link.is_empty() {
+                let _ = events.send(External::Link(link));
+            }
             return LRESULT(1);
         }
         if message == created {

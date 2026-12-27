@@ -61,25 +61,7 @@ pub fn page(app: &VeloSonic, emit: &Emit) -> View {
         } else {
             t("analysis.status.analyzing")
         };
-        let bar = ProgressBar::new()
-            .minimum(0.0)
-            .maximum(running.total.max(1) as f64)
-            .value(running.done as f64);
-        rows.push(
-            card_row(
-                Border::new()
-                    .padding(Thickness::new(16.0, 12.0, 16.0, 14.0))
-                    .content(column(
-                        6.0,
-                        vec![
-                            line(heading).into(),
-                            dim(joined(&facts, right_to_left())).into(),
-                            bar.into(),
-                        ],
-                    )),
-            )
-            .into(),
-        );
+        rows.push(progress_card(heading, &facts, running.done, running.total));
     }
     if skipped > 0 {
         let count = skipped.to_string();

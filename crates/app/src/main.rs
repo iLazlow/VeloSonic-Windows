@@ -10,6 +10,7 @@ mod debug;
 mod file_dialog;
 mod kept;
 mod links;
+mod lyrics_sync;
 mod media;
 mod memo;
 mod motion;
@@ -28,8 +29,8 @@ use windows_reactor::{App, WindowPolicy};
 fn main() {
     velosonic_core::log::watch_panics();
     velosonic_core::log::watch_memory();
-    // A running app opens the link itself.
-    if shell::launch_link().is_some_and(|link| shell::hand_over(&link)) {
+    // Two of them would overwrite each other's files. A running app also opens the link.
+    if shell::runs_already(shell::launch_link().as_deref()) {
         return;
     }
     shell::register_app();

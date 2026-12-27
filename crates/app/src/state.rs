@@ -10,6 +10,7 @@ use souvlaki::MediaControlEvent;
 use velosonic_core::analysis::{End, Report};
 use velosonic_core::audio::Event;
 use velosonic_core::lyrics::Lyrics;
+use velosonic_core::lyrics_sync;
 use velosonic_core::models::*;
 use velosonic_core::settings::LyricsSource;
 use windows_reactor::{ElementObservation, ElementRef, ScrollView, ScrollViewMetrics};
@@ -61,6 +62,9 @@ pub enum External {
     /// What an audio analysis found, with the number of its run.
     Analyzed(u64, Report),
     AnalysisEnded(u64, End),
+    /// Songs whose lyrics were asked for, with the number of the run and the latest title.
+    LyricsChecked(u64, Vec<ItemKey>, String),
+    LyricsSyncEnded(u64, lyrics_sync::End),
     /// Time to try the waiting scrobbles again.
     Tick,
 }
@@ -247,6 +251,8 @@ pub enum Dialog {
     ClearAnalysis {
         only_skips: bool,
     },
+    /// Before the lyrics of all songs are asked for again.
+    RecheckLyrics,
     /// Title and question before files are deleted.
     ClearStorage(Storage, String, String),
     /// A title and a few lines of facts.
@@ -312,6 +318,8 @@ pub enum LyricsOrigin {
     Radiant,
     Server,
     Lrclib,
+    /// Fetched earlier with those of the whole library.
+    Local,
 }
 
 #[derive(Clone)]

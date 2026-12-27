@@ -114,7 +114,7 @@ Einstellungen → Server → Freigaben verwalten. Stattdessen lässt sich im sel
 Anders als iOS legt sie dafür keine öffentliche Freigabe an. Auch die Lieblingssongs haben einen App-Link.
 
 **App-Links öffnen:** Das Setup meldet `velosonic://` für den Benutzer an. Läuft die App schon, kommt sie nach vorn, statt ein zweites Mal
-zu starten. Ein Song-Link spielt den Song, die anderen öffnen die Seite. Kennt die App den Server aus dem Link nicht, sucht sie
+zu starten; das gilt auch beim Start ohne Link. Ein Song-Link spielt den Song, die anderen öffnen die Seite. Kennt die App den Server aus dem Link nicht, sucht sie
 bei den eigenen; findet sich nichts, sagt sie das.
 
 **Server-Seite:** Das Info-Symbol in der Serverliste zeigt Verbindung, Version und den lokalen Bestand. Dort
@@ -165,6 +165,10 @@ OpenSubsonic-Lyrics in Version 2 können Wort-Timing liefern (nur per Test gepr�
 keines). Rechts-nach-links-Zeilen sollen sich von rechts füllen (noch nicht mit einem Titel geprüft),
 Begleitstimmen werden weggelassen.
 
+**Songtext-Sync:** Unter Einstellungen → Songtexte holt die App die Songtexte aller Titel vom Server und speichert sie, auf Wunsch (Vorgabe: aus) nach jeder
+Synchronisierung. Geprüfte Titel überspringt sie beim nächsten Mal, auch nach einem Neustart. Die gespeicherten Texte erscheinen offline oder wenn sonst
+keine Quelle etwas findet (Pille „Lokal“).
+
 Die Ansicht folgt der iOS-App: Pillen für Quelle und Modus (bei Radiant Lyrics mit Glanz), Zeilen
 werden mit Abstand zur gesungenen kleiner, blasser und unscharf, dazu Funken an der Füllkante
 (abschaltbar). Mausrad, Touchpad und Touch scrollen; beim nächsten Zeilenwechsel nach 3 Sekunden
@@ -175,7 +179,7 @@ WinUI 3 dafür den Hintergrund ausstanzt. Neu gezeichnet wird nur, was sich änd
 folgt die Ansicht nur, solange sich etwas bewegt.
 
 **Backup:** Einstellungen → Backup & Wiederherstellen schreibt Bibliothek, Server, Einstellungen, Warteschlange,
-Verlauf, Audioanalyse, Romaji-Namen, gespeicherte Radiant-Lyrics, geöffnete Playlists und die Liste der heruntergeladenen Playlists in eine Datei; auf einem neuen PC lässt sie sich schon auf der Anmeldeseite einlesen. **Passwörter, Spotify-Zugangsdaten,
+Verlauf, Audioanalyse, Romaji-Namen, synchronisierte Songtexte, gespeicherte Radiant-Lyrics, geöffnete Playlists und die Liste der heruntergeladenen Playlists in eine Datei; auf einem neuen PC lässt sie sich schon auf der Anmeldeseite einlesen. **Passwörter, Spotify-Zugangsdaten,
 heruntergeladene Musik, Covers, Protokolle und noch nicht gemeldete Scrobbles sind nicht enthalten.** Der Import ersetzt die Bibliothek; Downloads auf diesem PC bleiben bei
 Servern erhalten, die auch im Backup stehen (gleiche Adresse, gleicher Benutzer). Server ohne hier gespeichertes Passwort bekommen es
 über „Passwort eingeben“ in der Serverliste. Downloads von Servern, die im Backup fehlen, gelten danach als verwaist; das Aufräumen löscht sie. Backups der iOS-App lassen sich nicht einlesen.
@@ -197,7 +201,12 @@ geschrieben. Songtitel und die Adressen anderer Dienste stehen offen darin. Neue
 
 **Datenbank-Viewer:** Einstellungen → Backup & Wiederherstellen → Datenbank-Viewer zeigt alle Tabellen (mit Suche) und Zeilen. Nach einer Warnung lassen
 sich die Werte einer Zeile ändern. Die App lehnt ab, was sie danach nicht mehr lesen könnte (falsche Art von Wert, ungültiges JSON, andere Server-Nummer).
-Die nächste Synchronisierung kann Änderungen an der Bibliothek wieder überschreiben.
+Eine vollständige Neusynchronisierung überschreibt Änderungen an der Bibliothek wieder, eine gewöhnliche nur die an Künstlern, Alben und den Titeln geänderter Alben.
+
+**Synchronisierung:** Beim Start, stündlich und über „Neu synchronisieren“ holt die App nur die Listen der Künstler und Alben und lädt die Titel
+neuer oder geänderter Alben. Das geschieht im Hintergrund; eine Anzeige kommt nur auf Knopfdruck oder ab 500 Titeln. Was der Server an einem Titel ändert,
+ohne dass sich sein Album ändert (Bewertungen von anderen Geräten, ein korrigierter Titelname), bringt erst
+„Vollständige Neusynchronisierung“ unter Einstellungen → Server verwalten.
 
 **Anmeldung:** Schlägt sie fehl, zeigt „Debug-Protokoll anzeigen“ den Ablauf: Adresse, HTTP-Status und den Anfang der Antwort, ohne Passwort.
 

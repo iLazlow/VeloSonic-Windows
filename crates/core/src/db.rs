@@ -2,11 +2,12 @@
 use std::collections::{HashMap, HashSet};
 
 use rusqlite::types::ValueRef;
-use rusqlite::{Connection, OptionalExtension, params};
+use rusqlite::{Connection, OptionalExtension, Transaction, params};
 use serde::Serialize;
 use serde::de::DeserializeOwned;
 
 use crate::analysis::{Features, Report};
+use crate::lyrics::Lyrics;
 use crate::models::*;
 use crate::romaji::Names;
 
@@ -55,9 +56,56 @@ CREATE TABLE IF NOT EXISTS analysis(
     server INTEGER, id TEXT, json TEXT, PRIMARY KEY(server, id));
 CREATE TABLE IF NOT EXISTS analysis_skips(
     server INTEGER, id TEXT, reason TEXT, PRIMARY KEY(server, id));
+CREATE TABLE IF NOT EXISTS lyrics(
+    server INTEGER, id TEXT, checked INTEGER, json TEXT, PRIMARY KEY(server, id));
 ";
 
 const VISIBLE: &str = "server IN (SELECT id FROM servers WHERE visible = 1)";
+
+fn put(
+    tx: &Transaction,
+    server: i64,
+    artists: &[Artist],
+    albums: &[Album],
+    tracks: &[Track],
+) -> Result<()> {
+    let mut insert = tx.prepare("INSERT OR REPLACE INTO artists VALUES (?1, ?2, ?3, ?4)")?;
+    for a in artists {
+        insert.execute(params![server, a.id, a.name, json(a)])?;
+    }
+    let mut insert = tx.prepare("INSERT OR REPLACE INTO albums VALUES (?1, ?2, ?3, ?4, ?5)")?;
+    for a in albums {
+        insert.execute(params![
+            server,
+            a.id,
+            a.artist_id,
+            a.display_name(),
+            json(a)
+        ])?;
+    }
+    let mut insert =
+        tx.prepare("INSERT OR REPLACE INTO tracks VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)")?;
+    for t in tracks {
+        insert.execute(params![
+            server,
+            t.id,
+            t.album_id,
+            t.artist_id,
+            t.title,
+            t.genre,
+            json(t)
+        ])?;
+    }
+    Ok(())
+}
+
+fn touch(db: &Connection, server: i64) -> Result<()> {
+    db.execute(
+        "UPDATE servers SET synced_at = unixepoch() WHERE id = ?1",
+        [server],
+    )?;
+    Ok(())
+}
 
 impl Db {
     pub fn open() -> Result<Self> {
@@ -146,6 +194,7 @@ impl Db {
             "romaji",
             "analysis",
             "analysis_skips",
+            "lyrics",
         ] {
             self.0
                 .execute(&format!("DELETE FROM {table} WHERE server = ?1"), [id])?;
@@ -177,42 +226,92 @@ impl Db {
         for table in ["artists", "albums", "tracks"] {
             tx.execute(&format!("DELETE FROM {table} WHERE server = ?1"), [server])?;
         }
-        {
-            let mut insert =
-                tx.prepare("INSERT OR REPLACE INTO artists VALUES (?1, ?2, ?3, ?4)")?;
-            for a in artists {
-                insert.execute(params![server, a.id, a.name, json(a)])?;
-            }
-            let mut insert =
-                tx.prepare("INSERT OR REPLACE INTO albums VALUES (?1, ?2, ?3, ?4, ?5)")?;
-            for a in albums {
-                insert.execute(params![
-                    server,
-                    a.id,
-                    a.artist_id,
-                    a.display_name(),
-                    json(a)
-                ])?;
-            }
-            let mut insert =
-                tx.prepare("INSERT OR REPLACE INTO tracks VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)")?;
-            for t in tracks {
-                insert.execute(params![
-                    server,
-                    t.id,
-                    t.album_id,
-                    t.artist_id,
-                    t.title,
-                    t.genre,
-                    json(t)
-                ])?;
-            }
-        }
-        tx.execute(
-            "UPDATE servers SET synced_at = unixepoch() WHERE id = ?1",
-            [server],
-        )?;
+        put(&tx, server, artists, albums, tracks)?;
+        touch(&tx, server)?;
         tx.commit()
+    }
+
+    /// The next sync of the server fetches everything anew, however often it has to be tried.
+    pub fn forget_sync(&self, server: i64) -> Result<()> {
+        self.0
+            .execute(
+                "UPDATE servers SET synced_at = NULL WHERE id = ?1",
+                [server],
+            )
+            .map(|_| ())
+    }
+
+    /// Notes that a server had nothing new.
+    pub fn mark_synced(&self, server: i64) -> Result<()> {
+        touch(&self.0, server)
+    }
+
+    /// The artists and albums of one server, whether or not it is shown.
+    pub fn listed(&self, server: i64) -> Result<(Vec<Artist>, Vec<Album>)> {
+        Ok((
+            self.items("SELECT json FROM artists WHERE server = ?1", [server])?,
+            self.items("SELECT json FROM albums WHERE server = ?1", [server])?,
+        ))
+    }
+
+    /// Takes over the lists of artists and albums. The songs of the albums in `replaced` make
+    /// way for `tracks`, all others stay.
+    pub fn update_library(
+        &mut self,
+        server: i64,
+        artists: &[Artist],
+        albums: &[Album],
+        replaced: &[&str],
+        tracks: &[Track],
+    ) -> Result<()> {
+        let tx = self.0.transaction()?;
+        for table in ["artists", "albums"] {
+            tx.execute(&format!("DELETE FROM {table} WHERE server = ?1"), [server])?;
+        }
+        for album in replaced {
+            tx.execute(
+                "DELETE FROM tracks WHERE server = ?1 AND album_id = ?2",
+                params![server, album],
+            )?;
+        }
+        put(&tx, server, artists, albums, tracks)?;
+        touch(&tx, server)?;
+        tx.commit()
+    }
+
+    /// Server, song and what was found. Those of a server deleted meanwhile are left out.
+    pub fn add_lyrics(&mut self, found: &[(i64, &str, Option<&Lyrics>)]) -> Result<()> {
+        let tx = self.0.transaction()?;
+        for (server, id, lyrics) in found {
+            tx.execute(
+                "INSERT OR REPLACE INTO lyrics SELECT ?1, ?2, unixepoch(), ?3
+                 WHERE EXISTS(SELECT 1 FROM servers WHERE id = ?1)",
+                params![server, id, lyrics.map(json)],
+            )?;
+        }
+        tx.commit()
+    }
+
+    pub fn lyrics(&self, server: i64, id: &str) -> Result<Option<Lyrics>> {
+        let found = self.items(
+            "SELECT json FROM lyrics WHERE server = ?1 AND id = ?2 AND json IS NOT NULL",
+            params![server, id],
+        )?;
+        Ok(found.into_iter().next())
+    }
+
+    /// The songs whose lyrics need not be asked for, with or without a result.
+    pub fn lyrics_checked(&self) -> Result<HashSet<(i64, String)>> {
+        self.0
+            .prepare("SELECT server, id FROM lyrics WHERE checked IS NOT NULL")?
+            .query_map([], |r| Ok((r.get(0)?, r.get(1)?)))?
+            .collect()
+    }
+
+    /// Lets the lyrics of the visible servers be asked for again. Until then the old ones stay.
+    pub fn recheck_lyrics(&self) -> Result<()> {
+        let sql = format!("UPDATE lyrics SET checked = NULL WHERE {VISIBLE}");
+        self.0.execute(&sql, []).map(|_| ())
     }
 
     /// Stores what an analysis found. Songs that worked are no longer skipped; those of a
@@ -606,6 +705,10 @@ mod tests {
             .unwrap();
         assert_eq!(db.tracks().unwrap(), vec![track]);
         assert_eq!(db.genres().unwrap(), vec![("Rock".to_string(), 1)]);
+        assert!(db.synced_at(id).unwrap().is_some());
+        db.forget_sync(id).unwrap();
+        assert_eq!(db.synced_at(id).unwrap(), None);
+        db.mark_synced(id).unwrap();
         assert!(db.synced_at(id).unwrap().is_some());
         db.set_rating(id, "t1", 4).unwrap();
         assert_eq!(db.tracks().unwrap()[0].user_rating, Some(4));

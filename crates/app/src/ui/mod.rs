@@ -19,6 +19,7 @@ pub mod cover;
 pub use cover::load_ahead as load_covers_ahead;
 mod lyrics;
 mod lyrics_paint;
+mod lyrics_sync;
 mod marquee;
 pub mod moving;
 pub mod widgets;
@@ -203,7 +204,7 @@ fn content(app: &VeloSonic, emit: &Emit) -> View {
         Page::SettingsApi => playlist_tools::api_settings(app, emit),
     };
     // The start page shows the sync below its heading, as the C# version does.
-    let status: View = if app.syncing && *app.page() != Page::Home {
+    let status: View = if app.sync_visible() && *app.page() != Page::Home {
         let (done, total) = app.sync_progress;
         Border::new()
             .margin(Thickness::new(0.0, 16.0, 0.0, 0.0))
@@ -387,6 +388,13 @@ fn dialog(app: &VeloSonic, emit: &Emit) -> ContentDialog {
             .default_button(ContentDialogButton::Close)
             .content(widgets::wrapped(t(
                 "settings.lyrics.cache_detail.delete_confirm_message",
+            ))),
+        Some(Dialog::RecheckLyrics) => base
+            .title(t("lyrics_sync.action.full_resync"))
+            .primary_button_text(t("lyrics_sync.action.sync"))
+            .default_button(ContentDialogButton::Close)
+            .content(widgets::wrapped(t(
+                "lyrics_sync.full_resync_confirm_message",
             ))),
         Some(Dialog::ClearAnalysis { only_skips: false }) => base
             .title(t("analysis.action.delete_data"))

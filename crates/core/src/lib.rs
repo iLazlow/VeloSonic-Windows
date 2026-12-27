@@ -14,6 +14,7 @@ pub mod l10n;
 pub mod links;
 pub mod log;
 pub mod lyrics;
+pub mod lyrics_sync;
 pub mod mix;
 pub mod models;
 pub mod net;

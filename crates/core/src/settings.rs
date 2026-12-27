@@ -136,6 +136,8 @@ pub struct Settings {
     pub crossfade_seconds: u32,
     pub lyrics_source: LyricsSource,
     pub radiant: bool,
+    /// Every sync also fetches the lyrics of all songs not looked at yet.
+    pub lyrics_sync: bool,
     pub radiant_romanize: bool,
     pub radiant_synthesize: bool,
     /// Sparks where the singing has got to.
@@ -185,6 +187,7 @@ impl Default for Settings {
             crossfade_seconds: 5,
             lyrics_source: LyricsSource::Auto,
             radiant: false,
+            lyrics_sync: false,
             radiant_romanize: false,
             radiant_synthesize: false,
             radiant_sparkles: true,

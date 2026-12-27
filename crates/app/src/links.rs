@@ -8,7 +8,7 @@ use windows_reactor::ComponentContext;
 
 use std::sync::Arc;
 
-use crate::app::{Message, VeloSonic, background, playlist_file, read_json};
+use crate::app::{Message, SyncKind, VeloSonic, background, playlist_file, read_json};
 use crate::state::{Dialog, Page};
 
 /// What a server answered about something the library does not know.
@@ -130,7 +130,7 @@ impl VeloSonic {
                     Arc::make_mut(&mut self.library.tracks).extend(songs);
                 }
                 self.open(context, page);
-                self.start_sync(context);
+                self.start_sync(context, SyncKind::Quiet);
             }
             Ok(Linked::Playlist(server, id)) => self.open(context, Page::Playlist(server, id)),
             Err(e) => match *e {

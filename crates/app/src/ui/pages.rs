@@ -102,7 +102,7 @@ fn home_card(label: &str, name: &str, detail: String, art: View, page: Page, emi
 
 pub fn home(app: &VeloSonic, emit: &Emit) -> View {
     let mut blocks: Vec<View> = Vec::new();
-    if app.syncing {
+    if app.sync_visible() {
         let (done, total) = app.sync_progress;
         blocks.push(
             Border::new()

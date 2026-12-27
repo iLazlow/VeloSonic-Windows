@@ -38,6 +38,7 @@ use crate::debug::{Debug, DebugStep};
 use crate::file_dialog;
 use crate::kept::SongDetails;
 use crate::links::Linked;
+use crate::lyrics_sync::{LyricsStep, LyricsSync};
 use crate::media::Media;
 use crate::memo::Memo;
 use crate::motion;
@@ -71,7 +72,11 @@ pub enum Message {
     LoginTrace(bool),
 
     Sync,
-    Synced(Result<(), String>),
+    /// Whether the library changed.
+    Synced(Result<bool, String>),
+    /// Fetches the whole library anew.
+    FullSync,
+    Lyrics(LyricsStep),
     RemoteLoaded(Box<Result<Remote, String>>),
     PlaylistLoaded(Box<Result<Playlist, String>>),
 
@@ -211,7 +216,6 @@ pub enum Message {
     /// Looks for songs missing from downloaded playlists.
     CheckKept,
     /// Whether a downloaded album has got other songs.
-    AlbumsLookedAt(bool),
     /// What a server knows about the item of a link.
     Linked(ShareKind, Box<Result<Linked, Arc<ApiError>>>),
     /// What was liked before the question, and the answers of the servers.
@@ -248,6 +252,19 @@ pub const MIX_MODES: [MixMode; 4] = [
 pub const MAX_CROSSFADE: u32 = 15;
 
 pub const PRECACHE_COUNTS: [u32; 5] = [1, 3, 5, 10, 20];
+
+/// Songs a sync nobody asked for may fetch without being announced.
+const QUIET_SONGS: usize = 500;
+
+#[derive(Clone, Copy, PartialEq)]
+pub enum SyncKind {
+    /// By itself, for what is new.
+    Quiet,
+    /// The user wants to see it happen.
+    Asked,
+    /// Everything anew.
+    Full,
+}
 
 type Scrolls = HashMap<(usize, String), Rc<Cell<f64>>>;
 
@@ -303,6 +320,10 @@ pub struct VeloSonic {
     /// `None` while they are loading.
     pub shares: Option<Vec<Share>>,
     pub syncing: bool,
+    /// Whether the running sync was asked for.
+    sync_shown: bool,
+    /// Asked for while another one was running.
+    sync_next: Option<SyncKind>,
     pub sync_progress: (usize, usize),
     pub shelves: HashMap<&'static str, ShelfScroll>,
     pub section: Option<(&'static str, Arc<Vec<Album>>)>,
@@ -354,6 +375,7 @@ pub struct VeloSonic {
     /// A backup or clean-up is running.
     pub upkeep: bool,
     pub analysis: Analysis,
+    pub lyrics_sync: LyricsSync,
     pub debug: Debug,
     pub song_details: Option<SongDetails>,
     /// Playlists to be downloaded as a whole.
@@ -432,8 +454,12 @@ fn find_lyrics(
         origin,
     };
     let none = state(Lyrics::default(), None);
+    let stored = || {
+        let lyrics = Db::open().ok()?.lyrics(track.server, &track.id).ok()??;
+        Some(state(lyrics, Some(LyricsOrigin::Local)))
+    };
     if key.offline {
-        return Some(none);
+        return Some(stored().unwrap_or(none));
     }
     // Text without timing from Radiant; only shown if nobody has a timed version.
     let mut untimed = None;
@@ -469,7 +495,7 @@ fn find_lyrics(
         (Some(found), Some(untimed)) if !found.lyrics.synced => Some(untimed),
         (found, untimed) => found.or(untimed),
     };
-    Some(found.unwrap_or(none))
+    Some(found.or_else(stored).unwrap_or(none))
 }
 
 /// Runs a blocking server call off the UI thread.
@@ -765,6 +791,7 @@ impl VeloSonic {
             .map(|t| (t.server, t.id.clone()))
             .collect();
         self.count_analysis();
+        self.count_lyrics();
         self.revision += 1;
         self.load_covers_ahead();
     }
@@ -827,28 +854,53 @@ impl VeloSonic {
         !self.settings.offline
     }
 
-    pub fn start_sync(&mut self, context: &ComponentContext<Self>) {
+    /// Whether the running sync is worth a place on the screen.
+    pub fn sync_visible(&self) -> bool {
+        self.syncing && (self.sync_shown || self.sync_progress.1 >= QUIET_SONGS)
+    }
+
+    pub fn start_sync(&mut self, context: &ComponentContext<Self>, kind: SyncKind) {
         let clients = self.visible_clients();
-        if self.syncing || self.settings.offline || clients.is_empty() {
+        if self.settings.offline || clients.is_empty() {
             return;
         }
+        if self.syncing {
+            // The running one may not know of a new server.
+            if kind != SyncKind::Quiet && self.sync_next != Some(SyncKind::Full) {
+                self.sync_shown = true;
+                self.sync_next = Some(kind);
+            }
+            return;
+        }
+        if kind == SyncKind::Full {
+            // Noted there, so that a retry after an error is a complete one, too.
+            for client in &clients {
+                let _ = self.db.forget_sync(client.server);
+            }
+        }
         self.syncing = true;
+        self.sync_shown = kind != SyncKind::Quiet;
         self.sync_progress = (0, 0);
         log::write(|| format!("[Sync] started for {} servers", clients.len()));
         let romaji = self.romaji_clients();
         let events = self.events_in.clone();
         background(context, move || {
             let result = Db::open().map_err(|e| e.to_string()).and_then(|mut db| {
-                clients.iter().try_for_each(|c| {
-                    sync::sync(c, &mut db, &|done, total| {
-                        let _ = events.send(External::SyncProgress(done, total));
-                    })
-                    .map(|_| ())
-                })?;
-                for (client, password) in &romaji {
-                    sync::romaji(client, password, &mut db);
+                let progress = |done, total| {
+                    let _ = events.send(External::SyncProgress(done, total));
+                };
+                let mut changed = HashSet::new();
+                for client in &clients {
+                    if sync::update(client, &mut db, &progress)? {
+                        changed.insert(client.server);
+                    }
                 }
-                Ok(())
+                for (client, password) in &romaji {
+                    if kind != SyncKind::Quiet || changed.contains(&client.server) {
+                        sync::romaji(client, password, &mut db);
+                    }
+                }
+                Ok(!changed.is_empty() || (kind != SyncKind::Quiet && !romaji.is_empty()))
             });
             Message::Synced(result)
         });
@@ -2457,6 +2509,7 @@ impl VeloSonic {
             Dialog::ClearLogs => self.clear_logs(context),
             Dialog::EditRow => self.edit_row(),
             Dialog::SaveRow => self.save_row(context),
+            Dialog::RecheckLyrics => self.recheck_lyrics(),
             Dialog::ClearAnalysis { only_skips } => self.clear_analysis(only_skips),
             Dialog::ResetArtworkApi => {
                 self.settings.artwork_api_url = artwork::DEFAULT_API.to_string();
@@ -2543,6 +2596,7 @@ impl VeloSonic {
                     }
                 }
                 self.stop_analysis();
+                self.stop_lyrics_sync();
                 self.kept_changes += 1;
                 self.kept_playlists.retain(|key| key.0 != id);
                 self.save_kept();
@@ -2580,6 +2634,7 @@ impl VeloSonic {
                 self.reload_servers();
                 self.reload_library();
                 self.reload_analysis();
+                self.reload_lyrics_sync();
                 self.show_cached_remote();
                 if self.servers.is_empty() {
                     self.pages = vec![Page::Login];
@@ -2679,6 +2734,8 @@ impl Component for VeloSonic {
             server_detail: ServerDetail::default(),
             shares: None,
             syncing: false,
+            sync_shown: false,
+            sync_next: None,
             sync_progress: (0, 0),
             shelves: ["recent", "newest", "frequent", "random", "playlists"]
                 .into_iter()
@@ -2718,6 +2775,7 @@ impl Component for VeloSonic {
             upkeep: false,
             kept_lyrics: None,
             analysis: Analysis::default(),
+            lyrics_sync: LyricsSync::default(),
             debug: Debug::default(),
             song_details: None,
             kept_playlists: crate::kept::load(),
@@ -2743,6 +2801,7 @@ impl Component for VeloSonic {
         app.reload_library();
         app.keep_complete_albums();
         app.reload_analysis();
+        app.reload_lyrics_sync();
         app.note_start();
         app.restore_queue();
         app.show_cached_remote();
@@ -2751,7 +2810,7 @@ impl Component for VeloSonic {
             app.pages = vec![Page::Login];
         } else {
             app.load_remote(context);
-            app.start_sync(context);
+            app.start_sync(context, SyncKind::Quiet);
         }
         let ticks = app.events_in.clone();
         std::thread::spawn(move || {
@@ -2819,6 +2878,12 @@ impl Component for VeloSonic {
                         }
                         Some(External::AnalysisEnded(generation, end)) => {
                             self.analysis_ended(generation, end);
+                        }
+                        Some(External::LyricsChecked(generation, songs, title)) => {
+                            self.lyrics_checked(generation, songs, title);
+                        }
+                        Some(External::LyricsSyncEnded(generation, end)) => {
+                            self.lyrics_sync_ended(generation, end);
                         }
                         Some(External::Tick) => {
                             self.flush_scrobbles(context);
@@ -2891,7 +2956,7 @@ impl Component for VeloSonic {
                 self.reload_servers();
                 self.pages.clear();
                 self.open(context, Page::Home);
-                self.start_sync(context);
+                self.start_sync(context, SyncKind::Asked);
             }
             Message::LoginTrace(shown) => self.login.show_trace = shown,
             Message::LoggedIn(Err((e, trace))) => {
@@ -2900,26 +2965,44 @@ impl Component for VeloSonic {
                 self.login.error = Some(e);
             }
 
-            Message::Sync | Message::Retry => {
+            Message::Sync => {
                 self.load_remote(context);
-                self.start_sync(context);
+                self.start_sync(context, SyncKind::Asked);
             }
+            Message::FullSync => {
+                self.load_remote(context);
+                self.start_sync(context, SyncKind::Full);
+            }
+            Message::Retry => {
+                self.load_remote(context);
+                self.start_sync(context, SyncKind::Quiet);
+            }
+            Message::Lyrics(step) => self.lyrics_step(step),
             Message::Synced(result) => {
                 self.syncing = false;
                 log::write(|| match &result {
-                    Ok(()) => "[Sync] finished".into(),
+                    Ok(true) => "[Sync] finished".into(),
+                    Ok(false) => "[Sync] finished, nothing new".into(),
                     Err(e) => format!("[Sync] failed: {e}"),
                 });
-                if let Err(e) = result {
-                    self.request_failed(e, context);
-                }
                 for ((server, id), stars) in std::mem::take(&mut self.fresh_ratings) {
                     let _ = self.db.set_rating(server, &id, stars);
                 }
                 // As they were before the server's news.
                 self.keep_complete_albums();
-                self.reload_library();
+                // With several servers, some may have been done before the error.
+                if result != Ok(false) {
+                    self.reload_library();
+                }
                 self.complete_albums(context);
+                match result {
+                    Ok(_) if self.settings.lyrics_sync => self.start_lyrics_sync(false),
+                    Ok(_) => {}
+                    Err(e) => self.request_failed(e, context),
+                }
+                if let Some(kind) = self.sync_next.take() {
+                    self.start_sync(context, kind);
+                }
             }
             Message::RemoteLoaded(result) => match *result {
                 Ok(remote) => {
@@ -3329,6 +3412,7 @@ impl Component for VeloSonic {
                     self.settings.offline = on;
                     self.save_settings();
                     if on {
+                        self.stop_lyrics_sync();
                         self.stop_analysis();
                     }
                     self.load_remote(context);
@@ -3524,11 +3608,6 @@ impl Component for VeloSonic {
             Message::Analysis(step) => self.analysis_step(step),
             Message::Debug(step) => self.debug_step(context, step),
             Message::SongDetails(details) => self.song_details = Some(*details),
-            Message::AlbumsLookedAt(grown) => {
-                if grown {
-                    self.start_sync(context);
-                }
-            }
             Message::LikedLookedAt(before, found) => self.liked_looked_at(context, before, found),
             Message::CheckKept => self.check_kept(context, true),
             Message::KeptChecked(changes, asked, result) => {

@@ -5,7 +5,7 @@ use std::path::PathBuf;
 use std::rc::Rc;
 use std::sync::Arc;
 
-use velosonic_core::l10n::{right_to_left, t, tf};
+use velosonic_core::l10n::{joined, right_to_left, t, tf};
 use velosonic_core::models::*;
 use velosonic_core::romaji;
 use windows_reactor::*;
@@ -275,6 +275,27 @@ pub fn card_row(body: impl Into<View>) -> Border {
         .corner_radius(8.0)
         .margin(Thickness::new(0.0, 0.0, 0.0, 3.0))
         .content(body)
+}
+
+/// How far something running in the background has come.
+pub fn progress_card(heading: &str, facts: &[String], done: usize, total: usize) -> View {
+    let bar = ProgressBar::new()
+        .minimum(0.0)
+        .maximum(total.max(1) as f64)
+        .value(done as f64);
+    card_row(
+        Border::new()
+            .padding(Thickness::new(16.0, 12.0, 16.0, 14.0))
+            .content(column(
+                6.0,
+                vec![
+                    line(heading).into(),
+                    dim(joined(facts, right_to_left())).into(),
+                    bar.into(),
+                ],
+            )),
+    )
+    .into()
 }
 
 /// A whole card row that reacts to clicks.

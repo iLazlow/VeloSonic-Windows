@@ -6,10 +6,11 @@ use std::collections::{BTreeMap, HashSet};
 use std::sync::mpsc::Receiver;
 use std::time::{Duration, Instant};
 
-use velosonic_core::analysis::{Job, Outcome, analyze};
+use velosonic_core::analysis::{self, Outcome, analyze};
 use velosonic_core::api::Client;
 use velosonic_core::audio::{Command, Engine, Event, Source, playable};
 use velosonic_core::db::Db;
+use velosonic_core::lyrics_sync::{self, Job};
 use velosonic_core::models::{Server, Track};
 use velosonic_core::playlist_adds::{self, PlaylistAdd};
 use velosonic_core::settings::Settings;
@@ -689,7 +690,7 @@ fn live_analysis() {
             .find(|t| t.title.eq_ignore_ascii_case(title) && t.artist.contains(artist));
         found.extend(hit.map(|track| (track.clone(), facts)));
     }
-    let job = |track: Track| Job {
+    let job = |track: Track| analysis::Job {
         track,
         local: None,
         client: Some(client.clone()),
@@ -882,4 +883,80 @@ fn live_playlist_adds() {
     let ids: Vec<String> = found.unwrap().entry.into_iter().map(|t| t.id).collect();
     let wanted: Vec<String> = songs.iter().take(3).map(|t| t.id.clone()).collect();
     assert_eq!(ids, wanted);
+}
+
+/// A sync for what is new, right after a complete one and after a few made-up differences.
+#[test]
+#[ignore = "needs a server login"]
+fn live_update() {
+    let (server, password) = login();
+    let client = Client::new(&server, &password);
+    let mut db = Db::open_in_memory().unwrap();
+    db.add_server(&server).unwrap();
+    let quiet = |_, _| {};
+    let started = Instant::now();
+    assert!(sync::update(&client, &mut db, &quiet).expect("first"));
+    println!("complete: {:?}", started.elapsed());
+    let (artists, albums) = db.listed(1).unwrap();
+    let tracks = db.tracks().unwrap();
+    println!("{} albums, {} songs", albums.len(), tracks.len());
+
+    let started = Instant::now();
+    let changed = sync::update(&client, &mut db, &quiet).expect("second");
+    println!("nothing new: {:?}", started.elapsed());
+    assert!(!changed);
+
+    // Two albums are missing, one has fewer songs, one is gone on the server.
+    let mut old = albums.clone();
+    let lost: Vec<String> = old.drain(..2).map(|a| a.id).collect();
+    old[0].song_count = Some(0);
+    let gone = velosonic_core::models::Album {
+        id: "gone".into(),
+        ..old[1].clone()
+    };
+    old.push(gone);
+    let mut kept = tracks.clone();
+    kept.retain(|t| t.album_id.as_ref().is_none_or(|a| !lost.contains(a)));
+    db.replace_library(1, &artists, &old, &kept).unwrap();
+    let started = Instant::now();
+    assert!(sync::update(&client, &mut db, &quiet).expect("third"));
+    println!("three albums: {:?}", started.elapsed());
+    let ids = |tracks: &[Track]| tracks.iter().map(|t| t.id.clone()).collect::<HashSet<_>>();
+    assert_eq!(ids(&db.tracks().unwrap()), ids(&tracks));
+    assert_eq!(db.albums().unwrap().len(), albums.len());
+}
+
+/// Lyrics of a small part of the library.
+#[test]
+#[ignore = "needs a server login"]
+fn live_lyrics_sync() {
+    let (server, password) = login();
+    let client = Client::new(&server, &password);
+    let songs = client.all_songs(60, 0).expect("songs");
+    let job = |t: &Track| Job {
+        server: 1,
+        id: t.id.clone(),
+        title: t.title.clone(),
+    };
+    let mut jobs: Vec<Job> = songs.iter().map(job).collect();
+    jobs.push(Job {
+        id: "does-not-exist".into(),
+        ..jobs[0].clone()
+    });
+    let started = Instant::now();
+    let mut found = Vec::new();
+    let end = lyrics_sync::run(
+        jobs,
+        || false,
+        |j| client.lyrics(&j.id),
+        |lot| found.extend(lot),
+    );
+    let with = found.iter().filter(|f| f.1.is_some()).count();
+    println!(
+        "{end:?}: {} songs, {with} with lyrics, {:?}",
+        found.len(),
+        started.elapsed()
+    );
+    assert_eq!(end, lyrics_sync::End::Finished);
+    assert_eq!(found.len(), songs.len() + 1);
 }

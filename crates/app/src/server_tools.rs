@@ -9,7 +9,7 @@ use velosonic_core::models::*;
 use velosonic_core::{links, secrets};
 use windows_reactor::{ComponentContext, ComponentTimer};
 
-use crate::app::{Message, VeloSonic, background};
+use crate::app::{Message, SyncKind, VeloSonic, background};
 use crate::state::{Dialog, LoginForm, Page};
 use crate::{clipboard, dates};
 
@@ -346,12 +346,17 @@ impl VeloSonic {
             && (&old.host, &old.username) != (&server.host, &server.username)
         {
             secrets::delete(&old.host, &old.username);
+            // Ratings belong to the account.
+            let _ = self.db.forget_sync(server.id);
         }
         self.login = LoginForm::default();
         self.reload_servers();
+        // With a password, the server's songs can be asked for.
+        self.count_analysis();
+        self.count_lyrics();
         self.pages.retain(|p| *p != Page::Login);
         self.open(context, Page::Server(server.id));
         self.load_remote(context);
-        self.start_sync(context);
+        self.start_sync(context, SyncKind::Asked);
     }
 }

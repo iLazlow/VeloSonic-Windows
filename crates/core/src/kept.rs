@@ -2,7 +2,7 @@
 use std::collections::{HashMap, HashSet};
 
 use crate::api::{ApiError, Client};
-use crate::models::{Album, Playlist, Track};
+use crate::models::{Playlist, Track};
 
 /// Server and id.
 pub type Key = (i64, String);
@@ -139,15 +139,6 @@ pub fn albums_with(library: &[Track], songs: &HashSet<Key>) -> HashSet<Key> {
     chosen.filter_map(album_of).collect()
 }
 
-/// Whether the server lists more or fewer songs for one of these albums than before.
-pub fn albums_changed(albums: &HashSet<Key>, before: &[Album], now: &[Album]) -> bool {
-    let key = |album: &Album| (album.server, album.id.clone());
-    let kept = before.iter().filter(|a| albums.contains(&key(a)));
-    let counts: HashMap<Key, Option<u32>> = kept.map(|a| (key(a), a.song_count)).collect();
-    let mut now = now.iter();
-    now.any(|a| counts.get(&key(a)).is_some_and(|c| *c != a.song_count))
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -230,20 +221,6 @@ mod tests {
         assert_eq!(missing.len(), 1);
         assert_eq!(missing[0].id, "new");
         assert_eq!(albums_with(&library, &keys(&["a", "e"])), keys(&["full"]));
-
-        let album = |id: &str, songs| Album {
-            server: 1,
-            id: id.into(),
-            song_count: Some(songs),
-            ..Album::default()
-        };
-        let before = [album("full", 2), album("part", 2)];
-        assert!(!albums_changed(
-            &albums,
-            &before,
-            &[album("full", 2), album("part", 9)]
-        ));
-        assert!(albums_changed(&albums, &before, &[album("full", 3)]));
     }
 
     #[test]

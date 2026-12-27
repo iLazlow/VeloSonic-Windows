@@ -312,6 +312,7 @@ impl VeloSonic {
         self.reload_servers();
         self.reload_library();
         self.reload_analysis();
+        self.reload_lyrics_sync();
         self.show_cached_remote();
         self.load_remote(context);
         self.revision += 1;

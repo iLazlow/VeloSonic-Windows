@@ -363,6 +363,10 @@ fn servers(app: &VeloSonic, emit: &Emit) -> View {
                         .is_enabled(!app.syncing && !app.settings.offline)
                         .on_click(send(emit, Message::Sync))
                         .content(t("common.action.resync").to_string()),
+                    Button::new()
+                        .is_enabled(!app.syncing && !app.settings.offline)
+                        .on_click(send(emit, Message::FullSync))
+                        .content(t("common.action.full_resync").to_string()),
                 )),
         ))
         .into()
@@ -737,6 +741,7 @@ pub fn lyrics_page(app: &VeloSonic, emit: &Emit) -> View {
             Message::LyricsSource,
         ),
     ));
+    rows.extend(super::lyrics_sync::rows(app, emit));
     settings_page(t("settings.lyrics"), rows)
 }
 
