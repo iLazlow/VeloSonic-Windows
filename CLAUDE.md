@@ -4,7 +4,7 @@ Rust-Port der iOS-App. Aufbau, Bauen, Verhalten und bekannte Grenzen stehen in [
 Standardwerte und Verhalten richten sich nach der iOS-App.
 
 - Die [README](README.md) ist für die Öffentlichkeit: Englisch, kurz, aus Sicht der Nutzer. Neue Funktionen kommen dort nur
-  als Stichpunkt hinein. Fragt die App einen neuen fremden Dienst an, gehört er in die Tabelle unter „Privacy“.
+  als Stichpunkt hinein. Fragt die App einen neuen fremden Dienst an, gehört er in die Tabelle unter „Privacy“ und in `docs/PRIVACY.md` (mit neuem Datum).
 - Einzelheiten, Prüfstand und Eigenheiten kommen nach `docs/ENTWICKLUNG.md`.
 - Lizenz: GPL-3.0 wie bei der iOS-App. Neue Abhängigkeiten müssen dazu passen.
 
@@ -51,6 +51,8 @@ sichtbar und wird installierten Apps sofort angeboten: nur veröffentlichen, wen
    ```
    Ohne `gh` geht es genauso auf der GitHub-Seite unter Releases.
 6. Prüfen: In der installierten Vorversion Einstellungen → „Nach Updates suchen“.
+
+7. Für den Microsoft Store `installer\store\build.ps1` ausführen. Die `.msix` aus `target\store` lädt der Nutzer selbst im Partner Center hoch.
 
 Darauf verlässt sich die Update-Prüfung (`crates/core/src/update.rs`):
 

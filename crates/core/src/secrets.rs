@@ -1,8 +1,14 @@
 //! Passwords live in the Windows Credential Manager, never in the database or settings file.
-const SERVICE: &str = "VeloSonicRust";
+/// The app from the Store keeps its own, so that removing a server here does not log out there.
+fn service() -> &'static str {
+    match crate::paths::package() {
+        Some(_) => "VeloSonicStore",
+        None => "VeloSonicRust",
+    }
+}
 
 fn entry(host: &str, username: &str) -> keyring::Result<keyring::Entry> {
-    keyring::Entry::new(SERVICE, &format!("{host}:{username}"))
+    keyring::Entry::new(service(), &format!("{host}:{username}"))
 }
 
 pub fn save(host: &str, username: &str, password: &str) -> Result<(), String> {

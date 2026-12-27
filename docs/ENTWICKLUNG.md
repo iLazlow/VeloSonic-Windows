@@ -63,6 +63,24 @@ Installieren und Neustart samt gemerkter Stelle im Song. Noch nicht mit einem ec
 
 Zum Ausprobieren nimmt ein Debug-Build mit `VELOSONIC_UPDATE_URL` einen eigenen Server.
 
+## Microsoft Store
+
+```powershell
+powershell -ExecutionPolicy Bypass -File installer\store\build.ps1          # target\store\VeloSonic-<Version>.msix
+powershell -ExecutionPolicy Bypass -File installer\store\build.ps1 -Test    # eigene Identität, zum Ausprobieren
+Add-AppxPackage -Register target\store\app\AppxManifest.xml                # installiert die Testvariante (Entwicklermodus)
+Get-AppxPackage VeloSonicStoreTest | Remove-AppxPackage                     # und entfernt sie samt Daten
+```
+
+- Das Paket ist nicht signiert, das macht der Store. Es braucht das Windows SDK (`makeappx`, `makepri`).
+- Name und Herausgeber stehen in `installer/store/identity.json` (aus dem Partner Center, nicht geheim).
+- Der Store verlangt eine erste Zahl über 0, deshalb wird aus 0.22.0 die Paketversion 1.22.0.0 und aus 1.0.0 später 2.0.0.0. Die App zeigt weiter 0.22.0.
+- Die App erkennt am Paket, dass sie aus dem Store kommt (`paths::package`): Updates macht dann der Store, die eigene Prüfung fehlt.
+  Daten liegen in `%LOCALAPPDATA%\Packages\iLazlow.VeloSonic_acg4apdsd592t\LocalState` und verschwinden beim Deinstallieren, Passwörter getrennt von der anderen Version.
+- Store- und Setup-Version stehen nebeneinander und teilen nichts. Der Umzug geht über ein Backup; Passwörter und Downloads kommen dabei nicht mit.
+- Als Testpaket geprüft: Start, Anmelden, Sync, Wiedergabe, Name in der Mediensteuerung, `velosonic://`-Links (App läuft und App ist zu), Weiterhören, Speicherort.
+  Noch nicht geprüft: das Windows App Certification Kit und eine Installation aus dem Store.
+
 ## Aufbau
 
 | Pfad | Inhalt |

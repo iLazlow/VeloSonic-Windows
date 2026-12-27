@@ -86,7 +86,7 @@ Besides your own servers, the app can contact these services:
 | Radiant Lyrics | Word-by-word lyrics | Title, artist, ISRC | Off |
 | Spotify | Playlist import | The playlist link and your API credentials | Only when you use it |
 
-Radio stations, their logos and covers linked by your server are loaded from wherever they are hosted. As with any request, each service sees your IP address. All of the above except radio can be switched off in the settings or simply not used.
+The full [privacy policy](docs/PRIVACY.md) has the details. Radio stations, their logos and covers linked by your server are loaded from wherever they are hosted. As with any request, each service sees your IP address. All of the above except radio can be switched off in the settings or simply not used.
 
 ---
 

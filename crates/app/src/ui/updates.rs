@@ -6,7 +6,7 @@ use super::settings::{card, section, switch};
 use super::widgets::*;
 use super::{Emit, send};
 use crate::app::{Message, VeloSonic};
-use crate::updates::{UpdateState, UpdateStep, VERSION};
+use crate::updates::{UpdateState, UpdateStep, VERSION, by_store};
 
 /// What there is to say about it, and whether the update can be installed.
 fn status(app: &VeloSonic) -> (String, bool) {
@@ -62,6 +62,12 @@ pub fn notice(app: &VeloSonic, emit: &Emit) -> Option<View> {
 }
 
 pub fn rows(app: &VeloSonic, emit: &Emit) -> Vec<View> {
+    if by_store() {
+        let version = dim(format!("VeloSonic {VERSION}"))
+            .horizontal_alignment(HorizontalAlignment::Center)
+            .margin(Thickness::new(0.0, 20.0, 0.0, 0.0));
+        return vec![version.into()];
+    }
     let (text, ready) = status(app);
     let busy = matches!(
         app.updates.state,

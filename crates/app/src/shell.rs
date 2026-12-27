@@ -46,6 +46,10 @@ const NEXT: u32 = 3;
 /// Without this Windows calls the media controls' source "unknown app". Call before the
 /// window exists.
 pub fn register_app() {
+    // A package brings its identity along, and its entry in the Start menu.
+    if paths::package().is_some() {
+        return;
+    }
     unsafe {
         let _ = SetCurrentProcessExplicitAppUserModelID(&HSTRING::from(APP_ID));
         let key = HSTRING::from(format!("Software\\Classes\\AppUserModelId\\{APP_ID}"));
@@ -171,6 +175,9 @@ unsafe fn received_link(lparam: LPARAM) -> Option<String> {
 /// The media flyout takes the name from a Start menu entry carrying the same identity.
 /// Needs COM, so call it on the UI thread.
 pub fn create_start_menu_entry() {
+    if paths::package().is_some() {
+        return;
+    }
     let Some(roaming) = std::env::var_os("APPDATA") else {
         return;
     };

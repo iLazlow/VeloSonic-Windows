@@ -4,8 +4,8 @@ use std::process::Command;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use velosonic_core::log;
 use velosonic_core::update::{self, Release};
+use velosonic_core::{log, paths};
 use windows_reactor::ComponentContext;
 
 use crate::app::{Message, VeloSonic, background};
@@ -15,6 +15,11 @@ use crate::state::External;
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 /// An app that is never closed asks again after this time.
 const AGAIN: Duration = Duration::from_secs(24 * 60 * 60);
+
+/// The Store updates its apps itself.
+pub fn by_store() -> bool {
+    paths::package().is_some()
+}
 
 #[derive(Default, PartialEq)]
 pub enum UpdateState {
@@ -53,7 +58,7 @@ impl VeloSonic {
     /// Asks by itself, now and then. Failing stays silent.
     pub fn look_for_update(&mut self, context: &ComponentContext<Self>) {
         let due = self.updates.checked.is_none_or(|at| at.elapsed() >= AGAIN);
-        if due && self.settings.check_updates && !self.settings.offline {
+        if due && self.settings.check_updates && !self.settings.offline && !by_store() {
             self.check_for_update(context, false);
         }
     }
