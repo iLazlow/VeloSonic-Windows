@@ -379,51 +379,46 @@ pub fn page(app: &VeloSonic, emit: &Emit) -> View {
         t("settings.offline_mode_footer"),
         switch(app.settings.offline, emit, Message::Offline),
     );
-    settings_page(
-        t("tab.settings"),
-        vec![
-            offline,
-            Border::new().height(12.0).into(),
-            link(
-                emit,
-                "\u{E968}",
-                t("settings.manage_servers"),
-                Page::SettingsServers,
-            ),
-            link(
-                emit,
-                "\u{E790}",
-                t("settings.appearance"),
-                Page::SettingsAppearance,
-            ),
-            link(
-                emit,
-                "\u{E768}",
-                t("settings.playback"),
-                Page::SettingsPlayback,
-            ),
-            link(emit, "\u{E90A}", t("settings.lyrics"), Page::SettingsLyrics),
-            link(
-                emit,
-                "\u{E74E}",
-                t("settings.storage"),
-                Page::SettingsStorage,
-            ),
-            link(
-                emit,
-                "\u{E9D9}",
-                t("settings.audio_analysis"),
-                Page::SettingsAnalysis,
-            ),
-            link(emit, "\u{E8F7}", t("settings.backup"), Page::SettingsBackup),
-            link(emit, "\u{E8D7}", t("settings.api"), Page::SettingsApi),
-            link(emit, "\u{EBE8}", t("settings.debug"), Page::SettingsDebug),
-            dim(format!("VeloSonic {}", env!("CARGO_PKG_VERSION")))
-                .horizontal_alignment(HorizontalAlignment::Center)
-                .margin(Thickness::new(0.0, 20.0, 0.0, 0.0))
-                .into(),
-        ],
-    )
+    let mut rows = vec![
+        offline,
+        Border::new().height(12.0).into(),
+        link(
+            emit,
+            "\u{E968}",
+            t("settings.manage_servers"),
+            Page::SettingsServers,
+        ),
+        link(
+            emit,
+            "\u{E790}",
+            t("settings.appearance"),
+            Page::SettingsAppearance,
+        ),
+        link(
+            emit,
+            "\u{E768}",
+            t("settings.playback"),
+            Page::SettingsPlayback,
+        ),
+        link(emit, "\u{E90A}", t("settings.lyrics"), Page::SettingsLyrics),
+        link(
+            emit,
+            "\u{E74E}",
+            t("settings.storage"),
+            Page::SettingsStorage,
+        ),
+        link(
+            emit,
+            "\u{E9D9}",
+            t("settings.audio_analysis"),
+            Page::SettingsAnalysis,
+        ),
+        link(emit, "\u{E8F7}", t("settings.backup"), Page::SettingsBackup),
+        link(emit, "\u{E8D7}", t("settings.api"), Page::SettingsApi),
+        link(emit, "\u{EBE8}", t("settings.debug"), Page::SettingsDebug),
+    ];
+    rows.extend(super::updates::rows(app, emit));
+    settings_page(t("tab.settings"), rows)
 }
 
 pub fn servers_page(app: &VeloSonic, emit: &Emit) -> View {

@@ -65,6 +65,8 @@ pub enum External {
     /// Songs whose lyrics were asked for, with the number of the run and the latest title.
     LyricsChecked(u64, Vec<ItemKey>, String),
     LyricsSyncEnded(u64, lyrics_sync::End),
+    /// How much of a new version is there, in percent.
+    UpdateProgress(u32),
     /// Time to try the waiting scrobbles again.
     Tick,
 }

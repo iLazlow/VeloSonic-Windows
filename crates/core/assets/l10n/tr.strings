@@ -874,3 +874,15 @@
 "windows.server_silent" = "Sunucu yanıt vermiyor.";
 "windows.playlist_waiting" = "Sunucuya şu anda ulaşılamıyor. Çalma listesine daha sonra eklenecek.";
 "windows.transcoding.unplayable %@" = "Uygulama bu biçimi çalamıyor. Kullanılabilenler: %@";
+"windows.update.title" = "Güncellemeler";
+"windows.update.available %@" = "VeloSonic %@ kullanılabilir";
+"windows.update.check" = "Güncellemeleri Denetle";
+"windows.update.auto" = "Güncellemeleri Otomatik Denetle";
+"windows.update.auto_footer" = "Uygulama açılırken GitHub’a en son sürümü sorar.";
+"windows.update.checking" = "Güncellemeler denetleniyor…";
+"windows.update.current" = "Uygulama güncel.";
+"windows.update.install" = "Güncelle ve Yeniden Başlat";
+"windows.update.loading %@" = "Güncelleme indiriliyor… %@";
+"windows.update.failed" = "Güncelleme yüklenemedi.";
+"windows.update.check_failed" = "Güncellemeler denetlenemedi.";
+"windows.update.news" = "Yenilikler";

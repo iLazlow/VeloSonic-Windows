@@ -50,6 +50,8 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; Flags: unchecked
 [Files]
 ; Listed by kind, so nothing else cargo leaves in the folder gets packed.
 Source: "{#Build}\velosonic.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\LICENSE"; DestDir: "{app}"; DestName: "LICENSE.txt"; Flags: ignoreversion
+Source: "..\target\setup\THIRD-PARTY-LICENSES.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#Build}\*.dll"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#Build}\*.pri"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#Build}\*.mui"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs
@@ -73,3 +75,11 @@ Root: HKCU; Subkey: "Software\Classes\velosonic\shell\open\command"; ValueType: 
 
 [Run]
 Filename: "{app}\velosonic.exe"; Description: "{cm:LaunchProgram,{#Name}}"; Flags: nowait postinstall skipifsilent
+; The app updates itself with a silent setup and /UPDATE=1, and wants to be back afterwards.
+Filename: "{app}\velosonic.exe"; Flags: nowait; Check: StartedByApp
+
+[Code]
+function StartedByApp: Boolean;
+begin
+  Result := ExpandConstant('{param:UPDATE|0}') = '1';
+end;

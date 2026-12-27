@@ -29,3 +29,4 @@ pub mod secrets;
 pub mod settings;
 pub mod smart;
 pub mod sync;
+pub mod update;

@@ -874,3 +874,15 @@
 "windows.server_silent" = "A szerver nem válaszol.";
 "windows.playlist_waiting" = "A szerver most nem érhető el. A lejátszási listához adás később történik meg.";
 "windows.transcoding.unplayable %@" = "Az alkalmazás nem tudja lejátszani ezt a formátumot. Lehetséges: %@";
+"windows.update.title" = "Frissítések";
+"windows.update.available %@" = "Elérhető a VeloSonic %@";
+"windows.update.check" = "Frissítések keresése";
+"windows.update.auto" = "Frissítések automatikus keresése";
+"windows.update.auto_footer" = "Indításkor az alkalmazás lekérdezi a GitHubról a legújabb verziót.";
+"windows.update.checking" = "Frissítések keresése…";
+"windows.update.current" = "Az alkalmazás naprakész.";
+"windows.update.install" = "Frissítés és újraindítás";
+"windows.update.loading %@" = "Frissítés letöltése… %@";
+"windows.update.failed" = "A frissítést nem sikerült telepíteni.";
+"windows.update.check_failed" = "Nem sikerült frissítéseket keresni.";
+"windows.update.news" = "Újdonságok";

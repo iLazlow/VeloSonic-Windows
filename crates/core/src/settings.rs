@@ -180,6 +180,8 @@ pub struct Settings {
     /// One of `SCROBBLE_AFTER`.
     pub scrobble_after: u32,
     pub offline: bool,
+    /// Ask for new versions of the app.
+    pub check_updates: bool,
     /// Sharing gives a `velosonic://` link instead of a public one.
     pub share_app_link: bool,
     pub show_lyrics: bool,
@@ -244,6 +246,7 @@ impl Default for Settings {
             scrobble: true,
             scrobble_after: 20,
             offline: false,
+            check_updates: true,
             share_app_link: false,
             show_lyrics: false,
             sfw: false,

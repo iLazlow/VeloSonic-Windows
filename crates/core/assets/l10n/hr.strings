@@ -874,3 +874,15 @@
 "windows.server_silent" = "Poslužitelj ne odgovara.";
 "windows.playlist_waiting" = "Poslužitelj trenutačno nije dostupan. Dodavanje na popis obavit će se kasnije.";
 "windows.transcoding.unplayable %@" = "Aplikacija ne može reproducirati ovaj format. Dostupni su: %@";
+"windows.update.title" = "Ažuriranja";
+"windows.update.available %@" = "Dostupan je VeloSonic %@";
+"windows.update.check" = "Provjeri ažuriranja";
+"windows.update.auto" = "Automatski provjeravaj ažuriranja";
+"windows.update.auto_footer" = "Pri pokretanju aplikacija pita GitHub za najnoviju verziju.";
+"windows.update.checking" = "Provjera ažuriranja…";
+"windows.update.current" = "Aplikacija je ažurna.";
+"windows.update.install" = "Ažuriraj i ponovno pokreni";
+"windows.update.loading %@" = "Preuzimanje ažuriranja… %@";
+"windows.update.failed" = "Ažuriranje nije bilo moguće instalirati.";
+"windows.update.check_failed" = "Nije bilo moguće provjeriti ažuriranja.";
+"windows.update.news" = "Što je novo";

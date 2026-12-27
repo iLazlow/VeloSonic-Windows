@@ -28,11 +28,11 @@ use windows::Win32::UI::Shell::{
 };
 use windows::Win32::UI::WindowsAndMessaging::{
     CreateIcon, EnumWindows, GWL_EXSTYLE, GetPropW, GetWindowLongPtrW, HICON, ICON_BIG, ICON_SMALL,
-    IMAGE_ICON, IsIconic, LR_DEFAULTCOLOR, LoadImageW, RegisterWindowMessageW, RemovePropW,
-    SM_CXICON, SM_CXSMICON, SMTO_ABORTIFHUNG, SW_RESTORE, SW_SHOWNORMAL, SWP_FRAMECHANGED,
-    SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SWP_NOZORDER, SendMessageTimeoutW, SendMessageW,
-    SetForegroundWindow, SetPropW, SetWindowLongPtrW, SetWindowPos, ShowWindowAsync, WM_CLOSE,
-    WM_COMMAND, WM_COPYDATA, WM_DESTROY, WM_ENDSESSION, WM_SETICON, WS_EX_LAYOUTRTL,
+    IMAGE_ICON, IsIconic, LR_DEFAULTCOLOR, LoadImageW, PostMessageW, RegisterWindowMessageW,
+    RemovePropW, SM_CXICON, SM_CXSMICON, SMTO_ABORTIFHUNG, SW_RESTORE, SW_SHOWNORMAL,
+    SWP_FRAMECHANGED, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SWP_NOZORDER, SendMessageTimeoutW,
+    SendMessageW, SetForegroundWindow, SetPropW, SetWindowLongPtrW, SetWindowPos, ShowWindowAsync,
+    WM_CLOSE, WM_COMMAND, WM_COPYDATA, WM_DESTROY, WM_ENDSESSION, WM_SETICON, WS_EX_LAYOUTRTL,
 };
 use windows::core::{BOOL, GUID, HSTRING, Interface, PCWSTR, w};
 
@@ -484,6 +484,12 @@ fn allow_skipping(window: HWND, on: bool) -> windows::core::Result<()> {
     let controls: SystemMediaTransportControls = unsafe { interop.GetForWindow(window)? };
     controls.SetIsNextEnabled(on)?;
     controls.SetIsPreviousEnabled(on)
+}
+
+/// Closes the app as its own button would.
+pub fn close(window: usize) {
+    let window = HWND(window as *mut _);
+    let _ = unsafe { PostMessageW(Some(window), WM_CLOSE, WPARAM(0), LPARAM(0)) };
 }
 
 /// Shows a web page in the default browser.

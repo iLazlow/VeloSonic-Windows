@@ -874,3 +874,15 @@
 "windows.server_silent" = "الخادم لا يستجيب.";
 "windows.playlist_waiting" = "الخادم غير متاح حاليًا. ستتم الإضافة إلى قائمة التشغيل لاحقًا.";
 "windows.transcoding.unplayable %@" = "لا يستطيع هذا التطبيق تشغيل هذا التنسيق. المتاح: %@";
+"windows.update.title" = "التحديثات";
+"windows.update.available %@" = "يتوفر VeloSonic %@";
+"windows.update.check" = "البحث عن تحديثات";
+"windows.update.auto" = "البحث عن التحديثات تلقائيًا";
+"windows.update.auto_footer" = "عند بدء التشغيل، يسأل التطبيق GitHub عن أحدث إصدار.";
+"windows.update.checking" = "جارٍ البحث عن تحديثات…";
+"windows.update.current" = "التطبيق محدَّث.";
+"windows.update.install" = "تحديث وإعادة تشغيل";
+"windows.update.loading %@" = "جارٍ تنزيل التحديث… %@";
+"windows.update.failed" = "تعذّر تثبيت التحديث.";
+"windows.update.check_failed" = "تعذّر البحث عن تحديثات.";
+"windows.update.news" = "ما الجديد";

@@ -24,6 +24,7 @@ mod shell;
 mod state;
 mod transfers;
 mod ui;
+mod updates;
 mod upkeep;
 
 use windows_reactor::{App, WindowPolicy};

@@ -874,3 +874,15 @@
 "windows.server_silent" = "De server reageert niet.";
 "windows.playlist_waiting" = "De server is nu niet bereikbaar. Dit wordt later aan de playlist toegevoegd.";
 "windows.transcoding.unplayable %@" = "De app kan dit formaat niet afspelen. Mogelijk zijn: %@";
+"windows.update.title" = "Updates";
+"windows.update.available %@" = "VeloSonic %@ is beschikbaar";
+"windows.update.check" = "Zoek naar updates";
+"windows.update.auto" = "Automatisch naar updates zoeken";
+"windows.update.auto_footer" = "Bij het starten vraagt de app GitHub naar de nieuwste versie.";
+"windows.update.checking" = "Zoeken naar updates…";
+"windows.update.current" = "De app is up-to-date.";
+"windows.update.install" = "Werk bij en herstart";
+"windows.update.loading %@" = "Update downloaden… %@";
+"windows.update.failed" = "De update kon niet worden geïnstalleerd.";
+"windows.update.check_failed" = "Zoeken naar updates is mislukt.";
+"windows.update.news" = "Wat is er nieuw";

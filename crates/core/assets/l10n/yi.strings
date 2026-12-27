@@ -874,3 +874,15 @@
 "windows.server_silent" = "דער סערווער ענטפֿערט נישט.";
 "windows.playlist_waiting" = "דער סערווער איז איצט נישט דערגרייכבאר. עס וועט שפּעטער צוגעגעבן ווערן צו דער פּלייליסט.";
 "windows.transcoding.unplayable %@" = "די אַפּ קען נישט שפּילן דעם פֿאָרמאַט. מעגלעך זענען: %@";
+"windows.update.title" = "דערהײַנטיקונגען";
+"windows.update.available %@" = "VeloSonic %@ איז דאָ";
+"windows.update.check" = "זוכן דערהײַנטיקונגען";
+"windows.update.auto" = "זוכן דערהײַנטיקונגען אױטאָמאַטיש";
+"windows.update.auto_footer" = "בײַם אָנהייבן פֿרעגט די אַפּ GitHub װעגן דער נײַסטער װערסיע.";
+"windows.update.checking" = "מע זוכט דערהײַנטיקונגען…";
+"windows.update.current" = "די אַפּ איז דערהײַנטיקט.";
+"windows.update.install" = "דערהײַנטיקן און װידער אָנהייבן";
+"windows.update.loading %@" = "מע לאָדט אַראָפּ די דערהײַנטיקונג… %@";
+"windows.update.failed" = "מע האָט נישט געקענט אינסטאַלירן די דערהײַנטיקונג.";
+"windows.update.check_failed" = "מע האָט נישט געקענט זוכן דערהײַנטיקונגען.";
+"windows.update.news" = "װאָס איז נײַ";

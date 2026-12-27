@@ -874,3 +874,15 @@
 "windows.server_silent" = "Le serveur ne répond pas.";
 "windows.playlist_waiting" = "Le serveur est injoignable pour le moment. L’ajout à la playlist se fera plus tard.";
 "windows.transcoding.unplayable %@" = "L’application ne peut pas lire ce format. Possibles : %@";
+"windows.update.title" = "Mises à jour";
+"windows.update.available %@" = "VeloSonic %@ est disponible";
+"windows.update.check" = "Rechercher des mises à jour";
+"windows.update.auto" = "Rechercher automatiquement les mises à jour";
+"windows.update.auto_footer" = "Au démarrage, l’app demande à GitHub la dernière version.";
+"windows.update.checking" = "Recherche de mises à jour…";
+"windows.update.current" = "L’app est à jour.";
+"windows.update.install" = "Mettre à jour et redémarrer";
+"windows.update.loading %@" = "Téléchargement de la mise à jour… %@";
+"windows.update.failed" = "Impossible d’installer la mise à jour.";
+"windows.update.check_failed" = "Impossible de rechercher des mises à jour.";
+"windows.update.news" = "Nouveautés";

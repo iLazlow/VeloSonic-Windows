@@ -874,3 +874,15 @@
 "windows.server_silent" = "服务器没有响应。";
 "windows.playlist_waiting" = "目前无法连接服务器。稍后会添加到播放列表。";
 "windows.transcoding.unplayable %@" = "此应用无法播放该格式。可用格式：%@";
+"windows.update.title" = "更新";
+"windows.update.available %@" = "VeloSonic %@ 现已推出";
+"windows.update.check" = "检查更新";
+"windows.update.auto" = "自动检查更新";
+"windows.update.auto_footer" = "应用启动时会向 GitHub 查询最新版本。";
+"windows.update.checking" = "正在检查更新…";
+"windows.update.current" = "应用已是最新版本。";
+"windows.update.install" = "更新并重新启动";
+"windows.update.loading %@" = "正在下载更新… %@";
+"windows.update.failed" = "无法安装更新。";
+"windows.update.check_failed" = "无法检查更新。";
+"windows.update.news" = "新功能";

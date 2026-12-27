@@ -874,3 +874,15 @@
 "windows.server_silent" = "Server neodpovídá.";
 "windows.playlist_waiting" = "Server teď není dostupný. Do playlistu se to přidá později.";
 "windows.transcoding.unplayable %@" = "Tento formát aplikace neumí přehrát. Možné jsou: %@";
+"windows.update.title" = "Aktualizace";
+"windows.update.available %@" = "Je k dispozici VeloSonic %@";
+"windows.update.check" = "Vyhledat aktualizace";
+"windows.update.auto" = "Automaticky vyhledávat aktualizace";
+"windows.update.auto_footer" = "Při spuštění se aplikace zeptá GitHubu na nejnovější verzi.";
+"windows.update.checking" = "Vyhledávání aktualizací…";
+"windows.update.current" = "Aplikace je aktuální.";
+"windows.update.install" = "Aktualizovat a restartovat";
+"windows.update.loading %@" = "Stahování aktualizace… %@";
+"windows.update.failed" = "Aktualizaci se nepodařilo nainstalovat.";
+"windows.update.check_failed" = "Aktualizace se nepodařilo vyhledat.";
+"windows.update.news" = "Co je nového";

@@ -874,3 +874,15 @@
 "windows.server_silent" = "Serverul nu răspunde.";
 "windows.playlist_waiting" = "Serverul nu poate fi accesat acum. Adăugarea în playlist se va face mai târziu.";
 "windows.transcoding.unplayable %@" = "Aplicația nu poate reda acest format. Disponibile: %@";
+"windows.update.title" = "Actualizări";
+"windows.update.available %@" = "VeloSonic %@ este disponibil";
+"windows.update.check" = "Caută actualizări";
+"windows.update.auto" = "Caută automat actualizări";
+"windows.update.auto_footer" = "La pornire, aplicația întreabă GitHub care este cea mai recentă versiune.";
+"windows.update.checking" = "Se caută actualizări…";
+"windows.update.current" = "Aplicația este la zi.";
+"windows.update.install" = "Actualizează și repornește";
+"windows.update.loading %@" = "Se descarcă actualizarea… %@";
+"windows.update.failed" = "Actualizarea nu a putut fi instalată.";
+"windows.update.check_failed" = "Nu s-au putut căuta actualizări.";
+"windows.update.news" = "Noutăți";

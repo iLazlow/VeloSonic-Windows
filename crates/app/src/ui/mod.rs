@@ -16,6 +16,7 @@ mod settings;
 mod song_info;
 mod status_icon;
 mod transfers;
+mod updates;
 mod upkeep;
 
 pub mod backdrop;
@@ -220,7 +221,11 @@ fn content(app: &VeloSonic, emit: &Emit) -> View {
         Page::SettingsApi => playlist_tools::api_settings(app, emit),
     };
     // The start page shows the sync below its heading, as the C# version does.
-    let status: View = if app.sync_visible() && *app.page() != Page::Home {
+    let mut status: Vec<View> = Vec::new();
+    if *app.base_page() != Page::Settings {
+        status.extend(updates::notice(app, emit));
+    }
+    let running: View = if app.sync_visible() && *app.page() != Page::Home {
         let (done, total) = app.sync_progress;
         Border::new()
             .margin(Thickness::new(0.0, 16.0, 0.0, 0.0))
@@ -240,6 +245,7 @@ fn content(app: &VeloSonic, emit: &Emit) -> View {
     } else {
         StackPanel::new().into()
     };
+    status.push(running);
     let notice = InfoBar::new()
         .is_open(app.notice.is_some())
         .severity(InfoBarSeverity::Error)
@@ -251,7 +257,7 @@ fn content(app: &VeloSonic, emit: &Emit) -> View {
         .children((
             Border::new()
                 .padding(Thickness::new(24.0, 0.0, 24.0, 0.0))
-                .content(status),
+                .content(widgets::column(0.0, status)),
             Border::new().grid_row(1).content(notice),
             Border::new()
                 .grid_row(2)

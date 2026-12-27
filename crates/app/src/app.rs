@@ -56,6 +56,7 @@ use crate::transfers::{TransferStep, Transfers};
 use crate::ui;
 use crate::ui::backdrop;
 use crate::ui::moving::{self, Place};
+use crate::updates::{UpdateStep, Updates};
 use crate::upkeep::UpkeepStep;
 
 #[derive(Clone)]
@@ -142,6 +143,7 @@ pub enum Message {
     SectionLoaded(&'static str, Arc<Vec<Album>>),
     AboutLoaded(Box<About>),
     More(MoreStep),
+    Update(UpdateStep),
 
     ShowDialog(Dialog),
     DialogName(String),
@@ -340,6 +342,7 @@ pub struct VeloSonic {
     pub section: Option<(&'static str, Arc<Vec<Album>>)>,
     pub about: Option<About>,
     pub more: More,
+    pub updates: Updates,
     pub notice: Option<String>,
     /// Runs while the server could not be reached.
     retry: Option<ComponentTimer>,
@@ -2780,6 +2783,7 @@ impl Component for VeloSonic {
             section: None,
             about: None,
             more: More::default(),
+            updates: Updates::default(),
             notice: None,
             retry: None,
             retries: 0,
@@ -2862,6 +2866,8 @@ impl Component for VeloSonic {
             }
         });
         app.flush_scrobbles(context);
+        velosonic_core::update::clean();
+        app.look_for_update(context);
         app.pump(context);
         _ = context.run_window(|window| Message::WindowReady(window.as_raw() as usize));
         app
@@ -2940,7 +2946,9 @@ impl Component for VeloSonic {
                             self.flush_scrobbles(context);
                             self.flush_playlist_adds(context);
                             self.look_for_new_songs(context);
+                            self.look_for_update(context);
                         }
+                        Some(External::UpdateProgress(percent)) => self.update_progress(percent),
                         Some(External::Cached) => {
                             self.cached = cache::keys();
                             self.revision += 1;
@@ -3287,6 +3295,7 @@ impl Component for VeloSonic {
             }
             Message::AboutLoaded(about) => self.about = Some(*about),
             Message::More(step) => self.more_step(step),
+            Message::Update(step) => self.update_step(context, step),
 
             Message::ShowDialog(dialog) => self.dialog = Some(dialog),
             Message::DialogName(value) => {

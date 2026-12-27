@@ -874,3 +874,15 @@
 "windows.server_silent" = "サーバーが応答しません。";
 "windows.playlist_waiting" = "現在サーバーに接続できません。プレイリストには後で追加されます。";
 "windows.transcoding.unplayable %@" = "このフォーマットは再生できません。使用可能: %@";
+"windows.update.title" = "アップデート";
+"windows.update.available %@" = "VeloSonic %@ を利用できます";
+"windows.update.check" = "アップデートを確認";
+"windows.update.auto" = "アップデートを自動的に確認";
+"windows.update.auto_footer" = "起動時に GitHub で最新バージョンを確認します。";
+"windows.update.checking" = "アップデートを確認中…";
+"windows.update.current" = "最新バージョンです。";
+"windows.update.install" = "アップデートして再起動";
+"windows.update.loading %@" = "アップデートをダウンロード中… %@";
+"windows.update.failed" = "アップデートをインストールできませんでした。";
+"windows.update.check_failed" = "アップデートを確認できませんでした。";
+"windows.update.news" = "新機能";

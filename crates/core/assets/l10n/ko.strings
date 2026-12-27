@@ -874,3 +874,15 @@
 "windows.server_silent" = "서버가 응답하지 않습니다.";
 "windows.playlist_waiting" = "지금은 서버에 연결할 수 없습니다. 나중에 재생목록에 추가됩니다.";
 "windows.transcoding.unplayable %@" = "이 앱은 이 형식을 재생할 수 없습니다. 사용 가능: %@";
+"windows.update.title" = "업데이트";
+"windows.update.available %@" = "VeloSonic %@ 사용 가능";
+"windows.update.check" = "업데이트 확인";
+"windows.update.auto" = "자동으로 업데이트 확인";
+"windows.update.auto_footer" = "앱을 시작할 때 GitHub에서 최신 버전을 확인합니다.";
+"windows.update.checking" = "업데이트 확인 중…";
+"windows.update.current" = "최신 버전입니다.";
+"windows.update.install" = "업데이트 후 다시 시작";
+"windows.update.loading %@" = "업데이트 다운로드 중… %@";
+"windows.update.failed" = "업데이트를 설치할 수 없습니다.";
+"windows.update.check_failed" = "업데이트를 확인할 수 없습니다.";
+"windows.update.news" = "새로운 기능";

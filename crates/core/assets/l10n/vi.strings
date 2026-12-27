@@ -874,3 +874,15 @@
 "windows.server_silent" = "Máy chủ không phản hồi.";
 "windows.playlist_waiting" = "Hiện không thể kết nối với máy chủ. Mục này sẽ được thêm vào playlist sau.";
 "windows.transcoding.unplayable %@" = "Ứng dụng không thể phát định dạng này. Có thể dùng: %@";
+"windows.update.title" = "Cập nhật";
+"windows.update.available %@" = "Đã có VeloSonic %@";
+"windows.update.check" = "Kiểm tra cập nhật";
+"windows.update.auto" = "Tự động kiểm tra cập nhật";
+"windows.update.auto_footer" = "Khi khởi động, ứng dụng hỏi GitHub về phiên bản mới nhất.";
+"windows.update.checking" = "Đang kiểm tra cập nhật…";
+"windows.update.current" = "Ứng dụng đã là phiên bản mới nhất.";
+"windows.update.install" = "Cập nhật và khởi động lại";
+"windows.update.loading %@" = "Đang tải bản cập nhật… %@";
+"windows.update.failed" = "Không thể cài đặt bản cập nhật.";
+"windows.update.check_failed" = "Không thể kiểm tra cập nhật.";
+"windows.update.news" = "Có gì mới";

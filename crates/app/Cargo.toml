@@ -1,7 +1,8 @@
 [package]
 name = "velosonic"
-version = "0.21.0"
+version = "0.22.0"
 edition = "2024"
+license = "GPL-3.0-only"
 
 [dependencies]
 serde = { version = "1.0.230", features = ["derive"] }

@@ -874,3 +874,15 @@
 "windows.server_silent" = "Ο διακομιστής δεν απαντά.";
 "windows.playlist_waiting" = "Ο διακομιστής δεν είναι προσβάσιμος τώρα. Η προσθήκη στη λίστα θα γίνει αργότερα.";
 "windows.transcoding.unplayable %@" = "Η εφαρμογή δεν μπορεί να αναπαράγει αυτή τη μορφή. Διαθέσιμες: %@";
+"windows.update.title" = "Ενημερώσεις";
+"windows.update.available %@" = "Διατίθεται το VeloSonic %@";
+"windows.update.check" = "Έλεγχος για ενημερώσεις";
+"windows.update.auto" = "Αυτόματος έλεγχος για ενημερώσεις";
+"windows.update.auto_footer" = "Κατά την εκκίνηση, η εφαρμογή ρωτά το GitHub για την τελευταία έκδοση.";
+"windows.update.checking" = "Έλεγχος για ενημερώσεις…";
+"windows.update.current" = "Η εφαρμογή είναι ενημερωμένη.";
+"windows.update.install" = "Ενημέρωση και επανεκκίνηση";
+"windows.update.loading %@" = "Λήψη ενημέρωσης… %@";
+"windows.update.failed" = "Δεν ήταν δυνατή η εγκατάσταση της ενημέρωσης.";
+"windows.update.check_failed" = "Δεν ήταν δυνατός ο έλεγχος για ενημερώσεις.";
+"windows.update.news" = "Τι νέο υπάρχει";

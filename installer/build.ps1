@@ -25,6 +25,8 @@ try {
     Pop-Location
 }
 
+& "$PSScriptRoot\licenses.ps1" -Out "$root\target\setup\THIRD-PARTY-LICENSES.txt"
+
 $arguments = @("/DAppVersion=$version", '/Qp')
 if ($Test) { $arguments += '/DTestSetup' }
 & $compiler @arguments "$PSScriptRoot\velosonic.iss"
