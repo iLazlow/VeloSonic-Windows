@@ -156,7 +156,12 @@ Einschalten schon darin steht oder von einem anderen Gerät übernommen wird, bl
 **Equalizer:** Eigene Voreinstellungen lassen sich speichern und löschen; derselbe Name überschreibt.
 Anders als auf iOS sind die eingebauten nicht änderbar.
 
-**Download-Qualität:** Original, MP3 oder AAC. Gilt für neue Downloads, vorhandene bleiben, wie sie sind.
+**Transkodierung:** Fürs Streamen (Einstellungen → Wiedergabe) und für Downloads (Einstellungen → Speicher) getrennt: aus, MP3, AAC, M4A oder ein
+eigenes Format, dazu eine Bitrate aus der Liste oder eine eigene. Umwandeln muss der Server; kennt er das Format nicht oder lässt es sich nicht abspielen,
+holt der Player MP3. Formate, die der Player nicht beherrscht (etwa Opus), nimmt die App nicht an. Beim Streamen lassen sich auf Wunsch nur
+verlustfreie Dateien umwandeln. Eine neue Download-Qualität gilt für neue Downloads, vorhandene bleiben, wie sie sind.
+
+**Scrobbeln:** Ein Titel zählt als gehört, sobald der eingestellte Anteil gespielt ist (Vorgabe 20 % wie auf iOS), spätestens nach vier Minuten.
 
 **Kontinuierliche Wiedergabe:** Läuft der letzte Titel der Warteschlange, werden weitere angehängt:
 ähnliche Songs (nach Klang vom Server, sonst aus der Audioanalyse, sonst die Vorschläge des Servers), Künstler-, Genre- oder globaler Mix. Offline kommen nur

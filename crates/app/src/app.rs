@@ -26,7 +26,8 @@ use velosonic_core::providers::{self, KeptLyrics, RadiantOptions};
 use velosonic_core::queue::{Queue, Repeat, without_explicit};
 use velosonic_core::scrobbles::{self, Scrobble};
 use velosonic_core::settings::{
-    EQ_PRESETS, LyricsSource, MIX_LIMITS, MixMode, ReplayGainMode, Settings,
+    BIT_RATES, EQ_PRESETS, FORMATS, LyricsSource, MIX_LIMITS, MixMode, ReplayGainMode,
+    SCROBBLE_AFTER, Settings, Transcoding,
 };
 use velosonic_core::{artwork, cache, mix, net, paths, romaji, secrets, sync};
 use windows_reactor::*;
@@ -159,8 +160,9 @@ pub enum Message {
     EqPreset(usize),
     EqBand(usize, f64),
     DeleteEqPreset(usize),
-    StreamQuality(usize),
-    DownloadQuality(usize),
+    /// For streaming, or else for downloads.
+    Transcode(bool, TranscodeStep),
+    ScrobbleAfter(usize),
     ShowRating(bool),
     Romaji(bool),
     /// The Latin names were fetched, or could not be.
@@ -231,13 +233,16 @@ pub enum Message {
     CopyKeptLyrics(String),
 }
 
-pub const STREAM_QUALITIES: [(&str, Option<&str>, Option<u32>); 5] = [
-    ("Original", None, None),
-    ("MP3 320 kbps", Some("mp3"), Some(320)),
-    ("MP3 192 kbps", Some("mp3"), Some(192)),
-    ("MP3 128 kbps", Some("mp3"), Some(128)),
-    ("AAC 256 kbps", Some("aac"), Some(256)),
-];
+/// A change to what songs are converted to. The numbers count the choices on screen: none,
+/// those offered, and one entered by hand.
+#[derive(Clone)]
+pub enum TranscodeStep {
+    Format(usize),
+    BitRate(usize),
+    OwnFormat(String),
+    OwnBitRate(String),
+    OnlyLossless(bool),
+}
 
 /// Choices for the stream cache, in megabytes.
 pub const CACHE_LIMITS: [u32; 6] = [250, 500, 1024, 2048, 5120, 10240];
@@ -1149,12 +1154,10 @@ impl VeloSonic {
     /// Format and bit rate a song is streamed in.
     fn stream_quality<'a>(&'a self, track: &Track) -> (Option<&'a str>, Option<u32>) {
         // Formats the decoder lacks are converted by the server.
-        let format = self
-            .settings
-            .stream_format
-            .as_deref()
-            .or((!playable(track.suffix.as_deref())).then_some("mp3"));
-        (format, self.settings.stream_kbps)
+        match self.settings.streaming.of(track) {
+            (None, _) if !playable(track.suffix.as_deref()) => (Some("mp3"), None),
+            quality => quality,
+        }
     }
 
     /// The stream of one quality: its address and where the cache keeps it.
@@ -1188,16 +1191,21 @@ impl VeloSonic {
                 return Some((Source::File(path), primary));
             }
         }
-        // An original file can still surprise the decoder, e.g. Opus inside `.ogg`.
-        let fallback = match (&primary, format) {
-            (Some(_), None) => stream(Some("mp3"), Some(320)),
+        let fallback = match (&primary, substitute(format)) {
+            (Some(_), Some((format, kbps))) => stream(Some(format), Some(kbps)),
             _ => None,
         };
         // Offline any cached quality will do; online it has to be the chosen one.
         let cached = if self.settings.offline {
             cache::any(track.server, &track.id)
         } else {
-            Some(cache_path(track, format, kbps)).filter(|p| p.exists())
+            // The substitute of a chosen format is there if the server lacks that one.
+            let other = format.and(substitute(format));
+            let other = other.map(|(format, kbps)| cache_path(track, Some(format), Some(kbps)));
+            [Some(cache_path(track, format, kbps)), other]
+                .into_iter()
+                .flatten()
+                .find(|p| p.exists())
         };
         if let Some(path) = cached {
             cache::touch(&path);
@@ -1255,7 +1263,7 @@ impl VeloSonic {
                 self.position = start;
                 self.note_position();
                 // The part before was listened to earlier, and counted then.
-                self.scrobbled = start > 0.0 && start >= scrobble_threshold(&track);
+                self.scrobbled = start > 0.0 && start >= self.scrobble_threshold(&track);
                 self.prepare_next();
             }
             None => {
@@ -1467,15 +1475,20 @@ impl VeloSonic {
             return;
         }
         let count = self.settings.precache_count as usize;
-        let targets: Vec<(String, PathBuf)> = self
+        let targets: Vec<Vec<(String, PathBuf)>> = self
             .queue
             .tracks()
             .skip(self.queue.index() + 2)
             .take(count.saturating_sub(1))
             .filter(|t| !self.downloads.contains(&(t.server, t.id.clone())))
-            .filter_map(|t| {
+            .map(|t| {
                 let (format, kbps) = self.stream_quality(t);
-                self.stream_target(t, format, kbps)
+                // As in `source`, which takes the substitute of a chosen format only.
+                let other = format
+                    .and(substitute(format))
+                    .and_then(|(format, kbps)| self.stream_target(t, Some(format), Some(kbps)));
+                let chosen = self.stream_target(t, format, kbps);
+                chosen.into_iter().chain(other).collect()
             })
             .collect();
         if targets.is_empty() {
@@ -1489,12 +1502,21 @@ impl VeloSonic {
             // An outdated run finishes its current file before the next one starts.
             let _running = running.lock();
             let mut used = 0;
-            for (url, path) in targets {
+            for choices in targets {
                 if generation.load(Ordering::Relaxed) != own || used >= budget {
                     break;
                 }
-                if cache::fetch(&url, &path).is_ok() {
-                    used += std::fs::metadata(&path).map_or(0, |m| m.len());
+                // One that is there already spares asking for a format the server lacks.
+                let kept = choices.iter().find(|(_, path)| path.exists());
+                let kept = kept
+                    .filter(|(url, path)| cache::fetch(url, path).is_ok())
+                    .or_else(|| {
+                        choices
+                            .iter()
+                            .find(|(url, path)| cache::fetch(url, path).is_ok())
+                    });
+                if let Some((_, path)) = kept {
+                    used += std::fs::metadata(path).map_or(0, |m| m.len());
                     if events.send(External::Cached).is_err() {
                         break;
                     }
@@ -1895,12 +1917,18 @@ impl VeloSonic {
         }
     }
 
+    /// Seconds after which a song counts as listened to.
+    fn scrobble_threshold(&self, track: &Track) -> f64 {
+        let part = f64::from(self.settings.scrobble_after) / 100.0;
+        (f64::from(track.duration) * part).min(240.0)
+    }
+
     fn scrobble_if_due(&mut self, context: &ComponentContext<Self>) {
         if self.scrobbled || !self.settings.scrobble {
             return;
         }
         let Some(track) = self.current() else { return };
-        let threshold = scrobble_threshold(track);
+        let threshold = self.scrobble_threshold(track);
         if track.duration > 0 && self.position >= threshold {
             let listen = Scrobble::now(track.server, track.id.clone());
             self.scrobbled = true;
@@ -3364,12 +3392,6 @@ impl Component for VeloSonic {
                     self.save_settings();
                 }
             }
-            Message::DownloadQuality(index) => {
-                let (_, format, kbps) = STREAM_QUALITIES[index.min(STREAM_QUALITIES.len() - 1)];
-                self.settings.download_format = format.map(str::to_string);
-                self.settings.download_kbps = kbps;
-                self.save_settings();
-            }
             Message::ShowRating(on) => {
                 if self.settings.player_rating != on {
                     self.settings.player_rating = on;
@@ -3429,12 +3451,6 @@ impl Component for VeloSonic {
                     None => {}
                 }
             }
-            Message::StreamQuality(index) => {
-                let (_, format, kbps) = STREAM_QUALITIES[index.min(STREAM_QUALITIES.len() - 1)];
-                self.settings.stream_format = format.map(str::to_string);
-                self.settings.stream_kbps = kbps;
-                self.save_settings();
-            }
             Message::Offline(on) => {
                 if self.settings.offline != on {
                     self.settings.offline = on;
@@ -3448,6 +3464,26 @@ impl Component for VeloSonic {
                     // Starts or stops with the connection.
                     self.next_download(context);
                     self.flush_scrobbles(context);
+                }
+            }
+            Message::Transcode(streaming, step) => {
+                let choice = if streaming {
+                    &mut self.settings.streaming
+                } else {
+                    &mut self.settings.downloads
+                };
+                let before = choice.clone();
+                change_transcoding(choice, step);
+                if *choice != before {
+                    self.save_settings();
+                }
+            }
+            Message::ScrobbleAfter(index) => {
+                if let Some(&percent) = SCROBBLE_AFTER.get(index)
+                    && self.settings.scrobble_after != percent
+                {
+                    self.settings.scrobble_after = percent;
+                    self.save_settings();
                 }
             }
             Message::Scrobble(on) => {
@@ -3665,7 +3701,54 @@ impl Component for VeloSonic {
     }
 }
 
+fn change_transcoding(choice: &mut Transcoding, step: TranscodeStep) {
+    match step {
+        TranscodeStep::Format(0) => {
+            *choice = Transcoding {
+                only_lossless: choice.only_lossless,
+                ..Default::default()
+            };
+        }
+        TranscodeStep::Format(index) => {
+            choice.format = FORMATS.get(index - 1).map(|f| f.to_string());
+            // What was entered stays when the list reports the same choice again.
+            choice.own_format = match choice.format {
+                Some(_) => None,
+                None => choice.own_format.take().or(Some(String::new())),
+            };
+        }
+        TranscodeStep::BitRate(index) => {
+            choice.kbps = index.checked_sub(1).and_then(|i| BIT_RATES.get(i).copied());
+            choice.own_kbps = match choice.own_kbps {
+                own if index > BIT_RATES.len() => own.or(Some(0)),
+                _ => None,
+            };
+        }
+        // Both boxes also report the text they are given.
+        TranscodeStep::OwnFormat(text) => {
+            if choice.own_format.is_some() {
+                let mut text = text.to_lowercase();
+                text.retain(|c| c.is_ascii_alphanumeric());
+                choice.own_format = Some(text);
+            }
+        }
+        TranscodeStep::OwnBitRate(text) => {
+            if choice.own_kbps.is_some() {
+                let digits = text.chars().filter(char::is_ascii_digit).take(4);
+                choice.own_kbps = Some(digits.collect::<String>().parse().unwrap_or(0));
+            }
+        }
+        TranscodeStep::OnlyLossless(on) => choice.only_lossless = on,
+    }
+}
+
 /// Where one quality of a song is cached.
+/// What to ask for if a format turns out not to be playable: an original file can surprise
+/// the decoder, e.g. Opus inside `.ogg`, and a server need not know the chosen format.
+fn substitute(format: Option<&str>) -> Option<(&'static str, u32)> {
+    (format != Some("mp3")).then_some(("mp3", 320))
+}
+
 fn cache_path(track: &Track, format: Option<&str>, kbps: Option<u32>) -> PathBuf {
     let extension = format.or(track.suffix.as_deref()).unwrap_or("audio");
     let quality = format!("{}-{}", format.unwrap_or("raw"), kbps.unwrap_or(0));
@@ -3748,11 +3831,6 @@ fn clear_stream_buffers() {
             let _ = std::fs::remove_file(entry.path());
         }
     }
-}
-
-/// Seconds after which a song counts as listened to.
-fn scrobble_threshold(track: &Track) -> f64 {
-    (f64::from(track.duration) * 0.5).min(240.0)
 }
 
 fn unix_now() -> i64 {

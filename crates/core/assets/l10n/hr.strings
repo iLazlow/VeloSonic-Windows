@@ -873,3 +873,4 @@
 "windows.lyrics_hint" = "Prikazuje u velikom playeru tekst koji prati glazbu. Oblačić u traci za reprodukciju otvara ga izravno.";
 "windows.server_silent" = "Poslužitelj ne odgovara.";
 "windows.playlist_waiting" = "Poslužitelj trenutačno nije dostupan. Dodavanje na popis obavit će se kasnije.";
+"windows.transcoding.unplayable %@" = "Aplikacija ne može reproducirati ovaj format. Dostupni su: %@";

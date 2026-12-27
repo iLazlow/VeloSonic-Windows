@@ -1,5 +1,5 @@
 //! What the decoder can handle. Everything else is converted to MP3 by the server.
-const PLAYABLE: [&str; 8] = ["mp3", "flac", "m4a", "mp4", "aac", "ogg", "oga", "wav"];
+pub const PLAYABLE: [&str; 8] = ["mp3", "flac", "m4a", "mp4", "aac", "ogg", "oga", "wav"];
 
 pub fn playable(suffix: Option<&str>) -> bool {
     suffix.is_none_or(|s| PLAYABLE.contains(&s.to_ascii_lowercase().as_str()))

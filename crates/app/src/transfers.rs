@@ -8,7 +8,8 @@ use std::time::{Duration, Instant};
 use velosonic_core::audio::playable;
 use velosonic_core::l10n::t;
 use velosonic_core::models::Track;
-use velosonic_core::{log, net, paths};
+use velosonic_core::net::{self, Fetched};
+use velosonic_core::{log, paths};
 use windows_reactor::ComponentContext;
 
 use crate::app::{Message, VeloSonic, background};
@@ -156,18 +157,23 @@ impl VeloSonic {
                 self.transfers.failed.push((track, reason));
                 continue;
             };
-            let (format, suffix, kbps) = match self.settings.download_format.as_deref() {
-                Some(format) => (format, format, self.settings.download_kbps),
-                None if playable(track.suffix.as_deref()) => {
+            let (format, suffix, kbps) = match self.settings.downloads.of(&track) {
+                (Some(format), kbps) => (format, format, kbps),
+                (None, _) if playable(track.suffix.as_deref()) => {
                     ("raw", track.suffix.as_deref().unwrap_or("audio"), None)
                 }
-                None => ("mp3", "mp3", None),
+                (None, _) => ("mp3", "mp3", None),
             };
-            let url = client.stream_url(&track.id, Some(format), kbps);
-            let file = paths::downloads_dir().join(format!(
-                "{}.{suffix}",
-                paths::file_key(track.server, &track.id)
-            ));
+            let fetched = |format: &str, suffix: &str, kbps| Fetched {
+                url: client.stream_url(&track.id, Some(format), kbps),
+                file: paths::downloads_dir().join(format!(
+                    "{}.{suffix}",
+                    paths::file_key(track.server, &track.id)
+                )),
+            };
+            let song = fetched(format, suffix, kbps);
+            let other = (!["raw", "mp3"].contains(&format))
+                .then(|| fetched("mp3", "mp3", Some(kbps.unwrap_or(320).min(320))));
             self.transfers.number += 1;
             let number = self.transfers.number;
             let cancel = Arc::new(AtomicBool::new(false));
@@ -181,13 +187,13 @@ impl VeloSonic {
             let events = self.events_in.clone();
             background(context, move || {
                 let mut told: Option<Instant> = None;
-                let result = net::download_with(&url, &file, &cancel, &mut |done, total| {
+                let result = net::download_song(song, other, &cancel, &mut |done, total| {
                     if told.is_none_or(|at| at.elapsed() >= REPORT) {
                         told = Some(Instant::now());
                         let _ = events.send(External::DownloadProgress(number, done, total));
                     }
                 });
-                let ended = TransferStep::Ended(number, Box::new(track), result.map(|()| file));
+                let ended = TransferStep::Ended(number, Box::new(track), result);
                 Message::Transfer(ended)
             });
             break;

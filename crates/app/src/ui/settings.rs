@@ -1,6 +1,7 @@
 //! Login and settings.
 use std::rc::Rc;
 
+use velosonic_core::audio::{PLAYABLE, playable};
 use velosonic_core::l10n::{t, tf};
 use velosonic_core::net::readable;
 use velosonic_core::settings::*;
@@ -11,7 +12,7 @@ use super::widgets::*;
 use super::{Emit, send};
 use crate::app::{
     CACHE_LIMITS, LYRICS_SOURCES, MAX_CROSSFADE, MIX_MODES, Message, PRECACHE_COUNTS,
-    STREAM_QUALITIES, VeloSonic,
+    TranscodeStep, VeloSonic,
 };
 use crate::server_tools::ServerStep;
 use crate::state::*;
@@ -221,7 +222,7 @@ fn combo(
     items: Vec<String>,
     selected: Option<usize>,
     emit: &Emit,
-    message: fn(usize) -> Message,
+    message: impl Fn(usize) -> Message + 'static,
 ) -> View {
     let emit = emit.clone();
     ComboBox::new()
@@ -446,10 +447,97 @@ pub fn servers_page(app: &VeloSonic, emit: &Emit) -> View {
     )
 }
 
-fn quality_index(format: Option<&str>, kbps: Option<u32>) -> Option<usize> {
-    STREAM_QUALITIES
-        .iter()
-        .position(|q| q.1 == format && q.2 == kbps)
+/// The rows about what songs are converted to, for streaming or else for downloads.
+fn transcoding(app: &VeloSonic, emit: &Emit, streaming: bool) -> Vec<View> {
+    let choice = if streaming {
+        &app.settings.streaming
+    } else {
+        &app.settings.downloads
+    };
+    let change = move |step| Message::Transcode(streaming, step);
+    let custom = t("settings.transcoding.custom").to_string();
+    let entry = |hint: &str, text: String, step: fn(String) -> TranscodeStep| {
+        let changed = emit.clone();
+        TextBox::new()
+            .width(200.0)
+            .placeholder_text(hint)
+            .text(text)
+            .on_text_changed(move |v: Rc<str>| changed.call(change(step(v.to_string()))))
+    };
+    let field = |choices: View, own: Option<TextBox>| {
+        let mut parts = vec![choices];
+        parts.extend(own.map(View::from));
+        column(8.0, parts)
+    };
+
+    let mut formats = vec![t("common.status.off").to_string()];
+    formats.extend(FORMATS.iter().map(|f| f.to_uppercase()));
+    formats.push(custom.clone());
+    let format = match (&choice.own_format, &choice.format) {
+        (Some(_), _) => Some(formats.len() - 1),
+        (None, None) => Some(0),
+        (None, Some(format)) => FORMATS.iter().position(|f| f == format).map(|i| i + 1),
+    };
+    let own = choice.own_format.as_deref();
+    let refused = own.is_some_and(|own| !own.is_empty() && !playable(Some(own)));
+    let about = match (streaming, refused) {
+        (_, true) => tf("windows.transcoding.unplayable %@", &[&PLAYABLE.join(", ")]),
+        (true, _) => t("settings.playback.transcoding_footer").to_string(),
+        (false, _) => t("settings.storage.download_quality_footer").to_string(),
+    };
+    let own = own.map(|own| {
+        entry(
+            t("settings.transcoding.custom_placeholder"),
+            own.to_string(),
+            TranscodeStep::OwnFormat,
+        )
+    });
+    let list = combo(formats, format, emit, move |i| {
+        change(TranscodeStep::Format(i))
+    });
+    let mut rows = vec![card(
+        t("settings.transcoding.format"),
+        &about,
+        field(list, own),
+    )];
+    if !choice.is_on() {
+        return rows;
+    }
+
+    let mut rates = vec![t("settings.transcoding.unlimited").to_string()];
+    rates.extend(BIT_RATES.iter().map(|kbps| format!("{kbps} kbps")));
+    rates.push(custom);
+    let rate = match (choice.own_kbps, choice.kbps) {
+        (Some(_), _) => Some(rates.len() - 1),
+        (None, None) => Some(0),
+        (None, Some(kbps)) => BIT_RATES.iter().position(|k| *k == kbps).map(|i| i + 1),
+    };
+    let own = choice.own_kbps.map(|own| {
+        let text = if own == 0 {
+            String::new()
+        } else {
+            own.to_string()
+        };
+        entry(
+            t("settings.transcoding.custom_bitrate_placeholder"),
+            text,
+            TranscodeStep::OwnBitRate,
+        )
+    });
+    let list = combo(rates, rate, emit, move |i| {
+        change(TranscodeStep::BitRate(i))
+    });
+    rows.push(card(t("common.label.bitrate"), "", field(list, own)));
+    if streaming {
+        rows.push(card(
+            t("settings.transcoding.only_lossless"),
+            "",
+            switch(choice.only_lossless, emit, |on| {
+                Message::Transcode(true, TranscodeStep::OnlyLossless(on))
+            }),
+        ));
+    }
+    rows
 }
 
 pub fn playback_page(app: &VeloSonic, emit: &Emit) -> View {
@@ -459,7 +547,6 @@ pub fn playback_page(app: &VeloSonic, emit: &Emit) -> View {
         ReplayGainMode::Track => 1,
         ReplayGainMode::Album => 2,
     };
-    let quality = quality_index(settings.stream_format.as_deref(), settings.stream_kbps);
     let mut rows = vec![
         card(
             t("settings.playback.scrobble"),
@@ -470,16 +557,6 @@ pub fn playback_page(app: &VeloSonic, emit: &Emit) -> View {
             t("settings.playback.sync_queue"),
             "",
             switch(settings.sync_queue, emit, Message::SyncQueueEnabled),
-        ),
-        card(
-            t("common.label.quality"),
-            "",
-            combo(
-                STREAM_QUALITIES.iter().map(|q| q.0.to_string()).collect(),
-                quality,
-                emit,
-                Message::StreamQuality,
-            ),
         ),
         card(
             t("settings.playback.replaygain"),
@@ -495,13 +572,17 @@ pub fn playback_page(app: &VeloSonic, emit: &Emit) -> View {
                 Message::ReplayGain,
             ),
         ),
+        section(t("settings.playback.transcoding")),
+    ];
+    rows.extend(transcoding(app, emit, true));
+    rows.extend([
         section(t("settings.playback.continuous_playback")),
         card(
             t("settings.playback.continuous_playback"),
             "",
             switch(settings.continuous, emit, Message::Continuous),
         ),
-    ];
+    ]);
     if settings.continuous {
         let modes = MIX_MODES.map(|mode| {
             t(match mode {
@@ -566,6 +647,31 @@ pub fn playback_page(app: &VeloSonic, emit: &Emit) -> View {
     ));
     rows.push(section(t("settings.eq")));
     rows.push(equalizer(app, emit));
+    if settings.scrobble {
+        let names = [
+            "settings.playback.percent_10",
+            "settings.playback.percent_20",
+            "settings.playback.percent_25",
+            "settings.playback.percent_50",
+            "settings.playback.percent_75",
+            "settings.playback.percent_90",
+        ];
+        rows.insert(
+            1,
+            card(
+                t("settings.playback.scrobble_after"),
+                "",
+                combo(
+                    names.iter().map(|name| t(name).to_string()).collect(),
+                    SCROBBLE_AFTER
+                        .iter()
+                        .position(|n| *n == settings.scrobble_after),
+                    emit,
+                    Message::ScrobbleAfter,
+                ),
+            ),
+        );
+    }
     let waiting = app.waiting_scrobbles.len();
     if waiting > 0 {
         rows.insert(
@@ -850,23 +956,16 @@ pub fn storage_page(app: &VeloSonic, emit: &Emit) -> View {
             ),
         ),
         section(t("settings.storage.download_quality")),
-        card(
-            t("common.label.quality"),
-            t("settings.storage.download_quality_footer"),
-            combo(
-                STREAM_QUALITIES.iter().map(|q| q.0.to_string()).collect(),
-                quality_index(settings.download_format.as_deref(), settings.download_kbps),
-                emit,
-                Message::DownloadQuality,
-            ),
-        ),
+    ];
+    rows.extend(transcoding(app, emit, false));
+    rows.extend([
         section(t("settings.storage.pre_caching")),
         card(
             t("settings.storage.pre_caching"),
             t("settings.storage.pre_caching_footer"),
             switch(settings.precache, emit, Message::Precache),
         ),
-    ];
+    ]);
     if settings.precache {
         rows.push(card(
             t("settings.storage.pre_cache_next"),

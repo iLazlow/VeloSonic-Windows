@@ -119,11 +119,13 @@ pub fn touch(path: &Path) {
     }
 }
 
-/// Keeps a finished stream buffer under its cache name.
+/// Keeps a finished stream buffer under its cache name, unless it cannot be played: a server
+/// may send formats the player lacks, and offline there is nothing else to turn to.
 pub(crate) fn keep(buffer: &Path, target: &Path) -> io::Result<()> {
     if target.exists() {
         return Ok(());
     }
+    crate::audio::check(buffer).map_err(io::Error::other)?;
     // A second name for the same file; the buffer itself is deleted by its reader.
     if fs::hard_link(buffer, target).is_err() {
         let temp = target.with_extension("part");
@@ -182,6 +184,16 @@ pub fn remove_server(server: i64) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn unplayable_songs_are_not_kept() {
+        let folder = std::env::temp_dir().join(format!("velosonic-keep-{}", std::process::id()));
+        fs::create_dir_all(&folder).unwrap();
+        let (buffer, target) = (folder.join("buffer"), folder.join("song.ogg"));
+        fs::write(&buffer, [7u8; 5000]).unwrap();
+        assert!(keep(&buffer, &target).is_err() && !target.exists());
+        fs::remove_dir_all(folder).unwrap();
+    }
 
     #[test]
     fn eviction_drops_the_oldest_files_first() {

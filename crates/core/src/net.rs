@@ -1,7 +1,7 @@
 //! One HTTP setup for the whole app.
 use std::io::Read;
 use std::net::{Ipv4Addr, Ipv6Addr, SocketAddr, UdpSocket};
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
@@ -206,6 +206,37 @@ pub fn download(url: &str, target: &Path) -> Result<(), String> {
     download_with(url, target, &AtomicBool::new(false), &mut |_, _| {})
 }
 
+const REFUSED: &str = "server refused the request";
+
+/// Where a song comes from and the file it goes to.
+pub struct Fetched {
+    pub url: String,
+    pub file: PathBuf,
+}
+
+/// Downloads a song and gives its file. `other` is taken if the server does not know the
+/// format asked for: it refuses then, or sends one that may not be playable.
+pub fn download_song(
+    song: Fetched,
+    other: Option<Fetched>,
+    cancel: &AtomicBool,
+    progress: &mut dyn FnMut(u64, Option<u64>),
+) -> Result<PathBuf, String> {
+    let result = download_with(&song.url, &song.file, cancel, progress);
+    let Some(other) = other else {
+        return result.map(|()| song.file);
+    };
+    match result {
+        Ok(()) if crate::audio::check(&song.file).is_ok() => return Ok(song.file),
+        Ok(()) => {
+            let _ = std::fs::remove_file(&song.file);
+        }
+        Err(e) if e == REFUSED => {}
+        Err(e) => return Err(e),
+    }
+    download_with(&other.url, &other.file, cancel, progress).map(|()| other.file)
+}
+
 /// Reports the bytes so far and, if the server said so, how many there will be. Ends with an
 /// error soon after `cancel` is set, and then leaves nothing behind.
 pub fn download_with(
@@ -222,7 +253,7 @@ pub fn download_with(
         .and_then(|v| v.to_str().ok())
         .unwrap_or("");
     if kind.contains("json") || kind.contains("xml") {
-        return Err("server refused the request".into());
+        return Err(REFUSED.into());
     }
     let total = response
         .headers()

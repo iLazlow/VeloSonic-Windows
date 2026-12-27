@@ -3,6 +3,7 @@
 //! `VELOSONIC_TEST_LOGIN` points to a file with `Address=`, `Username=` and `Password=` lines.
 //! Everything the test changes on the server it changes back.
 use std::collections::{BTreeMap, HashSet};
+use std::sync::atomic::AtomicBool;
 use std::sync::mpsc::Receiver;
 use std::time::{Duration, Instant};
 
@@ -12,6 +13,7 @@ use velosonic_core::audio::{Command, Engine, Event, Source, playable};
 use velosonic_core::db::Db;
 use velosonic_core::lyrics_sync::{self, Job};
 use velosonic_core::models::{Server, Track};
+use velosonic_core::net::{Fetched, download_song};
 use velosonic_core::playlist_adds::{self, PlaylistAdd};
 use velosonic_core::settings::Settings;
 use velosonic_core::{kept, log, sync};
@@ -355,6 +357,63 @@ fn live_download_qualities() {
     }
     drop(engine);
     let _ = std::fs::remove_dir_all(folder);
+    assert!(failures.is_empty(), "{failures:?}");
+}
+
+/// Formats a server need not know: the player goes on with MP3 then, as the app asks it to.
+#[test]
+#[ignore = "needs a real server and an audio device"]
+fn live_other_formats() {
+    let (server, password) = login();
+    let client = Client::new(&server, &password);
+    let songs = client.all_songs(500, 0).expect("songs");
+    let song = songs
+        .iter()
+        .find(|s| s.suffix.as_deref() == Some("flac") && (120..300).contains(&s.duration))
+        .expect("a FLAC song");
+    let (engine, events) = Engine::start();
+    engine.send(Command::Volume(0.0));
+    let mut failures = Vec::new();
+    for format in ["m4a", "ogg", "flac", "wav"] {
+        let url = |format, kbps| client.stream_url(&song.id, Some(format), Some(kbps));
+        let direct = start(&engine, &events, Source::Stream(url(format, 480), None));
+        engine.send(Command::Stop);
+        while events.recv_timeout(Duration::from_millis(300)).is_ok() {}
+        engine.send(Command::Load {
+            source: Source::Stream(url(format, 480), None),
+            fallback: Some(Source::Stream(url("mp3", 320), None)),
+            gain: 1.0,
+            play: true,
+            start: 0.0,
+        });
+        let played = until(&events, 20, |e| matches!(e, Event::Position(p) if *p > 0.5));
+        println!("{format}: alone {direct:?}, with MP3 behind it {played:?}");
+        let folder = std::env::temp_dir().join(format!("velosonic-other-{}", std::process::id()));
+        let fetched = |format, kbps| Fetched {
+            url: url(format, kbps),
+            file: folder.join(format!("song.{format}")),
+        };
+        let file = download_song(
+            fetched(format, 480),
+            Some(fetched("mp3", 320)),
+            &AtomicBool::new(false),
+            &mut |_, _| {},
+        );
+        let kept = std::fs::read_dir(&folder).map_or(0, Iterator::count);
+        let good = file
+            .as_ref()
+            .is_ok_and(|f| velosonic_core::audio::check(f).is_ok());
+        println!(
+            "  downloaded {:?}",
+            file.map(|f| f.extension().map(|e| e.to_owned()))
+        );
+        let _ = std::fs::remove_dir_all(&folder);
+        if played.is_err() || !good || kept != 1 {
+            failures.push(format);
+        }
+        engine.send(Command::Stop);
+        while events.recv_timeout(Duration::from_millis(300)).is_ok() {}
+    }
     assert!(failures.is_empty(), "{failures:?}");
 }
 

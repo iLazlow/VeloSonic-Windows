@@ -200,6 +200,12 @@ pub struct Excerpt {
     pub rate: u32,
 }
 
+/// Whether this file can be played, from a look at its beginning.
+pub fn check(path: &Path) -> Result<(), String> {
+    let pending = Arc::new(AtomicUsize::new(0));
+    Decoder::open(&Source::File(path.to_path_buf()), 1.0, &pending).map(drop)
+}
+
 /// Reads up to `seconds` of a file from `start` on, or from the beginning if it cannot jump.
 pub fn excerpt(path: &Path, start: f64, seconds: f64) -> Result<Excerpt, String> {
     let source = Source::File(path.to_path_buf());

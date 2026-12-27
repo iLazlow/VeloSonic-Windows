@@ -4,6 +4,6 @@ mod engine;
 mod formats;
 mod source;
 
-pub use engine::{Command, Engine, Event, Excerpt, State, excerpt};
-pub use formats::playable;
+pub use engine::{Command, Engine, Event, Excerpt, State, check, excerpt};
+pub use formats::{PLAYABLE, playable};
 pub use source::Source;

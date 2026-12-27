@@ -873,3 +873,4 @@
 "windows.lyrics_hint" = "A nagy lejátszóban a zenével együtt futó dalszöveget jeleníti meg. A lejátszósáv szövegbuboréka közvetlenül megnyitja.";
 "windows.server_silent" = "A szerver nem válaszol.";
 "windows.playlist_waiting" = "A szerver most nem érhető el. A lejátszási listához adás később történik meg.";
+"windows.transcoding.unplayable %@" = "Az alkalmazás nem tudja lejátszani ezt a formátumot. Lehetséges: %@";

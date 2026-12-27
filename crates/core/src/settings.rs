@@ -1,5 +1,7 @@
 use serde::{Deserialize, Serialize};
 
+use crate::audio::playable;
+use crate::models::Track;
 use crate::playlist_sort::Overview;
 
 pub const EQ_FREQUENCIES: [f32; 10] = [
@@ -59,6 +61,77 @@ pub enum ReplayGainMode {
     Album,
 }
 
+/// How much of a song has to be played for it to count as listened to, in percent.
+pub const SCROBBLE_AFTER: [u32; 6] = [10, 20, 25, 50, 75, 90];
+
+/// The formats offered for converted songs. Others can be entered.
+pub const FORMATS: [&str; 3] = ["mp3", "aac", "m4a"];
+pub const BIT_RATES: [u32; 5] = [320, 256, 192, 128, 64];
+
+const LOSSLESS: [&str; 11] = [
+    "flac", "alac", "wav", "aiff", "aif", "ape", "wv", "tta", "tak", "dsf", "dff",
+];
+
+/// What servers convert songs to.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Transcoding {
+    /// `None` leaves the original file.
+    pub format: Option<String>,
+    /// `None` leaves it to the server.
+    pub kbps: Option<u32>,
+    /// One entered by hand counts instead of `format`; empty until something is entered.
+    pub own_format: Option<String>,
+    /// The same for `kbps`; 0 until something is entered.
+    pub own_kbps: Option<u32>,
+    /// Songs that are compressed already stay as they are.
+    pub only_lossless: bool,
+}
+
+impl Transcoding {
+    pub fn is_on(&self) -> bool {
+        self.format.is_some() || self.own_format.is_some()
+    }
+
+    /// Format and bit rate for this song. Without a format it stays as it is.
+    pub fn of(&self, track: &Track) -> (Option<&str>, Option<u32>) {
+        let format = match &self.own_format {
+            // Half entered, or nothing this app can play.
+            Some(own) => Some(own.as_str()).filter(|own| playable(Some(own))),
+            None => self.format.as_deref(),
+        };
+        match format {
+            Some(format) if !self.only_lossless || is_lossless(track) => {
+                let kbps = self.own_kbps.or(self.kbps).filter(|kbps| *kbps > 0);
+                (Some(format), kbps)
+            }
+            _ => (None, None),
+        }
+    }
+}
+
+fn is_lossless(track: &Track) -> bool {
+    match track.suffix.as_deref().map(str::to_ascii_lowercase) {
+        // Holds either; no AAC needs that much.
+        Some(suffix) if suffix == "m4a" => track.bit_rate.is_some_and(|kbps| kbps > 512),
+        Some(suffix) => LOSSLESS.contains(&suffix.as_str()),
+        None => false,
+    }
+}
+
+/// Settings written before 0.21.0 kept format and bit rate in fields of their own.
+fn read(bytes: &[u8]) -> Option<Settings> {
+    let mut value: serde_json::Value = serde_json::from_slice(bytes).ok()?;
+    for (old, new) in [("stream", "streaming"), ("download", "downloads")] {
+        if value.get(new).is_none() {
+            let part = |name: &str| value.get(format!("{old}_{name}")).cloned();
+            let moved = serde_json::json!({"format": part("format"), "kbps": part("kbps")});
+            value.as_object_mut()?.insert(new.to_string(), moved);
+        }
+    }
+    serde_json::from_value(value).ok()
+}
+
 /// Sizes of one continuous playback batch, as on iOS.
 pub const MIX_LIMITS: [u32; 6] = [1, 5, 10, 20, 50, 100];
 
@@ -90,12 +163,9 @@ pub struct Settings {
     /// The user's own, listed after the built-in ones.
     pub eq_presets: Vec<EqPreset>,
     pub replay_gain: ReplayGainMode,
-    /// `None` streams the original file.
-    pub stream_format: Option<String>,
-    pub stream_kbps: Option<u32>,
-    /// The same for permanent downloads.
-    pub download_format: Option<String>,
-    pub download_kbps: Option<u32>,
+    pub streaming: Transcoding,
+    /// For permanent downloads.
+    pub downloads: Transcoding,
     /// Stars in the now-playing view.
     pub player_rating: bool,
     /// Japanese names in Latin letters where the server knows them.
@@ -107,6 +177,8 @@ pub struct Settings {
     pub artwork_api: bool,
     pub artwork_api_url: String,
     pub scrobble: bool,
+    /// One of `SCROBBLE_AFTER`.
+    pub scrobble_after: u32,
     pub offline: bool,
     /// Sharing gives a `velosonic://` link instead of a public one.
     pub share_app_link: bool,
@@ -161,10 +233,8 @@ impl Default for Settings {
             eq_gains: [0.0; 10],
             eq_presets: Vec::new(),
             replay_gain: ReplayGainMode::Off,
-            stream_format: None,
-            stream_kbps: None,
-            download_format: None,
-            download_kbps: None,
+            streaming: Transcoding::default(),
+            downloads: Transcoding::default(),
             player_rating: false,
             romaji: false,
             animated_covers: true,
@@ -172,6 +242,7 @@ impl Default for Settings {
             artwork_api: true,
             artwork_api_url: crate::artwork::DEFAULT_API.to_string(),
             scrobble: true,
+            scrobble_after: 20,
             offline: false,
             share_app_link: false,
             show_lyrics: false,
@@ -214,7 +285,7 @@ impl Settings {
     pub fn load() -> Self {
         std::fs::read(Self::path())
             .ok()
-            .and_then(|bytes| serde_json::from_slice(&bytes).ok())
+            .and_then(|bytes| read(&bytes))
             .unwrap_or_default()
     }
 
@@ -270,6 +341,53 @@ impl Settings {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn older_settings_keep_their_quality() {
+        let old = br#"{"stream_format":"mp3","stream_kbps":192,"download_format":null}"#;
+        let settings = read(old).unwrap();
+        assert_eq!(settings.streaming.format.as_deref(), Some("mp3"));
+        assert_eq!(settings.streaming.kbps, Some(192));
+        assert_eq!(settings.downloads, Transcoding::default());
+        assert_eq!(settings.scrobble_after, 20);
+        let again = read(&serde_json::to_vec(&settings).unwrap()).unwrap();
+        assert_eq!(again, settings);
+        assert!(read(b"{}").is_some() && read(b"[]").is_none());
+    }
+
+    #[test]
+    fn songs_are_converted_as_chosen() {
+        let song = |suffix: &str, kbps| Track {
+            suffix: Some(suffix.into()),
+            bit_rate: Some(kbps),
+            ..Default::default()
+        };
+        let (flac, mp3) = (song("FLAC", 900), song("mp3", 320));
+        let mut choice = Transcoding {
+            kbps: Some(128),
+            ..Default::default()
+        };
+        assert_eq!(choice.of(&flac), (None, None));
+        choice.format = Some("aac".into());
+        assert_eq!(choice.of(&mp3), (Some("aac"), Some(128)));
+        choice.only_lossless = true;
+        assert_eq!(choice.of(&mp3), (None, None));
+        assert_eq!(choice.of(&flac), (Some("aac"), Some(128)));
+        assert_eq!(choice.of(&song("m4a", 1000)).0, Some("aac"));
+        assert_eq!(choice.of(&song("m4a", 256)).0, None);
+        choice.own_kbps = Some(0);
+        assert_eq!(choice.of(&flac), (Some("aac"), None));
+        choice.own_kbps = Some(480);
+        for (entered, used) in [
+            ("", None),
+            ("og", None),
+            ("ogg", Some("ogg")),
+            ("opus", None),
+        ] {
+            choice.own_format = Some(entered.into());
+            assert_eq!(choice.of(&flac), (used, used.map(|_| 480)));
+        }
+    }
 
     #[test]
     fn a_search_is_remembered_once() {
