@@ -4,6 +4,12 @@ The Windows version of VeloSonic, a music player for your own [Navidrome](https:
 
 > "Because if your UI isn't transparent and glowing, do you even really like music?" – now with a taskbar.
 
+![Home page with recently played and recently added albums](docs/images/home.png)
+
+| Album | Player | Lyrics |
+|---|---|---|
+| ![Album page with its songs](docs/images/album.png) | ![Large player with song info and similar songs](docs/images/player.png) | ![Word-by-word lyrics](docs/images/lyrics.png) |
+
 ---
 
 ## 📦 Install
