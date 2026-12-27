@@ -1066,3 +1066,17 @@ fn live_artist_page() {
     assert_eq!(details["id"], albums[0].id.as_str());
     assert!(details.get("song").is_none());
 }
+
+/// Finds the latest release on GitHub and downloads its installer without running it.
+#[test]
+#[ignore]
+fn live_app_release() {
+    use velosonic_core::update;
+    let release = update::newer_than("0.0.1").unwrap().expect("a release");
+    println!("latest: {}", release.version);
+    assert_eq!(update::newer_than(&release.version), Ok(None));
+    let file = update::download(&release, &mut |_, _| {}).unwrap();
+    println!("{} bytes", std::fs::metadata(&file).unwrap().len());
+    update::clean();
+    assert!(!file.exists());
+}
