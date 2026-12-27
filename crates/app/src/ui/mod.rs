@@ -367,7 +367,7 @@ fn dialog(app: &VeloSonic, emit: &Emit) -> ContentDialog {
             .title(t("common.action.delete"))
             .primary_button_text(t("common.action.delete"))
             .content(widgets::wrapped(name.clone())),
-        Some(Dialog::Share(form)) => server_tools::share_dialog(base, form, emit),
+        Some(Dialog::Share(form)) => server_tools::share_dialog(app, base, form, emit),
         Some(Dialog::Shared(share)) => server_tools::shared_dialog(base, share),
         Some(Dialog::DeleteShare(..)) => base
             .title(t("settings.shares.delete"))

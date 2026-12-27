@@ -109,7 +109,13 @@ Laut Spotify muss der Besitzer der dafür angelegten App Premium haben. Ob Spoti
 **Teilen:** Songs (Rechtsklick), Alben, Künstler und Playlists bekommen einen öffentlichen Link, mit
 Beschreibung, Ablaufdatum und auf Wunsch Downloads. Bei „Nie“ entscheidet der Server; Navidrome setzt
 normalerweise ein Jahr, das tatsächliche Datum steht neben dem fertigen Link. Alle Links liegen unter
-Einstellungen → Server → Freigaben verwalten. Die `velosonic://`-Links der iOS-App gibt es hier nicht.
+Einstellungen → Server → Freigaben verwalten. Stattdessen lässt sich im selben Dialog ein **App-Link** wählen
+(`velosonic://server/album/…`, auch offline), der auf dem iPhone und unter Windows VeloSonic öffnet; die App merkt sich die Wahl.
+Anders als iOS legt sie dafür keine öffentliche Freigabe an. Auch die Lieblingssongs haben einen App-Link.
+
+**App-Links öffnen:** Das Setup meldet `velosonic://` für den Benutzer an. Läuft die App schon, kommt sie nach vorn, statt ein zweites Mal
+zu starten. Ein Song-Link spielt den Song, die anderen öffnen die Seite. Kennt die App den Server aus dem Link nicht, sucht sie
+bei den eigenen; findet sich nichts, sagt sie das.
 
 **Server-Seite:** Das Info-Symbol in der Serverliste zeigt Verbindung, Version und den lokalen Bestand. Dort
 lassen sich Name, Adresse und Konto ändern; Bibliothek, Downloads und Playlists bleiben, solange es
@@ -274,11 +280,9 @@ Server-Badges und Romaji auf dem Bildschirm (geprüft ist das Abrufen der Romaji
 der Spotify-Import mit echten Zugangsdaten (nur gegen nachgestellte Antworten),
 der Server-Scan und die Admin-Ansicht (das Testkonto ist kein Admin),
 die Namenseingabe beim Anlegen von Smart Playlists und EQ-Voreinstellungen (geprüft sind Ändern, Auswählen und Löschen), Bewerten über die Oberfläche,
-das sofort gezeigte Playlist-Cover,
+das sofort gezeigte Playlist-Cover, das Anklicken eines App-Links in Browser oder Chat (geprüft ist der Start mit einem Link),
 Wechsel des Ausgabegeräts, die physischen Medientasten (geprüft ist die Windows-Schnittstelle
 dahinter).
-
-**Fehlt noch:** „App-Link kopieren“ (iOS).
 
 **Nicht relevant unter Windows:** Apple Watch, Widgets, Live Activities, SharePlay, Haptik.
 

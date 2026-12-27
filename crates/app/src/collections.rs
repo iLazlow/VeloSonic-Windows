@@ -115,10 +115,8 @@ impl VeloSonic {
                     Collection::Album(..) => ShareKind::Album,
                     Collection::Playlist(..) => ShareKind::Playlist,
                 };
-                if self.online() {
-                    let form = ShareForm::new(server, kind, id, name.unwrap_or_default());
-                    self.dialog = Some(Dialog::Share(Box::new(form)));
-                }
+                let form = ShareForm::new(server, kind, id, name.unwrap_or_default());
+                self.dialog = Some(Dialog::Share(Box::new(form)));
             }
             A::Info => {
                 if let Some(album) = self.known_album(server, &id) {

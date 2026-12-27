@@ -64,6 +64,11 @@ Name: "{userdesktop}\{#Name}"; Filename: "{app}\velosonic.exe"; AppUserModelID: 
 [Registry]
 ; Written by the app itself; removed with it. Settings, downloads and the login stay.
 Root: HKCU; Subkey: "Software\Classes\AppUserModelId\VeloSonic.Rust"; Flags: dontcreatekey uninsdeletekey
+; Opens velosonic:// links.
+Root: HKCU; Subkey: "Software\Classes\velosonic"; ValueType: string; ValueData: "URL:VeloSonic"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\velosonic"; ValueType: string; ValueName: "URL Protocol"; ValueData: ""
+Root: HKCU; Subkey: "Software\Classes\velosonic\DefaultIcon"; ValueType: string; ValueData: "{app}\velosonic.exe,0"
+Root: HKCU; Subkey: "Software\Classes\velosonic\shell\open\command"; ValueType: string; ValueData: """{app}\velosonic.exe"" ""%1"""
 #endif
 
 [Run]

@@ -13,11 +13,63 @@ use crate::dates;
 use crate::server_tools::*;
 use crate::state::Dialog;
 
-pub fn share_dialog(base: ContentDialog, form: &ShareForm, emit: &Emit) -> ContentDialog {
+/// The choice between a public and a `velosonic://` link.
+pub fn link_type(app: &VeloSonic, emit: &Emit) -> ComboBox {
+    let emit = emit.clone();
+    ComboBox::new()
+        .items_source(
+            [
+                "settings.sharing.type_public_link",
+                "settings.sharing.type_app_link",
+            ]
+            .map(|key| t(key).to_string()),
+        )
+        .selected_index(Some(usize::from(app.settings.share_app_link)))
+        .on_selection_changed(move |i: Option<usize>| {
+            if let Some(i) = i {
+                emit.call(Message::Share(ShareEdit::AppLink(i == 1)))
+            }
+        })
+}
+
+pub fn share_dialog(
+    app: &VeloSonic,
+    base: ContentDialog,
+    form: &ShareForm,
+    emit: &Emit,
+) -> ContentDialog {
+    let kind = link_type(app, emit)
+        .header(TextBlock::new().text(t("settings.sharing.link_type")))
+        .horizontal_alignment(HorizontalAlignment::Stretch);
+    let base = base.title(tf("share.share_type %@", &[t(form.kind.label())]));
+    let note = |text: &str| -> View { dim(text).text_wrapping(TextWrapping::Wrap).into() };
+    if app.settings.share_app_link {
+        let rows = vec![
+            line(&form.name).into(),
+            kind.into(),
+            note(t("settings.sharing.app_link_footer")),
+        ];
+        return base
+            .primary_button_text(t("settings.shares.copy_link"))
+            .is_primary_button_enabled(true)
+            .content(column(12.0, rows));
+    }
+    if app.settings.offline {
+        let rows = vec![
+            line(&form.name).into(),
+            kind.into(),
+            note(t("share.offline_public_link_unavailable")),
+        ];
+        return base
+            .primary_button_text(t("common.action.share"))
+            .is_primary_button_enabled(false)
+            .content(column(12.0, rows));
+    }
     let (described, chosen, picked, allowed) =
         (emit.clone(), emit.clone(), emit.clone(), emit.clone());
     let mut rows: Vec<View> = vec![
         line(&form.name).into(),
+        kind.into(),
         TextBox::new()
             .placeholder_text(t("share.description_optional"))
             .text(form.description.clone())
@@ -55,12 +107,8 @@ pub fn share_dialog(base: ContentDialog, form: &ShareForm, emit: &Emit) -> Conte
         }
         rows.push(picker.into());
     }
-    rows.push(
-        dim(t("settings.sharing.public_link_footer"))
-            .text_wrapping(TextWrapping::Wrap)
-            .into(),
-    );
-    base.title(tf("share.share_type %@", &[t(form.kind.label())]))
+    rows.push(note(t("settings.sharing.public_link_footer")));
+    base.is_primary_button_enabled(true)
         .primary_button_text(t("common.action.share"))
         .content(column(12.0, rows))
 }

@@ -433,6 +433,11 @@ pub fn servers_page(app: &VeloSonic, emit: &Emit) -> View {
                 t("settings.servers.manage_shares"),
                 Page::Shares,
             ),
+            card(
+                t("settings.sharing.default_link_type"),
+                "",
+                super::server_tools::link_type(app, emit).width(200.0),
+            ),
         ],
     )
 }

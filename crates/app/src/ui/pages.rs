@@ -568,6 +568,11 @@ pub fn liked(app: &VeloSonic, emit: &Emit) -> View {
         ));
     }
     actions.push(order);
+    actions.push(Action::icon(
+        "\u{E71B}",
+        t("playlists.liked_songs.copy_link"),
+        Message::Copy(velosonic_core::links::LIKED.to_string()),
+    ));
     let servers: Vec<&Server> = app.servers.iter().filter(|s| s.visible).collect();
     if servers.len() > 1 {
         let mut filter = Action::icon("\u{E71C}", t("playlists.server_picker"), Message::Dismiss);

@@ -692,6 +692,12 @@ impl Client {
         Ok(body["song"].take())
     }
 
+    pub fn track(&self, id: &str) -> Result<Track> {
+        let mut track: Track = object(&self.call("getSong", &[("id", id)])?, "song")?;
+        track.server = self.server;
+        Ok(track)
+    }
+
     pub fn lyrics(&self, id: &str) -> Result<crate::lyrics::Lyrics> {
         // `enhanced` asks for word timing; servers without it ignore the wish.
         let body = self.call("getLyricsBySongId", &[("id", id), ("enhanced", "true")])?;

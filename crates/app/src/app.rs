@@ -11,7 +11,7 @@ use std::time::{Duration, Instant};
 use image::ImageDecoder;
 use souvlaki::MediaControlEvent;
 use velosonic_core::analysis::{self, Features};
-use velosonic_core::api::{Client, normalize_host};
+use velosonic_core::api::{ApiError, Client, normalize_host};
 use velosonic_core::audio::{Command, Engine, Event, Source, State, playable};
 use velosonic_core::db::Db;
 use velosonic_core::history::{self, Origin, SavedQueue};
@@ -37,6 +37,7 @@ use crate::dates;
 use crate::debug::{Debug, DebugStep};
 use crate::file_dialog;
 use crate::kept::SongDetails;
+use crate::links::Linked;
 use crate::media::Media;
 use crate::memo::Memo;
 use crate::motion;
@@ -211,6 +212,8 @@ pub enum Message {
     CheckKept,
     /// Whether a downloaded album has got other songs.
     AlbumsLookedAt(bool),
+    /// What a server knows about the item of a link.
+    Linked(ShareKind, Box<Result<Linked, Arc<ApiError>>>),
     /// What was liked before the question, and the answers of the servers.
     LikedLookedAt(HashSet<ItemKey>, Vec<(i64, Starred)>),
     /// State of the changes, whether the user asked, what was found, and downloads whose file is gone.
@@ -2168,10 +2171,8 @@ impl VeloSonic {
             }
             TrackAction::Info => self.show_song(context, track),
             TrackAction::Share => {
-                if self.online() {
-                    let form = ShareForm::new(track.server, ShareKind::Song, track.id, track.title);
-                    self.dialog = Some(Dialog::Share(Box::new(form)));
-                }
+                let form = ShareForm::new(track.server, ShareKind::Song, track.id, track.title);
+                self.dialog = Some(Dialog::Share(Box::new(form)));
             }
             TrackAction::AddToPlaylist(playlist) => {
                 self.add_to_playlist(context, track.server, playlist, vec![track.id]);
@@ -2782,6 +2783,9 @@ impl Component for VeloSonic {
                     self.media = Media::attach(hwnd, self.events_in.clone());
                     shell::create_start_menu_entry();
                     shell::attach(hwnd, self.events_in.clone());
+                    if let Some(link) = shell::launch_link() {
+                        self.open_link(context, &link);
+                    }
                 }
             }
             Message::ColorScheme(scheme) => self.dark = scheme == ColorScheme::Dark,
@@ -2794,6 +2798,7 @@ impl Component for VeloSonic {
                     match slot.lock().unwrap().take() {
                         Some(External::Audio(event)) => self.audio_event(context, event),
                         Some(External::Media(event)) => self.media_event(context, event),
+                        Some(External::Link(link)) => self.open_link(context, &link),
                         Some(External::SyncProgress(done, total)) => {
                             self.sync_progress = (done, total);
                         }
@@ -3496,6 +3501,7 @@ impl Component for VeloSonic {
             Message::Import(step) => self.import_step(context, step),
             Message::Spotify(edit) => self.spotify_edited(edit),
             Message::Share(edit) => self.share_edited(edit),
+            Message::Linked(kind, answer) => self.linked(context, kind, *answer),
             Message::Shared(share) => self.shared(context, *share),
             Message::SharesLoaded(shares, error) => {
                 self.shares = Some(shares);

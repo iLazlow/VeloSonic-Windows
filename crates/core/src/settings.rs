@@ -106,6 +106,8 @@ pub struct Settings {
     pub artwork_api_url: String,
     pub scrobble: bool,
     pub offline: bool,
+    /// Sharing gives a `velosonic://` link instead of a public one.
+    pub share_app_link: bool,
     pub show_lyrics: bool,
     /// Explicit songs are greyed out and never played.
     pub sfw: bool,
@@ -160,6 +162,7 @@ impl Default for Settings {
             artwork_api_url: crate::artwork::DEFAULT_API.to_string(),
             scrobble: true,
             offline: false,
+            share_app_link: false,
             show_lyrics: false,
             sfw: false,
             analyze_remote: true,

@@ -52,6 +52,8 @@ pub enum External {
     /// Number of a download, its bytes so far and how many there will be.
     DownloadProgress(u64, u64, Option<u64>),
     Media(MediaControlEvent),
+    /// A `velosonic://` link opened while the app runs.
+    Link(String),
     /// The text a web radio announces, for the station started as number `0`.
     RadioTitle(usize, Option<String>),
     /// A song arrived in the cache ahead of its turn.

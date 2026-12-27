@@ -4,33 +4,14 @@ use std::time::Duration;
 use velosonic_core::api::{Client, ServerInfo};
 use velosonic_core::db::Counts;
 use velosonic_core::l10n::t;
+pub use velosonic_core::links::Kind as ShareKind;
 use velosonic_core::models::*;
-use velosonic_core::secrets;
+use velosonic_core::{links, secrets};
 use windows_reactor::{ComponentContext, ComponentTimer};
 
 use crate::app::{Message, VeloSonic, background};
 use crate::state::{Dialog, LoginForm, Page};
 use crate::{clipboard, dates};
-
-#[derive(Clone, Copy, PartialEq)]
-pub enum ShareKind {
-    Song,
-    Album,
-    Artist,
-    Playlist,
-}
-
-impl ShareKind {
-    /// Key of the kind's name.
-    pub fn label(self) -> &'static str {
-        match self {
-            ShareKind::Song => "common.label.song",
-            ShareKind::Album => "common.label.album",
-            ShareKind::Artist => "common.label.artist",
-            ShareKind::Playlist => "common.label.playlist",
-        }
-    }
-}
 
 /// How long a link works, in the order of the choice.
 pub const EXPIRY: [&str; 4] = [
@@ -83,6 +64,8 @@ impl ShareForm {
 
 #[derive(Clone)]
 pub enum ShareEdit {
+    /// Whether to give a `velosonic://` link. Remembered, as on iOS.
+    AppLink(bool),
     Description(String),
     Expiry(usize),
     Until(String),
@@ -148,6 +131,13 @@ impl VeloSonic {
     // ---- shares ---------------------------------------------------------
 
     pub fn share_edited(&mut self, edit: ShareEdit) {
+        if let ShareEdit::AppLink(on) = edit {
+            if self.settings.share_app_link != on {
+                self.settings.share_app_link = on;
+                self.settings.save();
+            }
+            return;
+        }
         let Some(Dialog::Share(form)) = &mut self.dialog else {
             return;
         };
@@ -156,10 +146,21 @@ impl VeloSonic {
             ShareEdit::Expiry(index) => form.expiry = index,
             ShareEdit::Until(date) => form.until = date,
             ShareEdit::Downloads(on) => form.downloads = on,
+            ShareEdit::AppLink(_) => {}
         }
     }
 
     pub fn create_share(&mut self, context: &ComponentContext<Self>, form: ShareForm) {
+        if self.settings.share_app_link {
+            // The app needs no public access, so none is created.
+            if let Some(server) = self.servers.iter().find(|s| s.id == form.server) {
+                self.copy(&links::write(&server.host, form.kind, &form.id));
+            }
+            return;
+        }
+        if !self.online() {
+            return;
+        }
         let Some((client, host, user)) = self.account(form.server) else {
             return;
         };

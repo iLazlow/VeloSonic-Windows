@@ -11,6 +11,7 @@ pub mod history;
 pub mod import;
 pub mod kept;
 pub mod l10n;
+pub mod links;
 pub mod log;
 pub mod lyrics;
 pub mod mix;

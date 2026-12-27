@@ -4,12 +4,14 @@ use std::sync::mpsc::Sender;
 
 use souvlaki::MediaControlEvent;
 use velosonic_core::l10n::{right_to_left, t};
+use velosonic_core::{links, paths};
 use windows::Media::SystemMediaTransportControls;
-use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, PROPERTYKEY, WPARAM};
+use windows::Win32::Foundation::{HANDLE, HWND, LPARAM, LRESULT, PROPERTYKEY, WPARAM};
 use windows::Win32::System::Com::StructuredStorage::PROPVARIANT;
 use windows::Win32::System::Com::{
     CLSCTX_INPROC_SERVER, CoCreateInstance, IPersistFile, STGM_READ,
 };
+use windows::Win32::System::DataExchange::COPYDATASTRUCT;
 use windows::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows::Win32::System::Registry::{HKEY_CURRENT_USER, REG_SZ, RegSetKeyValueW};
 use windows::Win32::System::WinRT::ISystemMediaTransportControlsInterop;
@@ -21,12 +23,14 @@ use windows::Win32::UI::Shell::{
     THBF_HIDDEN, THBN_CLICKED, THUMBBUTTON, TaskbarList,
 };
 use windows::Win32::UI::WindowsAndMessaging::{
-    CreateIcon, GWL_EXSTYLE, GetWindowLongPtrW, HICON, ICON_BIG, ICON_SMALL, IMAGE_ICON,
-    LR_DEFAULTCOLOR, LoadImageW, RegisterWindowMessageW, SM_CXICON, SM_CXSMICON, SWP_FRAMECHANGED,
-    SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SWP_NOZORDER, SendMessageW, SetWindowLongPtrW,
-    SetWindowPos, WM_CLOSE, WM_COMMAND, WM_DESTROY, WM_ENDSESSION, WM_SETICON, WS_EX_LAYOUTRTL,
+    CreateIcon, EnumWindows, GWL_EXSTYLE, GetPropW, GetWindowLongPtrW, HICON, ICON_BIG, ICON_SMALL,
+    IMAGE_ICON, IsIconic, LR_DEFAULTCOLOR, LoadImageW, RegisterWindowMessageW, RemovePropW,
+    SM_CXICON, SM_CXSMICON, SMTO_ABORTIFHUNG, SW_RESTORE, SWP_FRAMECHANGED, SWP_NOACTIVATE,
+    SWP_NOMOVE, SWP_NOSIZE, SWP_NOZORDER, SendMessageTimeoutW, SendMessageW, SetForegroundWindow,
+    SetPropW, SetWindowLongPtrW, SetWindowPos, ShowWindowAsync, WM_CLOSE, WM_COMMAND, WM_COPYDATA,
+    WM_DESTROY, WM_ENDSESSION, WM_SETICON, WS_EX_LAYOUTRTL,
 };
-use windows::core::{GUID, HSTRING, Interface, PCWSTR, w};
+use windows::core::{BOOL, GUID, HSTRING, Interface, PCWSTR, w};
 
 use crate::state::External;
 
@@ -51,6 +55,82 @@ pub fn register_app() {
             (name.len() * 2) as u32,
         );
     }
+}
+
+/// Tells our message from those of other programs.
+const LINK: usize = 0x5653_4C4B;
+
+/// The `velosonic://` link this program was started with.
+pub fn launch_link() -> Option<String> {
+    let text = std::env::args_os().nth(1)?.into_string().ok()?;
+    links::is_link(&text).then_some(text)
+}
+
+/// Marks the window of an app that uses the same data as this one.
+fn mark() -> HSTRING {
+    let folder = paths::data_dir().to_string_lossy().to_lowercase();
+    HSTRING::from(format!("VeloSonic.{}", paths::file_key(0, &folder)))
+}
+
+/// Brings a running app to the front and lets it open the link. `false` if none runs.
+pub fn hand_over(link: &str) -> bool {
+    struct Search {
+        mark: HSTRING,
+        found: HWND,
+    }
+    unsafe extern "system" fn look(window: HWND, search: LPARAM) -> BOOL {
+        let search = unsafe { &mut *(search.0 as *mut Search) };
+        if unsafe { GetPropW(window, &search.mark) }.is_invalid() {
+            return true.into();
+        }
+        search.found = window;
+        false.into()
+    }
+    let mut search = Search {
+        mark: mark(),
+        found: HWND::default(),
+    };
+    unsafe {
+        // Stopping early counts as an error.
+        let _ = EnumWindows(Some(look), LPARAM(&raw mut search as isize));
+        let window = search.found;
+        if window.is_invalid() {
+            return false;
+        }
+        // This program was started by the user, so it may hand the foreground on.
+        if IsIconic(window).as_bool() {
+            let _ = ShowWindowAsync(window, SW_RESTORE);
+        }
+        let _ = SetForegroundWindow(window);
+        let data = COPYDATASTRUCT {
+            dwData: LINK,
+            cbData: link.len() as u32,
+            lpData: link.as_ptr() as *mut _,
+        };
+        let mut taken = 0;
+        SendMessageTimeoutW(
+            window,
+            WM_COPYDATA,
+            WPARAM(0),
+            LPARAM(&raw const data as isize),
+            SMTO_ABORTIFHUNG,
+            5000,
+            Some(&mut taken),
+        );
+        taken == 1
+    }
+}
+
+/// The link in a `WM_COPYDATA` message, which any program may send.
+unsafe fn received_link(lparam: LPARAM) -> Option<String> {
+    let data = unsafe { (lparam.0 as *const COPYDATASTRUCT).as_ref() }?;
+    let length = data.cbData as usize;
+    if data.dwData != LINK || data.lpData.is_null() || length > links::MAX_LENGTH {
+        return None;
+    }
+    let bytes = unsafe { std::slice::from_raw_parts(data.lpData.cast::<u8>(), length) };
+    let text = std::str::from_utf8(bytes).ok()?;
+    links::is_link(text).then(|| text.to_string())
 }
 
 /// The media flyout takes the name from a Start menu entry carrying the same identity.
@@ -266,7 +346,16 @@ unsafe extern "system" fn procedure(
                 .map(|b| (b.created, b.events.clone(), b.taskbar.clone(), b.describe()))
         })
     });
+    if message == WM_DESTROY {
+        let _ = unsafe { RemovePropW(window, &mark()) };
+    }
     if let Some((created, events, taskbar, buttons)) = state {
+        if message == WM_COPYDATA
+            && let Some(link) = unsafe { received_link(lparam) }
+        {
+            let _ = events.send(External::Link(link));
+            return LRESULT(1);
+        }
         if message == created {
             let _ = unsafe { taskbar.ThumbBarAddButtons(window, &buttons) };
         } else if message == WM_COMMAND && ((wparam.0 >> 16) as u32 & 0xFFFF) == THBN_CLICKED {
@@ -318,6 +407,12 @@ pub fn attach(hwnd: usize, events: Sender<External>) {
     unsafe {
         let _ = SetWindowSubclass(window, Some(procedure), 1, 0);
         let _ = taskbar.ThumbBarAddButtons(window, &first);
+        // Links find the window by it. The value only has to differ from nothing.
+        let _ = SetPropW(
+            window,
+            &mark(),
+            Some(HANDLE(std::ptr::without_provenance_mut(1))),
+        );
     }
 }
 

@@ -9,6 +9,7 @@ mod dates;
 mod debug;
 mod file_dialog;
 mod kept;
+mod links;
 mod media;
 mod memo;
 mod motion;
@@ -27,6 +28,10 @@ use windows_reactor::{App, WindowPolicy};
 fn main() {
     velosonic_core::log::watch_panics();
     velosonic_core::log::watch_memory();
+    // A running app opens the link itself.
+    if shell::launch_link().is_some_and(|link| shell::hand_over(&link)) {
+        return;
+    }
     shell::register_app();
     windows_reactor::set_right_to_left(velosonic_core::l10n::right_to_left());
     let policy = WindowPolicy::new()
