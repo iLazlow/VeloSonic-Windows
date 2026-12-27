@@ -1,6 +1,5 @@
 //! The content pages.
 use std::collections::HashMap;
-use std::collections::HashSet;
 use std::sync::Arc;
 
 use velosonic_core::l10n::{joined, right_to_left, t, tf};
@@ -14,6 +13,7 @@ use super::moving::Place;
 use super::widgets::*;
 use super::{Emit, send, sort_album};
 use crate::app::{Message, VeloSonic};
+use crate::collections::{Collection, CollectionAction};
 use crate::playlist_tools::{ImportStep, SmartEdit};
 use crate::server_tools::ShareKind;
 use crate::state::*;
@@ -55,6 +55,9 @@ fn track_page(app: &VeloSonic, emit: &Emit, name: &str, tracks: Arc<Vec<Track>>)
     let actions = play_actions(&tracks).iter().map(|a| a.view(emit)).collect();
     page(header(name, actions), body)
 }
+
+/// Albums of the same artist offered below one of them.
+const SHELF_LENGTH: usize = 30;
 
 const SHELVES: [(&str, &str); 4] = [
     ("recent", "home.recently_played"),
@@ -429,7 +432,7 @@ pub fn favorites(app: &VeloSonic, emit: &Emit) -> View {
             vec![
                 column(0.0, artists),
                 tiles(app, emit, albums),
-                track_column(app, emit, tracks),
+                track_column(app, emit, tracks, usize::MAX),
             ],
         )),
     )
@@ -714,6 +717,53 @@ pub fn playlist(app: &VeloSonic, emit: &Emit, server: i64, id: &str) -> View {
     )
 }
 
+/// More albums below the songs of one.
+fn album_foot(app: &VeloSonic, emit: &Emit, album: &Album) -> Foot {
+    let artist = album.artist_refs().into_iter().find(|a| !a.id.is_empty());
+    let mut shelves = Vec::new();
+    if let Some(artist) = artist {
+        let key = format!("same-artist:{}:{}", album.server, album.id);
+        let others = app.memo.get(app.revision, &key, || {
+            let mut others: Vec<Album> = app
+                .library
+                .albums
+                .iter()
+                .filter(|a| a.server == album.server && a.id != album.id)
+                .filter(|a| a.artist_refs().iter().any(|a| a.id == artist.id))
+                .cloned()
+                .collect();
+            others.sort_by_key(|a| std::cmp::Reverse(a.year));
+            others.truncate(SHELF_LENGTH);
+            others
+        });
+        let name = romaji::artist(album.server, &artist.id, &artist.name);
+        shelves.push(Shelf::new(
+            app,
+            "same_artist",
+            &tf("album.more_from %@", &[&name]),
+            Page::Artist(album.server, artist.id),
+            others.iter().map(|a| album_tile(app, a)).collect(),
+        ));
+    }
+    if let Some(found) = app.more.albums.get(&(album.server, album.id.clone())) {
+        shelves.push(Shelf::new(
+            app,
+            "suggested",
+            t("album.you_may_also_like"),
+            Page::Section("random"),
+            found.iter().map(|a| album_tile(app, a)).collect(),
+        ));
+    }
+    let emit = emit.clone();
+    std::rc::Rc::new(move || {
+        let shelves = shelves.iter().map(|s| s.view(&emit)).collect();
+        Border::new()
+            .margin(Thickness::new(0.0, 24.0, 0.0, 0.0))
+            .content(column(0.0, shelves))
+            .into()
+    })
+}
+
 pub fn album(app: &VeloSonic, emit: &Emit, server: i64, id: &str) -> View {
     let album = app.known_album(server, id).cloned().unwrap_or_default();
     let tracks = Arc::clone(
@@ -744,10 +794,10 @@ pub fn album(app: &VeloSonic, emit: &Emit, server: i64, id: &str) -> View {
     actions.push(Action::icon(
         "\u{E946}",
         t("album.show_info"),
-        Message::ShowDialog(Dialog::Info(
-            romaji::album(&album),
-            format!("{}\n{facts}", romaji::album_artist(&album)),
-        )),
+        Message::Collection(
+            Collection::Album(server, id.to_string()),
+            CollectionAction::Info,
+        ),
     ));
     actions.push(Action::icon(
         if starred { "\u{EB52}" } else { "\u{EB51}" },
@@ -780,6 +830,7 @@ pub fn album(app: &VeloSonic, emit: &Emit, server: i64, id: &str) -> View {
         app,
         emit,
         head,
+        Some(album_foot(app, emit, &album)),
         tracks,
         RowStyle::Table {
             wide: app.wide(),
@@ -788,112 +839,6 @@ pub fn album(app: &VeloSonic, emit: &Emit, server: i64, id: &str) -> View {
         false,
         t("playlist_detail.no_tracks"),
     )
-}
-
-/// An artist's own albums and every song naming them, also on other people's albums.
-fn appearances(app: &VeloSonic, server: i64, id: &str) -> (Vec<Album>, Arc<Vec<Track>>) {
-    let names = |refs: Vec<ArtistRef>| refs.iter().any(|a| a.id == id);
-    let library = || app.library.albums.iter().filter(|a| a.server == server);
-    let mut albums: Vec<Album> = library()
-        .filter(|a| names(a.artist_refs()))
-        .cloned()
-        .collect();
-    albums.sort_by_key(|a| std::cmp::Reverse(a.year));
-    let own: HashSet<&str> = albums.iter().map(|a| a.id.as_str()).collect();
-    let featured: Vec<Track> = app
-        .library
-        .tracks
-        .iter()
-        .filter(|t| t.server == server && names(t.artist_refs()))
-        .filter(|t| t.album_id.as_deref().is_none_or(|a| !own.contains(a)))
-        .cloned()
-        .collect();
-    let tracks: Vec<Track> = albums
-        .iter()
-        .flat_map(|a| album_tracks(app, server, &a.id))
-        .chain(featured.iter().cloned())
-        .collect();
-    let others: HashSet<&str> = featured
-        .iter()
-        .filter_map(|t| t.album_id.as_deref())
-        .collect();
-    let mut guest: Vec<Album> = library()
-        .filter(|a| others.contains(a.id.as_str()))
-        .cloned()
-        .collect();
-    guest.sort_by_key(|a| std::cmp::Reverse(a.year));
-    drop(own);
-    albums.extend(guest);
-    (albums, Arc::new(tracks))
-}
-
-pub fn artist(app: &VeloSonic, emit: &Emit, server: i64, id: &str) -> View {
-    let artist = app
-        .library
-        .artists
-        .iter()
-        .find(|a| a.server == server && a.id == id);
-    let data = app
-        .memo
-        .get(app.revision, &format!("artist:{server}:{id}"), || {
-            appearances(app, server, id)
-        });
-    // Featured artists are missing from the server's artist list; their songs still name them.
-    let name = artist
-        .map(|a| a.name.clone())
-        .or_else(|| {
-            data.1
-                .iter()
-                .flat_map(|t| t.artist_refs())
-                .find(|a| a.id == id)
-                .map(|a| a.name)
-        })
-        .unwrap_or_else(|| t("player.about.unknown_artist").to_string());
-    let (albums, tracks) = (&data.0, Arc::clone(&data.1));
-    // Navidrome's id for artist pictures, for those without a list entry.
-    let fallback = format!("ar-{id}");
-    let cover_id = artist
-        .and_then(|a| a.cover_art.as_deref())
-        .or(Some(fallback.as_str()));
-    let starred = app.is_starred(server, id);
-    let mut actions = play_actions(&tracks);
-    actions.push(Action::icon(
-        if starred { "\u{EB52}" } else { "\u{EB51}" },
-        t(if starred {
-            "track.unlike"
-        } else {
-            "track.like"
-        }),
-        Message::ToggleStar(StarKind::Artist, server, id.to_string()),
-    ));
-    actions.push(share_action(
-        t("artist.share"),
-        server,
-        ShareKind::Artist,
-        id,
-        &name,
-    ));
-    let name = romaji::artist(server, id, &name);
-    let head = Banner {
-        backdrop: app.backdrop(server, cover_id),
-        art: app.cover(server, cover_id),
-        round: Some(name.clone()),
-        motion: None,
-        badge: app.server_badge(server),
-        title: name,
-        artists: None,
-        facts: format!(
-            "{} • {}",
-            tf("album_detail.track_count", &[&tracks.len().to_string()]),
-            format_duration(tracks.iter().map(|t| t.duration).sum())
-        ),
-        actions,
-    };
-    let albums = albums.iter().map(|a| album_tile(app, a)).collect();
-    scroll(column(
-        0.0,
-        vec![banner(&head, emit), tiles(app, emit, albums)],
-    ))
 }
 
 pub fn search(app: &VeloSonic, emit: &Emit) -> View {
@@ -963,7 +908,7 @@ pub fn search(app: &VeloSonic, emit: &Emit) -> View {
                 section(t("library.albums"), tiles(app, emit, albums), some_albums),
                 section(
                     t("library.songs"),
-                    track_column(app, emit, tracks),
+                    track_column(app, emit, tracks, usize::MAX),
                     some_tracks,
                 ),
             ],

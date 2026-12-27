@@ -98,6 +98,16 @@ fn decode(text: &str) -> Option<String> {
     String::from_utf8(bytes).ok()
 }
 
+/// The page of an artist on Last.fm.
+pub fn lastfm(artist: &str) -> String {
+    format!("https://www.last.fm/music/{}", encode(artist))
+}
+
+/// A search, as the artist's number there is not known.
+pub fn spotify(artist: &str) -> String {
+    format!("https://open.spotify.com/search/{}", encode(artist))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -146,5 +156,14 @@ mod tests {
         }
         let long = format!("velosonic://host/album/{}", "a".repeat(MAX_LENGTH));
         assert_eq!(read(&long), None);
+    }
+
+    #[test]
+    fn artists_are_found_elsewhere() {
+        assert_eq!(lastfm("AC/DC"), "https://www.last.fm/music/AC%2FDC");
+        assert_eq!(
+            spotify("Die Ärzte"),
+            "https://open.spotify.com/search/Die%20%C3%84rzte"
+        );
     }
 }

@@ -1,4 +1,5 @@
 //! Everything known about a song.
+use serde::Serialize;
 use serde_json::Value;
 use velosonic_core::l10n::t;
 use velosonic_core::models::{Track, format_duration};
@@ -11,7 +12,7 @@ use super::widgets::*;
 use crate::app::VeloSonic;
 
 /// A value as text: lists joined, objects by their name.
-fn text(value: &Value) -> String {
+pub fn text(value: &Value) -> String {
     match value {
         Value::String(text) => text.clone(),
         Value::Number(number) => number.to_string(),
@@ -25,7 +26,7 @@ fn text(value: &Value) -> String {
 }
 
 /// Servers say 0 for what they do not know.
-fn number(value: &Value) -> String {
+pub fn number(value: &Value) -> String {
     let text = text(value);
     if text == "0" { String::new() } else { text }
 }
@@ -56,7 +57,7 @@ fn row(name: &str, value: String) -> View {
 }
 
 /// A heading and its rows, or nothing if all of them are empty.
-fn part(name: &str, rows: Vec<(&'static str, String)>) -> Vec<View> {
+pub fn part(name: &str, rows: Vec<(&'static str, String)>) -> Vec<View> {
     let rows = rows.into_iter().filter(|(_, value)| !value.is_empty());
     let mut views: Vec<View> = rows.map(|(name, value)| row(t(name), value)).collect();
     if !views.is_empty() {
@@ -66,8 +67,8 @@ fn part(name: &str, rows: Vec<(&'static str, String)>) -> Vec<View> {
 }
 
 /// What the library knows, overlaid with what the server says now.
-fn merged(track: &Track, server: &Value) -> Value {
-    let mut all = serde_json::to_value(track).unwrap_or_default();
+pub fn merged(item: &impl Serialize, server: &Value) -> Value {
+    let mut all = serde_json::to_value(item).unwrap_or_default();
     if let (Some(all), Some(server)) = (all.as_object_mut(), server.as_object()) {
         all.extend(server.iter().map(|(k, v)| (k.clone(), v.clone())));
     }
@@ -214,14 +215,7 @@ pub fn content(app: &VeloSonic, track: &Track) -> View {
             ("song_info.field.isrc", plain("isrc")),
         ],
     ));
-    ScrollViewer::new()
-        .max_height(520.0)
-        .content(
-            Border::new()
-                .padding(Thickness::new(0.0, 0.0, 18.0, 0.0))
-                .content(column(0.0, rows)),
-        )
-        .into()
+    info_page(rows)
 }
 
 #[cfg(test)]

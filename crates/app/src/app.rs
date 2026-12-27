@@ -41,6 +41,7 @@ use crate::links::Linked;
 use crate::lyrics_sync::{LyricsStep, LyricsSync};
 use crate::media::Media;
 use crate::memo::Memo;
+use crate::more::{More, MoreStep, ReleaseFilter};
 use crate::motion;
 use crate::playlist_tools::{
     ImportForm, ImportStep, SmartEdit, SmartEditor, SpotifyEdit, SpotifyForm,
@@ -135,6 +136,7 @@ pub enum Message {
     ScrollShelf(&'static str, f64),
     SectionLoaded(&'static str, Arc<Vec<Album>>),
     AboutLoaded(Box<About>),
+    More(MoreStep),
 
     ShowDialog(Dialog),
     DialogName(String),
@@ -328,6 +330,7 @@ pub struct VeloSonic {
     pub shelves: HashMap<&'static str, ShelfScroll>,
     pub section: Option<(&'static str, Arc<Vec<Album>>)>,
     pub about: Option<About>,
+    pub more: More,
     pub notice: Option<String>,
     /// Runs while the server could not be reached.
     retry: Option<ComponentTimer>,
@@ -1804,7 +1807,7 @@ impl VeloSonic {
                 songs.retain(|s| s.id != key.1 && !(sfw && s.is_explicit()));
                 let info = track
                     .artist_id
-                    .and_then(|id| client.artist_info(&id).ok())
+                    .and_then(|id| client.artist_info(&id, 8).ok())
                     .unwrap_or_default();
                 Message::AboutLoaded(Box::new(About {
                     key,
@@ -2213,12 +2216,12 @@ impl VeloSonic {
             }
             TrackAction::GoToAlbum => {
                 if let Some(id) = track.album_id {
-                    self.pages.push(Page::Album(track.server, id));
+                    self.open(context, Page::Album(track.server, id));
                 }
             }
             TrackAction::GoToArtist => {
                 if let Some(id) = track.artist_id {
-                    self.pages.push(Page::Artist(track.server, id));
+                    self.open(context, Page::Artist(track.server, id));
                 }
             }
             TrackAction::Info => self.show_song(context, track),
@@ -2392,6 +2395,10 @@ impl VeloSonic {
             self.page_search.clear();
         }
         match &page {
+            Page::Artist(..) => {
+                self.more.filter = ReleaseFilter::All;
+                self.more.whole_biography = false;
+            }
             Page::Playlist(server, id) => {
                 self.playlist = None;
                 self.load_playlist(context, *server, id.clone());
@@ -2431,6 +2438,7 @@ impl VeloSonic {
         self.revision += 1;
         self.load_lyrics(context);
         self.load_about(context);
+        self.load_more(context);
     }
 
     fn login(&mut self, context: &ComponentContext<Self>) {
@@ -2498,12 +2506,15 @@ impl VeloSonic {
                 | Dialog::EditRow
                 | Dialog::SaveRow
                 | Dialog::Song(_)
+                | Dialog::Album(_)
+                | Dialog::RemoveDownloads(..)
         );
         if !local && !self.online() {
             return;
         }
         match dialog {
-            Dialog::Info(..) | Dialog::Song(_) => {}
+            Dialog::Info(..) | Dialog::Song(_) | Dialog::Album(_) => {}
+            Dialog::RemoveDownloads(_, tracks) => self.remove_downloads(&tracks),
             Dialog::ImportBackup(path) => self.import_backup(context, path),
             Dialog::DeleteKeptLyrics(file) => self.delete_kept_lyrics(&file),
             Dialog::ClearLogs => self.clear_logs(context),
@@ -2635,6 +2646,7 @@ impl VeloSonic {
                 self.reload_library();
                 self.reload_analysis();
                 self.reload_lyrics_sync();
+                self.more = More::default();
                 self.show_cached_remote();
                 if self.servers.is_empty() {
                     self.pages = vec![Page::Login];
@@ -2737,12 +2749,21 @@ impl Component for VeloSonic {
             sync_shown: false,
             sync_next: None,
             sync_progress: (0, 0),
-            shelves: ["recent", "newest", "frequent", "random", "playlists"]
-                .into_iter()
-                .map(|kind| (kind, ShelfScroll::new()))
-                .collect(),
+            shelves: [
+                "recent",
+                "newest",
+                "frequent",
+                "random",
+                "playlists",
+                "same_artist",
+                "suggested",
+            ]
+            .into_iter()
+            .map(|kind| (kind, ShelfScroll::new()))
+            .collect(),
             section: None,
             about: None,
+            more: More::default(),
             notice: None,
             retry: None,
             retries: 0,
@@ -2923,7 +2944,7 @@ impl Component for VeloSonic {
                         Page::Table(name) if self.debug.table != name => {
                             self.open_table(context, name);
                         }
-                        _ => {}
+                        _ => self.load_more(context),
                     }
                 }
             }
@@ -3231,6 +3252,7 @@ impl Component for VeloSonic {
                 self.revision += 1;
             }
             Message::AboutLoaded(about) => self.about = Some(*about),
+            Message::More(step) => self.more_step(step),
 
             Message::ShowDialog(dialog) => self.dialog = Some(dialog),
             Message::DialogName(value) => {
@@ -3644,7 +3666,7 @@ fn cache_path(track: &Track, format: Option<&str>, kbps: Option<u32>) -> PathBuf
 }
 
 /// Drops the links and entities some metadata providers put into biographies.
-fn plain_text(html: &str) -> String {
+pub fn plain_text(html: &str) -> String {
     let mut text = String::with_capacity(html.len());
     let mut tag = false;
     for c in html.chars() {

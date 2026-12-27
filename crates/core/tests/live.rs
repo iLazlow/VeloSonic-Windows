@@ -960,3 +960,29 @@ fn live_lyrics_sync() {
     assert_eq!(end, lyrics_sync::End::Finished);
     assert_eq!(found.len(), songs.len() + 1);
 }
+
+/// What the pages of an artist and an album ask for.
+#[test]
+#[ignore = "needs a server login"]
+fn live_artist_page() {
+    let (server, password) = login();
+    let client = Client::new(&server, &password);
+    let artists = client.artists().expect("artists");
+    let artist = artists.iter().find(|a| a.name == "Adele").expect("Adele");
+    let top = client.top_songs(&artist.name, 10).expect("top songs");
+    let info = client.artist_info(&artist.id, 20).expect("info");
+    println!(
+        "{} top songs, {} similar artists, biography: {} bytes",
+        top.len(),
+        info.similar_artist.len(),
+        info.biography.unwrap_or_default().len()
+    );
+    assert!(!top.is_empty() && top.iter().all(|t| t.server == client.server));
+    let albums = client.all_albums(500, 2000).expect("albums");
+    let kind = |k: &str| albums.iter().filter(|a| a.is_release(&[k])).count();
+    println!("{} albums, {} singles", kind("album"), kind("single"));
+    assert!(kind("album") > 0 && kind("single") > 0);
+    let details = client.album_details(&albums[0].id).expect("details");
+    assert_eq!(details["id"], albums[0].id.as_str());
+    assert!(details.get("song").is_none());
+}

@@ -69,7 +69,7 @@ pub enum External {
     Tick,
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub enum Page {
     Login,
     Home,
@@ -248,6 +248,10 @@ pub enum Dialog {
     /// All about a song.
     Song(Box<Track>),
     /// Everything the audio analysis found, or only its failures.
+    /// All about an album.
+    Album(Box<Album>),
+    /// Whose songs are to be deleted from this PC.
+    RemoveDownloads(String, Arc<Vec<Track>>),
     ClearAnalysis {
         only_skips: bool,
     },

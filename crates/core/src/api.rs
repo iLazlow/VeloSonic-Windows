@@ -668,13 +668,32 @@ impl Client {
     }
 
     /// Biography and similar artists; empty unless the server has a metadata provider.
-    pub fn artist_info(&self, id: &str) -> Result<ArtistInfo> {
-        let body = self.call("getArtistInfo2", &[("id", id), ("count", "8")])?;
+    /// Biography and at most `count` similar artists.
+    pub fn artist_info(&self, id: &str, count: u32) -> Result<ArtistInfo> {
+        let count = count.to_string();
+        let body = self.call("getArtistInfo2", &[("id", id), ("count", &count)])?;
         let mut info: ArtistInfo = object(&body, "artistInfo2")?;
         info.similar_artist
             .iter_mut()
             .for_each(|a| a.server = self.server);
         Ok(info)
+    }
+
+    /// The best known songs of an artist, as far as the server has them.
+    pub fn top_songs(&self, artist: &str, count: u32) -> Result<Vec<Track>> {
+        let count = count.to_string();
+        let body = self.call("getTopSongs", &[("artist", artist), ("count", &count)])?;
+        Ok(self.tag_tracks(list(&body, &["topSongs", "song"])?))
+    }
+
+    /// All a server tells about an album, without its songs.
+    pub fn album_details(&self, id: &str) -> Result<serde_json::Value> {
+        let mut body = self.call("getAlbum", &[("id", id)])?;
+        let mut album = body["album"].take();
+        if let Some(fields) = album.as_object_mut() {
+            fields.remove("song");
+        }
+        Ok(album)
     }
 
     /// The recording code of a song, which finds lyrics more reliably than its name.

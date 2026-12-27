@@ -249,6 +249,36 @@ impl VeloSonic {
         }
     }
 
+    /// Deletes songs from this PC, except those a downloaded playlist or the downloaded liked
+    /// songs still need.
+    pub fn remove_downloads(&mut self, tracks: &[Track]) {
+        let mut needed: HashSet<ItemKey> = HashSet::new();
+        for (server, id) in &self.kept_playlists {
+            let playlist = read_json::<Playlist>(&playlist_file(*server, id));
+            let entries = playlist.into_iter().flat_map(|p| p.entry);
+            needed.extend(entries.map(|t| (*server, t.id)));
+        }
+        let liked = self.remote.starred.tracks.iter();
+        let liked = liked.filter(|t| self.kept_liked.contains(&t.server));
+        needed.extend(liked.map(|t| (t.server, t.id.clone())));
+        let mut removed = HashSet::new();
+        for track in tracks {
+            let key = (track.server, track.id.clone());
+            if needed.contains(&key) || !self.downloads.remove(&key) {
+                continue;
+            }
+            if let Ok(Some(path)) = self.db.download_path(track) {
+                let _ = std::fs::remove_file(path);
+            }
+            let _ = self.db.remove_download(track);
+            removed.insert(key);
+        }
+        if !removed.is_empty() {
+            self.release_with(&removed);
+            self.revision += 1;
+        }
+    }
+
     /// Looks for songs missing from downloaded playlists. Only a check the user asked for
     /// tells how it went.
     pub fn check_kept(&mut self, context: &ComponentContext<Self>, asked: bool) {

@@ -213,6 +213,13 @@ ohne dass sich sein Album ändert (Bewertungen von anderen Geräten, ein korrigi
 **Song-Infos:** Rechtsklick auf einen Titel oder der Knopf im großen Player zeigt alle Angaben des Servers und die lokale Datei. Offline
 steht dort nur, was die Bibliothek kennt.
 
+**Künstlerseite:** Top-Titel (vom Server; hat er keine, die auf diesem Konto meistgespielten), Alben mit Filter Alben/Singles (nur wenn der Server die Art der
+Veröffentlichung kennt), „Erscheint auch in“, Biografie, ähnliche Künstler und Links zu Last.fm und Spotify. Der Download-Knopf lädt die eigenen Alben des
+Künstlers; sind alle hier, entfernt er sie nach einer Rückfrage wieder. Was heruntergeladene Playlists oder Lieblingssongs brauchen, bleibt.
+
+**Albumseite:** Unter den Titeln stehen weitere Alben des Künstlers und zufällige Vorschläge. Die Album-Infos zeigen alle Angaben des Servers. Offline
+fehlen Vorschläge, Biografie und ähnliche Künstler.
+
 **Heruntergeladene Playlists:** Wird eine Playlist über ihren Download-Knopf geladen oder liegen alle ihre Titel schon hier (das erkennt die App nur bei Playlists, die schon einmal geöffnet waren), bleibt sie vollständig:
 Fehlende und neu hinzugekommene Titel lädt die App von selbst nach: beim App-Start, sobald der Server die Playlist als geändert meldet, beim Öffnen der Playlist und nach dem Hinzufügen
 in der App. Von Hand geht es unter Einstellungen → Speicher.

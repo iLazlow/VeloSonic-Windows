@@ -5,7 +5,7 @@ use std::sync::Arc;
 use velosonic_core::history::Origin;
 use velosonic_core::l10n::t;
 use velosonic_core::models::{Playlist, Track};
-use velosonic_core::{playlist_sort, romaji};
+use velosonic_core::playlist_sort;
 use windows_reactor::ComponentContext;
 
 use crate::app::{Message, VeloSonic, background, playlist_file, read_json, write_json};
@@ -119,11 +119,8 @@ impl VeloSonic {
                 self.dialog = Some(Dialog::Share(Box::new(form)));
             }
             A::Info => {
-                if let Some(album) = self.known_album(server, &id) {
-                    let mut facts = vec![romaji::album_artist(album)];
-                    facts.extend(album.genre.clone().filter(|g| !g.is_empty()));
-                    facts.extend(album.year.filter(|y| *y > 0).map(|y| y.to_string()));
-                    self.dialog = Some(Dialog::Info(romaji::album(album), facts.join("\n")));
+                if let Some(album) = self.known_album(server, &id).cloned() {
+                    self.show_album(context, album);
                 }
             }
             A::Pin => {

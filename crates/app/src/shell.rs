@@ -23,16 +23,16 @@ use windows::Win32::UI::HiDpi::{GetDpiForWindow, GetSystemMetricsForDpi};
 use windows::Win32::UI::Shell::PropertiesSystem::IPropertyStore;
 use windows::Win32::UI::Shell::{
     DefSubclassProc, IShellLinkW, ITaskbarList3, SetCurrentProcessExplicitAppUserModelID,
-    SetWindowSubclass, ShellLink, THB_FLAGS, THB_ICON, THB_TOOLTIP, THBF_DISABLED, THBF_ENABLED,
-    THBF_HIDDEN, THBN_CLICKED, THUMBBUTTON, TaskbarList,
+    SetWindowSubclass, ShellExecuteW, ShellLink, THB_FLAGS, THB_ICON, THB_TOOLTIP, THBF_DISABLED,
+    THBF_ENABLED, THBF_HIDDEN, THBN_CLICKED, THUMBBUTTON, TaskbarList,
 };
 use windows::Win32::UI::WindowsAndMessaging::{
     CreateIcon, EnumWindows, GWL_EXSTYLE, GetPropW, GetWindowLongPtrW, HICON, ICON_BIG, ICON_SMALL,
     IMAGE_ICON, IsIconic, LR_DEFAULTCOLOR, LoadImageW, RegisterWindowMessageW, RemovePropW,
-    SM_CXICON, SM_CXSMICON, SMTO_ABORTIFHUNG, SW_RESTORE, SWP_FRAMECHANGED, SWP_NOACTIVATE,
-    SWP_NOMOVE, SWP_NOSIZE, SWP_NOZORDER, SendMessageTimeoutW, SendMessageW, SetForegroundWindow,
-    SetPropW, SetWindowLongPtrW, SetWindowPos, ShowWindowAsync, WM_CLOSE, WM_COMMAND, WM_COPYDATA,
-    WM_DESTROY, WM_ENDSESSION, WM_SETICON, WS_EX_LAYOUTRTL,
+    SM_CXICON, SM_CXSMICON, SMTO_ABORTIFHUNG, SW_RESTORE, SW_SHOWNORMAL, SWP_FRAMECHANGED,
+    SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SWP_NOZORDER, SendMessageTimeoutW, SendMessageW,
+    SetForegroundWindow, SetPropW, SetWindowLongPtrW, SetWindowPos, ShowWindowAsync, WM_CLOSE,
+    WM_COMMAND, WM_COPYDATA, WM_DESTROY, WM_ENDSESSION, WM_SETICON, WS_EX_LAYOUTRTL,
 };
 use windows::core::{BOOL, GUID, HSTRING, Interface, PCWSTR, w};
 
@@ -484,4 +484,14 @@ fn allow_skipping(window: HWND, on: bool) -> windows::core::Result<()> {
     let controls: SystemMediaTransportControls = unsafe { interop.GetForWindow(window)? };
     controls.SetIsNextEnabled(on)?;
     controls.SetIsPreviousEnabled(on)
+}
+
+/// Shows a web page in the default browser.
+pub fn open_web(address: &str) {
+    if address.starts_with("https://") {
+        let address = HSTRING::from(address);
+        unsafe {
+            ShellExecuteW(None, w!("open"), &address, None, None, SW_SHOWNORMAL);
+        }
+    }
 }

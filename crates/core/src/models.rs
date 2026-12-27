@@ -69,9 +69,17 @@ pub struct Album {
     pub created: Option<String>,
     pub starred: Option<String>,
     pub explicit_status: Option<String>,
+    /// "Album", "Single" and the like, if the files say so.
+    pub release_types: Vec<String>,
 }
 
 impl Album {
+    /// Whether it is one of these kinds of release.
+    pub fn is_release(&self, kinds: &[&str]) -> bool {
+        let is = |kind: &String| kinds.iter().any(|k| kind.eq_ignore_ascii_case(k));
+        self.release_types.iter().any(is)
+    }
+
     pub fn artist_refs(&self) -> Vec<ArtistRef> {
         artist_refs(&self.artists, &self.artist, self.artist_id.as_ref())
     }

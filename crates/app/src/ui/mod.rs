@@ -1,5 +1,7 @@
 //! Views. They read the state and emit [`Message`]s; they never change anything themselves.
+mod album_info;
 mod analysis;
+mod artist;
 mod bars;
 mod debug;
 mod now_playing;
@@ -179,7 +181,7 @@ fn content(app: &VeloSonic, emit: &Emit) -> View {
         Page::SmartPlaylist => playlist_tools::smart(app, emit),
         Page::ImportPlaylist => playlist_tools::import(app, emit),
         Page::Album(server, id) => pages::album(app, emit, *server, id),
-        Page::Artist(server, id) => pages::artist(app, emit, *server, id),
+        Page::Artist(server, id) => artist::page(app, emit, *server, id),
         Page::Search => pages::search(app, emit),
         Page::Queue => player::queue(app, emit),
         Page::QueueHistory => player::history(app, emit),
@@ -413,6 +415,18 @@ fn dialog(app: &VeloSonic, emit: &Emit) -> ContentDialog {
             .title(t("song_info.title"))
             .close_button_text(t("common.action.done"))
             .content(song_info::content(app, track)),
+        Some(Dialog::Album(album)) => base
+            .title(t("album_info.title"))
+            .close_button_text(t("common.action.done"))
+            .content(album_info::content(app, album)),
+        Some(Dialog::RemoveDownloads(name, _)) => base
+            .title(t("artist.remove_downloads"))
+            .primary_button_text(t("common.action.delete"))
+            .default_button(ContentDialogButton::Close)
+            .content(widgets::wrapped(tf(
+                "playlist_detail.remove_downloads_confirm %@",
+                &[name],
+            ))),
         Some(Dialog::ClearLogs) => base
             .title(t("settings.debug.clear_logs"))
             .primary_button_text(t("common.action.clear"))

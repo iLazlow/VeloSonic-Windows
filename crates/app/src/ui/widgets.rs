@@ -1044,18 +1044,25 @@ pub fn track_list(app: &VeloSonic, emit: &Emit, tracks: Arc<Vec<Track>>) -> View
     })
 }
 
+/// What follows below the songs.
+pub type Foot = std::rc::Rc<dyn Fn() -> View>;
+
 /// A banner that scrolls away with the virtualized tracks below it.
+#[allow(clippy::too_many_arguments)]
 pub fn banner_list(
     app: &VeloSonic,
     emit: &Emit,
     head: Banner,
+    foot: Option<Foot>,
     tracks: Arc<Vec<Track>>,
     style: RowStyle,
     removable: bool,
     nothing: &'static str,
 ) -> View {
     let all = (0..tracks.len()).collect();
-    found_list(app, emit, head, tracks, all, style, removable, nothing)
+    found_list(
+        app, emit, head, foot, tracks, all, style, removable, nothing,
+    )
 }
 
 /// A playlist with a field to look for its songs. A found one plays within the whole list.
@@ -1087,7 +1094,9 @@ pub fn searched_list(
     let found = found.to_vec();
     page(
         field,
-        found_list(app, emit, head, tracks, found, style, removable, nothing),
+        found_list(
+            app, emit, head, None, tracks, found, style, removable, nothing,
+        ),
     )
 }
 
@@ -1109,6 +1118,7 @@ fn found_list(
     app: &VeloSonic,
     emit: &Emit,
     head: Banner,
+    foot: Option<Foot>,
     tracks: Arc<Vec<Track>>,
     found: Vec<usize>,
     style: RowStyle,
@@ -1117,17 +1127,25 @@ fn found_list(
 ) -> View {
     let cx = row_context(app, emit);
     let emit = emit.clone();
-    let count = found.len().max(1) + 1;
+    let songs = found.len().max(1) + 1;
+    let count = songs + usize::from(foot.is_some());
     // Rows depend on the column widths, which follow the window.
     let layout = match style {
         RowStyle::List => 0,
         RowStyle::Table { wide, artists } => u64::from(artists) * 2 + u64::from(wide),
+    };
+    // So do the arrows of the shelves.
+    let layout = match foot {
+        Some(_) => layout + 4 * columns(app) as u64,
+        None => layout,
     };
     virtual_list(app, layout, count, move |i| {
         if i == 0 {
             banner(&head, &emit)
         } else if let Some(&position) = found.get(i - 1) {
             track_row(&cx, &tracks, position, style, removable)
+        } else if let Some(foot) = foot.as_ref().filter(|_| i == songs) {
+            foot()
         } else {
             empty(nothing)
         }
@@ -1135,9 +1153,10 @@ fn found_list(
 }
 
 /// Track rows inside a page that scrolls as a whole (short lists only).
-pub fn track_column(app: &VeloSonic, emit: &Emit, tracks: Arc<Vec<Track>>) -> View {
+/// At most `shown` of them, though all are played.
+pub fn track_column(app: &VeloSonic, emit: &Emit, tracks: Arc<Vec<Track>>, shown: usize) -> View {
     let cx = row_context(app, emit);
-    let views = (0..tracks.len())
+    let views = (0..tracks.len().min(shown))
         .map(|i| track_row(&cx, &tracks, i, RowStyle::List, false))
         .collect();
     column(0.0, views)
@@ -1407,59 +1426,104 @@ fn arrow(code: &str, side: HorizontalAlignment, emit: &Emit, message: Message) -
 }
 
 /// A titled, horizontally scrolling row of albums with arrow buttons.
+pub struct Shelf {
+    kind: &'static str,
+    name: String,
+    target: Page,
+    tiles: Vec<Tile>,
+    place: Option<ElementRef<ScrollView>>,
+    arrows: bool,
+}
+
+impl Shelf {
+    pub fn new(
+        app: &VeloSonic,
+        kind: &'static str,
+        name: &str,
+        target: Page,
+        tiles: Vec<Tile>,
+    ) -> Self {
+        Self {
+            kind,
+            name: name.to_string(),
+            target,
+            place: app.shelves.get(kind).map(|state| state.view.clone()),
+            arrows: tiles.len() > columns(app),
+            tiles,
+        }
+    }
+
+    /// Nothing at all without tiles.
+    pub fn view(&self, emit: &Emit) -> View {
+        if self.tiles.is_empty() {
+            return StackPanel::new().into();
+        }
+        let head = Button::new()
+            .style(ButtonStyle::Subtle)
+            .padding(Thickness::new(8.0, 2.0, 8.0, 2.0))
+            .horizontal_alignment(HorizontalAlignment::Left)
+            .on_click(send(emit, Message::Navigate(self.target.clone())))
+            .content(row(
+                8.0,
+                vec![
+                    heading(&self.name).into(),
+                    glyph("\u{E76C}", 12.0)
+                        .opacity(0.5)
+                        .vertical_alignment(VerticalAlignment::Center)
+                        .into(),
+                ],
+            ));
+        let mut scroller = ScrollView::new()
+            .content_orientation(ScrollingContentOrientation::Horizontal)
+            .horizontal_scroll_bar_visibility(ScrollingScrollBarVisibility::Hidden)
+            .vertical_scroll_bar_visibility(ScrollingScrollBarVisibility::Hidden);
+        if let Some(place) = &self.place {
+            scroller = scroller.element_ref(place);
+        }
+        let tiles = row_of(emit, self.tiles.iter());
+        let mut layers: Vec<View> = vec![scroller.content(tiles).into()];
+        if self.arrows {
+            layers.push(arrow(
+                "\u{E76B}",
+                HorizontalAlignment::Left,
+                emit,
+                Message::ScrollShelf(self.kind, -1.0),
+            ));
+            layers.push(arrow(
+                "\u{E76C}",
+                HorizontalAlignment::Right,
+                emit,
+                Message::ScrollShelf(self.kind, 1.0),
+            ));
+        }
+        StackPanel::new()
+            .spacing(6.0)
+            .margin(Thickness::new(0.0, 0.0, 0.0, 20.0))
+            .children((head, Grid::new().keyed_children(keyed_list(layers))))
+            .into()
+    }
+}
+
 pub fn shelf(
     app: &VeloSonic,
     emit: &Emit,
     kind: &'static str,
     name: &str,
     target: Page,
-    all: Vec<Tile>,
+    tiles: Vec<Tile>,
 ) -> View {
-    if all.is_empty() {
-        return StackPanel::new().into();
-    }
-    let count = all.len();
-    let head = Button::new()
-        .style(ButtonStyle::Subtle)
-        .padding(Thickness::new(8.0, 2.0, 8.0, 2.0))
-        .horizontal_alignment(HorizontalAlignment::Left)
-        .on_click(send(emit, Message::Navigate(target)))
-        .content(row(
-            8.0,
-            vec![
-                heading(name).into(),
-                glyph("\u{E76C}", 12.0)
-                    .opacity(0.5)
-                    .vertical_alignment(VerticalAlignment::Center)
-                    .into(),
-            ],
-        ));
-    let mut scroller = ScrollView::new()
-        .content_orientation(ScrollingContentOrientation::Horizontal)
-        .horizontal_scroll_bar_visibility(ScrollingScrollBarVisibility::Hidden)
-        .vertical_scroll_bar_visibility(ScrollingScrollBarVisibility::Hidden);
-    if let Some(state) = app.shelves.get(kind) {
-        scroller = scroller.element_ref(&state.view);
-    }
-    let mut layers: Vec<View> = vec![scroller.content(row_of(emit, all.iter())).into()];
-    if count > columns(app) {
-        layers.push(arrow(
-            "\u{E76B}",
-            HorizontalAlignment::Left,
-            emit,
-            Message::ScrollShelf(kind, -1.0),
-        ));
-        layers.push(arrow(
-            "\u{E76C}",
-            HorizontalAlignment::Right,
-            emit,
-            Message::ScrollShelf(kind, 1.0),
-        ));
-    }
-    StackPanel::new()
-        .spacing(6.0)
-        .margin(Thickness::new(0.0, 0.0, 0.0, 20.0))
-        .children((head, Grid::new().keyed_children(keyed_list(layers))))
+    Shelf::new(app, kind, name, target, tiles).view(emit)
+}
+
+/// The scrolling body of a dialog full of facts.
+pub fn info_page(rows: Vec<View>) -> View {
+    ScrollViewer::new()
+        .max_height(520.0)
+        .content(
+            Border::new()
+                .padding(Thickness::new(0.0, 0.0, 18.0, 0.0))
+                .content(column(0.0, rows)),
+        )
         .into()
 }
 

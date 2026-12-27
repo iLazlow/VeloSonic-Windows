@@ -13,6 +13,7 @@ mod links;
 mod lyrics_sync;
 mod media;
 mod memo;
+mod more;
 mod motion;
 mod playlist_adds;
 mod playlist_tools;

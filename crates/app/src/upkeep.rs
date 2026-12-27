@@ -198,6 +198,7 @@ impl VeloSonic {
         self.save_kept_albums();
         self.reload_analysis();
         self.lyrics_sync.running = None;
+        self.more = crate::more::More::default();
         self.reload_lyrics_sync();
         self.show_cached_remote();
         self.cached = cache::keys();

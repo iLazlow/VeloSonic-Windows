@@ -38,13 +38,14 @@ fn all_albums(client: &Client) -> Result<Vec<Album>, ApiError> {
 /// Fetching an album takes about as long as this many songs of the complete list.
 const ALBUM_COST: usize = 50;
 
-/// Whether the songs of an album may differ. A star says nothing about them.
+/// Whether the songs of an album may differ. Its star and kind say nothing about them.
 fn differs(before: &Album, now: &Album) -> bool {
-    let unstarred = Album {
+    let alike = Album {
         starred: before.starred.clone(),
+        release_types: before.release_types.clone(),
         ..now.clone()
     };
-    *before != unstarred
+    *before != alike
 }
 
 fn same<T: PartialEq>(before: &[T], now: &[T], id: impl Fn(&T) -> &str) -> bool {
@@ -162,6 +163,7 @@ mod tests {
         let before = [album("same", 2), album("grown", 2), album("gone", 1)];
         let starred = Album {
             starred: Some("2026-01-01".into()),
+            release_types: vec!["Album".into()],
             ..album("same", 2)
         };
         let now = [starred.clone(), album("grown", 3), album("new", 1)];

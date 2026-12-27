@@ -351,6 +351,7 @@ impl VeloSonic {
         }
         self.login = LoginForm::default();
         self.reload_servers();
+        self.more = crate::more::More::default();
         // With a password, the server's songs can be asked for.
         self.count_analysis();
         self.count_lyrics();
