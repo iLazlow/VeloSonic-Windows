@@ -211,6 +211,8 @@ pub enum Message {
     CheckKept,
     /// Whether a downloaded album has got other songs.
     AlbumsLookedAt(bool),
+    /// What was liked before the question, and the answers of the servers.
+    LikedLookedAt(HashSet<ItemKey>, Vec<(i64, Starred)>),
     /// State of the changes, whether the user asked, what was found, and downloads whose file is gone.
     KeptChecked(u64, bool, Box<Result<(Checked, HashSet<ItemKey>), String>>),
     CopyKeptLyrics(String),
@@ -354,6 +356,8 @@ pub struct VeloSonic {
     /// Playlists to be downloaded as a whole.
     pub kept_playlists: HashSet<ItemKey>,
     pub kept_albums: HashSet<ItemKey>,
+    /// Servers whose liked songs are to be downloaded.
+    pub kept_liked: HashSet<i64>,
     /// Song count and time of change of the playlists at the last check.
     pub kept_seen: HashMap<ItemKey, (u32, Option<String>)>,
     /// When the servers were last asked for new songs of what is downloaded.
@@ -1706,6 +1710,8 @@ impl VeloSonic {
             self.save_kept();
             self.kept_albums.clear();
             self.save_kept_albums();
+            self.kept_liked.clear();
+            self.save_kept_liked();
         }
         if all || storage == Storage::Artwork {
             // Or it would fill up again right away.
@@ -2218,6 +2224,9 @@ impl VeloSonic {
             self.starred.remove(&key);
         }
         self.show_star(kind, server, &id, on);
+        if on && kind == StarKind::Track {
+            self.complete_liked(context);
+        }
         self.revision += 1;
         let param = match kind {
             StarKind::Track => "id",
@@ -2538,6 +2547,8 @@ impl VeloSonic {
                 self.save_kept();
                 self.kept_albums.retain(|key| key.0 != id);
                 self.save_kept_albums();
+                self.kept_liked.remove(&id);
+                self.save_kept_liked();
                 let _ = self.db.delete_server(id);
                 self.pages.retain(|p| *p != Page::Server(id));
                 self.playlist_sorts
@@ -2710,6 +2721,7 @@ impl Component for VeloSonic {
             song_details: None,
             kept_playlists: crate::kept::load(),
             kept_albums: crate::kept::load_albums(),
+            kept_liked: crate::kept::load_liked(),
             kept_seen: HashMap::new(),
             looked: Instant::now(),
             checking_kept: false,
@@ -2907,6 +2919,7 @@ impl Component for VeloSonic {
             Message::RemoteLoaded(result) => match *result {
                 Ok(remote) => {
                     write_json("remote.json", &remote);
+                    self.find_downloaded_liked();
                     self.starred = starred_keys(&remote.starred);
                     self.remote = remote;
                     self.refresh_recent_playlists();
@@ -2916,6 +2929,7 @@ impl Component for VeloSonic {
                     if !self.kept_checked || self.kept_playlists_changed() {
                         self.check_kept(context, false);
                     }
+                    self.complete_liked(context);
                 }
                 Err(e) => self.request_failed(e, context),
             },
@@ -3509,6 +3523,7 @@ impl Component for VeloSonic {
                     self.start_sync(context);
                 }
             }
+            Message::LikedLookedAt(before, found) => self.liked_looked_at(context, before, found),
             Message::CheckKept => self.check_kept(context, true),
             Message::KeptChecked(changes, asked, result) => {
                 self.kept_checked(context, changes, asked, *result)

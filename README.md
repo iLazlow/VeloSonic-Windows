@@ -202,7 +202,10 @@ steht dort nur, was die Bibliothek kennt.
 Fehlende und neu hinzugekommene Titel lädt die App von selbst nach: beim App-Start, sobald der Server die Playlist als geändert meldet, beim Öffnen der Playlist und nach dem Hinzufügen
 in der App. Von Hand geht es unter Einstellungen → Speicher.
 Dasselbe gilt für **Alben**, deren Titel alle heruntergeladen sind: Was eine Synchronisierung neu findet, wird nachgeladen. Bleibt die App offen, fragt sie stündlich nach.
-Wer einen Titel vom PC löscht oder Downloads abbricht, nimmt dessen Alben und Playlists davon aus, bis sie wieder vollständig hier sind.
+Auch die **Lieblingssongs** bleiben vollständig, sobald sie einmal über ihren Download-Knopf geladen wurden: Neue Favoriten kommen von selbst dazu, auch solche von anderen Geräten.
+Waren beim ersten Start von 0.16.0 schon alle hier, gilt das ohne weiteren Klick.
+Ein entfernter Favorit bleibt heruntergeladen. Es zählen nur die Server, die in der Liste gerade angezeigt werden.
+Wer einen Titel vom PC löscht oder Downloads abbricht, nimmt dessen Alben und Playlists davon aus, bis sie wieder vollständig hier sind, und die Lieblingssongs dieses Servers, bis ihr Download-Knopf wieder gedrückt wird.
 Wer einen Titel daraus vom PC entfernt oder alle Downloads löscht, beendet das. Ein Backup bringt seine Liste mit: Nach dem Einlesen lädt die App die Titel dieser Playlists nach, die hier fehlen.
 
 **Download-Warteschlange:** Die Karte auf der Startseite zeigt den Fortschritt und die geschätzte Restzeit. Ein Klick darauf (oder der Knopf unter

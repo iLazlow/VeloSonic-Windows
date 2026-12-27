@@ -2,21 +2,29 @@
 use std::collections::HashSet;
 use std::time::{Duration, Instant};
 
+use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use velosonic_core::db::Db;
 use velosonic_core::kept::{self, Checked};
 use velosonic_core::l10n::{t, tf};
-use velosonic_core::models::{Playlist, Track};
-use velosonic_core::{cache, log, sync};
+use velosonic_core::models::{Playlist, Starred, Track};
+use velosonic_core::{cache, log, paths, sync};
 use windows_reactor::ComponentContext;
 
 use crate::app::{Message, VeloSonic, background, playlist_file, read_json, write_json};
-use crate::state::{Dialog, ItemKey, Page};
+use crate::state::{Dialog, ItemKey, Page, starred_keys};
 
 const FILE: &str = "kept_playlists.json";
 const ALBUMS: &str = "kept_albums.json";
+const LIKED: &str = "kept_liked.json";
 /// How often the servers are asked for new songs while the app stays open.
 const EVERY: Duration = Duration::from_secs(60 * 60);
+
+/// A server whose liked songs are downloaded. A backup finds the server by the field's name.
+#[derive(Serialize, Deserialize)]
+struct KeptLiked {
+    server: i64,
+}
 
 /// A song's file on this PC.
 #[derive(Clone)]
@@ -44,7 +52,87 @@ pub fn load_albums() -> HashSet<ItemKey> {
     read_json(ALBUMS).unwrap_or_default()
 }
 
+pub fn load_liked() -> HashSet<i64> {
+    let kept: Vec<KeptLiked> = read_json(LIKED).unwrap_or_default();
+    kept.into_iter().map(|k| k.server).collect()
+}
+
 impl VeloSonic {
+    pub fn save_kept_liked(&self) {
+        let servers = self.kept_liked.iter();
+        let kept: Vec<_> = servers.map(|&server| KeptLiked { server }).collect();
+        write_json(LIKED, &kept);
+    }
+
+    /// Finds liked songs downloaded before the app took note of it. Only once: later, a single
+    /// liked song that happens to be here must not fetch all that follow. Call before the
+    /// server's news are taken over.
+    pub fn find_downloaded_liked(&mut self) {
+        if !paths::data_dir().join(LIKED).exists() {
+            let liked = &self.remote.starred.tracks;
+            self.kept_liked = kept::complete_liked(liked, &self.downloads);
+            self.save_kept_liked();
+        }
+    }
+
+    /// Fetches liked songs that are not here yet, where the liked songs are downloaded. This
+    /// runs often, so those that failed are left to the user or the next start.
+    pub fn complete_liked(&mut self, context: &ComponentContext<Self>) {
+        let liked = &self.remote.starred.tracks;
+        let mut missing = kept::missing_liked(liked, &self.kept_liked, &self.downloads);
+        let failed = &self.transfers.failed;
+        missing.retain(|t| {
+            !failed
+                .iter()
+                .any(|(f, _)| (f.server, &f.id) == (t.server, &t.id))
+        });
+        if !missing.is_empty() {
+            let count = missing.len();
+            log::write(|| format!("[Liked] {count} liked songs missing"));
+            self.enqueue_downloads(context, missing);
+        }
+    }
+
+    /// Asks for songs that were liked on another device.
+    fn look_at_liked(&self, context: &ComponentContext<Self>) {
+        let mut clients = self.visible_clients();
+        clients.retain(|c| self.kept_liked.contains(&c.server));
+        if clients.is_empty() {
+            return;
+        }
+        let before = self.starred.clone();
+        background(context, move || {
+            let answers = clients.iter();
+            let found = answers.filter_map(|c| Some((c.server, c.starred().ok()?)));
+            Message::LikedLookedAt(before, found.collect())
+        });
+    }
+
+    pub fn liked_looked_at(
+        &mut self,
+        context: &ComponentContext<Self>,
+        before: HashSet<ItemKey>,
+        found: Vec<(i64, Starred)>,
+    ) {
+        // What the user liked meanwhile is newer than the answer.
+        if self.starred != before {
+            return;
+        }
+        let lists = &mut self.remote.starred;
+        for (server, starred) in found {
+            lists.artists.retain(|a| a.server != server);
+            lists.albums.retain(|a| a.server != server);
+            lists.tracks.retain(|t| t.server != server);
+            lists.artists.extend(starred.artists);
+            lists.albums.extend(starred.albums);
+            lists.tracks.extend(starred.tracks);
+        }
+        self.starred = starred_keys(lists);
+        write_json("remote.json", &self.remote);
+        self.revision += 1;
+        self.complete_liked(context);
+    }
+
     /// Albums that are here as a whole get the songs the server adds to them later.
     pub fn keep_complete_albums(&mut self) {
         let before = self.kept_albums.len();
@@ -103,6 +191,7 @@ impl VeloSonic {
         if !self.kept_playlists.is_empty() {
             self.check_kept(context, false);
         }
+        self.look_at_liked(context);
         self.keep_complete_albums();
         if self.kept_albums.is_empty() || self.syncing {
             return;
@@ -123,11 +212,18 @@ impl VeloSonic {
         write_json(FILE, &self.kept_playlists);
     }
 
-    /// The open playlist or album is downloaded as a whole from now on.
+    /// The open playlist or album, or the liked songs, are downloaded as a whole from now on.
     pub fn keep_open_page(&mut self) {
         match self.page().clone() {
             Page::Playlist(server, id) => self.keep_playlist((server, id)),
             Page::Album(server, id) => self.keep_album((server, id)),
+            Page::Liked => {
+                // Those of the other servers are not in the list.
+                let shown = self.servers.iter().filter(|s| s.visible).map(|s| s.id);
+                let shown = shown.filter(|id| !self.liked_hidden.contains(id));
+                self.kept_liked.extend(shown);
+                self.save_kept_liked();
+            }
             _ => {}
         }
     }
@@ -139,13 +235,19 @@ impl VeloSonic {
     }
 
     /// Whoever removes a song from this PC does not want it to come back with its playlist
-    /// or album.
+    /// or album, or as a liked song.
     pub fn release_with(&mut self, songs: &HashSet<ItemKey>) {
         self.kept_changes += 1;
         // All of them count: one may be complete without having been noted yet.
         let albums = kept::albums_with(&self.library.tracks, songs);
         self.kept_albums.retain(|key| !albums.contains(key));
         self.save_kept_albums();
+        for track in &self.remote.starred.tracks {
+            if songs.contains(&(track.server, track.id.clone())) {
+                self.kept_liked.remove(&track.server);
+            }
+        }
+        self.save_kept_liked();
         let before = self.kept_playlists.len();
         self.kept_playlists.retain(|key| {
             !songs.iter().any(|song| song.0 == key.0)
@@ -251,6 +353,8 @@ impl VeloSonic {
         }
         let missing = found.missing.len();
         self.enqueue_downloads(context, found.missing);
+        // Their files may be among the lost ones.
+        self.complete_liked(context);
         self.revision += 1;
         if !asked {
             return;

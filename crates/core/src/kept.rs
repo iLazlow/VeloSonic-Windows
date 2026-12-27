@@ -118,6 +118,21 @@ pub fn missing_songs(library: &[Track], albums: &HashSet<Key>, have: &HashSet<Ke
     songs.filter(|t| !is_here(t, have)).cloned().collect()
 }
 
+/// The servers of which every liked song is here.
+pub fn complete_liked(liked: &[Track], have: &HashSet<Key>) -> HashSet<i64> {
+    let mut servers: HashSet<i64> = liked.iter().map(|t| t.server).collect();
+    for track in liked.iter().filter(|t| !is_here(t, have)) {
+        servers.remove(&track.server);
+    }
+    servers
+}
+
+/// The liked songs of these servers without a file.
+pub fn missing_liked(liked: &[Track], servers: &HashSet<i64>, have: &HashSet<Key>) -> Vec<Track> {
+    let kept = liked.iter().filter(|t| servers.contains(&t.server));
+    kept.filter(|t| !is_here(t, have)).cloned().collect()
+}
+
 /// The albums these songs are on.
 pub fn albums_with(library: &[Track], songs: &HashSet<Key>) -> HashSet<Key> {
     let chosen = library.iter().filter(|t| is_here(t, songs));
@@ -229,6 +244,32 @@ mod tests {
             &[album("full", 2), album("part", 9)]
         ));
         assert!(albums_changed(&albums, &before, &[album("full", 3)]));
+    }
+
+    #[test]
+    fn liked_songs_are_missing_only_on_kept_servers() {
+        let song = |server, id: &str| Track {
+            server,
+            id: id.into(),
+            ..Track::default()
+        };
+        // The same id may stand for different songs on two servers.
+        let liked = [song(1, "a"), song(1, "new"), song(2, "a"), song(2, "b")];
+        let have = keys(&["a"]);
+        let missing = |servers: &[i64]| -> Vec<Key> {
+            let servers = servers.iter().copied().collect();
+            let songs = missing_liked(&liked, &servers, &have).into_iter();
+            songs.map(|t| (t.server, t.id)).collect()
+        };
+        assert!(missing(&[]).is_empty());
+        assert_eq!(missing(&[1]), [(1, "new".to_string())]);
+        assert_eq!(missing(&[1, 2]).len(), 3);
+
+        assert!(complete_liked(&[], &have).is_empty());
+        assert!(complete_liked(&liked, &have).is_empty());
+        assert_eq!(complete_liked(&liked[..1], &have), HashSet::from([1]));
+        let both = [song(1, "a"), song(2, "a")];
+        assert_eq!(complete_liked(&both, &have), HashSet::from([1]));
     }
 
     #[test]

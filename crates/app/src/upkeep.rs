@@ -164,6 +164,7 @@ impl VeloSonic {
         }
         self.forget_playback();
         self.kept_playlists = crate::kept::load();
+        self.kept_liked = crate::kept::load_liked();
         self.pinned = crate::collections::pins();
         self.kept_changes += 1;
         // Their songs are looked for once the server has listed its playlists.
